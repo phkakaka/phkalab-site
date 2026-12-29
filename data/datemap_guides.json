@@ -1,0 +1,622 @@
+[
+  {
+    "slug": "samsung-to-iphone-full-month-calendar-widget",
+    "category": "widgets",
+    "en": {
+      "title": "Switching from Samsung to iPhone: How to Get a Real Full-Month Calendar Widget",
+      "description": "Miss Android's full-month Home Screen calendar grid after switching to iPhone? Learn why Apple's stock widget falls short and how DateMap restores readable daily titles and multi-day bars.",
+      "tldr": "Apple's built-in Calendar widget only displays a short list or tiny dots, not a full month grid with event titles. DateMap restores an Android-style whole-month Home Screen widget on iPhone with readable daily text, multi-day color bars, and instant Apple Calendar sync.",
+      "kpis": [
+        {"label": "Widget Sizes", "value": "Large / Medium"},
+        {"label": "Sync Method", "value": "On-Device EventKit"},
+        {"label": "Pricing Model", "value": "One-Time, Zero Sub"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Switchers Miss the Full-Month Home Screen Grid",
+          "p": "On Samsung Galaxy and other Android phones, a 4x4 full-month widget lets you glance at your Home Screen and immediately read meetings, flights, birthdays, and multi-day trips across all 30 days. On iOS, the default Calendar widget forces you to choose between a compact Up Next list or a month grid with no event titles."
+        },
+        {
+          "h2": "How to Set Up a Readable Whole-Month Widget on iPhone",
+          "bullets": [
+            "Install DateMap and grant local Apple Calendar (and optional Apple Reminders) permission — no account creation required.",
+            "Long-press an empty area on your iPhone Home Screen, tap the + button, and search for DateMap.",
+            "Choose the Large Whole-Month widget so every day cell displays actual event titles and continuous multi-day ribbons.",
+            "Pick a light or dark theme that matches your wallpaper while keeping high text contrast."
+          ]
+        },
+        {
+          "h2": "Keeping Your Existing Google or iCloud Calendars",
+          "p": "Because DateMap reads directly from iOS EventKit on-device, any Google Calendar, Outlook, or iCloud account already added in iPhone Settings → Calendar appears automatically on the month grid without re-entering a single event."
+        }
+      ],
+      "faqs": [
+        {"q": "Will my Google Calendar events appear on the DateMap month widget?", "a": "Yes. Add your Google account in iPhone Settings → Calendar → Accounts, and DateMap displays and syncs those calendars locally via EventKit."},
+        {"q": "Does the widget show multi-day trips as continuous bars?", "a": "Yes. Multi-day events render as continuous horizontal color ribbons across the month grid, just like a desktop or Android calendar."},
+        {"q": "Does it require a monthly subscription?", "a": "No. DateMap offers a free core experience and a single one-time Pro unlock with zero subscriptions."}
+      ]
+    },
+    "zh": {
+      "title": "三星/安卓换 iPhone 后，怎么找回整月桌面月历小组件？",
+      "description": "从三星或安卓换到 iPhone 后最不习惯系统日历只能看小圆点？本文教你用月览日历（DateMap）把带日程文字与跨天色带的整月月历重新放回 iPhone 主屏。",
+      "tldr": "iOS 原生大号日历小组件只显示日程列表或无文字的日期网格。通过月览日历（DateMap），你可以在 iPhone 桌面直接铺开整月格子，格内直显每日日程文字、跨天连续色带与农历节假日，并本机同步 Apple 日历。",
+      "kpis": [
+        {"label": "桌面尺寸", "value": "中号 / 大号整月"},
+        {"label": "同步方式", "value": "系统 EventKit 直连"},
+        {"label": "收费模式", "value": "一次性买断无订阅"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么安卓换 iPhone 后总觉得日历不好用？",
+          "p": "很多三星、小米、华为老用户习惯在桌面放一整屏月历，解锁手机就能一眼看清整月出差、会议、调休和家人生日。但 iPhone 原生日历小组件要么只列最近两三条日程，要么只给一排光秃秃的日期数字，必须点进 App 才能看到安排。"
+        },
+        {
+          "h2": "三步在 iPhone 桌面还原整月文字月历",
+          "bullets": [
+            "安装月览日历（DateMap）并允许读取系统日历与提醒事项（纯本机授权，免注册账号）。",
+            "长按 iPhone 主屏空白处，点左上角「编辑 → 添加小组件」，搜索「月览日历」。",
+            "选择大号整月小组件添加到首屏，即可在每个日期格里直接看到日程标题、农历与「休/班」角标。",
+            "跨天行程会自动连成横向色带，排期冲突一眼可见。"
+          ]
+        },
+        {
+          "h2": "已有 iCloud / 企业微信 / 飞书订阅日历怎么同步？",
+          "p": "只要在 iPhone「设置 → 日历 → 账户」中已开启的日历订阅，月览日历都会通过系统原生 EventKit 自动读取并呈现在整月视图中，无需重复搬运数据。"
+        }
+      ],
+      "faqs": [
+        {"q": "系统日历里原有的日程需要重新录入吗？", "a": "完全不需要。授权后会自动实时双向同步 Apple 日历与已订阅的第三方日历。"},
+        {"q": "跨天出差和休假会连成一条色带吗？", "a": "会的，跨天日程在 App 内与桌面大号小组件中均会渲染为连续横向色带。"},
+        {"q": "整月桌面小组件会很耗电吗？", "a": "不会。遵循 iOS WidgetKit 按需刷新机制，本机直读日历，无后台常驻网络轮询。"}
+      ]
+    }
+  },
+  {
+    "slug": "ios-reminders-strong-alarm-never-miss",
+    "category": "alarms",
+    "en": {
+      "title": "Keep Swiping Away iOS Reminders? How to Set a Strong Alarm per Event",
+      "description": "Standard iOS notification banners disappear in seconds. Learn how to keep Apple Reminders two-way synced while switching critical tasks to a strong alarm in DateMap.",
+      "tldr": "Standard iOS Calendar and Reminders notifications use brief banners that are easy to dismiss reflexively. DateMap syncs two-way with Apple Reminders and lets you toggle a strong alarm on individual critical events so key deadlines never slip through.",
+      "kpis": [
+        {"label": "Sync Scope", "value": "Apple Reminders 2-Way"},
+        {"label": "Granularity", "value": "Per-Event Strong Alarm"},
+        {"label": "Privacy", "value": "100% On-Device"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Default iOS Banners Fail for High-Stakes Tasks",
+          "p": "When you receive dozens of chat messages every day, your thumb learns to swipe away top banners without reading them. A flight check-in, rent transfer, or client call deserves a completely different level of interruption than a routine grocery reminder."
+        },
+        {
+          "h2": "Selective Strong Alarms Instead of Alarm Fatigue",
+          "bullets": [
+            "Keep normal errands as quiet banners synced with Apple Reminders.",
+            "Toggle Strong Alarm only on high-priority entries (deadlines, boarding times, utility payments, pickup times).",
+            "Check off completed reminders inside DateMap and the completion status syncs straight back to Apple Reminders."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Do I have to turn strong alarms on for every event?", "a": "No. You toggle strong alarm per individual event so everyday notes stay quiet while critical tasks stand out."},
+        {"q": "If I complete a task in DateMap, does Apple Reminders update?", "a": "Yes. DateMap uses native EventKit two-way sync so checking off a reminder updates Apple Reminders immediately."},
+        {"q": "Does this require a cloud server?", "a": "No. All sync and scheduling happen locally on your iPhone."}
+      ]
+    },
+    "zh": {
+      "title": "iOS 提醒事项总是顺手滑掉错过？重要日程如何单条切强闹钟",
+      "description": "系统提醒事项的通知横幅响一声就消失？教你用月览日历双向同步 Apple 提醒事项，并对关键日程单条开启强闹钟，彻底告别遗漏。",
+      "tldr": "iOS 原生提醒事项只有短暂的横幅和单次提示音，忙起来极易无意识滑掉。月览日历（DateMap）支持与 Apple 提醒事项实时双向同步，并允许针对单条重要日程切换强闹钟，平时不打扰、关键节点绝不漏接。",
+      "kpis": [
+        {"label": "同步能力", "value": "Apple 提醒事项双向"},
+        {"label": "提醒粒度", "value": "单条自由切强闹钟"},
+        {"label": "隐私安全", "value": "纯本机无服务器"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么系统提醒事项特别容易错过？",
+          "p": "日常微信和各类推送太多，手会形成肌肉记忆直接划掉顶部横幅。如果是买菜清单忘了没关系，但如果是抢票、值机、缴费、接人或重要评审，只靠系统轻提示风险太高。"
+        },
+        {
+          "h2": "把「普通待办」和「必到节点」分级管理",
+          "bullets": [
+            "日常琐事照常放在 Apple 提醒事项里，在月览日历的月视图中统一浏览。",
+            "遇到不能错过的日程或待办，直接为该条单独开启「强闹钟」开关。",
+            "在月览日历里勾选完成后，系统自带的提醒事项也会同步标记为已完成。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "开启强闹钟会影响所有普通日程吗？", "a": "不会，强闹钟是按单条日程独立开关的，避免日常通知轰炸。"},
+        {"q": "用 Siri 语音建的提醒事项会同步过来吗？", "a": "会的，只要进入 Apple 提醒事项，就会自动出现在月览日历的月视图中。"},
+        {"q": "需要单独注册账号吗？", "a": "不需要，完全走 iOS 系统本机接口，隐私安全。"}
+      ]
+    }
+  },
+  {
+    "slug": "iphone-large-month-widget-no-subscription-comparison",
+    "category": "comparison",
+    "en": {
+      "title": "iPhone Full-Month Calendar Widgets Compared: One-Time Purchase vs Subscription Apps",
+      "description": "Compare Apple's built-in calendar widget, subscription calendar suites, and one-time offline alternatives like DateMap for readable whole-month views on iOS.",
+      "tldr": "Most third-party iOS calendar apps lock full-month widgets behind recurring annual subscriptions. DateMap delivers a full-month text widget, multi-day bars, Apple Reminders sync, and strong alarms with a single one-time Pro unlock and zero ads.",
+      "kpis": [
+        {"label": "Business Model", "value": "One-Time Unlock"},
+        {"label": "Data Storage", "value": "100% On-Device"},
+        {"label": "Widget Density", "value": "Full Text + Bars"}
+      ],
+      "sections": [
+        {
+          "h2": "Key Criteria When Choosing an iPhone Month Widget",
+          "bullets": [
+            "Readability: Does the widget show real event titles inside each day cell, or just colored dots?",
+            "Multi-day bars: Do trips and multi-day projects connect continuously across columns?",
+            "Native sync: Does it sync two-way with Apple Calendar and Apple Reminders without a proprietary account?",
+            "Long-term cost: A calendar is a 5-to-10-year utility — recurring subscriptions add up quickly."
+          ]
+        },
+        {
+          "h2": "Side-by-Side Comparison",
+          "table": {
+            "headers": ["Feature", "Apple Stock Widget", "Typical Sub Apps", "DateMap"],
+            "rows": [
+              ["Full-month grid with event text", "No (dots or list)", "Often paywalled", "Yes"],
+              ["Continuous multi-day color bars", "No", "Varies", "Yes"],
+              ["Apple Reminders two-way sync", "Separate app", "Pro subscription", "Yes (on-device)"],
+              ["Per-event strong alarm", "No", "Rare", "Yes"],
+              ["Subscription required", "No", "Yes ($30–$60/yr)", "No (one-time Pro)"]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {"q": "Why avoid subscription calendar apps if I only need a great month view?", "a": "Calendars rely on Apple's own EventKit and iCloud infrastructure, so there is no ongoing server cost for a local client. A one-time unlock avoids paying year after year."},
+        {"q": "Can I test DateMap before unlocking Pro?", "a": "Yes. The core experience is free to try with no ads, and Pro is a single one-time unlock."}
+      ]
+    },
+    "zh": {
+      "title": "iPhone 桌面大号月历小组件怎么选？免订阅买断方案横向对比",
+      "description": "对比 iOS 原生日历、订阅制日历与买断制离线日历（月览日历 DateMap），从格子文字可读性、跨天色带、提醒事项同步与长期成本四个维度帮你挑选。",
+      "tldr": "市面上多数高颜值 iOS 月历小组件都采用按年订阅制，且不少包含广告或开屏弹窗。月览日历（DateMap）主打格子直显日程文字、跨天连续色带、法定调休角标、Apple 提醒事项双向同步与一次性买断无订阅。",
+      "kpis": [
+        {"label": "付费模式", "value": "一次性买断无订阅"},
+        {"label": "广告弹窗", "value": "零广告零开屏"},
+        {"label": "核心优势", "value": "格内文字 + 跨天色带"}
+      ],
+      "sections": [
+        {
+          "h2": "挑 iPhone 月历小组件最该看哪 4 件事？",
+          "bullets": [
+            "信息密度：日期格子里能不能直接读到日程文字，而不是猜小圆点代表什么。",
+            "跨天视觉：多天出差、休假能不能连成一条连续色带，一眼看出时间跨度。",
+            "本土化细节：是否自带农历与中国法定节假日「休/班」调休标识。",
+            "长期成本：日历是要用五到十年的工具，买断制远比每年续费更省心。"
+          ]
+        },
+        {
+          "h2": "三类方案核心能力对比",
+          "table": {
+            "headers": ["对比项", "iOS 系统原生", "常见订阅制日历", "月览日历（DateMap）"],
+            "rows": [
+              ["大号整月格内直显文字", "不支持", "多为订阅专属", "支持"],
+              ["跨天连续色带", "不支持", "部分支持", "支持"],
+              ["农历与法定放假调休", "基础支持", "部分带广告", "内置且纯净无广告"],
+              ["Apple 提醒事项双向同步", "需分两个 App 看", "多需付费订阅", "本机直连双向同步"],
+              ["收费方式", "免费", "按年/按月订阅", "核心免费 + 一次性买断"]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {"q": "买断制日历以后换新 iPhone 要重新买吗？", "a": "不需要。通过 App Store 同一 Apple Account 的「恢复购买」即可在新设备上继续使用。"},
+        {"q": "免费版能先体验核心月视图吗？", "a": "可以，核心功能免费体验，满意后再决定是否一次性永久买断 Pro。"}
+      ]
+    }
+  },
+  {
+    "slug": "china-public-holidays-adjusted-workdays-iphone-widget",
+    "category": "holidays",
+    "en": {
+      "title": "How to Show Lunar Dates, Public Holidays & Adjusted Workdays on iPhone Home Screen",
+      "description": "Track lunar calendar dates, solar terms, public holidays, and weekend makeup workdays directly on your iPhone Home Screen month grid using DateMap.",
+      "tldr": "DateMap displays lunar dates, 24 solar terms, and clear rest/work badges for official holiday adjustments directly inside its whole-month Home Screen widget, helping cross-border teams and families plan accurately.",
+      "kpis": [
+        {"label": "Calendar Layers", "value": "Gregorian + Lunar"},
+        {"label": "Holiday Badges", "value": "Rest / Work Tags"},
+        {"label": "Offline Support", "value": "Built-In Data"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Weekend Makeup Workdays Catch People Off Guard",
+          "p": "When working with teams or family in China, official holidays often shift a Saturday or Sunday into a mandatory workday. Standard western calendar apps rarely mark those swapped weekends clearly on the Home Screen."
+        },
+        {
+          "h2": "Clean Badges Without Visual Clutter",
+          "bullets": [
+            "Each day cell shows a subtle rest or work badge alongside the Gregorian and lunar date.",
+            "Combine holiday tags with continuous multi-day color bars to map out long-weekend travel at a glance.",
+            "All calendar rendering stays clean with zero news feeds or ad banners."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does DateMap include the 24 solar terms and traditional lunar festivals?", "a": "Yes. Lunar dates, traditional festivals, and solar terms are built directly into the month view."},
+        {"q": "Are there any ads or horoscope feeds inside the app?", "a": "Never. DateMap is strictly a clean, ad-free calendar instrument."}
+      ]
+    },
+    "zh": {
+      "title": "iPhone 桌面怎么显示中国法定放假调休（休/班）与农历月历？",
+      "description": "不用忍受带开屏广告的万年历。用月览日历（DateMap）在 iPhone 主屏直接显示农历、二十四节气与清晰的法定放假/调休补班标识。",
+      "tldr": "很多自带「休/班」调休标识的万年历 App 充斥着开屏广告与资讯流。月览日历（DateMap）在纯净无广告的整月桌面小组件中内置了农历、节气与法定放假调休角标，一眼分清周末要不要补班。",
+      "kpis": [
+        {"label": "日历层", "value": "公历 + 农历 + 节气"},
+        {"label": "调休标识", "value": "清晰「休 / 班」角标"},
+        {"label": "纯净度", "value": "零广告零资讯流"}
+      ],
+      "sections": [
+        {
+          "h2": "周末补班最容易睡过头？桌面一眼看清最管用",
+          "p": "每逢春节、五一、国庆前后调休，最怕把周六补班当成周末。把带清晰「休/班」角标的整月月历放在 iPhone 首屏，不仅提前规划请假拼假更方便，也能第一时间给补班日设好强闹钟。"
+        },
+        {
+          "h2": "告别臃肿万年历，回归纯粹时间网格",
+          "bullets": [
+            "零开屏广告、零弹窗推广、零无关资讯流，打开即整月视图。",
+            "农历日期、传统节日与二十四节气低调排布在格底，不抢日程文字视觉重心。",
+            "搭配跨天色带，提前把年假与法定假日连成完整行程块。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "每年国务院发布新一年放假安排后会更新吗？", "a": "会的，每年官方放假调休方案公布后会及时更新对应的「休/班」标识。"},
+        {"q": "能不能同时看到家人的农历生日？", "a": "可以，系统日历中创建的农历重复日程会直接同步并显示在对应日期格内。"}
+      ]
+    }
+  },
+  {
+    "slug": "multi-day-color-bars-schedule-planning-iphone",
+    "category": "planning",
+    "en": {
+      "title": "Using Continuous Multi-Day Color Bars to Plan Trips & Sprints on iPhone",
+      "description": "See why continuous horizontal color ribbons beat fragmented single-day dots when planning multi-day trips, project sprints, and family schedules on iOS.",
+      "tldr": "Continuous multi-day color bars let your brain read duration and overlapping commitments in under a second. DateMap renders multi-day schedules as crisp horizontal ribbons both inside the app and on Home Screen widgets.",
+      "kpis": [
+        {"label": "Visual Pattern", "value": "Continuous Ribbons"},
+        {"label": "Use Cases", "value": "Trips / Sprints / Leave"},
+        {"label": "Widget Sync", "value": "Matches In-App View"}
+      ],
+      "sections": [
+        {
+          "h2": "Spatial Memory Works Better Than Scrolling Lists",
+          "p": "When a 5-day business trip overlaps with a 3-day school break, a vertical agenda list hides the overlap until you read every line. On a month grid with horizontal multi-day bars, the overlap jumps out immediately."
+        },
+        {
+          "h2": "Best Practices for Color-Coding Your Month",
+          "bullets": [
+            "Reserve 3 to 4 distinct calendar colors (e.g., Work, Personal, Travel, Deadlines) to keep the grid scannable.",
+            "Mark full-day trips and releases as All-Day multi-day events so they sit neatly as continuous top ribbons.",
+            "Keep timed meetings underneath so each day balances macro blocks and hourly slots."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Do multi-day bars wrap cleanly across weeks?", "a": "Yes. Events spanning from Friday into the following Tuesday automatically continue across the next week's row."},
+        {"q": "Can I customize colors per calendar?", "a": "Yes, DateMap inherits your Apple Calendar colors and pairs them with harmonized themes."}
+      ]
+    },
+    "zh": {
+      "title": "如何用跨天连续色带在 iPhone 上管理出差、假期与项目排期？",
+      "description": "比起零散的小圆点，横向贯通的跨天色带能让你 1 秒看清整个月的忙闲分布与排期冲突。了解如何在月览日历中搭建高可读性的色带月视图。",
+      "tldr": "人脑对横向时间块的识别速度远高于逐行阅读列表。月览日历（DateMap）将全天跨天日程渲染为连续横向色带，无论出差、项目迭代还是全家出游，在 iPhone 桌面就能一眼看出冲突与空档。",
+      "kpis": [
+        {"label": "视觉形态", "value": "跨周连续横向色带"},
+        {"label": "适用场景", "value": "出差 / 排期 / 休假"},
+        {"label": "桌面一致", "value": "小组件同步渲染"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么跨天色带比日程列表更直观？",
+          "p": "当 5 天出差和家人 3 天短途旅行撞车时，在列表视图里往往要反复上下翻看才能发现；而在带跨天色带的月视图里，两条色带在同一列上下叠在一起，冲突瞬间暴露。"
+        },
+        {
+          "h2": "搭建清爽月视图的 3 个配色技巧",
+          "bullets": [
+            "将常用日历控制在 3–4 个色系（例如：工作、生活、出行、重要截止），避免花哨。",
+            "出差、休假、上线周期统一建为「全天跨天日程」，自动形成顶部连续色带。",
+            "具体时间点的会议放在色带下方，宏观排期与当日细节互不遮挡。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "跨周的行程色带会自动换行衔接吗？", "a": "会的，从周五延续到下周二的行程会在两行之间顺滑衔接并保留一致颜色。"},
+        {"q": "桌面小组件里也能看到跨天色带吗？", "a": "可以，大号与中号桌面小组件均完整保留跨天连续色带。"}
+      ]
+    }
+  },
+  {
+    "slug": "apple-reminders-two-way-sync-month-view-guide",
+    "category": "sync",
+    "en": {
+      "title": "Viewing Apple Reminders Inside Your Monthly Calendar Grid (Two-Way Sync Guide)",
+      "description": "Stop switching between Apple Calendar and Apple Reminders. See how DateMap unifies events and dated reminders on one offline month grid with instant check-off sync.",
+      "tldr": "DateMap connects directly to iOS EventKit on-device so dated Apple Reminders appear right beside your calendar events in the month grid, and checking them off syncs back immediately.",
+      "kpis": [
+        {"label": "Integration", "value": "Native EventKit"},
+        {"label": "Sync Direction", "value": "Instant Two-Way"},
+        {"label": "Account Needed", "value": "None"}
+      ],
+      "sections": [
+        {
+          "h2": "One Unified Timeline for Events and Tasks",
+          "p": "Time-based events tell you where you need to be, while dated reminders tell you what needs to get done that day. Viewing both in one month grid prevents overbooking busy days with heavy errands."
+        },
+        {
+          "h2": "Setup in Under 30 Seconds",
+          "bullets": [
+            "Open DateMap and allow both Calendar and Reminders access when prompted.",
+            "Choose which Reminders lists should appear on your monthly grid.",
+            "Tap any reminder directly to mark it complete — Apple Reminders updates instantly across iPhone, iPad, and Mac via iCloud."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Do reminders without a due date clutter the calendar?", "a": "No. Only dated reminders appear on their scheduled day cells, keeping your month grid clean."},
+        {"q": "Does DateMap send my reminders to external servers?", "a": "No. Everything is processed strictly on-device through Apple's EventKit API."}
+      ]
+    },
+    "zh": {
+      "title": "把 Apple 提醒事项装进月视图：iPhone 日历与待办双向同步指南",
+      "description": "不必在苹果日历和提醒事项之间反复切换。了解月览日历如何通过系统本机接口，把带日期的提醒事项与日程统一呈现在整月格子里，并支持即时双向勾选。",
+      "tldr": "月览日历（DateMap）通过 iOS 原生 EventKit 本机直连 Apple 提醒事项，让带截止日期的待办直接出现在对应日期格中，在月历里勾选完成也会实时同步回系统提醒事项。",
+      "kpis": [
+        {"label": "技术通道", "value": "iOS 原生 EventKit"},
+        {"label": "同步方向", "value": "实时双向同步"},
+        {"label": "云端中转", "value": "零中转纯本机"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么日程和待办最好放在同一张月历里看？",
+          "p": "日历决定你「几点在哪」，提醒事项决定你「那天要办什么事」。两者分开看时，常常在会议塞满的一天又排进一堆待办；合并到一张整月视图里，每天的工作量一目了然。"
+        },
+        {
+          "h2": "30 秒完成双向同步配置",
+          "bullets": [
+            "首次打开月览日历，授权访问「日历」与「提醒事项」。",
+            "按需勾选要展示的提醒事项列表（如工作待办、账单缴费），隐藏购物清单等无日期列表。",
+            "完成任务后直接勾选，系统提醒事项会通过 iCloud 自动同步到你的 iPad 和 Mac。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "没有设置日期的备忘清单会占满月历吗？", "a": "不会，只有设置了日期的提醒事项才会显示在对应日期格中。"},
+        {"q": "双向同步需要额外付费买云服务吗？", "a": "不需要，完全复用苹果原生 iCloud 同步链路，无任何开发者服务器介入。"}
+      ]
+    }
+  },
+  {
+    "slug": "shift-work-on-call-monthly-calendar-iphone",
+    "category": "planning",
+    "en": {
+      "title": "Shift Work & On-Call Rotation Calendar Setup on iPhone",
+      "description": "Manage rotating day, night, and on-call shifts clearly on your iPhone Home Screen using color-coded tags, custom repeat rules, and selective strong alarms.",
+      "tldr": "Rotating shift workers need to know at a glance whether a future weekend is a day shift, night shift, or rest day. DateMap pairs color-coded shift blocks, custom repeat cycles, and strong alarms on one whole-month Home Screen widget.",
+      "kpis": [
+        {"label": "Repeat Rules", "value": "Custom Intervals"},
+        {"label": "Shift Clarity", "value": "Color-Coded Cells"},
+        {"label": "Wake-Up Safety", "value": "Per-Shift Strong Alarm"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Rotating Shifts Break Standard Weekly Views",
+          "p": "If you work a 4-on-4-off, 3-shift rotation, or weekly on-call schedule, Monday-to-Friday assumptions do not help. Seeing an entire month on your Home Screen lets you answer 'Are you free next Saturday?' in two seconds."
+        },
+        {
+          "h2": "Fast Shift Setup Workflow",
+          "bullets": [
+            "Create separate color-coded Apple Calendars for Day Shift, Night Shift, and On-Call.",
+            "Use custom repeat intervals (e.g., every 4 days or every 6 days) or quick templates to populate a full quarter in minutes.",
+            "Enable Strong Alarm on early-morning or on-call handoff shifts so schedule changes never cause oversleeping."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I edit a single swapped shift without changing the whole rotation?", "a": "Yes. Just like native Apple Calendar, you can edit 'This Event Only' when trading a shift with a coworker."},
+        {"q": "Can my family see my shift schedule?", "a": "Yes. Share the dedicated Shift calendar through iCloud Family Sharing and it syncs automatically."}
+      ]
+    },
+    "zh": {
+      "title": "倒班、排班与值班人员如何用 iPhone 整月视图轻松管班表？",
+      "description": "三班倒、做四休二或周期性值班总是记混哪天白班哪天夜班？教你用颜色分区、自定义重复周期与单条强闹钟，在 iPhone 桌面一眼看清整月班表。",
+      "tldr": "倒班和值班人员最需要一眼看清未来几周的白班、夜班与轮休日。月览日历（DateMap）支持自定义重复间隔、快捷模板录入、多色块整月桌面展示，并可给早班或值班交接单条开启强闹钟。",
+      "kpis": [
+        {"label": "重复周期", "value": "支持自定义天数间隔"},
+        {"label": "班次区分", "value": "分色标签一眼识别"},
+        {"label": "防睡过头", "value": "早班单条切强闹钟"}
+      ],
+      "sections": [
+        {
+          "h2": "告别纸质班表和相册截图",
+          "p": "很多值班或倒班朋友习惯把排班表截图存相册，约饭或买票时还得翻半天图。把班表放进整月桌面小组件后，解锁手机直接就能确认下周六是不是休息日。"
+        },
+        {
+          "h2": "3 分钟搭好你的整月排班视图",
+          "bullets": [
+            "在日历里按「白班 / 夜班 / 值班」建立 3 个高对比度颜色分组。",
+            "规律倒班（如做四休二、每 5 天一轮）直接用自定义重复周期批量生成；不规律班表用快捷模板点选录入。",
+            "遇到跨班次切换的早班，单独打开强闹钟开关，防止生物钟还没倒过来睡过头。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "临时和同事调了一次班，修改单天会影响整条循环吗？", "a": "不会，修改时选择「仅此日程」即可，不影响后续排班规律。"},
+        {"q": "可以把班表共享给家人看吗？", "a": "可以，把班表日历通过 iCloud 共享给家人，对方手机也会实时同步。"}
+      ]
+    }
+  },
+  {
+    "slug": "student-semester-exam-month-calendar-iphone",
+    "category": "planning",
+    "en": {
+      "title": "Student Semester & Exam Planning with a Whole-Month iPhone Calendar",
+      "description": "Map assignment deadlines, midterms, group presentations, and holiday breaks onto one distraction-free iPhone month grid.",
+      "tldr": "Seeing an entire month of exam dates, paper deadlines, and study blocks on your Home Screen eliminates last-minute surprises. DateMap combines whole-month visibility, Apple Reminders homework sync, and a built-in focus timer without ads or subscriptions.",
+      "kpis": [
+        {"label": "Deadline View", "value": "Whole-Month Grid"},
+        {"label": "Homework Sync", "value": "Apple Reminders"},
+        {"label": "Distractions", "value": "Zero Ads"}
+      ],
+      "sections": [
+        {
+          "h2": "Spot Crunch Weeks Two Weeks Ahead",
+          "p": "Semester stress usually hits when three assignments and two exams land in the same week. Plotting every syllabus deadline onto a full-month grid makes heavy weeks visible weeks in advance."
+        },
+        {
+          "h2": "Simple Student Workflow",
+          "bullets": [
+            "At the start of each term, enter all exam dates and project milestones as color-coded calendar events.",
+            "Keep weekly homework tasks in Apple Reminders so they show up on the exact due date in DateMap.",
+            "Switch exam start times to Strong Alarm so morning exams are never missed."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Is DateMap suitable for students on a budget?", "a": "Yes. The core app is free with no ads, and Pro is a single one-time unlock rather than a recurring subscription."},
+        {"q": "Does it work offline in lecture halls or libraries?", "a": "Yes. DateMap works 100% offline with zero network dependency."}
+      ]
+    },
+    "zh": {
+      "title": "大学生与考研/考公党如何用整月月历规划考试与DDL？",
+      "description": "把考试日期、论文截稿、报名时间节点与复习阶段铺在一张纯净无广告的 iPhone 整月视图里，提前两周发现高压周。",
+      "tldr": "学期和备考期最怕多个考试与作业截稿撞在同一周。月览日历（DateMap）将全月考试节点、Apple 提醒事项作业清单与复习阶段色带整合在 iPhone 桌面，零广告零订阅，离线也能稳定查看。",
+      "kpis": [
+        {"label": "全局视野", "value": "整月 DDL 一览"},
+        {"label": "作业联动", "value": "Apple 提醒事项同步"},
+        {"label": "学习环境", "value": "纯净无广告"}
+      ],
+      "sections": [
+        {
+          "h2": "开学第一周把所有截稿日铺上月历",
+          "p": "把期中期末考试、报名截止、实验报告和答辩日期一次性录进月视图，就能提前两周看出哪一周任务扎堆，把大作业拆分到前一周完成。"
+        },
+        {
+          "h2": "高效备考的 3 个小习惯",
+          "bullets": [
+            "用跨天色带标出「一轮复习 / 真题冲刺 / 模考周」，宏观进度一目了然。",
+            "每日刷题或作业放进 Apple 提醒事项，在月览日历中直接勾选打卡。",
+            "网上报名截止日和考试当天上午，务必单独开启强闹钟提醒。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "在图书馆没网或开飞行模式能正常用吗？", "a": "完全可以，月览日历纯本机离线运行，无需联网即可查看和编辑日程。"},
+        {"q": "学生党用免费版够用吗？", "a": "核心功能免费体验且无广告，若需更多桌面主题与高阶能力支持一次性永久买断无订阅。"}
+      ]
+    }
+  },
+  {
+    "slug": "minimal-offline-ad-free-iphone-calendar-guide",
+    "category": "privacy",
+    "en": {
+      "title": "How to Choose a Minimal, Offline, Ad-Free Calendar App for iPhone",
+      "description": "Your calendar reveals where you live, travel, and work. Here is a practical privacy checklist for picking an offline-first, ad-free iOS calendar app.",
+      "tldr": "Many free calendar apps monetize by uploading your schedule to third-party servers or stuffing the UI with ads. An offline-first EventKit app like DateMap keeps all schedule data strictly on your iPhone and iCloud with zero ads and zero accounts.",
+      "kpis": [
+        {"label": "Developer Server", "value": "None (0 Cloud)"},
+        {"label": "Account Login", "value": "Not Required"},
+        {"label": "Ad Trackers", "value": "Zero"}
+      ],
+      "sections": [
+        {
+          "h2": "4 Privacy Checks Before Installing Any Calendar App",
+          "bullets": [
+            "Does it force you to create an account? A local EventKit calendar never needs its own login.",
+            "Does it work in Airplane Mode? Offline-first apps open instantly with zero spinners.",
+            "Are there banner ads, news feeds, or horoscope tabs? Utility apps should stay quiet.",
+            "Is the business model transparent? One-time Pro unlocks align the developer with user longevity rather than ad impressions."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "If DateMap has no developer server, how does my data stay backed up?", "a": "Your events live in Apple's native Calendar and Reminders database, so standard iCloud sync and iPhone backups protect everything automatically."},
+        {"q": "Does DateMap collect analytics on my event titles?", "a": "No. Event titles never leave your device."}
+      ]
+    },
+    "zh": {
+      "title": "极简、离线、无广告的 iPhone 日历怎么挑？4 条隐私与体验避坑清单",
+      "description": "日历记录了你的出行、家庭与工作轨迹。本文总结 4 条挑选纯净离线 iOS 日历的实用标准，避开开屏广告、强制登录与隐形订阅。",
+      "tldr": "日历是最私密的个人数据之一。挑选 iPhone 日历时，优先选择「免注册账号、纯本机 EventKit 直连、飞行模式可用、一次性买断无广告」的工具，例如月览日历（DateMap）。",
+      "kpis": [
+        {"label": "开发者服务器", "value": "零自建服务器"},
+        {"label": "账号体系", "value": "免登录即用"},
+        {"label": "商业模式", "value": "透明买断无广告"}
+      ],
+      "sections": [
+        {
+          "h2": "安装日历 App 前先核对这 4 件事",
+          "bullets": [
+            "是否强制注册手机号或邮箱：纯本机同步系统日历的工具根本不需要另建账号。",
+            "断网或飞行模式能否秒开：离线优先的 App 响应零延迟，不卡加载圈。",
+            "界面是否夹带资讯、广告或弹窗：工具软件应当克制安静，打开就看日程。",
+            "收费是否清晰：一次性永久买断比层层叠叠的自动续费更省心。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "没有开发者服务器，换手机时日程会丢吗？", "a": "不会。数据直接存储在 Apple 原生日历与提醒事项中，跟随你的 iCloud 自动同步到新 iPhone。"},
+        {"q": "月览日历会上传我的日程标题做分析吗？", "a": "绝不上传，所有数据仅保存在本机。"}
+      ]
+    }
+  },
+  {
+    "slug": "fit-whole-month-schedule-iphone-home-screen",
+    "category": "widgets",
+    "en": {
+      "title": "How to Fit Your Entire Month's Schedule onto One iPhone Home Screen",
+      "description": "Design a calm, high-information iPhone first screen with a Large whole-month DateMap widget, clean icon layout, and glanceable monthly visibility.",
+      "tldr": "Placing a Large DateMap widget on the top half of your first iPhone Home Screen gives you 30 days of readable titles and multi-day bars on every unlock, while leaving room below for your 8 most-used daily apps.",
+      "kpis": [
+        {"label": "Layout Slot", "value": "Top Half (4×4 Large)"},
+        {"label": "Daily Glances", "value": "Zero Extra Taps"},
+        {"label": "Visual Style", "value": "Clean High-Contrast"}
+      ],
+      "sections": [
+        {
+          "h2": "The Balanced First-Screen Blueprint",
+          "bullets": [
+            "Place a Large (4×4) DateMap whole-month widget across the top half of Page 1.",
+            "Keep the bottom two rows (8 icons) plus the 4 Dock icons for your daily essentials.",
+            "Pair a warm paper or dark charcoal theme with a low-noise wallpaper so day cells stay effortless to scan."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does the Large widget work with iOS Dark Mode?", "a": "Yes. DateMap includes harmonized light and dark themes that stay crisp in any lighting."},
+        {"q": "Can I tap the widget to jump straight into adding an event?", "a": "Yes. Tapping the widget opens DateMap directly so you can review or add schedules immediately."}
+      ]
+    },
+    "zh": {
+      "title": "如何把整月日程优雅地装进 iPhone 首屏？一屏高效布局方案",
+      "description": "告别杂乱图标海。用上半屏大号月览日历小组件 + 下半屏 8 个高频 App，打造一眼看清全月节奏的 iPhone 清爽首屏。",
+      "tldr": "在 iPhone 第一屏上半区放置一个大号整月月览日历小组件，下半区保留 8 个最常用 App 与底部 Dock 栏，每次亮屏无需点开任何软件即可扫清整月日程与跨天色带。",
+      "kpis": [
+        {"label": "推荐占位", "value": "首屏上半区大号"},
+        {"label": "查看成本", "value": "亮屏即见零点击"},
+        {"label": "视觉搭配", "value": "克制配色高对比"}
+      ],
+      "sections": [
+        {
+          "h2": "经典「上月历 + 下高频」首屏公式",
+          "bullets": [
+            "首屏上方放 1 个大号（4×4）月览日历整月小组件，覆盖公历、农历、调休与日程文字。",
+            "下方两排只留 8 个真正每天必点的 App，其余归入 App 资源库或第二屏。",
+            "搭配纯色或低噪点壁纸，再选一套和壁纸呼应的月览主题色，整屏像桌面台历一样耐看。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "深色模式和浅色壁纸都能适配吗？", "a": "可以，月览日历提供多套协调的浅色与深色主题，桌面小组件同步联动。"},
+        {"q": "点小组件能直接进 App 添加日程吗？", "a": "可以，轻点小组件即可直达月视图快速新建或编辑日程。"}
+      ]
+    }
+  }
+]

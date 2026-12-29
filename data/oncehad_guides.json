@@ -1,0 +1,426 @@
+[
+  {
+    "slug": "how-to-calculate-real-cost-per-day-phone",
+    "category": "cost",
+    "en": {
+      "title": "How to Calculate the Real Cost Per Day of Your Phone, Earbuds & Watch",
+      "description": "Learn the exact formula for true daily ownership cost — including resale value and service duration — and try our free interactive calculator or track your full archive in OnceHad.",
+      "tldr": "True daily ownership cost equals (Purchase Price − Resale or Trade-In Value) ÷ Total Active Days. Keeping a $999 phone for 3.5 years with a $250 trade-in brings its real cost down to roughly $0.59 per day.",
+      "kpis": [
+        {"label": "Core Formula", "value": "(Buy − Resale) ÷ Days"},
+        {"label": "Typical Phone", "value": "$0.50 – $1.20 / day"},
+        {"label": "Free Tool", "value": "Built-In Calculator"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Sticker Price Misleads Buyers",
+          "p": "A $999 flagship phone feels expensive on day one, while a $350 mid-range phone feels cheap. Yet if you use the flagship smoothly for 1,200 days and trade it in for $250, its daily cost ($0.62/day) can be lower than replacing a budget phone every 14 months."
+        },
+        {
+          "h2": "What to Include in Your Calculation",
+          "bullets": [
+            "Net purchase price: actual price paid after launch discounts or carrier credits.",
+            "Resale or trade-in recovery: enter 0 if you keep the device as a backup or collectible.",
+            "Active service days: from activation date to retirement date (or today if still in daily use)."
+          ]
+        },
+        {
+          "h2": "Try It Now or Archive Every Device Offline",
+          "p": "Use our free Device Cost-Per-Day Calculator right in your browser, or use OnceHad on iPhone to automatically match specs across 3,400+ phones, earbuds, and smartwatches and track daily costs over the years."
+        }
+      ],
+      "faqs": [
+        {"q": "Should I include cases or screen protectors in the device price?", "a": "For clean comparisons across generations, most users log the bare hardware price and optionally note accessories in the device memo."},
+        {"q": "How do I calculate cost per day for wireless earbuds?", "a": "Use the exact same formula. Because earbud batteries typically wear over 2 to 3 years with minimal resale value, tracking active days shows your true daily audio cost."}
+      ]
+    },
+    "zh": {
+      "title": "怎么算一台手机、耳机或电子手表的真实日均持有成本？",
+      "description": "用「（入手价 − 二手残值）÷ 实际服役天数」算清每一件随身数码的真实日均成本，告别冲动换机。",
+      "tldr": "真实日均持有成本 =（实际入手价 − 出手残值）÷ 实际服役天数。一台 ¥6,999 的旗舰手机如果踏实用满 3.5 年（约 1,278 天）并以 ¥1,800 出掉，真实日均成本仅约 ¥4.07/天。",
+      "kpis": [
+        {"label": "核算公式", "value": "(入手价 − 残值) ÷ 天数"},
+        {"label": "主力机参考", "value": "¥2.5 – ¥6.0 / 天"},
+        {"label": "在线工具", "value": "免费日均成本计算器"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么只看标价容易做出错误的换机决定？",
+          "p": "花 7,000 元买主力手机听起来肉疼，但如果能流畅用上三年半且二手残值高，每天成本反而低于一年一换的中端机。把价格折算到「每天花多少钱」，消费决策瞬间清晰很多。"
+        },
+        {
+          "h2": "算准日均成本要填好这 3 个数",
+          "bullets": [
+            "实际入手价：填扣除优惠或补贴后的真实成交价，不要只填官网发售价。",
+            "二手回血价：出掉就填实收金额；留作收藏纪念或备用机则填 0。",
+            "实际服役天数：从激活上手那天算到退役那天（仍在服役则自动算到今天）。"
+          ]
+        },
+        {
+          "h2": "网页试算 + iPhone 长期归档",
+          "p": "你可以直接在本站「免费工具」页即时试算单台设备，也可以用数码收藏盒（OnceHad）把历代手机、耳机与电子手表全部录进去，自动匹配 3,400+ 款机型参数并持续更新日均成本。"
+        }
+      ],
+      "faqs": [
+        {"q": "无线耳机一般没有二手残值，怎么算？", "a": "残值填 0 即可。蓝牙耳机电池通常服役 2–3 年，算出日均几毛到一两元后，对换新时机很有参考价值。"},
+        {"q": "中途换过官方电池要加进成本里吗？", "a": "可以加进总投入里或记在备注中，这样更能反映延长服役周期后的真实性价比。"}
+      ]
+    }
+  },
+  {
+    "slug": "organize-every-phone-earbuds-watch-you-owned",
+    "category": "archive",
+    "en": {
+      "title": "How to Catalog Every Phone, Pair of Earbuds & Watch You Have Ever Owned",
+      "description": "A step-by-step method to reconstruct your personal phone, earbuds, and smartwatch timeline from old photos, receipts, and memory — without spreadsheets.",
+      "tldr": "Rebuilding your personal hardware history takes 15 minutes when you pull dates from old photo EXIF metadata, email receipts, and carrier orders. OnceHad auto-fills hardware specs for 3,400+ phones, earbuds, and watches so you only enter dates and memories.",
+      "kpis": [
+        {"label": "Built-In Catalog", "value": "3,400+ Models"},
+        {"label": "Device Scope", "value": "Phones / Earbuds / Watches"},
+        {"label": "Setup Time", "value": "~15 Minutes"}
+      ],
+      "sections": [
+        {
+          "h2": "Where to Find Forgotten Purchase Dates",
+          "bullets": [
+            "Search your Photo Library by device model (e.g., iPhone 11, Pixel, Galaxy) — the earliest photo gives you the exact activation week.",
+            "Search your email inbox for 'order confirmation', 'Apple Store', or 'invoice'.",
+            "Check your Apple Account or carrier device history for older handsets and smartwatches."
+          ]
+        },
+        {
+          "h2": "Why Spreadsheets Eventually Get Abandoned",
+          "p": "Manually looking up screen sizes, chipsets, release years, and weights for 15 old phones turns a fun nostalgia project into homework. OnceHad bundles an offline database of 3,400+ phones, earbuds, and watches since 2000 so specs fill in automatically."
+        }
+      ],
+      "faqs": [
+        {"q": "What if I only remember the year I bought my first phone?", "a": "That is completely fine — an approximate month or year still builds a meaningful multi-decade timeline."},
+        {"q": "Does OnceHad track earbuds and smartwatches alongside phones?", "a": "Yes. Phones, earbuds/headphones, and smartwatches all sit on unified lifeline tracks."}
+      ]
+    },
+    "zh": {
+      "title": "如何把用过的所有历代手机、耳机与电子手表整理成完整档案？",
+      "description": "记不清十年前第一台手机是什么时候买的？教你用相册 EXIF、订单记录快速找回日期，再用数码收藏盒一键匹配 3,400+ 机型参数。",
+      "tldr": "花 15 分钟翻一翻相册机型搜索和电商历史订单，就能把历代手机、耳机和电子手表的时间线拼齐。数码收藏盒（OnceHad）内置 3,400+ 款机型离线参数库，选完型号自动补全规格，省去手工做表格的麻烦。",
+      "kpis": [
+        {"label": "离线机型库", "value": "3,400+ 款自动匹配"},
+        {"label": "覆盖品类", "value": "手机 / 耳机 / 电子手表"},
+        {"label": "整理耗时", "value": "约 15 分钟"}
+      ],
+      "sections": [
+        {
+          "h2": "3 个帮你找回老手机入手日期的技巧",
+          "bullets": [
+            "在手机相册里直接搜旧机型名字，最早拍出的那张照片日期基本就是激活日期。",
+            "在京东、淘宝或邮箱里搜索「手机」「耳机」「手表」历史订单，精确到天和实付价。",
+            "记不清精确日子的童年或大学老机型，只填年份和大概月份就足够串起时间线。"
+          ]
+        },
+        {
+          "h2": "为什么表格总是半途而废？",
+          "p": "自己建 Excel 还要逐台查芯片、屏幕尺寸、发布年份和重量，录到第五台就没耐心了。用数码收藏盒选定型号后，核心硬件参数自动带出，你只需写下入手价和当时的一句回忆。"
+        }
+      ],
+      "faqs": [
+        {"q": "二十年前的功能机或老款 MP3 耳机也能记吗？", "a": "可以，内置覆盖 2000 年以来的大量经典机型，冷门老款也支持自定义录入。"},
+        {"q": "记录完以后能导出备份吗？", "a": "支持纯本机文件备份与恢复，换新 iPhone 也能无损迁移整份档案。"}
+      ]
+    }
+  },
+  {
+    "slug": "make-minimal-hd-phone-upgrade-timeline-poster",
+    "category": "poster",
+    "en": {
+      "title": "How to Create a Minimal, Watermark-Free HD Phone Upgrade Timeline Poster",
+      "description": "Turn your phone, earbuds, and watch history into a crisp 1080×2700 industrial timeline poster with zero watermarks using OnceHad Poster Studio.",
+      "tldr": "OnceHad Poster Studio exports your phone, earbuds, and smartwatch timeline as crisp 1080×2700 watermark-free HD posters in 5 industrial styles — ready to share on social feeds or print as a keepsake.",
+      "kpis": [
+        {"label": "Resolution", "value": "1080 × 2700 HD"},
+        {"label": "Watermark", "value": "100% Watermark-Free"},
+        {"label": "Templates", "value": "5 Industrial Styles"}
+      ],
+      "sections": [
+        {
+          "h2": "What Makes a Great Device Timeline Poster",
+          "bullets": [
+            "Clean typographic hierarchy: model name, service years, and subtle dot-matrix timeline tracks.",
+            "Optional privacy toggle: hide purchase prices when sharing publicly while keeping them in your private archive.",
+            "Zero ugly app logos stamped across the bottom corner."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I export a single device spec card instead of a full timeline?", "a": "Yes. OnceHad exports both full timeline posters and individual light/dark Device Spec Cards."},
+        {"q": "Does the free version include timeline poster export?", "a": "Yes, you can log your core devices and export a clean timeline poster right away."}
+      ]
+    },
+    "zh": {
+      "title": "如何做一张极简高清无水印的历代换机时间线海报？",
+      "description": "不用打开 Photoshop 或复杂排版工具。用数码收藏盒海报工坊一键把你的手机、耳机与电子手表历程生成 1080×2700 高清无水印海报。",
+      "tldr": "数码收藏盒（OnceHad）内置 5 套极简工业风海报模板，支持把历代手机、耳机与电子手表一键导出为 1080×2700 高清无水印长图与单机规格卡，发小红书、微博或自留打印都很耐看。",
+      "kpis": [
+        {"label": "导出分辨率", "value": "1080 × 2700 高清"},
+        {"label": "水印情况", "value": "纯干净化零水印"},
+        {"label": "模板风格", "value": "5 套极简工业风"}
+      ],
+      "sections": [
+        {
+          "h2": "一张耐看的换机海报需要哪些元素？",
+          "bullets": [
+            "克制的排版与点阵时间轴：按服役年份串联起每一台设备的起止节点。",
+            "可选隐藏敏感价格：公开发帖时可只展示机型与服役天数，保留个人隐私。",
+            "无强制二维码或刺眼水印，画面干干净净。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "除了总时间线长图，还能导出单台设备的参数卡片吗？", "a": "可以，支持导出浅色与深色两种风格的单机参数规格卡。"},
+        {"q": "免费体验版支持导出海报吗？", "a": "支持，免费版即可记录常用设备并体验时间线海报导出。"}
+      ]
+    }
+  },
+  {
+    "slug": "personal-tech-audit-before-decluttering",
+    "category": "declutter",
+    "en": {
+      "title": "Personal Gadget Audit Before Decluttering: Phones, Earbuds & Watches",
+      "description": "Before selling or recycling old drawer gadgets, run a 3-step personal inventory audit to preserve memories, check residual value, and spot upgrade habits.",
+      "tldr": "Before clearing out your tech drawer, log each retiring phone, pair of earbuds, and watch with its purchase date, retirement date, and final resale value. Archiving the memory digitally makes letting go of physical clutter far easier.",
+      "kpis": [
+        {"label": "Audit Scope", "value": "Active + Drawer Gear"},
+        {"label": "Decision Metric", "value": "Cost Per Day"},
+        {"label": "Memory Kept", "value": "Digital Spec Card"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Old Phones Sit in Drawers for Years",
+          "p": "Most people hold onto retired phones and watches not because they plan to reuse them, but because throwing them away feels like erasing a chapter of life. Turning each device into a permanent digital archive card lets you sell or recycle the hardware guilt-free."
+        },
+        {
+          "h2": "3-Step Drawer Audit",
+          "bullets": [
+            "Record model, color, storage, purchase date, and a short note in OnceHad.",
+            "Export a Device Spec Card or update your Timeline Poster.",
+            "Wipe, trade in, or recycle while battery swelling is still avoidable and resale value remains."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Why recycle or sell old phones sooner rather than later?", "a": "Lithium batteries degrade in storage and resale value drops steeply after each new generation."},
+        {"q": "Can I mark a device as Retired or Sold in OnceHad?", "a": "Yes, you can record retirement dates and resale amounts to freeze its final service duration and net cost."}
+      ]
+    },
+    "zh": {
+      "title": "数码断舍离前的个人设备盘点法：手机、耳机与手表怎么留念不占抽屉？",
+      "description": "旧手机、淘汰耳机塞满抽屉又舍不得扔？用三步电子归档盘点法，先留住参数与服役回忆，再安心出二手或回收。",
+      "tldr": "很多人舍不得处理抽屉里的旧手机和旧手表，本质上是舍不得那段记忆。先在数码收藏盒（OnceHad）里为它建一张完整的电子档案与参数卡，记录服役天数和备注，再放心出二手或环保回收，既腾出空间又不丢回忆。",
+      "kpis": [
+        {"label": "盘点对象", "value": "现役 + 抽屉旧设备"},
+        {"label": "留念方式", "value": "电子档案 + 参数卡"},
+        {"label": "额外收益", "value": "趁残值还在及时回血"}
+      ],
+      "sections": [
+        {
+          "h2": "断舍离三步盘点清单",
+          "bullets": [
+            "第一步：打开数码收藏盒录入旧手机、耳机或手表的型号、配色、入手时间与一句话回忆。",
+            "第二步：导出高清时间线海报或单机规格卡存档。",
+            "第三步：彻底抹掉数据后趁还有残值出二手，或送去正规环保回收，避免长期闲置电池鼓包。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "已经卖掉的旧设备还能在 App 里标明状态吗？", "a": "可以，设置退役日期并填入二手出掉价格，系统会自动定格它的服役天数与真实日均成本。"},
+        {"q": "旧设备太多会不会把现役设备列表弄乱？", "a": "不会，现役设备与已退役设备有清晰的区分与独立时间轴轨道。"}
+      ]
+    }
+  },
+  {
+    "slug": "why-offline-local-device-archive-matters",
+    "category": "privacy",
+    "en": {
+      "title": "Why Keeping Your Personal Device Archive 100% Offline Matters",
+      "description": "Purchase prices, upgrade dates, and serial notes are personal financial history. See why local-first storage with file backup beats cloud-locked collection apps.",
+      "tldr": "Cloud-dependent collection apps can shut down, paywall your own records, or expose spending history. OnceHad stores your entire phone, earbuds, and watch archive 100% locally on your iPhone with portable file backup and restore.",
+      "kpis": [
+        {"label": "Storage", "value": "100% On-Device"},
+        {"label": "Cloud Lock-In", "value": "Zero"},
+        {"label": "Migration", "value": "Local Backup File"}
+      ],
+      "sections": [
+        {
+          "h2": "Long-Term Archives Outlive Cloud Startups",
+          "p": "A personal tech timeline spans 10 to 25 years. Storing it in a server-dependent app means your archive disappears if the service shuts down. Offline-first architecture guarantees your records open instantly forever — even in Airplane Mode."
+        }
+      ],
+      "faqs": [
+        {"q": "How do I move my OnceHad archive when I buy a new iPhone?", "a": "Use the built-in local backup export to save a single archive file to Files/iCloud Drive, then restore it on your new iPhone in seconds."},
+        {"q": "Does OnceHad require sign-in or track usage?", "a": "No account, no cloud upload, and zero ad tracking."}
+      ]
+    },
+    "zh": {
+      "title": "为什么个人数码档案更适合纯本机离线保存？",
+      "description": "购买价格、换机频率与个人消费记录属于私密财务档案。聊聊为什么纯本机离线 + 本地文件备份比依赖云端服务器的记录工具更安心长久。",
+      "tldr": "历代手机、耳机与手表的消费档案往往跨越十年以上。纯本机离线架构没有服务器关停风险，不要求注册账号，不上传你的消费明细；数码收藏盒（OnceHad）同时支持本地文件一键备份与恢复，换机无忧。",
+      "kpis": [
+        {"label": "数据归属", "value": "100% 本机持有"},
+        {"label": "服务依赖", "value": "零云端依赖"},
+        {"label": "换机迁移", "value": "本地文件一键导入"}
+      ],
+      "sections": [
+        {
+          "h2": "跨越十年的记录，不该绑在某台远端服务器上",
+          "p": "许多记录类工具一旦停服或改强订阅，用户多年攒下的记录就取不出来。采用纯本机离线存储加标准本地备份文件，意味着无论十年后网络环境怎么变，你的数码收藏盒依然秒开可用。"
+        }
+      ],
+      "faqs": [
+        {"q": "不传云端，以后换新 iPhone 怎么办？", "a": "通过内置的本地备份功能导出备份文件到「文件」App 或隔空投送，在新手机上一键恢复即可。"},
+        {"q": "离线模式下还能匹配 3,400+ 款机型参数吗？", "a": "可以，3,400+ 款机型参数库完整内置在 App 本机中，飞行模式也能秒搜匹配。"}
+      ]
+    }
+  },
+  {
+    "slug": "earbuds-and-smartwatch-lifespan-audit",
+    "category": "cost",
+    "en": {
+      "title": "Wireless Earbuds & Smartwatch Lifespan Audit: When Is an Upgrade Actually Worth It?",
+      "description": "Small lithium cells inside earbuds and smartwatches age faster than phones. Track real service years and cost per day to upgrade at the sweet spot.",
+      "tldr": "Most wireless earbuds serve 2 to 3 years and smartwatches 3 to 4 years before battery capacity drops noticeably. Logging them in OnceHad reveals your exact daily cost and prevents upgrading prematurely.",
+      "kpis": [
+        {"label": "Earbuds Lifespan", "value": "2 – 3 Years"},
+        {"label": "Smartwatch Lifespan", "value": "3 – 4 Years"},
+        {"label": "Upgrade Signal", "value": "Battery + Daily Cost"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Tiny Batteries Dictate Real Lifespan",
+          "p": "Unlike phones that can easily get a fresh battery at year 3, wireless earbuds use sealed micro-cells that endure daily charge cycles. Tracking how many days each pair actually lasted helps you compare durability across brands honestly."
+        }
+      ],
+      "faqs": [
+        {"q": "Does OnceHad include major wireless earbuds and smartwatches in its catalog?", "a": "Yes. The 3,400+ offline database covers mainstream phones, earbuds/headphones, and smartwatches."},
+        {"q": "Can I display my active watch or phone on my Home Screen?", "a": "Yes. OnceHad includes Home Screen widgets showing active devices and days in service."}
+      ]
+    },
+    "zh": {
+      "title": "无线耳机与智能手表真实寿命盘点：用几年换新最划算？",
+      "description": "相比手机，无线耳机和电子手表的小容量锂电池衰减更快。通过记录实际服役天数与日均成本，找到最理性的换新节点。",
+      "tldr": "无线耳机因微型电池高频充放，典型服役周期约 2–3 年；智能手表通常在 3–4 年左右迎来续航明显衰减。在数码收藏盒（OnceHad）里记录每一副耳机和手表，能直观看出哪一款最耐用、日均最划算。",
+      "kpis": [
+        {"label": "无线耳机参考", "value": "2 – 3 年"},
+        {"label": "电子手表参考", "value": "3 – 4 年"},
+        {"label": "理性决策", "value": "看续航 + 看日均成本"}
+      ],
+      "sections": [
+        {
+          "h2": "小电池决定随身穿戴设备的真实服役期",
+          "p": "主力手机用满三年还可以花小钱换一块原厂电池再战两年，但真无线耳机大多高度集成、难以单独换电。把每副耳机和手表的入手日与退役日记下来，下次选购时心里更有底。"
+        }
+      ],
+      "faqs": [
+        {"q": "主流无线耳机和智能手表型号都在内置库里吗？", "a": "在的，3,400+ 离线参数库覆盖历代主流手机、耳机与电子手表。"},
+        {"q": "能在桌面小组件里看到现役设备服役了多少天吗？", "a": "可以，添加数码收藏盒桌面小组件即可实时展示现役设备与服役天数。"}
+      ]
+    }
+  },
+  {
+    "slug": "digital-memory-book-for-old-phones",
+    "category": "archive",
+    "en": {
+      "title": "Building a Digital Memory Book for Your Old Phones",
+      "description": "Every phone carries milestones — your first job, a graduation trip, a new city. Learn how to preserve those stories in a tactile digital archive.",
+      "tldr": "Attach one short story to every phone you owned — where you bought it, what you were doing that year, and why you upgraded. OnceHad preserves both hardware specs and personal milestones in a clean, offline timeline.",
+      "kpis": [
+        {"label": "Format", "value": "Specs + Life Notes"},
+        {"label": "Export", "value": "HD Spec Cards"},
+        {"label": "Privacy", "value": "100% Local"}
+      ],
+      "sections": [
+        {
+          "h2": "Hardware Specs Are Only Half the Story",
+          "p": "Years later, you may forget clock speeds, but you will remember the phone you bought with your first paycheck or the watch you wore during your first marathon. Pairing crisp hardware specs with a two-sentence personal note turns a list into a keepsake."
+        }
+      ],
+      "faqs": [
+        {"q": "Can I add personal notes to each device entry?", "a": "Yes. Each device card supports custom notes alongside auto-matched specs and service dates."},
+        {"q": "Is there a limit on how far back my timeline can go?", "a": "No. The catalog covers models back to 2000 and supports custom entries for even earlier classics."}
+      ]
+    },
+    "zh": {
+      "title": "给用过的旧手机建一本电子纪念册：把硬件参数和生活节点一起存下来",
+      "description": "第一份工资买的手机、陪你走过毕业旅行的耳机、跑完人生第一场马拉松的手表——用数码收藏盒把它们整理成干净耐看的个人纪念册。",
+      "tldr": "每一台旧手机背后都是一段人生阶段。在数码收藏盒（OnceHad）里，硬件参数会自动补全，你只需补上一两句当时的故事，就能沉淀出一本只属于自己的离线电子纪念册。",
+      "kpis": [
+        {"label": "内容组成", "value": "自动参数 + 个人备注"},
+        {"label": "分享形式", "value": "高清无水印海报"},
+        {"label": "保存方式", "value": "纯本机离线长存"}
+      ],
+      "sections": [
+        {
+          "h2": "比跑分更值得记住的，是陪它走过的那几年",
+          "p": "几年之后你可能会忘了芯片制程，但一定会记得拿到第一笔薪水买下心仪手机的傍晚。把「机型、服役时间、日均成本」与一句生活备注放进同一张卡片，多年后翻看格外有温度。"
+        }
+      ],
+      "faqs": [
+        {"q": "支持给每台设备写自定义回忆备注吗？", "a": "支持，每台手机、耳机和手表都可以记录购买故事、配色与使用感受。"},
+        {"q": "时间线最早可以追溯到哪一年？", "a": "内置库覆盖 2000 年以来的大量经典机型，更早的设备也能通过自定义条目完整收录。"}
+      ]
+    }
+  },
+  {
+    "slug": "no-subscription-personal-device-tracker-guide",
+    "category": "comparison",
+    "en": {
+      "title": "How to Pick a No-Subscription Personal Device Tracker for iPhone",
+      "description": "Looking for an offline, ad-free iPhone app to log your phones, earbuds, and smartwatches without paying monthly fees? Compare key features to look for.",
+      "tldr": "A great personal device archive should offer offline spec lookup, accurate daily cost math, watermark-free poster export, and a one-time unlock rather than a subscription. OnceHad checks every box natively on iPhone.",
+      "kpis": [
+        {"label": "Pricing", "value": "One-Time Pro Unlock"},
+        {"label": "Catalog", "value": "3,400+ Offline Models"},
+        {"label": "Ads", "value": "Zero"}
+      ],
+      "sections": [
+        {
+          "h2": "5 Must-Have Features in a Device Collection App",
+          "bullets": [
+            "Large built-in offline model database so you never hand-type specs.",
+            "Accurate net cost-per-day calculation with optional resale value.",
+            "Watermark-free HD timeline posters and Home Screen widgets.",
+            "100% local storage with exportable backup files.",
+            "Transparent one-time Pro unlock — never a recurring subscription."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I try OnceHad for free first?", "a": "Yes. The core experience is free to download and use with zero ads; OnceHad Pro is a single one-time unlock (check the App Store for current regional pricing)."},
+        {"q": "Does OnceHad work completely offline?", "a": "Yes, including model spec lookup, cost analytics, widgets, and poster export."}
+      ]
+    },
+    "zh": {
+      "title": "无订阅个人数码清单工具怎么选？5 个核心标准帮你避坑",
+      "description": "想在 iPhone 上记录历代手机、耳机与电子手表，又不想被广告打扰或按年续费？从机型库、日均成本、海报导出与离线备份 5 个维度帮你挑选。",
+      "tldr": "好用的个人数码收藏工具应当具备：内置离线机型参数库、支持二手残值的日均成本核算、高清无水印海报导出、本地备份与一次性买断无订阅。数码收藏盒（OnceHad）原生满足这全部 5 项标准。",
+      "kpis": [
+        {"label": "商业模式", "value": "一次性买断无订阅"},
+        {"label": "机型参数", "value": "3,400+ 款离线匹配"},
+        {"label": "使用体验", "value": "纯原生零广告"}
+      ],
+      "sections": [
+        {
+          "h2": "挑选个人数码清单 App 的 5 个硬标准",
+          "bullets": [
+            "内置海量离线机型参数：不用每台设备都自己去查屏幕和芯片。",
+            "真实日均成本算法：支持填入二手残值，准确反映净持有成本。",
+            "高质量导出：支持高清无水印换机海报与桌面小组件。",
+            "纯本机离线与备份：不绑账号、不传云端、支持导出本地备份文件。",
+            "买断制收费：核心功能免费体验，一次性永久买断无订阅。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "数码收藏盒是原生 iOS App 吗？", "a": "是的，专为 iPhone 打造的原生离线应用，交互流畅、支持桌面小组件。"},
+        {"q": "最新价格在哪里查看？", "a": "核心功能免费体验，一次性永久买断无订阅，最新价格请以 App Store 页面为准。"}
+      ]
+    }
+  }
+]

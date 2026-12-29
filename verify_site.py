@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""
+Automated QA & Compliance Verification for PHKA Lab (phkalab.com).
+Checks:
+1. Total HTML page count >= 110
+2. Zero broken internal href/src links across dist/
+3. Valid JSON-LD on every HTML page
+4. Canonical + bidirectional hreflang (en, zh-Hans, x-default) on every content page
+5. Zero occurrences of forbidden competitor/medical/scope/pricing terms
+6. Local HTTP server smoke test (HTTP 200 on core routes + llms.txt + sitemap.xml)
+"""
+
+from __future__ import annotations
+
+import functools
+import http.server
+import json
+import re
+import sys
+import threading
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DIST = ROOT / "dist"
+
+FORBIDDEN_TERMS = [
+    # Third-party trademarks / competitor terms
+    "博朗",
+    "braun",
+    "brita",
+    "monthglance",
+    "supercalendar",
+    "倒数日",
+    # Medical / pharmacy terms
+    "处方药",
+    "服药",
+    "眼药水",
+    "隐形眼镜",
+    "护理液",
+    "医疗",
+    "medication",
+    "contact lens",
+    # OnceHad scope redlines
+    "微信小程序",
+    "$0 免费送",
+]
+
+ONCEHAD_SCOPE_FORBIDDEN = [
+    "笔记本",
+    "相机",
+    "laptop",
+    "camera",
+]
+
+
+def check_forbidden(text: str, rel_path: str) -> list[str]:
+    low = text.lower()
+    hits = []
+    for term in FORBIDDEN_TERMS:
+        if term.lower() in low:
+            hits.append(f"{rel_path}: forbidden term '{term}'")
+    if "oncehad" in rel_path.lower() or "device-cost-per-day" in rel_path.lower():
+        for term in ONCEHAD_SCOPE_FORBIDDEN:
+            if term.lower() in low:
+                hits.append(f"{rel_path}: OnceHad scope forbidden term '{term}'")
+    return hits
+
+
+def resolve_internal(href: str) -> Path | None:
+    if href.startswith(("http://", "https://", "mailto:", "tel:", "#", "javascript:")):
+        return None
+    clean = href.split("#", 1)[0].split("?", 1)[0]
+    if not clean:
+        return None
+    if clean.startswith("/"):
+        rel = clean.lstrip("/")
+    else:
+        rel = clean
+    candidate = DIST / rel
+    if candidate.is_dir():
+        return candidate / "index.html"
+    if clean.endswith("/"):
+        return DIST / rel / "index.html"
+    return candidate
+
+
+def main() -> int:
+    if not DIST.exists():
+        print("ERROR: dist/ does not exist. Run python3 build.py first.")
+        return 1
+
+    errors: list[str] = []
+    html_files = sorted(DIST.rglob("*.html"))
+    content_html = [p for p in html_files if p.name != "404.html"]
+
+    if len(content_html) < 110:
+        errors.append(f"Expected >= 110 content HTML pages, found {len(content_html)}")
+
+    # Check required infra files
+    for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
+        if not (DIST / req).exists():
+            errors.append(f"Missing required file: {req}")
+
+    # Scan all text files in dist/ for forbidden words
+    text_exts = {".html", ".txt", ".xml", ".js", ".css"}
+    for p in DIST.rglob("*"):
+        if p.is_file() and p.suffix in text_exts:
+            rel = str(p.relative_to(DIST))
+            txt = p.read_text(encoding="utf-8", errors="replace")
+            errors.extend(check_forbidden(txt, rel))
+
+    href_re = re.compile(r'(?:href|src)="([^"]+)"')
+    ld_re = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.DOTALL)
+
+    checked_links = 0
+    checked_ld = 0
+
+    for p in html_files:
+        rel = str(p.relative_to(DIST))
+        txt = p.read_text(encoding="utf-8")
+
+        # Link check
+        for m in href_re.finditer(txt):
+            target = resolve_internal(m.group(1))
+            if target is not None:
+                checked_links += 1
+                if not target.exists():
+                    errors.append(f"Broken link in {rel}: {m.group(1)} -> missing {target.relative_to(DIST)}")
+
+        # JSON-LD check
+        for m in ld_re.finditer(txt):
+            checked_ld += 1
+            try:
+                json.loads(m.group(1))
+            except json.JSONDecodeError as e:
+                errors.append(f"Invalid JSON-LD in {rel}: {e}")
+
+        # Canonical & hreflang check on content pages
+        if p.name != "404.html":
+            if '<link rel="canonical"' not in txt:
+                errors.append(f"Missing canonical in {rel}")
+            for hl in ('hreflang="en"', 'hreflang="zh-Hans"', 'hreflang="x-default"'):
+                if hl not in txt:
+                    errors.append(f"Missing {hl} in {rel}")
+            if not ld_re.search(txt):
+                errors.append(f"Missing JSON-LD in {rel}")
+
+    # Local HTTP server smoke test
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
+
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(DIST), **kwargs)
+
+        def log_message(self, format, *args):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    smoke_paths = [
+        "/",
+        "/zh/",
+        "/dueswap/",
+        "/zh/dueswap/",
+        "/datemap/",
+        "/zh/datemap/",
+        "/oncehad/",
+        "/zh/oncehad/",
+        "/tools/home-consumables-cost-calculator/",
+        "/zh/tools/home-consumables-cost-calculator/",
+        "/tools/device-cost-per-day-calculator/",
+        "/zh/tools/device-cost-per-day-calculator/",
+        "/guides/",
+        "/zh/guides/",
+        "/guides/dueswap/ro-membrane-filter/",
+        "/zh/guides/dueswap/ro-membrane-filter/",
+        "/guides/datemap/samsung-to-iphone-full-month-calendar-widget/",
+        "/zh/guides/oncehad/how-to-calculate-real-cost-per-day-phone/",
+        "/llms.txt",
+        "/llms-full.txt",
+        "/sitemap.xml",
+        "/robots.txt",
+    ]
+    try:
+        for sp in smoke_paths:
+            url = f"http://127.0.0.1:{port}{sp}"
+            try:
+                with urllib.request.urlopen(url, timeout=5) as resp:
+                    if resp.status != 200:
+                        errors.append(f"HTTP {resp.status} for {sp}")
+                    body = resp.read()
+                    if len(body) < 100:
+                        errors.append(f"Suspiciously small response ({len(body)} bytes) for {sp}")
+            except Exception as exc:
+                errors.append(f"HTTP error for {sp}: {exc}")
+    finally:
+        server.shutdown()
+
+    if errors:
+        print(f"QA FAILED with {len(errors)} error(s):")
+        for e in errors[:40]:
+            print("  -", e)
+        return 1
+
+    print("QA PASSED ✓")
+    print(f"  Content HTML pages: {len(content_html)} (+ 404.html)")
+    print(f"  Internal links verified: {checked_links} (0 broken)")
+    print(f"  JSON-LD blocks validated: {checked_ld} (100% valid)")
+    print(f"  Forbidden redline hits: 0")
+    print(f"  HTTP 200 smoke checks: {len(smoke_paths)}/{len(smoke_paths)} passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

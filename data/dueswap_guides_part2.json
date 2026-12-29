@@ -1,0 +1,886 @@
+[
+  {
+    "slug": "air-conditioner-filter",
+    "scene": "appliances",
+    "en": {
+      "name": "Air Conditioner Filter",
+      "title": "How Often to Clean or Replace Air Conditioner Filters? Seasonal Schedule",
+      "description": "Clogged AC filters waste electricity and blow musty air. Learn the 30-day mesh wash schedule for mini-splits and 3-month swap cycle for HVAC filters.",
+      "cycle": "Clean 30 days / HVAC swap 60–90 days",
+      "cost": "$0 (mini-split wash) / $12–$25 (HVAC)",
+      "signs": ["Weak airflow or longer cooling/heating times", "Musty smell when switching on AC for the season", "Visible gray lint mat covering the intake screen"],
+      "tldr": "Wash mini-split indoor AC mesh screens every 30 days during heavy summer or winter use, and replace central HVAC pleated filters every 60 to 90 days (every 30–60 days with shedding pets).",
+      "specs": [
+        ["Mini-Split Mesh", "Rinse every 30 days during active season"],
+        ["Central HVAC Filter", "Replace every 60 – 90 days (check MERV 8–13)"],
+        ["Deodorizing Strip", "Replace every 6 – 12 months if installed"],
+        ["Energy Impact", "Clean filters can lower AC energy consumption by 5–15%"]
+      ],
+      "buying_tips": [
+        "Write down your central HVAC filter's exact dimensions (e.g., 16×25×1) and MERV rating in DueSwap.",
+        "Always air-dry washed mini-split screens completely in the shade before snapping them back in.",
+        "Clean AC filters right before the first hot week of summer and before winter heating starts."
+      ],
+      "faqs": [
+        {"q": "Is MERV 13 always better than MERV 8 for central AC?", "a": "Higher MERV traps finer particles but restricts airflow more. Verify your furnace/air handler supports MERV 11–13 before upgrading."},
+        {"q": "Why does my mini-split still smell after washing the mesh screen?", "a": "Odor often builds up on the evaporator coils and blower wheel inside — schedule a coil cleaning if rinsing the mesh does not clear the smell."}
+      ]
+    },
+    "zh": {
+      "name": "空调室内机滤网",
+      "title": "空调滤网多久洗一次？挂机/柜机清洗周期与除味滤片更换指南",
+      "description": "开空调前不洗滤网既费电又吹灰。详解夏季/冬季 30 天清洗周期、中央空调回风网保养及除味滤片 6–12 个月更换周期。",
+      "cycle": "使用季每 30 天清洗（滤片 6–12 个月）",
+      "cost": "清洗 ¥0 / 除味滤片 ¥20–¥50",
+      "signs": ["出风量明显变小、制冷制热速度变慢", "开机瞬间吹出一股潮湿霉味或灰尘味", "掀开面板可见滤网上糊满厚厚一层灰毯"],
+      "tldr": "家用挂机、柜机与中央空调回风口滤网在频繁使用的夏冬两季建议每 30 天拆洗一次；部分机型附带的防霉除味小滤片则需每 6–12 个月更换一次。",
+      "specs": [
+        ["高使用季清洗", "每 30 天清水冲洗一次"],
+        ["换季必洗", "入夏首次开机前 & 入冬制热前"],
+        ["除味/防尘滤片", "6 – 12 个月更换"],
+        ["节能收益", "保持滤网通畅可节省约 5%–15% 空调耗电"]
+      ],
+      "buying_tips": [
+        "清洗时用常温花洒从滤网背面反向冲洗，不要用开水或硬毛刷猛刷以免滤网变形。",
+        "洗完放阴凉处彻底沥干再装回，切忌暴晒或带水装机。",
+        "在换新记里设一条「空调滤网清洗」30 天循环卡片，整个夏天风量稳、电费省。"
+      ],
+      "faqs": [
+        {"q": "洗完滤网还是吹酸臭味怎么办？", "a": "说明异味来自内部蒸发器翅片与贯流风轮，需要做一次深度蒸发器清洗，日常关机前开启「自清洁/送风干燥」模式可防霉。"},
+        {"q": "中央空调滤网自己能拆洗吗？", "a": "大多数中央空调回风口都有卡扣式滤网，按压弹开即可取出清洗，非常方便。"}
+      ]
+    }
+  },
+  {
+    "slug": "cordless-vacuum-hepa-filter",
+    "scene": "appliances",
+    "en": {
+      "name": "Cordless Vacuum HEPA Filter",
+      "title": "How Often to Wash & Replace a Cordless Vacuum Filter? Suction Guide",
+      "description": "Pulsing suction or overheating on your cordless stick vacuum usually points to a clogged filter. Learn the monthly wash and 6–12 month swap schedule.",
+      "cycle": "Wash 30 days / Replace 6 – 12 months",
+      "cost": "$10 – $25 / filter",
+      "signs": ["Vacuum pulses on and off or triggers blockage alerts", "Noticeable drop in suction on normal mode", "Dusty exhaust smell or torn rubber gasket"],
+      "tldr": "Rinse washable cordless stick vacuum filters once a month in cold water and let them dry for at least 24 hours. Replace the filter cartridge every 6 to 12 months once pleats stay clogged or the seal loosens.",
+      "specs": [
+        ["Monthly Wash", "Every 30 days in cold water (no detergent)"],
+        ["Full Replacement", "6 – 12 months"],
+        ["Drying Time", "Minimum 24 – 48 hours air-dry before reinstalling"],
+        ["Typical Cost", "$10 – $25 USD"]
+      ],
+      "buying_tips": [
+        "Keep one spare filter on hand so you can swap in a dry filter immediately while the washed one dries for 24–48 hours.",
+        "Never reinstall a slightly damp filter — moisture pulled into a high-speed motor can permanently damage it.",
+        "Record your exact vacuum model code in DueSwap before ordering spare filters."
+      ],
+      "faqs": [
+        {"q": "Why does my cordless vacuum pulse and shut off?", "a": "Airflow restriction — nine times out of ten the cause is a dust-packed filter or a hidden clog in the wand."},
+        {"q": "Can I use a hair dryer to speed up drying a vacuum filter?", "a": "No. High heat warps the plastic frame and weakens filter glue; always air-dry naturally."}
+      ]
+    },
+    "zh": {
+      "name": "无线吸尘器滤芯",
+      "title": "无线手持吸尘器滤芯多久洗、多久换？防吸力脉冲与电机保护",
+      "description": "手持吸尘器一吸一顿、吸力变弱甚至排风发臭？详解每月清洗晾干 24 小时原则与 6–12 个月彻底换芯周期。",
+      "cycle": "每 30 天清洗 / 6 – 12 个月更换",
+      "cost": "¥35 – ¥120 / 枚",
+      "signs": ["开机出现一吸一停脉冲保护或过热停机", "日常档位吸力明显不如刚买时", "出风口有明显尘土味或滤网胶圈老化松动"],
+      "tldr": "无线手持吸尘器的可水洗滤芯建议每 30 天冷水冲洗一次并彻底阴干 24–48 小时，每 6–12 个月更换新滤芯。最省心的做法是常备 1 枚替换芯，洗完立刻换上干滤芯不耽误用。",
+      "specs": [
+        ["清洗周期", "每 30 天冷水轻冲（不用洗洁精）"],
+        ["彻底更换周期", "6 – 12 个月"],
+        ["晾干红线", "必须自然阴干至少 24 – 48 小时"],
+        ["典型更换成本", "¥35 – ¥120 / 枚"]
+      ],
+      "buying_tips": [
+        "严禁把没干透的滤芯装回吸尘器，高速无刷电机进水极易直接烧毁。",
+        "不要用吹风机热风吹干滤芯，容易导致塑料卡扣变形漏气。",
+        "在换新记里存好吸尘器准确型号，搭配 2 枚滤芯轮换最省心。"
+      ],
+      "faqs": [
+        {"q": "吸尘器开机响几声就断电是电池坏了吗？", "a": "先拆下滤芯试机——大多数情况下不是电池坏了，而是滤芯被微尘堵死触发了过流/气道堵塞保护。"},
+        {"q": "洗完滤芯还是有灰味怎么办？", "a": "说明内部褶皱已经积累顽固油灰或霉味，直接更换新滤芯即可恢复清爽。"}
+      ]
+    }
+  },
+  {
+    "slug": "dehumidifier-moisture-box",
+    "scene": "appliances",
+    "en": {
+      "name": "Wardrobe Moisture Absorber",
+      "title": "How Often to Replace Closet Moisture Absorber Boxes? Humidity Guide",
+      "description": "Protect clothes, shoes, and bags from mildew. Learn how long calcium-chloride moisture boxes last across seasons and when to swap them safely.",
+      "cycle": "30 – 90 days",
+      "cost": "$2 – $5 / box",
+      "signs": ["All white calcium-chloride beads have dissolved", "Bottom water reservoir reaches the full line", "Closet feels damp or musty after rainy weeks"],
+      "tldr": "Disposable calcium-chloride moisture absorber boxes typically last 30 to 60 days during humid summer or rainy seasons and up to 90 days in drier months. Replace as soon as all white crystals dissolve.",
+      "specs": [
+        ["Humid Season", "30 – 60 days"],
+        ["Dry / Winter Season", "60 – 90 days"],
+        ["Typical Cost", "$2 – $5 USD per box"],
+        ["Safety Tip", "Keep upright — spilled calcium-chloride brine stains wood and leather"]
+      ],
+      "buying_tips": [
+        "Place boxes on a small plastic tray inside wooden closets so accidental tips never stain shelves.",
+        "Never tear or puncture the white breathable paper film on top.",
+        "Track closet, shoe-cabinet, and under-sink boxes as one simple group in DueSwap."
+      ],
+      "faqs": [
+        {"q": "How do I dispose of the liquid inside a full moisture box?", "a": "Carefully cut open the top membrane over a sink, pour the salty liquid down the drain with running water, and recycle/discard the empty plastic tub."},
+        {"q": "Are rechargeable silica-gel dehumidifiers better?", "a": "Reusable silica packs work well for small drawers, while calcium-chloride boxes absorb much more moisture in full wardrobes."}
+      ]
+    },
+    "zh": {
+      "name": "衣柜除湿盒 / 除湿袋",
+      "title": "衣柜除湿盒与除湿袋多久换一次？梅雨季周期与防漏提醒",
+      "description": "南方回南天、梅雨季衣柜鞋柜发潮长毛？详解氯化钙除湿盒 30–90 天更换周期、满水信号与防翻倒损毁皮具要点。",
+      "cycle": "30 – 90 天",
+      "cost": "¥5 – ¥15 / 盒",
+      "signs": ["上层白色氯化钙颗粒已全部溶解消失", "下层储水区水位接近满水刻度线", "打开衣柜或鞋柜仍有潮闷感"],
+      "tldr": "氯化钙除湿盒与挂式除湿袋在回南天、梅雨季通常 30–60 天即需更换，干爽季节可用 60–90 天。一旦白色颗粒完全融化应及时更换，切忌放满不倒导致翻倒漏液。",
+      "specs": [
+        ["潮湿/梅雨季", "30 – 60 天"],
+        ["普通干燥季节", "60 – 90 天"],
+        ["典型更换成本", "¥5 – ¥15 / 盒（多盒装更划算）"],
+        ["安全提示", "集水液具腐蚀性，切勿洒在木地板与皮包上"]
+      ],
+      "buying_tips": [
+        "拆封时只撕掉最外层铝箔封膜，千万不要撕破里面那层白色透气锁水纸。",
+        "尽量放在衣柜平整角落，避免翻找衣物时碰倒溢出盐液腐蚀木板或皮具。",
+        "在换新记设 45 天巡检提醒，鞋柜、衣柜、储物间一次查完。"
+      ],
+      "faqs": [
+        {"q": "除湿盒里的水怎么处理最安全？", "a": "拿到洗手池或卫生间剪开白色透气纸，将液体直接倒入下水道并用清水冲净即可。"},
+        {"q": "除湿盒液体不小心洒在木地板上怎么办？", "a": "立即用湿抹布反复擦拭稀释并擦干，氯化钙盐液残留会持续吸潮导致木地板起鼓泛白。"}
+      ]
+    }
+  },
+  {
+    "slug": "washing-machine-tub-cleaner",
+    "scene": "appliances",
+    "en": {
+      "name": "Washing Machine Tub Cleaner",
+      "title": "How Often to Run a Washing Machine Tub Cleaner Cycle? Odor & Lint Guide",
+      "description": "Stop musty laundry smells and dark lint flecks. Learn the 30-day tub-clean routine, rubber gasket care, and drain-filter check.",
+      "cycle": "Every 30 days",
+      "cost": "$2 – $4 / tablet",
+      "signs": ["Freshly washed towels still smell musty", "Dark gray soap-scum flecks appear on light clothes", "Visible slime inside the front-loader door gasket"],
+      "tldr": "Run a hot Tub Clean cycle with a washing machine cleaner tablet (or oxygen bleach) once every 30 days. Pair it with wiping the door gasket and leaving the door slightly ajar after every load.",
+      "specs": [
+        ["Tub Clean Cycle", "Every 30 days (hot water 60°C+ if supported)"],
+        ["Drain Pump Filter", "Check & clear every 3 months"],
+        ["Typical Cost", "$2 – $4 USD per cleaning tablet"],
+        ["Daily Habit", "Leave door & detergent drawer ajar to dry"]
+      ],
+      "buying_tips": [
+        "Use too much liquid detergent and excess suds turn into sticky biofilm behind the drum — measure carefully.",
+        "Also pull out and rinse the detergent dispenser tray every 30–60 days.",
+        "Track your monthly tub clean in DueSwap so laundry always smells crisp."
+      ],
+      "faqs": [
+        {"q": "Does cold-water washing make the tub dirtier?", "a": "Yes. Cold cycles save energy but dissolve body oils and detergent residue less effectively, making a monthly hot tub-clean cycle essential."},
+        {"q": "Is bleach or an oxygen tub cleaner tablet better?", "a": "Check your washer manual; oxygen-based tablets are gentle on rubber seals and dissolve mineral + detergent buildup cleanly."}
+      ]
+    },
+    "zh": {
+      "name": "洗衣机槽清洁剂",
+      "title": "洗衣机槽多久清洗一次？30 天桶自洁周期、门圈发霉与排污口保养",
+      "description": "刚洗完的衣服还是有闷味、甚至沾上黑褐色碎屑？详解每月一次槽清洁周期、滚筒密封圈防霉与底部排污口清理。",
+      "cycle": "每 30 天",
+      "cost": "¥8 – ¥25 / 次",
+      "signs": ["洗完的浅色衣物沾上黑灰色片状絮状物", "打开滚筒门闻到明显潮湿发臭味", "橡胶门封圈褶皱内出现发黑霉点或滑腻皂垢"],
+      "tldr": "洗衣机建议每 30 天运行一次「筒自洁 / 60°C 以上高温洗」并投入槽清洁剂，同时每 3 个月清理一次右下角排污过滤口。每次洗完衣服随手把门和料盒留一条缝通风，能极大防霉。",
+      "specs": [
+        ["槽清洁周期", "每 30 天一次（配合高温筒自洁）"],
+        ["排污口清理", "每 3 个月拧开清理硬币与毛絮"],
+        ["典型耗材成本", "¥8 – ¥25 / 次"],
+        ["日常防霉", "洗完擦干橡胶圈积水并微开门通风"]
+      ],
+      "buying_tips": [
+        "洗衣液切忌倒过量，多余未冲净的表面活性剂会附着在外桶壁形成顽固黑垢。",
+        "家里常备 6 盒装活氧槽清洁剂，用换新记设 30 天提醒并自动扣减库存。",
+        "洗衣机槽清洁时不要同时放入任何衣物。"
+      ],
+      "faqs": [
+        {"q": "用了桶自洁功能还需要加清洁剂吗？", "a": "高温清水只能冲掉表层浮垢，搭配专用活氧槽清洁剂才能有效瓦解陈年皂垢与异味。"},
+        {"q": "橡胶圈已经长出顽固黑霉怎么处理？", "a": "可用专用除霉啫喱涂抹静置数小时后擦净，之后坚持每次洗完擦干门圈凹槽积水。"}
+      ]
+    }
+  },
+  {
+    "slug": "cat-litter-full-change",
+    "scene": "pets",
+    "en": {
+      "name": "Cat Litter Full Change",
+      "title": "How Often to Do a Full Cat Litter Box Change? Schedule by Litter Type",
+      "description": "Scooping daily is not enough — ammonia and bacteria build up in leftover litter. See the 7–21 day full-change schedule for tofu, bentonite, and pine litter.",
+      "cycle": "14 – 21 days (full change)",
+      "cost": "$10 – $25 / full box",
+      "signs": ["Ammonia odor lingers right after scooping", "Clumps break apart easily or stick to the box bottom", "Litter looks dusty or dark gray throughout"],
+      "tldr": "Scoop daily and perform a complete litter dump + warm-water box wash every 14 to 21 days (every 7–14 days for non-clumping litter or multi-cat households). Replace scratched plastic litter boxes every 12 months.",
+      "specs": [
+        ["Clumping Bentonite / Tofu", "Full change every 14 – 21 days"],
+        ["Multi-Cat / Non-Clumping", "Full change every 7 – 14 days"],
+        ["Daily Scooping", "1 – 2 times per day"],
+        ["Box Replacement", "Replace plastic trays every 12 months (scratches trap odor)"]
+      ],
+      "buying_tips": [
+        "Wash the empty box with mild unscented dish soap — strong pine or citrus cleaners can deter cats from using the box.",
+        "Maintain a 2–3 inch (5–8 cm) litter depth so clumps form before reaching the bottom.",
+        "Track both your 14-day full litter swap and spare litter bags in DueSwap."
+      ],
+      "faqs": [
+        {"q": "If I top off fresh litter every week, do I still need to dump the whole box?", "a": "Yes. Tiny broken urine crumbs accumulate over weeks, causing ammonia odor and paw-pad irritation even when the top looks clean."},
+        {"q": "Are stainless-steel litter boxes worth it?", "a": "Yes — stainless steel never absorbs scratches or odor like plastic and lasts for years."}
+      ]
+    },
+    "zh": {
+      "name": "猫砂盆全盆换砂",
+      "title": "猫砂多久彻底全盆换一次？豆腐砂、膨润土与混合砂换砂周期",
+      "description": "天天铲屎为什么猫砂盆还是越来越臭？详解 14–21 天全盆倒空换砂与洗盆周期、不同猫砂材质差异及多猫家庭参考。",
+      "cycle": "14 – 21 天（全盆换新）",
+      "cost": "¥25 – ¥65 / 盆",
+      "signs": ["刚铲完屎凑近依然有明显刺鼻氨味", "猫砂结团变碎、容易粘底铲不干净", "整盆砂明显变暗、粉尘增多"],
+      "tldr": "即使每天早晚勤铲，也建议每 14–21 天彻底倒空猫砂并用温水无香洗洁精刷洗猫砂盆（多猫家庭或豆腐砂夏季建议 10–14 天）。碎裂的旧尿团会不断累积氨气，只添不换越用越臭。",
+      "specs": [
+        ["单猫（膨润土/混合砂）", "14 – 21 天全盆换新 + 洗盆"],
+        ["豆腐砂 / 多猫家庭", "10 – 14 天全盆换新"],
+        ["铺砂厚度", "保持 6–8 厘米，减少尿液触底粘盆"],
+        ["塑料猫砂盆寿命", "约 12 个月（抓痕藏味，不锈钢盆可长期用）"]
+      ],
+      "buying_tips": [
+        "洗盆务必用温和无香清洁剂，避免刺激性香味导致猫咪拒用猫砂盆。",
+        "洗完彻底擦干再倒新砂，盆底潮湿会立刻把新砂粘成泥块。",
+        "在换新记里把「全盆换砂」和「囤货猫砂袋数」一起管起来，不怕断粮断砂。"
+      ],
+      "faqs": [
+        {"q": "一直往里续新猫砂，能不能两个月不倒空？", "a": "不建议。铲屎过程中碎掉的微小尿渣会一直留在盆底发酵产氨，既臭又可能诱发猫咪乱尿。"},
+        {"q": "智能自动猫砂盆的猫砂也要定期全换吗？", "a": "一样需要。虽然自动清理方便，但球仓内壁与残留猫砂仍建议每 2–3 周清空彻底清洗一次。"}
+      ]
+    }
+  },
+  {
+    "slug": "pet-water-fountain-filter",
+    "scene": "pets",
+    "en": {
+      "name": "Pet Water Fountain Filter",
+      "title": "How Often to Replace a Pet Water Fountain Filter? Hygiene & Pump Guide",
+      "description": "Slimy pet fountains discourage cats and dogs from drinking. Learn the 14–30 day filter swap cycle, pre-filter sponge cleaning, and pump care.",
+      "cycle": "14 – 30 days",
+      "cost": "$2 – $5 / filter",
+      "signs": ["Pink or clear slippery biofilm inside the water tray", "Fountain pump sounds louder or flow slows down", "Visible hair or food crumbs trapped on the filter pad"],
+      "tldr": "Replace pet water fountain carbon filters every 14 to 30 days (every 14 days in multi-pet homes) and deep-clean the pump impeller every 1 to 2 weeks. Fresh, odor-free water encourages healthier daily hydration.",
+      "specs": [
+        ["Carbon Filter Swap", "14 – 30 days (multi-pet: 14 days)"],
+        ["Pump Foam Pre-Filter", "Rinse weekly, replace every 30 – 60 days"],
+        ["Deep Clean Bowl & Pump", "Every 7 – 14 days"],
+        ["Typical Cost", "$2 – $5 USD per filter"]
+      ],
+      "buying_tips": [
+        "Rinse every new carbon filter under cold water for 30 seconds to wash out loose carbon dust before assembly.",
+        "Disassemble the magnetic pump impeller once every 2 weeks to clear hair wrap — it makes pumps last years longer.",
+        "Buy 8-pack or 12-pack refills and track exact filter shape/code plus spare count in DueSwap."
+      ],
+      "faqs": [
+        {"q": "What is the pink slime that forms in pet water fountains?", "a": "It is an airborne environmental biofilm that thrives in standing, oxygenated water. Weekly hot-soapy washing keeps it away."},
+        {"q": "Are stainless steel or ceramic fountains better than plastic?", "a": "Stainless steel and ceramic resist micro-scratches that harbor bacteria and are far easier to sanitize thoroughly."}
+      ]
+    },
+    "zh": {
+      "name": "宠物饮水机滤芯",
+      "title": "宠物饮水机滤芯多久换一次？换芯周期、水泵清洗与防发滑指南",
+      "description": "猫狗不爱喝水、饮水盘摸起来滑溜溜？详解 14–30 天滤芯更换周期、水泵转子拆洗与多宠家庭保养要点。",
+      "cycle": "14 – 30 天",
+      "cost": "¥10 – ¥25 / 片",
+      "signs": ["饮水盘内壁出现滑腻透明膜或粉色水渍", "水泵运转声变大、出水流变小", "滤芯表层积满猫毛、粮渣或发黄"],
+      "tldr": "宠物饮水机滤芯建议每 14–30 天更换一次（多宠家庭或夏季高温建议 14–21 天），同时每 1–2 周彻底刷洗水箱并拆洗水泵转子。干净无异味的水能让猫狗明显更爱喝水。",
+      "specs": [
+        ["主滤芯更换周期", "14 – 30 天（多宠/夏季建议 14 天）"],
+        ["水泵过滤海绵", "每周冲洗，每 30–60 天更换"],
+        ["整机刷洗频率", "每 7 – 14 天清洗水箱与水泵叶轮"],
+        ["典型更换成本", "¥10 – ¥25 / 片"]
+      ],
+      "buying_tips": [
+        "新滤芯装机前先用流动清水浸泡冲洗 1–2 分钟，冲掉运输抖落的细微活性炭粉。",
+        "水泵声音变大通常不是坏了，拔出磁力小叶轮刷掉缠绕的宠物毛发即可立刻安静。",
+        "在换新记里存好饮水机型号与滤芯囤货数，每月底提醒换芯顺手洗水泵。"
+      ],
+      "faqs": [
+        {"q": "饮水机提示灯还没红，摸着已经发滑了要洗吗？", "a": "要立刻洗。提示灯只按通电天数倒计时，并不检测水质滑腻度，摸到生物膜就应立刻清洗换水。"},
+        {"q": "给宠物喝自来水还是纯净水/凉白开更好？", "a": "纯净水或烧开放凉的水能大幅减少水垢与水泵卡死，同时仍需按时换滤芯拦截毛发与灰尘。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-cabin-air-filter",
+    "scene": "auto",
+    "en": {
+      "name": "Car Cabin Air Filter",
+      "title": "How Often to Replace a Car Cabin Air Filter? Mileage, Time & DIY Cost",
+      "description": "A dirty cabin air filter causes musty AC odors and slow windshield defogging. Learn the 12-month / 12,000-mile schedule and 5-minute DIY swap.",
+      "cycle": "6 – 12 months (or 10,000 – 15,000 mi)",
+      "cost": "$15 – $30 (DIY)",
+      "signs": ["Musty or sour smell when turning on AC or heater", "Weak vent airflow and slower windshield defogging", "Dusty or smoky city air penetrates the cabin quickly"],
+      "tldr": "Replace your car's cabin air filter every 12 months or 12,000–15,000 miles (every 6 months in dusty, polluted, or heavy-pollen cities). Most models take under 5 minutes behind the glovebox with zero tools.",
+      "specs": [
+        ["Typical Cycle", "6 – 12 months (10,000 – 15,000 mi / 15,000 – 20,000 km)"],
+        ["DIY Cost", "$15 – $30 USD (dealerships often charge $60–$100)"],
+        ["Filter Types", "Standard particulate vs Activated Carbon (recommended)"],
+        ["Install Note", "Always match the AIR FLOW arrow direction on the frame"]
+      ],
+      "buying_tips": [
+        "Save your exact vehicle year, trim, and OEM/aftermarket filter part number in DueSwap.",
+        "Pay close attention to the AIR FLOW arrow printed on the side of the filter — installing it upside down restricts flow.",
+        "Swap your cabin filter right before summer AC season or right after spring pollen peaks."
+      ],
+      "faqs": [
+        {"q": "Is an activated carbon cabin filter worth the extra $5?", "a": "Yes. Activated carbon layers noticeably reduce exhaust fumes and traffic odors compared to plain white paper filters."},
+        {"q": "Does changing my own cabin air filter void my car warranty?", "a": "No. Basic maintenance parts installed correctly do not void your warranty; simply keep your purchase receipt or log the swap date."}
+      ]
+    },
+    "zh": {
+      "name": "汽车空调滤芯",
+      "title": "汽车空调滤芯多久换一次？公里数、时间周期与 5 分钟自己换省钱指南",
+      "description": "开汽车空调有霉味、风量变小、前挡除雾慢？详解 6–12 个月或 1 万公里更换周期、带活性炭款选购与手套箱 DIY 避坑。",
+      "cycle": "6 – 12 个月（或 1 – 1.5 万公里）",
+      "cost": "¥40 – ¥120（自己换）",
+      "signs": ["开空调或暖风时吹出明显酸臭霉味", "最大风量下出风依然发虚、雨天除雾慢", "拆出滤芯可见树叶杂物或滤纸全黑"],
+      "tldr": "汽车空调滤芯建议每 6–12 个月或行驶 1–1.5 万公里更换一次（雾霾、柳絮多或常停树下建议春末秋初各换一次）。绝大多数车型手套箱后方免工具 5 分钟即可自行更换，比 4S 店省一半以上。",
+      "specs": [
+        ["推荐参考周期", "6 – 12 个月（或 1 – 1.5 万公里）"],
+        ["DIY 典型成本", "¥40 – ¥120（4S 店含工时常 ¥180–¥350）"],
+        ["推荐材质", "优先选带活性炭/PM2.5 复合层款"],
+        ["安装关键", "务必核对滤芯侧面 AIR FLOW 箭头方向"]
+      ],
+      "buying_tips": [
+        "在换新记里存好车型年款与准确滤芯件号，下次下单绝不买错尺寸。",
+        "安装时看清「AIR FLOW（气流方向）」与「UP（朝上）」的区别，多数手套箱下方进风是箭头朝下。",
+        "抽旧滤芯时慢慢水平拉出，避免上面残留的枯叶掉进鼓风机引发异响。"
+      ],
+      "faqs": [
+        {"q": "4S 店说自己换空调滤芯会影响整车质保，真的吗？", "a": "不会。空调滤芯属于常规易损消耗品，按规范装好合格配件不影响整车质保。"},
+        {"q": "换了新空调滤芯还是有臭味怎么办？", "a": "说明异味来自蒸发箱潮湿发霉，需做一次蒸发箱可视化清洗，平时到达目的地前 3 分钟关 A/C 吹自然风可防霉。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-engine-air-filter",
+    "scene": "auto",
+    "en": {
+      "name": "Engine Air Filter",
+      "title": "How Often to Replace a Car Engine Air Filter? Mileage, MPG & Signs",
+      "description": "Your engine breathes thousands of gallons of air per gallon of fuel. Learn the 12–24 month / 15,000–30,000 mile replacement schedule.",
+      "cycle": "12 – 24 months (or 15,000 – 25,000 mi)",
+      "cost": "$15 – $30 (DIY)",
+      "signs": ["Sluggish throttle response when merging", "Dark grime packed deep between pleats", "Slight dip in fuel economy"],
+      "tldr": "Inspect your engine air filter at every oil change and replace it every 12 to 24 months or 15,000 to 25,000 miles (sooner on dusty gravel roads). A clean filter protects engine cylinders and takes 3 minutes under the hood.",
+      "specs": [
+        ["Typical Cycle", "12 – 24 months (15,000 – 25,000 mi / 15,000 – 20,000 km)"],
+        ["DIY Cost", "$15 – $30 USD"],
+        ["Location", "Clipped plastic airbox inside the engine bay"],
+        ["Warning", "Never knock or blow compressed air aggressively through paper pleats"]
+      ],
+      "buying_tips": [
+        "Hold the filter up to sunlight — if light barely passes through the pleats, swap it.",
+        "Make sure all airbox clips snap shut completely so unfiltered dusty air cannot bypass the seal.",
+        "Store your exact engine air filter part number alongside your cabin filter in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Is the engine air filter the same as the cabin air filter?", "a": "No. The engine air filter cleans air entering the engine combustion chambers (under the hood), while the cabin air filter cleans air you breathe inside the car."},
+        {"q": "Do electric vehicles have an engine air filter?", "a": "Pure EVs have no engine air filter — they only have cabin air filters (and sometimes HEPA bio-defense filters)."}
+      ]
+    },
+    "zh": {
+      "name": "发动机空气滤芯",
+      "title": "汽车发动机空气滤芯（空滤）多久换一次？周期、油耗与自检方法",
+      "description": "空滤和空调滤芯别搞混！详解发动机空气滤芯 1–2 万公里（12–24 个月）更换周期、积灰自检方法与正确安装要点。",
+      "cycle": "12 – 24 个月（或 1.5 – 2 万公里）",
+      "cost": "¥40 – ¥100",
+      "signs": ["滤纸褶皱深处积满黑灰油泥，迎光完全不透光", "急加速感觉油门发闷、响应变迟缓", "近期在同样路况下油耗轻微上涨"],
+      "tldr": "燃油车与混动车的发动机空气滤芯建议每 12–24 个月或行驶 1.5–2 万公里更换一次（常跑工地、土路或沙尘地区建议 1 万公里一换）。纯电动车无此滤芯。",
+      "specs": [
+        ["推荐参考周期", "12 – 24 个月（或 1.5 – 2 万公里）"],
+        ["典型更换成本", "¥40 – ¥100"],
+        ["安装位置", "发动机舱内黑色空滤盒（通常卡扣免工具开启）"],
+        ["注意区分", "空滤给发动机「呼吸」，空调滤给车内人「呼吸」"]
+      ],
+      "buying_tips": [
+        "每次小保养换机油时顺手打开空滤盒看一眼，灰尘厚重就直接换新。",
+        "不要用高压气枪猛吹纸质空滤反复凑合，高压气流会吹大滤纸微孔导致细沙进缸磨损发动机。",
+        "装回空滤盒盖时务必确认密封胶条平整、卡扣全部扣紧。"
+      ],
+      "faqs": [
+        {"q": "空滤太脏了会直接伤发动机吗？", "a": "长期过脏会导致进气阻力增大、燃烧不充分积碳增多；若滤纸破损则会让砂砾进入气缸拉伤缸壁。"},
+        {"q": "插电混动或增程车需要换发动机空滤吗？", "a": "需要，只要有内燃机就有空滤，可按发动机实际工作里程或 1–2 年周期检查更换。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-engine-oil-filter",
+    "scene": "auto",
+    "en": {
+      "name": "Engine Oil & Oil Filter",
+      "title": "How Often to Change Engine Oil & Oil Filter? Full Synthetic vs Conventional",
+      "description": "Engine oil is the lifeblood of your car. Learn the 6–12 month and mileage rules for full synthetic vs conventional oil, plus why short trips count as severe driving.",
+      "cycle": "6 – 12 months (or 5,000 – 10,000 mi)",
+      "cost": "$55 – $110 / service",
+      "signs": ["Dashboard maintenance wrench or oil-life indicator under 15%", "Oil on dipstick looks thick, gritty, or smells strongly of fuel", "12 months elapsed even with low mileage"],
+      "tldr": "Change full-synthetic engine oil and the oil filter every 7,500–10,000 miles or every 12 months (whichever comes first). For conventional oil, turbocharged engines, or frequent short city trips, change every 5,000 miles or 6 months.",
+      "specs": [
+        ["Full Synthetic Oil", "7,500 – 10,000 mi or 12 months (turbo/severe: 5,000 mi)"],
+        ["Conventional / Semi-Synthetic", "3,000 – 5,000 mi or 6 months"],
+        ["Oil Filter", "Always replace the oil filter with every oil change"],
+        ["Typical Cost", "$55 – $110 USD"]
+      ],
+      "buying_tips": [
+        "Save your exact viscosity grade (e.g., 0W-20, 5W-30) and API/ACEA spec from the owner's manual inside DueSwap.",
+        "Never skip the time limit: oil oxidizes and accumulates condensation moisture over 12 months even if you only drove 2,000 miles.",
+        "Check oil level on the dipstick every couple of months between changes."
+      ],
+      "faqs": [
+        {"q": "Why do short 5-minute commutes require more frequent oil changes?", "a": "The engine never stays hot long enough to boil off water condensation and unburned fuel, which dilutes oil and creates sludge."},
+        {"q": "Can I reuse the oil filter for two oil changes?", "a": "Never. A $8 oil filter traps metallic wear particles and sludge; always replace it with fresh oil."}
+      ]
+    },
+    "zh": {
+      "name": "汽车机油与机滤",
+      "title": "汽车机油和机滤多久换一次？全合成、半合成周期与少开也要换的原因",
+      "description": "里程没到但满一年了要不要换机油？详解全合成（1 万公里/12 个月）与半合成（5 千公里/6 个月）标准周期及粘度标号记录。",
+      "cycle": "6 – 12 个月（全合成 1 万公里）",
+      "cost": "¥350 – ¥800 / 次",
+      "signs": ["仪表盘弹出小扳手或保养到期提示", "虽未跑满公里数，但距离上次换油已满 12 个月", "频繁短途拥堵通勤或涡轮增压高负荷驾驶"],
+      "tldr": "全合成机油建议每 8,000–10,000 公里或 12 个月（以先到为准）连同机油滤清器一起更换；半合成或矿物质机油建议 5,000 公里或 6 个月更换。长期短途代步同样属于苛刻工况，切忌超期。",
+      "specs": [
+        ["全合成机油", "8,000 – 10,000 公里或 12 个月（先到为准）"],
+        ["半合成机油", "5,000 公里或 6 个月"],
+        ["机油滤清器", "每次换机油必须同步更换"],
+        ["典型保养成本", "¥350 – ¥800（视排量与机油等级）"]
+      ],
+      "buying_tips": [
+        "严格对照随车保养手册记录机油标号（如 0W-20、5W-30）及认证标准（如 SP / C5 / 专车认证），存在换新记备注里。",
+        "不要被 4S 店各种非必要的发动机清洗剂、保护剂套路，按手册按时换合格全合成机油就是最好的养护。",
+        "即使一年只开 3,000 公里，机油接触空气与冷凝水满 12 个月也会氧化变质，到时间务必更换。"
+      ],
+      "faqs": [
+        {"q": "4S 店建议每 5,000 公里换一次全合成机油，有必要吗？", "a": "普通家用自吸或涡轮车若使用正规全合成机油，一般 7,500–10,000 公里或 1 年一换即可；仅在极度拥堵、常跑极短途时可酌情提前至 6,000–7,000 公里。"},
+        {"q": "插电混动车平时全用电，机油也要一年一换吗？", "a": "是的，机油在油底壳内会随时间氧化并混入冷凝水，按厂家手册通常至少每年更换一次。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-wiper-blades",
+    "scene": "auto",
+    "en": {
+      "name": "Windshield Wiper Blades",
+      "title": "How Often to Replace Windshield Wiper Blades? Lifespan & Streak Signs",
+      "description": "Chattering, streaking wipers turn heavy rain into a safety hazard. Learn the 6–12 month replacement schedule and exact blade-size tracking tips.",
+      "cycle": "6 – 12 months",
+      "cost": "$20 – $45 / pair",
+      "signs": ["Streaks, hazy film, or missed patches right in your sightline", "Loud chattering, skipping, or squeaking on wet glass", "Rubber edge is cracked, split, or stiff"],
+      "tldr": "Replace front windshield wiper blades every 6 to 12 months (rear wipers every 12 to 24 months). UV sunlight, summer heat, and winter ice harden rubber edges even if you rarely drive in the rain.",
+      "specs": [
+        ["Front Wiper Pair", "6 – 12 months"],
+        ["Rear Wiper Blade", "12 – 24 months"],
+        ["Typical Cost", "$20 – $45 USD per pair (silicone lasts slightly longer)"],
+        ["Safety Tip", "Clean glass oil film before blaming brand-new blades"]
+      ],
+      "buying_tips": [
+        "Record exact driver-side length, passenger-side length (e.g., 26\" + 16\"), and mount type (J-hook vs pinch-tab) in DueSwap.",
+        "Never run dry wipers across frost, heavy mud, or frozen ice — lift and clear the windshield first.",
+        "Lay a folded towel on the windshield while swapping blades so a spring-loaded metal arm never snaps back and cracks the glass."
+      ],
+      "faqs": [
+        {"q": "Why do brand-new wiper blades still jump or smear?", "a": "Road grime and wax create an invisible oil film on the windshield. Polishing the glass with a dedicated glass oil-film remover restores silent gliding."},
+        {"q": "Are silicone wiper blades worth the extra cost?", "a": "Silicone blades resist UV hardening better in hot sunny climates and often last 12–18 months cleanly."}
+      ]
+    },
+    "zh": {
+      "name": "汽车前雨刮器胶条",
+      "title": "汽车雨刮器多久换一次？异响刮不净原因、尺寸记录与避坑",
+      "description": "雨天雨刮器跳动异响、刮完一片水雾？详解 6–12 个月更换周期、玻璃油膜排查以及保护前挡风玻璃的安全换法。",
+      "cycle": "6 – 12 个月",
+      "cost": "¥40 – ¥120 / 对",
+      "signs": ["刮完留下一道道水痕或扇形雾区影响视线", "运行发出明显咯噔跳动声或刺耳橡胶摩擦声", "胶条边缘老化发硬、开裂或局部撕断"],
+      "tldr": "汽车前雨刮器胶条受日晒紫外线、高温暴晒与冬季冰雪影响，建议每 6–12 个月更换一次（后雨刮 12–24 个月）。若刚换新雨刮依然跳动刮花，先给前挡风玻璃去油膜。",
+      "specs": [
+        ["前雨刮器周期", "6 – 12 个月"],
+        ["后雨刮器周期", "12 – 24 个月"],
+        ["典型更换成本", "¥40 – ¥120 / 对（单独换原厂胶条更省钱）"],
+        ["安全操作", "拆下雨刮片时务必在玻璃上垫厚毛巾，防止金属摇臂回弹砸裂玻璃"]
+      ],
+      "buying_tips": [
+        "在换新记里存好主驾尺寸、副驾尺寸（如 26 寸 + 16 寸）和接口类型（U 型钩 / 燕尾 / 按钮卡口）。",
+        "切忌在干玻璃满是沙尘或冬季结冰冻住时强行开雨刮，极易瞬间拉裂胶条。",
+        "如果原厂骨架完好，很多车型只需花二三十元单独抽换替换胶条，效果往往优于廉价杂牌整支。"
+      ],
+      "faqs": [
+        {"q": "刚换的新雨刮为什么一刮就跳动异响？", "a": "常见原因有两个：一是玻璃表面有顽固油膜（用油膜去除剂擦净即可）；二是雨刮臂角度微歪导致胶条未垂直贴合玻璃。"},
+        {"q": "玻璃水里可以加洗洁精代替吗？", "a": "不建议。洗洁精偏碱性且易起泡残留，长期使用会加速雨刮胶条硬化并堵塞喷水嘴。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-brake-fluid",
+    "scene": "auto",
+    "en": {
+      "name": "Automotive Brake Fluid",
+      "title": "How Often to Replace Brake Fluid? Moisture Absorption, DOT4 & Safety Guide",
+      "description": "Brake fluid absorbs water over time, lowering its boiling point and risking brake fade. Learn the 2–3 year replacement schedule and water-content test.",
+      "cycle": "24 – 36 months (or 30,000 – 40,000 mi)",
+      "cost": "$70 – $140 / flush",
+      "signs": ["Moisture tester shows >3% water content", "Fluid turns dark amber or murky brown", "Brake pedal feels slightly spongy under heavy braking"],
+      "tldr": "Flush and replace DOT 3 / DOT 4 automotive brake fluid every 2 to 3 years (or 30,000–40,000 miles) — regardless of low mileage. Brake fluid is hygroscopic and absorbs moisture from the air, which lowers boiling point and corrodes ABS valves.",
+      "specs": [
+        ["Typical Cycle", "24 – 36 months (humid climates: 24 months)"],
+        ["Test Threshold", "Replace immediately if water content reaches ≥ 3%"],
+        ["Common Spec", "DOT 3, DOT 4, or DOT 4 LV (Class 6) — check cap"],
+        ["Typical Cost", "$70 – $140 USD at a shop"]
+      ],
+      "buying_tips": [
+        "Always check the exact DOT specification printed on your brake fluid reservoir cap (never mix DOT 5 silicone with DOT 3/4).",
+        "Ask the technician to test water content with a digital brake-fluid pen at year 2.",
+        "Because brake fluid is a time-based safety item that is easy to forget, log a 24-month reminder in DueSwap."
+      ],
+      "faqs": [
+        {"q": "If I barely drive my car, do I still need to change brake fluid every 2–3 years?", "a": "Yes. Moisture seeps in through microscopic pores in brake hoses over time regardless of mileage."},
+        {"q": "Can I just top off the brake fluid reservoir when the level drops?", "a": "A lower level usually means your brake pads are wearing down, not that fluid disappeared. Inspect brake pads first before topping off."}
+      ]
+    },
+    "zh": {
+      "name": "汽车刹车油",
+      "title": "汽车刹车油多久换一次？含水量 3% 红线、DOT4 型号与安全科普",
+      "description": "刹车油开得少也要按时间换！详解 2–3 年或 4 万公里更换周期、吸湿沸点下降原理以及含水量检测笔判断标准。",
+      "cycle": "24 – 36 个月（或 4 万公里）",
+      "cost": "¥180 – ¥450 / 次",
+      "signs": ["含水量检测笔实测含水量 ≥ 3%", "油液颜色明显变深发黑、浑浊", "连续下坡或急刹时感觉踏板行程变软"],
+      "tldr": "汽车刹车油（制动液）具有强吸湿性，建议每 2–3 年或 4 万公里彻底循环更换一次。即便公里数极少，含水量达到 3% 以上时高温急刹也可能产生气阻导致制动力衰减，务必按时检测更换。",
+      "specs": [
+        ["推荐参考周期", "24 – 36 个月（南方潮湿地区建议 24 个月检测）"],
+        ["科学更换红线", "实测含水量 ≥ 3% 立即更换"],
+        ["规格核对", "常见 DOT4 / DOT4 LV（低粘度），以油壶盖标注为准"],
+        ["典型更换成本", "¥180 – ¥450（含重力或加压循环排空）"]
+      ],
+      "buying_tips": [
+        "看清刹车油壶盖上的标号（带 ESP/AEB 的新款车常要求低粘度 DOT4 LV / Class 6），存进换新记。",
+        "更换时确保四轮分泵全部循环排旧并排尽空气，不要只抽换油壶里的一小杯。",
+        "刹车油对车漆有强腐蚀性，加注时如不慎滴落需立刻大量清水冲净。"
+      ],
+      "faqs": [
+        {"q": "电动车动能回收多、刹车踩得少，刹车油也要换吗？", "a": "一样需要。刹车油变质的核心原因是随时间吸收空气中的水分，而不是踩了多少脚，通常仍建议 2–3 年检测更换。"},
+        {"q": "刹车油液位变低了直接加满就行吗？", "a": "液位下降通常是刹车片变薄活塞外推导致的，先检查刹车片厚度，不要盲目补满。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-coolant-antifreeze",
+    "scene": "auto",
+    "en": {
+      "name": "Engine Coolant / Antifreeze",
+      "title": "How Often to Replace Car Coolant (Antifreeze)? Color, Miles & Safety Guide",
+      "description": "Old coolant loses corrosion inhibitors and can damage radiators and water pumps. Learn the 3–5 year replacement schedule and why you should never mix coolant types.",
+      "cycle": "3 – 5 years (or 40,000 – 60,000 mi)",
+      "cost": "$90 – $180 / flush",
+      "signs": ["Coolant looks rusty, sludgy, or discolored", "Engine temperature climbs higher than normal in traffic", "Sweet smell near the hood or low expansion tank level"],
+      "tldr": "Modern long-life (OAT/HOAT) engine coolant typically lasts 3 to 5 years or 40,000–60,000 miles (check your manual — some factory fills reach 5–10 years). Never mix different coolant chemistries, and never open a hot radiator cap.",
+      "specs": [
+        ["Standard Long-Life Coolant", "3 – 5 years (40,000 – 60,000 mi / 60,000 – 100,000 km)"],
+        ["Safety Warning", "Only inspect or open when the engine is completely cold"],
+        ["Compatibility", "Match OEM spec (OAT / P-HOAT / Si-OAT) — not just color"],
+        ["Typical Cost", "$90 – $180 USD"]
+      ],
+      "buying_tips": [
+        "Never judge compatibility solely by color — record your OEM coolant spec and freezing-point rating in DueSwap.",
+        "If the expansion tank is slightly low between services, top up with matching pre-mixed coolant (or distilled water in an emergency, never hard tap water).",
+        "Cold-climate drivers should verify freezing protection (e.g., -35°C / -30°F) before winter."
+      ],
+      "faqs": [
+        {"q": "Can I top off coolant with regular tap water?", "a": "Avoid tap water — minerals cause radiator scale and corrosion. Use matching pre-mixed coolant or distilled water."},
+        {"q": "Do electric vehicles also have coolant?", "a": "Yes. Many EVs use specialized low-conductivity battery & motor coolant with manufacturer-specified intervals (often 3–5 years)."}
+      ]
+    },
+    "zh": {
+      "name": "汽车防冻冷却液",
+      "title": "汽车防冻液多久换一次？更换周期、颜色混加误区与冰点自查",
+      "description": "防冻液不仅冬天防冻，更负责全年散热与防腐蚀。详解 3–5 年或 6–10 万公里周期、严禁热车开盖与不同配方不可混加原则。",
+      "cycle": "3 – 5 年（或 6 – 10 万公里）",
+      "cost": "¥180 – ¥450 / 次",
+      "signs": ["液面浑浊、出现铁锈色悬浮物或明显变色", "行驶中水温表偏高或暖风制热效果变差", "膨胀壶液位低于 MIN 刻度或闻到淡淡甜味"],
+      "tldr": "主流长效汽车防冻液建议每 3–5 年或 6–10 万公里更换一次（部分日系/德系原厂初装液可达 5 年以上，以保养手册为准）。切忌不同化学配方混加，且必须在完全冷车时检查液位。",
+      "specs": [
+        ["推荐参考周期", "3 – 5 年（或 6 – 10 万公里，以手册为准）"],
+        ["安全红线", "严禁热车拧开水箱盖，高温高压极易喷溅烫伤"],
+        ["冰点选择", "冰点至少低于当地历史最低气温 10°C（常见 -25°C / -35°C）"],
+        ["典型更换成本", "¥180 – ¥450"]
+      ],
+      "buying_tips": [
+        "不要只看颜色（红/绿/蓝）判断能否混加，务必按原厂配方标准（如 OAT / G12++ / G13）记录在换新记中。",
+        "北方入冬前可用冰点仪测一次冰点，防止低温冻裂水箱。",
+        "轻微亏液时补加同型号防冻液，紧急情况仅可临时补少量蒸馏水，切忌加自来水。"
+      ],
+      "faqs": [
+        {"q": "防冻液开起来没少，是不是永远不用换？", "a": "不是。防冻液里的防腐蚀缓蚀剂会随时间失效，超期后容易腐蚀水泵叶轮与散热水箱。"},
+        {"q": "新能源纯电车也有防冻液吗？", "a": "有的，许多电动车配备电池包与电驱专用低电导率冷却液，需严格按厂家手册周期使用专用液更换。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-spark-plugs-12v-battery",
+    "scene": "auto",
+    "en": {
+      "name": "Spark Plugs & 12V Car Battery",
+      "title": "How Often to Replace Spark Plugs & 12V Car Battery? Warning Signs & Cost",
+      "description": "Avoid unexpected no-start mornings and rough idling. Learn the 3–5 year 12V battery lifespan and iridium vs nickel spark plug intervals.",
+      "cycle": "12V Battery 3 – 5 yrs / Iridium Plugs 40k – 60k mi",
+      "cost": "$120 – $260 (battery) / $80 – $220 (plugs)",
+      "signs": ["Slow, sluggish engine cranking on cold mornings", "Auto start-stop stops activating or dash voltage warns low", "Rough idling, misfires, or hesitation under acceleration"],
+      "tldr": "Most 12V car starter batteries last 3 to 5 years (closer to 3 years in extreme heat or short-trip driving). Standard nickel spark plugs last ~20,000–30,000 miles, while platinum/iridium plugs typically last 40,000–60,000+ miles.",
+      "specs": [
+        ["12V Starter Battery", "3 – 5 years (test CCA health annually after year 3)"],
+        ["Nickel Spark Plugs", "20,000 – 30,000 miles"],
+        ["Iridium / Platinum Plugs", "40,000 – 60,000+ miles (check owner's manual)"],
+        ["EV Note", "Electric vehicles still rely on a 12V auxiliary battery (3–4 yrs)"]
+      ],
+      "buying_tips": [
+        "Confirm whether your car requires an AGM / EFB start-stop battery before ordering — standard flooded batteries die quickly in start-stop systems.",
+        "Have your 12V battery's Cold Cranking Amps (CCA) tested free at a shop before winter hits once it passes year 3.",
+        "Log exact battery group size (e.g., H6 / 48 AGM) and spark plug model in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Why do car batteries seem to die suddenly on the first cold morning?", "a": "Summer heat actually damages battery plates internally, and cold winter mornings require higher cranking power, exposing the weakened battery."},
+        {"q": "Do electric cars need their 12V battery replaced too?", "a": "Yes. If the 12V auxiliary battery dies, an EV cannot boot its computers or close the high-voltage contactors."}
+      ]
+    },
+    "zh": {
+      "name": "火花塞与 12V 汽车蓄电池",
+      "title": "汽车 12V 电瓶和火花塞多久换一次？亏电前兆、启停电瓶与里程周期",
+      "description": "最怕大冬天早上打不着火叫拖车。详解 12V 蓄电池 3–5 年寿命与前兆，以及镍合金/铂金/铱金火花塞更换里程。",
+      "cycle": "电瓶 3 – 5 年 / 铱金火花塞 4 – 8 万公里",
+      "cost": "电瓶 ¥400–¥1,100 / 火花塞 ¥240–¥600",
+      "signs": ["早晨冷启动打火拖沓无力、仪表盘瞬间变暗", "自动启停功能长期不再触发或车机报电压低", "怠速轻微抖动、急加速偶发顿挫或油耗升高"],
+      "tldr": "汽车 12V 蓄电池典型寿命为 3–5 年（带自动启停或长期短途行驶常在 3 年左右衰减），满 3 年后建议每次保养顺便测一次内阻与冷启动电流；铱金火花塞一般 4–8 万公里更换（普通镍合金约 2–3 万公里）。",
+      "specs": [
+        ["12V 蓄电池周期", "3 – 5 年（满 3 年入冬前必测健康度）"],
+        ["普通镍合金火花塞", "2 – 3 万公里"],
+        ["铂金 / 铱金火花塞", "4 – 8 万公里（涡轮增压常建议 4 – 6 万公里）"],
+        ["纯电车提醒", "纯电车同样依赖 12V 小电瓶启动整车高压系统"]
+      ],
+      "buying_tips": [
+        "带自动启停的车型必须换对应的 EFB 或 AGM 专用启停电瓶，不能图便宜装普通电瓶。",
+        "尽量避免熄火后在车里长时间开大灯、听音乐或接行车记录仪 24 小时常电，深度亏电一次就会大幅折寿。",
+        "在换新记里分别建立「12V 电瓶」与「火花塞」卡片，记清型号规格，提前从容更换不叫拖车。"
+      ],
+      "faqs": [
+        {"q": "电瓶还没完全打不着火，有必要满 3 年就换吗？", "a": "不用盲目换，满 3 年后去维修店用专业电瓶检测仪免费测 10 秒钟，看到寿命/CCA 低于警戒值再换最稳妥。"},
+        {"q": "换火花塞一定要用扭矩扳手吗？", "a": "强烈建议按厂家规定扭矩拧紧，过松漏气、过紧容易拧滑缸盖螺纹甚至拧断火花塞。"}
+      ]
+    }
+  },
+  {
+    "slug": "smart-door-lock-battery",
+    "scene": "safety",
+    "en": {
+      "name": "Smart Door Lock Batteries",
+      "title": "How Often to Replace Smart Door Lock Batteries? Prevent Lockouts & Leaks",
+      "description": "Avoid getting locked out or ruining your smart lock with leaking alkaline cells. Learn the 6–12 month schedule and why battery chemistry matters.",
+      "cycle": "6 – 12 months",
+      "cost": "$6 – $12 / full set (4–8x AA)",
+      "signs": ["Lock chimes a low-battery voice alert on unlock", "Motor sounds noticeably slower or struggles to retract the bolt", "Over 10 months since the last full swap"],
+      "tldr": "Replace smart door lock AA alkaline batteries every 6 to 12 months (or recharge lithium battery packs every 3 to 6 months). Always swap all batteries together from the same brand and never mix old and new cells to prevent corrosive leaks.",
+      "specs": [
+        ["Alkaline AA (4–8 cells)", "6 – 12 months (video/Wi-Fi locks: 4 – 6 months)"],
+        ["Rechargeable Lithium Pack", "3 – 6 months per charge"],
+        ["Critical Rule", "Never mix old and new cells or different brands"],
+        ["Backup Plan", "Always keep a spare mechanical key outside (car/office)"]
+      ],
+      "buying_tips": [
+        "Use reputable leak-resistant alkaline AA cells (avoid heavy-duty carbon-zinc batteries or high-voltage 1.5V rechargeables unless the lock manual approves them).",
+        "Swap batteries preventively at 20% or month 9 instead of waiting until dead — depleted alkaline cells are far more likely to leak and corrode lock contacts.",
+        "Track your smart lock's battery count and 8-month cycle in DueSwap."
+      ],
+      "faqs": [
+        {"q": "What if my smart door lock dies completely while I am outside?", "a": "Most smart locks have a bottom USB-C/Micro-USB emergency power port for a power bank, plus a hidden mechanical keyhole — keep one physical key outside your home."},
+        {"q": "Why did my smart lock batteries drain in 3 months?", "a": "Usually Wi-Fi/cat-eye video wakeups, cold winter doors, or a slightly misaligned door strike plate forcing the motor to strain on every lock."}
+      ]
+    },
+    "zh": {
+      "name": "智能门锁电池",
+      "title": "智能门锁电池多久换一次？防漏液烧主板与避免被锁门外指南",
+      "description": "智能门锁电池别用到彻底没电才换！详解 6–12 个月更换周期、防碱性电池漏液腐蚀主板技巧与应急供电方案。",
+      "cycle": "6 – 12 个月（锂电包 3–6 个月充）",
+      "cost": "¥15 – ¥35 / 组（4–8 节 5 号）",
+      "signs": ["每次开锁门锁发出「电量低请更换电池」语音提示", "电机驱动锁舌声音明显变慢、发虚", "距上次整组换电池已满 9–12 个月"],
+      "tldr": "普通指纹密码智能门锁的 5 号碱性电池建议每 6–12 个月整组更换一次（带远程猫眼/Wi-Fi 视频款约 3–6 个月充电或换电池）。切忌新旧混用，且不要等到彻底没电再换，以防电池漏液腐蚀门锁主板。",
+      "specs": [
+        ["5 号碱性电池（4–8 节）", "6 – 12 个月"],
+        ["带猫眼/人脸识别锂电包", "每 3 – 6 个月充电一次"],
+        ["防漏液铁律", "务必整组同品牌同时更换，绝不新旧混装"],
+        ["应急兜底", "车里或办公室常备一把机械应急钥匙"]
+      ],
+      "buying_tips": [
+        "优先选知名品牌防漏液碱性 5 号电池，不要使用廉价碳性电池，也不要随意混用 1.2V 镍氢充电电池（电压偏低易误报低电）。",
+        "门锁语音第一次报低电时通常还能开 30–50 次，建议 1 周内及时换掉。",
+        "在换新记里建好「智能门锁电池」卡片并写清需要 4 节还是 8 节，提前备好囤货。"
+      ],
+      "faqs": [
+        {"q": "门锁彻底没电被锁在门外怎么办？", "a": "底部通常有 Type-C 或 Micro-USB 应急供电口，插上充电宝即可临时供电开锁；同时强烈建议在外放置一把机械应急钥匙。"},
+        {"q": "为什么我家门锁电池只用了 3 个月就没电了？", "a": "常见原因：门框轻微下沉导致锁舌刮擦电机费力、频繁触发门外红外猫眼录像，或装了劣质碳性电池。"}
+      ]
+    }
+  },
+  {
+    "slug": "gas-meter-battery",
+    "scene": "safety",
+    "en": {
+      "name": "Gas Meter Batteries",
+      "title": "How Often to Replace Smart Gas Meter Batteries? Avoid Sudden Shutoffs",
+      "description": "Low gas meter batteries automatically close the safety valve mid-shower or mid-dinner. Learn the 12-month swap habit and leak-prevention rules.",
+      "cycle": "12 – 18 months",
+      "cost": "$4 – $8 / set (4x AA)",
+      "signs": ["LCD screen flashes a low-battery icon or 'LO'", "Screen contrast looks dim or flickers", "Valve closes unexpectedly despite plenty of gas credit"],
+      "tldr": "Replace smart IC-card or IoT gas meter batteries every 12 to 18 months preventively. Waiting until the battery dies triggers an automatic safety valve shutoff — often right when you are cooking or showering.",
+      "specs": [
+        ["Typical Cycle", "12 – 18 months"],
+        ["Battery Type", "Usually 4× AA leak-resistant alkaline cells"],
+        ["Key Risk", "Battery leakage ruins the meter's battery tray; dead cells lock the valve"],
+        ["Typical Cost", "$4 – $8 USD"]
+      ],
+      "buying_tips": [
+        "Never use zinc-carbon or rechargeable NiMH batteries in gas meters unless specified — voltage drops cause false shutoffs.",
+        "After installing fresh batteries, press the meter's button once if needed to re-open the safety valve.",
+        "Set an annual 12-month reminder in DueSwap alongside your smoke detector battery."
+      ],
+      "faqs": [
+        {"q": "Why did my stove shut off even though my gas balance is full?", "a": "Check the gas meter display — depleted batteries automatically close the internal safety valve. Swapping in 4 fresh alkaline AA cells restores flow."},
+        {"q": "Do I lose my remaining gas credit when removing the batteries?", "a": "No. Remaining balance and meter readings are stored in non-volatile memory inside the meter."}
+      ]
+    },
+    "zh": {
+      "name": "燃气表电池",
+      "title": "家用燃气表电池多久换一次？防洗澡做饭突然断气与电池选型",
+      "description": "做饭洗热水澡到一半突然断气，八成是燃气表没电自动关阀了！详解 12–18 个月预防性更换周期与防漏液要点。",
+      "cycle": "12 – 18 个月",
+      "cost": "¥10 – ¥20 / 组（4 节 5 号）",
+      "signs": ["燃气表液晶屏显示「欠压 / 低电 / 电池闪烁」", "屏幕数字明显变淡模糊", "账户余额充足却突然自动关阀断气"],
+      "tldr": "家用 IC 卡或物联网智能燃气表电池建议每 12–18 个月预防性更换一次。电量耗尽时燃气表会自动关闭安全阀断气，选防漏液 5 号碱性电池整组更换，避免电池漏液腐蚀电池仓。",
+      "specs": [
+        ["推荐参考周期", "12 – 18 个月（物联网表常约 12 个月）"],
+        ["常见规格", "4 节 5 号碱性干电池（部分表为 1 号电池）"],
+        ["注意事项", "切忌混用新旧电池，避免用普通碳性或 1.2V 充电电池"],
+        ["典型更换成本", "¥10 – ¥20 / 组"]
+      ],
+      "buying_tips": [
+        "换完电池如果燃气灶依然打不着火，记得按一下燃气表上的红色或功能键重新开阀。",
+        "燃气表装在橱柜潮湿角落时，更要选大厂防漏液碱性电池，避免 2 年不看锈穿弹簧片。",
+        "在换新记里设一条「燃气表电池」12 个月提醒，每年固定时间顺手换掉最省心。"
+      ],
+      "faqs": [
+        {"q": "取下旧电池换新，表里充的燃气余额会清零吗？", "a": "不会，余额和读数都保存在表内非易失存储芯片中，断电换电池不会丢失。"},
+        {"q": "为什么换了新电池还是打不着火？", "a": "先确认正负极是否装反，再按一下表盘按键手动复位开阀；若仍异常请联系当地燃气公司上门检查。"}
+      ]
+    }
+  },
+  {
+    "slug": "smoke-detector-battery",
+    "scene": "safety",
+    "en": {
+      "name": "Smoke Detector Battery",
+      "title": "How Often to Replace Smoke Detector Batteries & the Entire Alarm Unit?",
+      "description": "Stop 3:00 AM low-battery chirps and keep your home protected. Learn the 12-month battery rule, monthly test button habit, and 10-year sensor lifespan.",
+      "cycle": "12 months (battery) / 10 years (unit)",
+      "cost": "$4 – $10 (battery) / $20 – $40 (unit)",
+      "signs": ["Periodic single chirp every 30–60 seconds", "Pressing the Test button produces a weak or silent alarm", "Manufacture date on the back is over 10 years old"],
+      "tldr": "Replace replaceable 9V or AA smoke detector batteries every 12 months, test the alarm button monthly, and replace the entire smoke detector unit every 10 years (CO alarms every 5–7 years) because sensors degrade.",
+      "specs": [
+        ["Replaceable Battery", "Every 12 months (9V or AA alkaline/lithium)"],
+        ["Sealed 10-Year Units", "Replace the entire unit at year 10"],
+        ["Whole Smoke Alarm Unit", "10 years max lifespan from manufacture date"],
+        ["CO Alarm Sensor", "5 – 7 years (check back label)"]
+      ],
+      "buying_tips": [
+        "Vacuum dust gently around the smoke detector vents twice a year to prevent false alarms.",
+        "Check the manufacture date printed on the back of every detector when moving into a new home.",
+        "Log every detector's battery swap (12 months) and unit expiration year in DueSwap so you never hear a 3 AM chirp."
+      ],
+      "faqs": [
+        {"q": "Why do smoke detectors always start chirping in the middle of the night?", "a": "Indoor temperatures drop at night, lowering battery voltage just enough to cross the detector's low-voltage chirp threshold."},
+        {"q": "If I just put in a fresh battery, why is it still chirping?", "a": "Press and hold the Test/Reset button for 15 seconds to clear residual charge, or check if the unit has reached its 10-year end-of-life signal."}
+      ]
+    },
+    "zh": {
+      "name": "烟雾 / 燃气报警器电池",
+      "title": "烟雾报警器电池多久换一次？防半夜滴滴响与整机 10 年报废周期",
+      "description": "半夜三点天花板突然「滴」一声响最崩溃。详解 12 个月换电池周期、每月按键自检以及烟感整机 10 年寿命红线。",
+      "cycle": "电池 12 个月 / 整机 10 年",
+      "cost": "电池 ¥10–¥25 / 整机 ¥60–¥150",
+      "signs": ["每隔 30–60 秒发出短促「滴」声低电报警", "按下自检按钮声音微弱或无反应", "机身背面生产日期已满 10 年（燃气报警器常为 5 年）"],
+      "tldr": "可换电池式独立烟雾报警器建议每 12 个月预防性更换一次电池，每月按一次自检键；同时无论电池有没有电，烟雾报警器整机传感器寿命上限通常为 10 年（可燃气体报警器约 5 年），到期必须整机换新。",
+      "specs": [
+        ["电池更换周期", "每 12 个月（常见 9V 方电池、CR123A 或 5 号电池）"],
+        ["烟雾报警器整机", "最长 10 年（看背面生产日期）"],
+        ["可燃气体报警器整机", "通常 3 – 5 年（传感器寿命限制）"],
+        ["日常保养", "每半年吸除进烟口浮灰防误报"]
+      ],
+      "buying_tips": [
+        "选定一年中的固定日子（如每年立冬或元旦）统一换掉全屋烟感电池，彻底告别半夜低电蜂鸣。",
+        "如果用的是 9V 电池，安装时确认正负极扣紧，不要硬掰卡扣。",
+        "在换新记里为「烟感电池（12 个月）」和「整机换新（5–10 年）」分别建卡追踪。"
+      ],
+      "faqs": [
+        {"q": "为什么烟雾报警器总喜欢在半夜突然滴一声？", "a": "凌晨室温下降会导致接近耗尽的电池电压瞬间跌破报警阈值，提前满 12 个月换新就能彻底避免。"},
+        {"q": "插电式厨房燃气报警器是不是永远不用换？", "a": "不是。内置气敏传感器通常有 3–5 年的有效寿命，超期后灵敏度会大幅下降甚至失效，必须按铭牌期限更换整机。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-key-fob-battery",
+    "scene": "safety",
+    "en": {
+      "name": "Car Key Fob Battery",
+      "title": "How Often to Replace a Car Key Fob Coin Battery? CR2032 Signs & Tips",
+      "description": "Short unlock range or a 'Key Not Detected' dashboard warning means your fob battery is fading. Learn the 18–24 month swap schedule and CR2032/CR2025 tips.",
+      "cycle": "18 – 24 months",
+      "cost": "$2 – $5 / coin cell",
+      "signs": ["Dashboard displays 'Key Fob Battery Low'", "Unlock range shrinks to right beside the door", "Need to press buttons twice to lock or unlock"],
+      "tldr": "Replace smart keyless-entry car key fob coin batteries every 18 to 24 months (or sooner if range shrinks). Most fobs use a CR2032 or CR2025 3V lithium coin cell and swap in 60 seconds with a small flat pry tool.",
+      "specs": [
+        ["Typical Cycle", "18 – 24 months (passive keyless entry drains faster)"],
+        ["Common Sizes", "CR2032 (most common), CR2025, or CR2450"],
+        ["Typical Cost", "$2 – $5 USD (vs $20–$40 at a dealership)"],
+        ["Child Safety", "Keep coin batteries strictly out of reach of children"]
+      ],
+      "buying_tips": [
+        "Save your exact coin cell code (e.g., CR2032 vs CR2025) in DueSwap — they have the same diameter but different thickness.",
+        "Always check the + / − polarity before removing the old cell so the replacement sits cleanly.",
+        "Swap your spare key fob battery at the same time so your backup key is never dead when you need it."
+      ],
+      "faqs": [
+        {"q": "Will replacing my car key fob battery erase the key pairing?", "a": "On almost all modern cars, swapping the battery takes seconds and does not lose key pairing."},
+        {"q": "How do I start my push-button car if the key fob battery is completely dead?", "a": "Unlock the door with the hidden metal blade inside the fob, then press the Start button directly with the dead key fob (or place it in the designated backup slot in the console)."}
+      ]
+    },
+    "zh": {
+      "name": "汽车遥控钥匙电池",
+      "title": "汽车钥匙电池多久换一次？CR2032/CR2025 区分与 1 分钟自换技巧",
+      "description": "仪表盘提示钥匙电量低、遥控距离变短？详解 18–24 个月更换周期、CR2032 与 CR2025 厚度区别以及没电应急启动方法。",
+      "cycle": "18 – 24 个月",
+      "cost": "¥5 – ¥15 / 粒",
+      "signs": ["仪表盘弹出「遥控钥匙电量低」提示", "遥控锁车解锁距离明显变短，走到车门旁才灵敏", "按键需按两三下才有反应或无钥匙进入偶发失灵"],
+      "tldr": "带无钥匙进入/一键启动的汽车遥控钥匙纽扣电池通常可用 18–24 个月（传统按键钥匙可达 3 年）。自己买一粒大厂 CR2032 或 CR2025 电池花几块钱 1 分钟就能换好，不必去 4S 店花冤枉钱。",
+      "specs": [
+        ["推荐参考周期", "18 – 24 个月（无钥匙进入高频通讯耗电更快）"],
+        ["常见规格", "CR2032（最常见）、CR2025、CR2450（注意厚度不同）"],
+        ["典型更换成本", "¥5 – ¥15 / 粒（4S 店常收费 ¥50–¥150）"],
+        ["安全提醒", "纽扣电池务必存放在儿童完全无法触及的位置"]
+      ],
+      "buying_tips": [
+        "CR2032（厚 3.2mm）和 CR2025（厚 2.5mm）直径相同但厚度不同，务必在换新记中写清准确型号。",
+        "家里那把「备用钥匙」建议每 2 年同步检查或一起换掉，避免急用时两把都没电。",
+        "拆外壳时先拔出机械钥匙，用塑料撬片沿卡槽轻撬，避免金属螺丝刀划花壳体。"
+      ],
+      "faqs": [
+        {"q": "自己换完车钥匙电池需要重新匹配吗？", "a": "绝大多数现代车型直接换上新电池即可使用，无需重新匹配。"},
+        {"q": "半路车钥匙彻底没电了怎么启动车子？", "a": "拔出钥匙里的隐藏机械钥匙片打开车门，再用钥匙本体直接顶住一键启动按钮（或放进中控感应区）即可应急打火。"}
+      ]
+    }
+  }
+]
