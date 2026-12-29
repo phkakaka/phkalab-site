@@ -357,7 +357,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 if key == "mistatlas"
                 else ("一次性买断无订阅" if is_zh else "One-Time Unlock")
             )
-            privacy_pill = ("本机 + 可选 iCloud" if is_zh else "Local + Optional iCloud") if key == "mistatlas" else ("纯本机离线" if is_zh else "100% Offline")
+            privacy_pill = ("本机存储 · 零上传" if is_zh else "On-Device Storage") if key == "mistatlas" else ("纯本机离线" if is_zh else "100% Offline")
             app_cards.append(f"""
             <article class="card">
               <div class="app-card-head">
@@ -782,8 +782,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
             "zh": "你的全部手机、耳机与电子手表个人档案（含入手日期、购买价格、二手残值与备注）均 100% 保存在你的 iPhone 本地。数码收藏盒内置纯本机离线备份文件导出与恢复功能，绝不向任何云端服务器上传记录。",
         },
         "mistatlas": {
-            "en": "MistAtlas accesses device GPS location (standard WGS-84 coordinates) strictly to clear your personal exploration fog and compute explored area, distance, and regional achievements on your iPhone. All location history stays locally on your device and optionally syncs only to your private Apple iCloud container — it is never uploaded to any developer server, never shared with advertisers, and never sold.",
-            "zh": "迷雾图志（MistAtlas）仅在你授权后读取设备 GPS 定位（标准 WGS-84 坐标），用于在本地实时点亮你的探索迷雾并统计探索面积、里程与区域成就。全部地理位置数据仅保存在你的设备本地及你可选开启的个人 Apple iCloud 私有空间，绝不上传至任何开发者服务器，零广告、零第三方定位追踪。",
+            "en": "MistAtlas accesses device GPS location (standard WGS-84 coordinates) strictly to clear your personal exploration fog and compute explored area, distance, and regional achievements on your iPhone. All personal footprints and exploration records remain strictly in on-device local storage on your current device — zero user accounts, zero developer servers, zero ad tracking, and zero uploads of your personal GPS history.",
+            "zh": "迷雾图志（MistAtlas）仅在你授权后读取设备 GPS 定位（标准 WGS-84 坐标），用于在本地实时点亮你的探索迷雾并统计探索面积、里程与区域成就。全部个人足迹与探索记录严格保存在你的当前本机设备本地，无账号、无开发者服务器、无广告追踪，绝不上传任何个人 GPS 历史轨迹。",
         },
     }
 
@@ -834,13 +834,13 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
             "en": [
                 {"q": "Which iOS Location permission should I choose for MistAtlas?", "a": "Choose 'While Using the App' for foreground walks, or switch to 'Always' with Precise Location enabled in iPhone Settings → Privacy & Security → Location Services → MistAtlas if you want pocket background fog clearing while your screen is locked."},
                 {"q": "How do I optimize battery life during full-day hikes or city walks?", "a": "Lock your iPhone screen while walking so adaptive background GPS distance filtering runs without OLED display drain, keep Wi-Fi enabled outdoors for faster urban GPS lock, and pause recording when stationary indoors."},
-                {"q": "How does personal iCloud sync work when switching to a new iPhone?", "a": "Enable optional iCloud Sync in MistAtlas Settings while signed into your Apple Account. Your cleared map grid and achievements sync strictly inside your private iCloud container — zero developer servers involved."},
+                {"q": "Where are my exploration footprints stored in MistAtlas v1.0?", "a": "All personal footprints, cleared fog areas, and regional achievements in v1.0 are stored strictly in on-device local storage on your current iPhone — with no user account and no developer server. Base vector map tiles and glyphs load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting your GPS history."},
                 {"q": "How do I restore my subscription or lifetime unlock on another iPhone?", "a": "Sign into the App Store with the same Apple Account used for your subscription or one-time lifetime unlock, then open MistAtlas → Settings → tap 'Restore Purchases'."},
             ],
             "zh": [
                 {"q": "迷雾图志应该开启哪一档 iOS 定位权限？", "a": "前台散步使用可选择「使用 App 期间」；若希望锁屏放口袋持续点亮探索迷雾，请前往 iPhone「设置 → 隐私与安全性 → 定位服务 → 迷雾图志」开启「始终」并打开「精确位置」。"},
                 {"q": "全天徒步或城市漫步如何更省电？", "a": "行走时放心锁屏放进口袋，依靠后台距离滤波采样可大幅降低屏幕耗电；室外保留 Wi-Fi 开关可加速高楼区定位收敛，长时间停留室内时暂停记录即可。"},
-                {"q": "换新 iPhone 时怎么通过个人 iCloud 同步我的迷雾地图？", "a": "在迷雾图志「设置」中开启可选的个人 iCloud 同步，换新机登录同一 Apple Account 即可自动同步已点亮区域与成就统计，全程不经过任何开发者服务器。"},
+                {"q": "迷雾图志 v1.0 的足迹与探索记录保存在哪里？", "a": "v1.0 的全部个人足迹、点亮面积与区域成就严格保存在你当前 iPhone 设备本地，无账号、无开发者服务器上传；地图底图渲染按需向公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片与字形，绝不上传个人轨迹。"},
                 {"q": "如何恢复我的订阅或一次性终身买断权限？", "a": "使用原购买时的同一 Apple Account 登录 App Store，打开迷雾图志 → 设置 → 点击「恢复购买」即可恢复全部权益。"},
             ],
         },
@@ -953,13 +953,39 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 ],
             )
             priv_title = f"{loc['name']} 隐私政策 | PHKA Lab" if is_zh else f"{loc['name']} Privacy Policy | PHKA Lab"
-            priv_desc = (
-                f"{loc['full_name']} 官方隐私政策：纯本机离线运行、零账号注册、零广告、零第三方追踪 SDK，数据 100% 留存用户设备本地。生效日期 {effective_date}。"
-                if is_zh
-                else f"Official Privacy Policy for {loc['full_name']}: 100% offline on-device architecture, zero account, zero ads, zero third-party tracking SDKs. Effective {effective_date}."
-            )
+            if app_key == "mistatlas":
+                priv_desc = (
+                    f"{loc['full_name']} 官方隐私政策：个人足迹严格存于本机设备本地，零账号、零开发者服务器、零广告追踪；地图底图按需向 OpenFreeMap（tiles.openfreemap.org）加载公共矢量瓦片与字形。生效日期 {effective_date}。"
+                    if is_zh
+                    else f"Official Privacy Policy for {loc['full_name']}: personal footprints stay strictly in on-device local storage with zero accounts, zero developer servers, and zero ad trackers; public vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org). Effective {effective_date}."
+                )
+            else:
+                priv_desc = (
+                    f"{loc['full_name']} 官方隐私政策：纯本机离线运行、零账号注册、零广告、零第三方追踪 SDK，数据 100% 留存用户设备本地。生效日期 {effective_date}。"
+                    if is_zh
+                    else f"Official Privacy Policy for {loc['full_name']}: 100% offline on-device architecture, zero account, zero ads, zero third-party tracking SDKs. Effective {effective_date}."
+                )
             spec_p = privacy_specific[app_key][lang]
             if is_zh:
+                summary_tldr_zh = (
+                    f"{esc(loc['name'])} 将全部个人足迹与探索记录严格保存在你的本机设备本地（on-device local storage）：<strong>不收集、不上传、不出售</strong>任何个人轨迹或身份信息，零账号、零开发者服务器、零广告追踪；地图底图渲染按需向公共矢量瓦片服务 OpenFreeMap（tiles.openfreemap.org）请求瓦片与字形。"
+                    if app_key == "mistatlas"
+                    else f"{esc(loc['name'])} 采用纯本机离线架构：<strong>不收集、不上传、不出售</strong>你的任何个人数据，零账号注册、零广告、零第三方统计或广告追踪 SDK。"
+                )
+                extra_tile_sec_zh = (
+                    """
+                      <h2>3. 第三方公共地图瓦片服务说明（OpenFreeMap）</h2>
+                      <p>为渲染清晰的矢量地图底图，迷雾图志会按需向第三方公共矢量瓦片服务 <strong>OpenFreeMap（<code>tiles.openfreemap.org</code>）</strong> 发起标准网络请求以加载矢量瓦片与字形文件。</p>
+                      <ul>
+                        <li>OpenFreeMap 服务器仅接收完成网络传输所必需的标准请求 IP 地址及当前屏幕浏览区域的地图瓦片坐标。</li>
+                        <li>迷雾图志<strong>绝不会</strong>向 OpenFreeMap 或任何其他第三方发送你的用户账号、设备身份标识或个人 GPS 历史轨迹。</li>
+                      </ul>
+                    """
+                    if app_key == "mistatlas"
+                    else ""
+                )
+                iap_num_zh = "4" if app_key == "mistatlas" else "3"
+                contact_num_zh = "5" if app_key == "mistatlas" else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -975,9 +1001,9 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
 
                     <section class="summary-box">
                       <div class="summary-box-title">核心隐私承诺 · PRIVACY SUMMARY</div>
-                      <p class="summary-tldr">{esc(loc['name'])} 采用纯本机离线架构：<strong>不收集、不上传、不出售</strong>你的任何个人数据，零账号注册、零广告、零第三方统计或广告追踪 SDK。</p>
+                      <p class="summary-tldr">{summary_tldr_zh}</p>
                       <div class="kpi-grid">
-                        <div class="kpi-cell"><div class="kpi-label">数据存储位置</div><div class="kpi-value">100% 仅存用户本机</div></div>
+                        <div class="kpi-cell"><div class="kpi-label">个人足迹 / 数据存储</div><div class="kpi-value">仅存当前用户本机</div></div>
                         <div class="kpi-cell"><div class="kpi-label">第三方追踪 / 广告</div><div class="kpi-value">零追踪 · 零广告</div></div>
                         <div class="kpi-cell"><div class="kpi-label">生效日期</div><div class="kpi-value mono">{effective_date}</div></div>
                       </div>
@@ -988,17 +1014,17 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                       <ul>
                         <li>不要求注册或登录任何账号，不收集姓名、手机号、邮箱或设备识别符（IDFA）。</li>
                         <li>不集成任何第三方广告 SDK、数据分析追踪 SDK 或跨应用行为画像工具。</li>
-                        <li>不设有任何用于收集用户业务数据的开发者后台服务器。</li>
+                        <li>不设有任何用于收集用户业务数据或位置轨迹的开发者后台服务器。</li>
                       </ul>
 
                       <h2>2. 本机数据与系统权限说明</h2>
                       <p>{esc(spec_p)}</p>
                       <p>你可以随时在 iPhone 的「设置」中撤回任何已授予的系统权限，或在 App 内直接删除数据、卸载应用以彻底清除全部本地记录。</p>
+                      {extra_tile_sec_zh}
+                      <h2>{iap_num_zh}. 应用内购买与交易</h2>
+                      <p>所有应用内购买（In-App Purchase）及「恢复购买」流程完全由 Apple App Store 通过 StoreKit 原生处理，我们无法获取或存储你的银行卡、支付方式或账单地址。</p>
 
-                      <h2>3. 应用内购买与交易</h2>
-                      <p>所有一次性买断（In-App Purchase）及「恢复购买」流程完全由 Apple App Store 通过 StoreKit 原生处理，我们无法获取或存储你的银行卡、支付方式或账单地址。</p>
-
-                      <h2>4. 政策更新与联系我们</h2>
+                      <h2>{contact_num_zh}. 政策更新与联系我们</h2>
                       <p>若未来因功能演进需要更新本隐私政策，我们将在本页面同步公布并更新顶部生效日期。如对隐私保护有任何疑问，欢迎随时联系开发者邮箱：<a href="mailto:{esc(support_email)}">{esc(support_email)}</a>。</p>
                     </div>
 
@@ -1011,6 +1037,25 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 </div>
                 """
             else:
+                summary_tldr_en = (
+                    f"{esc(loc['name'])} keeps all personal footprints and exploration records strictly in on-device local storage: we <strong>do not collect, upload, or sell</strong> your personal GPS history or identity. Zero accounts, zero developer servers, and zero ad trackers. Base map rendering loads public vector tiles and glyphs on demand from OpenFreeMap (tiles.openfreemap.org)."
+                    if app_key == "mistatlas"
+                    else f"{esc(loc['name'])} is built on a strict offline-first, on-device architecture: we <strong>do not collect, upload, or sell</strong> your personal data. Zero accounts, zero ads, and zero third-party tracking SDKs."
+                )
+                extra_tile_sec_en = (
+                    """
+                      <h2>3. Third-Party Public Map Tile Service (OpenFreeMap)</h2>
+                      <p>To render crisp base vector maps, MistAtlas fetches vector tiles and font glyphs on demand from the public third-party tile service <strong>OpenFreeMap (<code>tiles.openfreemap.org</code>)</strong>.</p>
+                      <ul>
+                        <li>The OpenFreeMap server receives only the standard network request IP address and the tile coordinates of the map region currently displayed on screen.</li>
+                        <li>MistAtlas <strong>never</strong> transmits any user account, device identifier, or personal GPS footprint history to OpenFreeMap or any other third party.</li>
+                      </ul>
+                    """
+                    if app_key == "mistatlas"
+                    else ""
+                )
+                iap_num_en = "4" if app_key == "mistatlas" else "3"
+                contact_num_en = "5" if app_key == "mistatlas" else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -1026,9 +1071,9 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
 
                     <section class="summary-box">
                       <div class="summary-box-title">PRIVACY AT A GLANCE</div>
-                      <p class="summary-tldr">{esc(loc['name'])} is built on a strict offline-first, on-device architecture: we <strong>do not collect, upload, or sell</strong> your personal data. Zero accounts, zero ads, and zero third-party tracking SDKs.</p>
+                      <p class="summary-tldr">{summary_tldr_en}</p>
                       <div class="kpi-grid">
-                        <div class="kpi-cell"><div class="kpi-label">Data Storage</div><div class="kpi-value">100% On-Device</div></div>
+                        <div class="kpi-cell"><div class="kpi-label">Personal Data Storage</div><div class="kpi-value">On-Device Local Only</div></div>
                         <div class="kpi-cell"><div class="kpi-label">Trackers & Ads</div><div class="kpi-value">Zero SDKs · Zero Ads</div></div>
                         <div class="kpi-cell"><div class="kpi-label">Effective Date</div><div class="kpi-value mono">{effective_date}</div></div>
                       </div>
@@ -1039,17 +1084,17 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                       <ul>
                         <li>No account registration or login is required. We do not collect names, email addresses, phone numbers, or advertising identifiers (IDFA).</li>
                         <li>No third-party advertising networks, behavioral analytics SDKs, or cross-app trackers are embedded in the app.</li>
-                        <li>We operate no backend server that stores or reads your personal app records.</li>
+                        <li>We operate no backend server that stores or reads your personal app records or location history.</li>
                       </ul>
 
                       <h2>2. On-Device Data & Optional System Permissions</h2>
                       <p>{esc(spec_p)}</p>
                       <p>You stay in complete control at all times: you may revoke any iOS permission in iPhone Settings, delete individual entries, or uninstall the app to remove all local app data.</p>
+                      {extra_tile_sec_en}
+                      <h2>{iap_num_en}. In-App Purchases</h2>
+                      <p>All in-app purchases and purchase restoration are processed exclusively by Apple through StoreKit. We never see or store your payment credentials or billing details.</p>
 
-                      <h2>3. In-App Purchases</h2>
-                      <p>One-time Pro unlocks and purchase restoration are processed exclusively by Apple through StoreKit. We never see or store your payment credentials or billing details.</p>
-
-                      <h2>4. Policy Updates & Contact</h2>
+                      <h2>{contact_num_en}. Policy Updates & Contact</h2>
                       <p>If this Privacy Policy is updated in the future, the revised version and effective date will be posted on this page. For any privacy questions, contact us at <a href="mailto:{esc(support_email)}">{esc(support_email)}</a>.</p>
                     </div>
 
@@ -2096,7 +2141,7 @@ Sitemap: {domain}/sitemap.xml
         f"- [DueSwap / 换新记 (v1.2.1)]({domain}/dueswap/): Offline home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), new Stats tab (charcoal dot-matrix OLED ledger + 90-day clustered mechanical cashflow ruler + full-home swap log), 3-segment floating icon dock, 3-second swap confirmation guard, Year/Month/Day 3-column wheel cycles up to 5 years, one-tap model-number copy, spare stock tracking & batch restock intake, Home & Lock Screen widgets, local offline JSON backup & restore.",
         f"- [DateMap / 月览日历 (v1.33)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle.",
         f"- [OnceHad / 数码收藏盒 (v1.0.1)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore.",
-        f"- [MistAtlas / 迷雾图志 (Coming Soon)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (global launch coming soon on the App Store). 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing with explored area/distance/regional achievements, theme-synced Small & Medium WidgetKit widgets, local-first WGS-84 privacy with optional personal iCloud sync, zero ads. Pricing: flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
+        f"- [MistAtlas / 迷雾图志 (Coming Soon)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (global launch coming soon on the App Store). 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing with explored area/distance/regional achievements, theme-synced Small & Medium WidgetKit widgets, on-device local WGS-84 storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
         "",
         "## Official Support & Privacy Policies",
         f"- DueSwap: [Support (EN)]({domain}/dueswap/support/) | [支持 (ZH)]({domain}/zh/dueswap/support/) | [Privacy (EN)]({domain}/dueswap/privacy/) | [隐私政策 (ZH)]({domain}/zh/dueswap/privacy/)",

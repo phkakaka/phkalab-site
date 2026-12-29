@@ -25,7 +25,7 @@
       ],
       "faqs": [
         {"q": "Does MistAtlas need Always location permission?", "a": "You can start with While Using for active walks, or enable Always if you want seamless pocket tracking while your screen is locked."},
-        {"q": "Will background tracking upload my coordinates to save battery?", "a": "Never. All WGS-84 GPS coordinates are processed and stored strictly on your iPhone (with optional personal iCloud sync)."}
+        {"q": "Will background tracking upload my coordinates to save battery?", "a": "Never. All WGS-84 GPS coordinates are processed and stored strictly in on-device local storage on your iPhone."}
       ]
     },
     "zh": {
@@ -51,7 +51,7 @@
       ],
       "faqs": [
         {"q": "迷雾图志必须开启「始终允许」定位吗？", "a": "你可以按需选择「使用期间」配合前台记录，若希望锁屏放口袋持续点亮迷雾，可在系统设置中开启「始终」。"},
-        {"q": "后台记录足迹会把我的位置上传到开发者服务器吗？", "a": "绝不上传。所有 WGS-84 定位坐标仅保存在你的设备本地及你可选开启的个人 iCloud 中。"}
+        {"q": "后台记录足迹会把我的位置上传到开发者服务器吗？", "a": "绝不上传。全部 WGS-84 定位坐标严格保存在你的本机设备本地，绝不上传至任何开发者服务器。"}
       ]
     }
   },
@@ -224,12 +224,12 @@
     "category": "privacy",
     "en": {
       "title": "WGS-84 Location Privacy: Why Your Personal Footprint Map Belongs Only on Your Device",
-      "description": "Your lifetime GPS tracks reveal your home, workplace, and daily routines. Learn why local-first storage plus optional personal iCloud beats cloud-hosted social map apps.",
-      "tldr": "Raw location history is among the most sensitive personal data you own. MistAtlas stores your standard WGS-84 coordinates strictly on your iPhone — with optional sync to your private iCloud container, zero accounts, zero ads, and zero developer servers.",
+      "description": "Your lifetime GPS tracks reveal your home, workplace, and daily routines. Learn why on-device local storage plus public vector tiles from OpenFreeMap beats cloud-hosted social map apps.",
+      "tldr": "Raw location history is among the most sensitive personal data you own. MistAtlas stores your standard WGS-84 footprints strictly in on-device local storage with zero accounts, zero ads, and zero developer servers, while fetching base vector map tiles on demand from OpenFreeMap (tiles.openfreemap.org).",
       "kpis": [
         {"label": "Coordinate Standard", "value": "Standard WGS-84"},
-        {"label": "Developer Server", "value": "None (Zero Upload)"},
-        {"label": "Cloud Sync", "value": "Optional Personal iCloud"}
+        {"label": "Footprint Storage", "value": "On-Device Local Only"},
+        {"label": "Map Tiles", "value": "OpenFreeMap (Public)"}
       ],
       "sections": [
         {
@@ -237,23 +237,23 @@
           "bullets": [
             "Does it force social sign-up or upload your tracks to a company database?",
             "Does it bundle third-party ad SDKs or location brokers?",
-            "If you upgrade phones, can your private Apple iCloud sync carry your map forward without handing data to a third party?"
+            "Are public vector map tiles fetched cleanly (such as from tiles.openfreemap.org) without attaching any user ID or historical GPS track?"
           ]
         }
       ],
       "faqs": [
-        {"q": "Does MistAtlas ever see or collect my GPS coordinates?", "a": "Never. Developer servers do not exist in MistAtlas's architecture — your coordinates stay on your iPhone and optionally in your personal iCloud."},
-        {"q": "Can I use MistAtlas completely without iCloud enabled?", "a": "Yes, iCloud sync is strictly optional; local-only mode works out of the box."}
+        {"q": "Does MistAtlas ever see or collect my GPS coordinates?", "a": "Never. Developer servers do not exist in MistAtlas's architecture — all personal footprints stay strictly in on-device local storage."},
+        {"q": "What does OpenFreeMap receive when loading map tiles?", "a": "Only standard network IP and the tile coordinates of the map region currently on screen — never any account, user identifier, or personal GPS history."}
       ]
     },
     "zh": {
-      "title": "离线矢量地图与 WGS-84 定位隐私指南：为什么个人足迹只该留在你的手机？",
-      "description": "长期积累的 GPS 足迹会暴露你的住址、通勤路线与生活轨迹。了解本地优先架构与个人 iCloud 同步如何真正守护位置隐私。",
-      "tldr": "位置轨迹属于高度敏感的个人隐私数据。迷雾图志（MistAtlas）坚持纯本地优先架构：标准 WGS-84 定位坐标仅存放在你的 iPhone 本机，支持可选同步至你的个人 iCloud，无账号、无广告、无开发者服务器上传。",
+      "title": "矢量地图与 WGS-84 定位隐私指南：为什么个人足迹只该留在你的手机？",
+      "description": "长期积累的 GPS 足迹会暴露你的住址、通勤路线与生活轨迹。了解纯本机存储与 OpenFreeMap 公共矢量瓦片分离架构如何守护位置隐私。",
+      "tldr": "位置轨迹属于高度敏感的个人隐私数据。迷雾图志（MistAtlas）将全部标准 WGS-84 足迹严格保存在本机设备本地，零账号、零广告、零开发者服务器；底图渲染按需向公共服务 OpenFreeMap（tiles.openfreemap.org）请求矢量瓦片与字形，绝不上传个人轨迹。",
       "kpis": [
         {"label": "坐标标准", "value": "国际标准 WGS-84"},
-        {"label": "后台上传", "value": "零开发者服务器"},
-        {"label": "跨机同步", "value": "可选个人 iCloud"}
+        {"label": "足迹存储", "value": "严格仅存本机本地"},
+        {"label": "底图瓦片", "value": "OpenFreeMap 按需加载"}
       ],
       "sections": [
         {
@@ -261,13 +261,13 @@
           "bullets": [
             "不强制手机号注册，不把你的长期轨迹传到第三方社交或商业服务器。",
             "不集成第三方广告 SDK 或位置画像追踪组件。",
-            "换新机时通过苹果原生个人 iCloud 私有空间无缝同步，数据主权始终掌握在自己手中。"
+            "底图瓦片与个人轨迹彻底隔离：仅按需请求当前视口的公共矢量瓦片，绝不附带任何身份标识或历史 GPS 数据。"
           ]
         }
       ],
       "faqs": [
-        {"q": "迷雾图志的开发者能看到我去过哪些地方吗？", "a": "完全看不到。我们不设任何收集用户定位的后台服务器，全部数据仅存本机或你的个人 iCloud。"},
-        {"q": "不开 iCloud 同步也能正常使用吗？", "a": "可以，iCloud 同步为可选项，纯本机离线也能完整点亮迷雾和统计成就。"}
+        {"q": "迷雾图志的开发者能看到我去过哪些地方吗？", "a": "完全看不到。我们不设任何收集用户定位的后台服务器，全部足迹严格保存在你的本机设备本地。"},
+        {"q": "加载地图底图时 OpenFreeMap 会拿到我的轨迹吗？", "a": "不会。OpenFreeMap（tiles.openfreemap.org）仅接收标准网络请求 IP 与当前浏览区域的瓦片坐标，绝不接收任何账号、身份标识或历史 GPS 轨迹。"}
       ]
     }
   },
@@ -324,46 +324,46 @@
     }
   },
   {
-    "slug": "personal-offline-travel-map-archive-icloud",
+    "slug": "personal-local-travel-map-archive",
     "category": "privacy",
     "en": {
-      "title": "Building a Lifetime Personal Travel Map Archive Without Third-Party Cloud Lock-In",
-      "description": "Your travel map should last 20 years, not vanish when a startup pivots. Learn how local-first storage plus personal iCloud keeps your map safe across iPhones.",
-      "tldr": "When a travel-tracking service runs on proprietary cloud servers, shutting down erases years of memories. Storing your exploration grid locally on your iPhone with optional personal iCloud sync gives you seamless multi-device continuity with zero vendor lock-in.",
+      "title": "Building a Personal Travel Map Archive Without Third-Party Cloud Lock-In",
+      "description": "Your travel map should belong to you, not vanish when a startup shuts down its servers. Learn how on-device local storage keeps your footprints private and independent.",
+      "tldr": "When a travel-tracking service stores your tracks on proprietary cloud servers, shutting down erases years of memories. Storing your exploration grid directly in on-device local storage on your iPhone eliminates account lock-in and third-party server risk.",
       "kpis": [
-        {"label": "Longevity", "value": "No Startup Server Risk"},
-        {"label": "Upgrade Path", "value": "Personal iCloud Sync"},
+        {"label": "Longevity", "value": "No Developer Server Risk"},
+        {"label": "Footprint Data", "value": "On-Device Local Storage"},
         {"label": "Account Friction", "value": "Zero Login"}
       ],
       "sections": [
         {
-          "h2": "Why Local + Personal iCloud Is the Ideal Architecture",
-          "p": "Every time you upgrade to a new iPhone, your private iCloud container carries your cleared map and achievement stats across automatically — while keeping every single coordinate strictly inside your own Apple Account."
+          "h2": "Why On-Device Local Storage Protects Your Travel History",
+          "p": "MistAtlas v1.0 stores every cleared fog block, distance counter, and regional achievement strictly on your current iPhone without any user account or developer backend — while public map tiles load on demand from OpenFreeMap (tiles.openfreemap.org)."
         }
       ],
       "faqs": [
-        {"q": "What happens if I lose signal on a mountain hike?", "a": "MistAtlas records your footprints locally with zero internet needed and syncs to your personal iCloud once you are back on Wi-Fi."},
+        {"q": "What happens if I lose cellular signal on a mountain hike?", "a": "iPhone GPS still records your WGS-84 footprints locally on-device, and base map tiles refresh automatically from OpenFreeMap once you are back online."},
         {"q": "Can I share my exploration progress without exposing my exact home street?", "a": "Yes — focus screenshots on zoomed-out city/regional views or summary stats rather than your home block."}
       ]
     },
     "zh": {
-      "title": "无云端服务器的个人旅行地图档案：本机存储 + 个人 iCloud 同步方案",
-      "description": "跨越十年的个人旅行足迹不该绑在某家随时可能关停的云服务上。了解纯本机存储加个人 iCloud 私有同步如何兼顾长久与换机无忧。",
-      "tldr": "个人探索地图是一份跨越十年以上的数字资产。迷雾图志（MistAtlas）采用本机优先存储 + 可选个人 iCloud 同步，换新 iPhone 时足迹与成就自动无损衔接，且彻底规避第三方服务器停服或隐私外泄风险。",
+      "title": "无开发者云端的个人旅行地图档案：纯本机存储如何守住你的足迹主权？",
+      "description": "个人旅行足迹不该绑在随时可能关停的商业服务器上。了解本机设备本地存储如何彻底规避云端停服与隐私外泄风险。",
+      "tldr": "把个人足迹上传到第三方商业服务器，既存在隐私泄露风险，也面临服务停服丢失记录的隐患。迷雾图志（MistAtlas）v1.0 将全部个人足迹与探索成就严格保存在当前本机设备本地，零账号、零开发者后台。",
       "kpis": [
-        {"label": "数据寿命", "value": "不依赖开发者服务器"},
-        {"label": "换机迁移", "value": "个人 iCloud 自动同步"},
+        {"label": "数据主权", "value": "不依赖开发者服务器"},
+        {"label": "存储位置", "value": "当前设备本机存储"},
         {"label": "使用门槛", "value": "零账号零密码"}
       ],
       "sections": [
         {
-          "h2": "离线走天下，有网自动进个人 iCloud",
-          "p": "在没有信号的徒步山路或海外旅行途中，迷雾图志照常在本地记录每一步点亮的迷雾；回到酒店连上 Wi-Fi 后，如已开启 iCloud，即可悄悄同步到你的个人私有空间。"
+          "h2": "个人足迹与公共地图瓦片彻底解耦",
+          "p": "迷雾图志将你的个人探索轨迹严格留在 iPhone 本机本地，仅在渲染地图底图时按需向公共矢量瓦片服务 OpenFreeMap（tiles.openfreemap.org）请求当前视口瓦片，绝不上传任何用户身份或个人 GPS 历史。"
         }
       ],
       "faqs": [
-        {"q": "换新 iPhone 后以前点亮的迷雾还在吗？", "a": "只要在旧手机开启了个人 iCloud 同步，新 iPhone 登录同一 Apple Account 安装迷雾图志即可完整恢复。"},
-        {"q": "iCloud 同步会占用很大云空间吗？", "a": "不会，经过高效压缩的探索网格与足迹记录非常轻巧，几乎不占 iCloud 额度。"}
+        {"q": "户外徒步暂时没有网络信号时能记录足迹吗？", "a": "可以，GPS 卫星定位仍会将足迹坐标记录在设备本地，恢复网络后底图矢量瓦片即可自动加载刷新。"},
+        {"q": "需要注册账号登录才能保存探索进度吗？", "a": "不需要，打开即用，零账号、零广告。"}
       ]
     }
   },
@@ -582,10 +582,10 @@
     "category": "privacy",
     "en": {
       "title": "How to Choose a Private, Ad-Free Exploration Footprint App for iPhone",
-      "description": "A clear 5-point checklist for picking an iOS fog-clearing travel map — covering privacy, visual craft, widgets, battery efficiency, and fair pricing.",
-      "tldr": "The ideal iPhone exploration map should never require a cloud account, never sell location data, offer crisp vector aesthetics and matching Home Screen widgets, and give you transparent pricing — including a one-time lifetime option. MistAtlas was engineered around these five rules.",
+      "description": "A clear 5-point checklist for picking an iOS fog-clearing travel map — covering on-device privacy, visual craft, widgets, battery efficiency, and fair pricing.",
+      "tldr": "The ideal iPhone exploration map should never require a cloud account, never upload location history to developer servers, offer crisp vector aesthetics and matching Home Screen widgets, and give you transparent pricing — including a one-time lifetime option. MistAtlas was engineered around these five rules.",
       "kpis": [
-        {"label": "Privacy", "value": "Local + Optional iCloud"},
+        {"label": "Privacy", "value": "On-Device Local Storage"},
         {"label": "Visuals", "value": "4 Original Vector Skins"},
         {"label": "Pricing", "value": "Trial Sub or Lifetime Unlock"}
       ],
@@ -609,9 +609,9 @@
     "zh": {
       "title": "如何挑选一款隐私安全、无广告的 iPhone 足迹探索地图 App？",
       "description": "挑选陪伴多年的足迹探索地图别只看表面。从定位隐私、地图美学、桌面小组件、省电与收费透明度 5 个维度给出实用挑选清单。",
-      "tldr": "一款值得长期托付个人足迹的 iOS 探索地图应当满足：免注册纯本机存储（可选个人 iCloud）、原创高颜值矢量皮肤、原生桌面小组件、无广告打扰，以及透明可选的一次性终身买断方案——这正是迷雾图志（MistAtlas）的设计初衷。",
+      "tldr": "一款值得长期托付个人足迹的 iOS 探索地图应当满足：免注册本机设备存储、原创高颜值矢量皮肤、原生桌面小组件、无广告打扰，以及透明可选的一次性终身买断方案——这正是迷雾图志（MistAtlas）的设计初衷。",
       "kpis": [
-        {"label": "隐私底线", "value": "纯本机 + 可选个人 iCloud"},
+        {"label": "隐私底线", "value": "严格仅存本机设备"},
         {"label": "地图美学", "value": "4 套原创游戏风皮肤"},
         {"label": "付费灵活", "value": "免费试用订阅或终身买断"}
       ],
@@ -619,7 +619,7 @@
         {
           "h2": "安装足迹地图前的 5 项硬核核对",
           "bullets": [
-            "隐私架构：定位坐标是否只留在用户本机与个人 iCloud，不上传商业服务器。",
+            "隐私架构：定位坐标是否严格仅保存在用户本机设备本地，不上传开发者或商业服务器。",
             "视觉质感：是否拥有耐看的原创矢量地图风格，而非千篇一律的默认底图。",
             "桌面体验：是否提供支持实时换色的原生小号/中号桌面小组件。",
             "核心统计：能否清晰呈现已点亮面积、累计里程与区域成就进度。",

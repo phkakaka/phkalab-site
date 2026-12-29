@@ -277,15 +277,15 @@
         "name": "MistAtlas",
         "full_name": "MistAtlas — Game-Inspired Fog Exploration Map",
         "tagline": "Clear real-world map fog across 4 original game-inspired vector skins (Coming Soon)",
-        "short_desc": "Turn every walk, bike ride, and trip into a living adventure map: 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing, explored area & regional achievements, theme-synced Home Screen widgets, and local-first WGS-84 privacy.",
-        "hero_desc": "Clear the fog of the real world one street at a time. MistAtlas brings 4 completely original game-inspired vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, and Ink Scroll), real-time footprint fog clearing with explored area, distance, and regional achievement tracking, Small & Medium WidgetKit Home Screen widgets that match your active map skin, and a strict local-first privacy design where WGS-84 GPS data stays on your iPhone with optional personal iCloud sync.",
+        "short_desc": "Turn every walk, bike ride, and trip into a living adventure map: 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing, explored area & regional achievements, theme-synced Home Screen widgets, and on-device local WGS-84 storage.",
+        "hero_desc": "Clear the fog of the real world one street at a time. MistAtlas brings 4 completely original game-inspired vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, and Ink Scroll), real-time footprint fog clearing with explored area, distance, and regional achievement tracking, and Small & Medium WidgetKit Home Screen widgets that match your active map skin. All personal footprints and exploration records stay strictly in on-device local storage with zero accounts, zero developer servers, and zero ad tracking, while map tiles and glyphs load on demand from the public OpenFreeMap (tiles.openfreemap.org) service.",
         "pricing_note": "Flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
         "highlights": [
           "4 original game-inspired vector map skins: Cyber Neon, Pixel Quest, Parchment Atlas, and Ink Scroll",
           "Real-time footprint fog clearing with explored area (km² / sq mi), total distance, and regional achievement milestones",
           "Native Small & Medium WidgetKit Home Screen widgets that dynamically switch colors with your active map skin",
-          "Local-first privacy architecture: standard WGS-84 GPS coordinates stay strictly on your iPhone with optional personal iCloud sync",
-          "Zero accounts, zero ads, zero third-party location uploads — global launch coming soon on the App Store",
+          "On-device local privacy architecture: standard WGS-84 GPS footprints stay strictly on your iPhone with zero accounts, zero developer servers, and zero ad tracking",
+          "Base vector map tiles and glyphs load on demand from public OpenFreeMap (tiles.openfreemap.org) without sending any user identity or GPS history",
           "Flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing)"
         ],
         "screenshots": [
@@ -298,7 +298,7 @@
           },
           {
             "q": "Where are my GPS coordinates and travel footprints stored?",
-            "a": "Strictly on your iPhone using standard WGS-84 coordinates, with optional sync to your personal Apple iCloud container. Zero accounts, zero ads, and zero uploads to any developer server."
+            "a": "Strictly in on-device local storage on your iPhone using standard WGS-84 coordinates. Zero accounts, zero ads, and zero uploads to any developer server. Public vector map tiles and glyphs are fetched on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history."
           },
           {
             "q": "Which map skins and widgets are included at launch?",
@@ -314,15 +314,15 @@
         "name": "迷雾图志",
         "full_name": "迷雾图志（MistAtlas）— 游戏风足迹迷雾探索地图",
         "tagline": "4 套原创游戏风矢量皮肤 + 实时足迹迷雾点亮（即将上线海外首发）",
-        "short_desc": "把每一次散步、骑行与旅行走成真实冒险地图：4 套原创矢量地图皮肤（赛博霓虹、像素 RPG、羊皮纸冒险、古风水墨）、足迹迷雾实时点亮与面积/里程/区域成就统计、随皮肤换色的桌面小组件，WGS-84 定位仅存本机及可选个人 iCloud。",
-        "hero_desc": "一步步点亮现实世界的未知迷雾。迷雾图志（MistAtlas）内置 4 套全原创游戏风矢量地图皮肤（赛博霓虹、像素 RPG、羊皮纸冒险、古风水墨），支持足迹迷雾实时点亮、探索面积/里程/区域成就统计，以及随皮肤实时换色的 WidgetKit 桌面小组件（小号/中号）。采用本地优先隐私架构，标准 WGS-84 GPS 坐标仅保存在设备本机与可选个人 iCloud，零账号、零广告、零第三方定位上传。",
+        "short_desc": "把每一次散步、骑行与旅行走成真实冒险地图：4 套原创矢量地图皮肤（赛博霓虹、像素 RPG、羊皮纸冒险、古风水墨）、足迹迷雾实时点亮与面积/里程/区域成就统计、随皮肤换色的桌面小组件，全部 WGS-84 足迹严格存于本机设备本地。",
+        "hero_desc": "一步步点亮现实世界的未知迷雾。迷雾图志（MistAtlas）内置 4 套全原创游戏风矢量地图皮肤（赛博霓虹、像素 RPG、羊皮纸冒险、古风水墨），支持足迹迷雾实时点亮、探索面积/里程/区域成就统计，以及随皮肤实时换色的 WidgetKit 桌面小组件（小号/中号）。全部个人足迹与探索记录严格保存在你的本机设备本地，零账号、零开发者服务器、零广告追踪；地图底图渲染按需向第三方公共矢量瓦片服务 OpenFreeMap（tiles.openfreemap.org）请求矢量瓦片与字形，绝不上传任何用户身份或个人 GPS 历史轨迹。",
         "pricing_note": "支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）。",
         "highlights": [
           "4 套全原创游戏风矢量地图皮肤：赛博霓虹（Cyber Neon）、像素 RPG（Pixel Quest）、羊皮纸冒险（Parchment Atlas）、古风水墨（Ink Scroll）",
           "足迹迷雾实时点亮，精准统计已探索面积、累计里程与区域解锁成就",
           "原生 WidgetKit 桌面小组件（小号 / 中号），随当前地图皮肤实时联动换色",
-          "本地优先隐私架构：标准 WGS-84 定位坐标仅存本机，可选同步至用户个人 iCloud，零账号零广告",
-          "即将上线 App Store（海外首发），同时提供中文界面体验",
+          "本机本地隐私存储：全部标准 WGS-84 定位足迹仅存于你的设备本地，零账号、零开发者服务器、零广告追踪",
+          "地图底图按需向第三方公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片与字形，绝不发送用户身份或历史轨迹",
           "支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）"
         ],
         "screenshots": [
@@ -335,7 +335,7 @@
           },
           {
             "q": "我的旅行定位和历史轨迹会上传到开发者服务器吗？",
-            "a": "绝不上传。迷雾图志采用本地优先架构，WGS-84 定位坐标仅保存在你的设备本机及可选开启的个人 iCloud 中，无账号、无广告、无第三方追踪。"
+            "a": "绝不上传。全部 WGS-84 个人足迹与探索记录严格保存在你的本机设备本地，无账号、无开发者服务器、无广告追踪；底图渲染仅按需向公共服务 OpenFreeMap（tiles.openfreemap.org）请求当前视图的矢量瓦片与字形，绝不上传任何个人轨迹。"
           },
           {
             "q": "一期支持哪些地图皮肤和桌面小组件？",

@@ -86,6 +86,14 @@ ONCEHAD_SCOPE_FORBIDDEN = [
     "camera",
 ]
 
+MISTATLAS_COMPLIANCE_FORBIDDEN = [
+    "icloud",
+    "cloudkit",
+    "100% offline",
+    "100% 离线",
+    "完全离线",
+]
+
 
 def check_forbidden(text: str, rel_path: str) -> list[str]:
     low = text.lower()
@@ -100,6 +108,10 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         for term in ONCEHAD_SCOPE_FORBIDDEN:
             if term.lower() in low:
                 hits.append(f"{rel_path}: OnceHad scope forbidden term '{term}'")
+    if "mistatlas" in rel_path.lower() or "travel-exploration-calculator" in rel_path.lower():
+        for term in MISTATLAS_COMPLIANCE_FORBIDDEN:
+            if term.lower() in low:
+                hits.append(f"{rel_path}: MistAtlas compliance forbidden term '{term}'")
     return hits
 
 
@@ -145,6 +157,24 @@ def main() -> int:
             rel = str(p.relative_to(DIST))
             txt = p.read_text(encoding="utf-8", errors="replace")
             errors.extend(check_forbidden(txt, rel))
+
+    # MistAtlas privacy disclosure & llms.txt section assertions
+    for priv_rel in ("mistatlas/privacy/index.html", "zh/mistatlas/privacy/index.html"):
+        priv_path = DIST / priv_rel
+        if priv_path.exists():
+            ptxt = priv_path.read_text(encoding="utf-8")
+            for required_token in ("OpenFreeMap", "tiles.openfreemap.org"):
+                if required_token not in ptxt:
+                    errors.append(f"{priv_rel}: missing required tile disclosure '{required_token}'")
+    for llm_name in ("llms.txt", "llms-full.txt"):
+        llm_path = DIST / llm_name
+        if llm_path.exists():
+            for line in llm_path.read_text(encoding="utf-8").splitlines():
+                if "mistatlas" in line.lower() or "迷雾图志" in line:
+                    low_l = line.lower()
+                    for term in MISTATLAS_COMPLIANCE_FORBIDDEN:
+                        if term in low_l:
+                            errors.append(f"{llm_name}: MistAtlas line contains forbidden term '{term}'")
 
     href_re = re.compile(r'(?:href|src)="([^"]+)"')
     ld_re = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.DOTALL)
