@@ -205,9 +205,9 @@ def render_page(
         <div class="footer-col">
           <h4>{esc(footer_apps)}</h4>
           <ul>
-            <li><a href="{tools_prefix}/dueswap/">{esc(site['apps']['dueswap'][lang]['name'])}</a></li>
-            <li><a href="{tools_prefix}/datemap/">{esc(site['apps']['datemap'][lang]['name'])}</a></li>
-            <li><a href="{tools_prefix}/oncehad/">{esc(site['apps']['oncehad'][lang]['name'])}</a></li>
+            <li><a href="{tools_prefix}/dueswap/">{esc(site['apps']['dueswap'][lang]['name'])}</a> · <a href="{tools_prefix}/dueswap/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/dueswap/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
+            <li><a href="{tools_prefix}/datemap/">{esc(site['apps']['datemap'][lang]['name'])}</a> · <a href="{tools_prefix}/datemap/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/datemap/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
+            <li><a href="{tools_prefix}/oncehad/">{esc(site['apps']['oncehad'][lang]['name'])}</a> · <a href="{tools_prefix}/oncehad/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/oncehad/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -640,6 +640,8 @@ def build_app_pages(
                   <a class="btn btn-primary" href="{app['app_store_url']}" target="_blank" rel="noopener">{'前往 App Store 下载' if is_zh else 'Download on the App Store'}</a>
                   {tool_btn}
                   <a class="btn btn-secondary" href="{prefix}/guides/">{'查看相关指南' if is_zh else 'Browse Guides'}</a>
+                  <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/support/">{'官方支持' if is_zh else 'Support'}</a>
+                  <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/privacy/">{'隐私政策' if is_zh else 'Privacy Policy'}</a>
                 </div>
                 {banner_html}
               </section>
@@ -678,10 +680,12 @@ def build_app_pages(
                 "@context": "https://schema.org",
                 "@type": "SoftwareApplication",
                 "name": loc["full_name"],
+                "softwareVersion": app.get("software_version", "1.0"),
                 "operatingSystem": "iOS",
                 "applicationCategory": "UtilitiesApplication",
                 "url": domain + f"{prefix}/{app_key}/",
                 "downloadUrl": app["app_store_url"],
+                "sameAs": [app["app_store_url"], f"{domain}/{app_key}/"],
                 "description": loc["short_desc"],
                 "author": {"@type": "Organization", "name": site["studio_name"]},
                 "offers": {
@@ -706,6 +710,312 @@ def build_app_pages(
             rel = f"zh/{app_key}/index.html" if is_zh else f"{app_key}/index.html"
             write_text(rel, html_out)
             sitemap_urls.append(domain + f"{prefix}/{app_key}/")
+
+
+def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
+    domain = site["domain"].rstrip("/")
+    effective_date = site["lastmod"]
+    support_email = site.get("support_email", site["contact_email"])
+
+    tool_links = {
+        "dueswap": ("全屋耗材年花费计算器", "Home Consumables Calculator", "/tools/home-consumables-cost-calculator/"),
+        "datemap": ("全年视觉月历排期规划器", "Year Visual Schedule Planner", "/tools/year-schedule-planner/"),
+        "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
+    }
+
+    privacy_specific = {
+        "dueswap": {
+            "en": "All tracked consumables, custom model numbers, spare stock counts, swap history, and cost ledgers remain 100% on your iPhone. DueSwap supports local offline JSON backup export and restore via iOS Files, and requests only optional local notification permission for evening swap reminders.",
+            "zh": "你的全部耗材记录、精确型号、囤货余量、换新流水与台账数据均 100% 保存在本机 iPhone 中。换新记支持通过系统「文件」App 进行纯本机离线 JSON 备份与恢复；仅在你主动开启提醒时申请本地通知权限。",
+        },
+        "datemap": {
+            "en": "DateMap reads and writes Apple Calendar events and Apple Reminders strictly on-device via Apple's native EventKit framework only after you explicitly grant permission. If you optionally grant location permission (e.g., for local calendar context), it is processed locally on-device and is never transmitted to any developer server.",
+            "zh": "月览日历（DateMap）仅在你明确授权后，通过苹果原生框架在设备本地读写系统日历、提醒事项及可选的定位信息，绝不上传至任何开发者服务器，也无需注册或登录任何第三方账号。",
+        },
+        "oncehad": {
+            "en": "Your entire personal archive of phones, earbuds, and smartwatches — including purchase dates, prices, resale values, and personal notes — stays 100% locally on your iPhone. OnceHad includes offline local backup file export and restore via iOS Files and never uploads your records to any server.",
+            "zh": "你的全部手机、耳机与电子手表个人档案（含入手日期、购买价格、二手残值与备注）均 100% 保存在你的 iPhone 本地。数码收藏盒内置纯本机离线备份文件导出与恢复功能，绝不向任何云端服务器上传记录。",
+        },
+    }
+
+    support_faqs = {
+        "dueswap": {
+            "en": [
+                {"q": "How do I restore my one-time Pro purchase on a new iPhone?", "a": "Open DueSwap → Settings → tap 'Restore Purchases' while signed into the same Apple Account used for the original one-time purchase. No subscription or re-payment is required."},
+                {"q": "How do I back up and transfer my DueSwap data?", "a": "Go to Settings → Local JSON Backup to export a portable JSON archive to iOS Files or AirDrop it to your new iPhone, then tap Import JSON Backup to restore every item, model code, and swap history log."},
+                {"q": "My Home Screen or Lock Screen widget did not update right away — what should I do?", "a": "Tap the widget once to open DueSwap and trigger an immediate WidgetKit timeline refresh. Also make sure Low Power Mode is not pausing background refreshes."},
+                {"q": "Why am I not receiving evening swap reminders?", "a": "Check iPhone Settings → Notifications → DueSwap and enable Allow Notifications, Time-Sensitive / Alerts, and Sounds. Inside DueSwap, verify your preferred reminder hour is turned on."},
+            ],
+            "zh": [
+                {"q": "换新 iPhone 后如何恢复已买断的 Pro 权限？", "a": "使用原先购买过换新记 Pro 的同一个 Apple Account 登录 App Store，打开换新记 → 设置 → 点击「恢复购买」即可免费恢复，无需重复付费或订阅。"},
+                {"q": "如何备份和迁移换新记里的耗材与换新流水数据？", "a": "在换新记「设置」中选择本地 JSON 备份，将导出文件存入系统「文件」App 或隔空投送至新手机，在新设备导入该 JSON 文件即可完整还原全部耗材、型号与流水记录。"},
+                {"q": "桌面小组件或锁屏小组件偶尔没有立刻刷新怎么办？", "a": "轻点小组件进入一次 App 即可触发 iOS WidgetKit 即时刷新；若开启了低电量模式，系统可能会延迟小组件后台更新，关闭低电量模式或重新添加组件即可恢复。"},
+                {"q": "收不到晚间换新提醒通知怎么排查？", "a": "请前往 iPhone「设置 → 通知 → 换新记」，确认已开启「允许通知」、横幅与声音，并检查是否开启了勿扰或专注模式屏蔽了该应用通知。"},
+            ],
+        },
+        "datemap": {
+            "en": [
+                {"q": "How do I restore DateMap Pro on a new iPhone?", "a": "Sign into the App Store with the same Apple Account you originally used, then open DateMap → Settings → tap 'Restore Purchases'."},
+                {"q": "How are my calendar events and reminders backed up?", "a": "DateMap reads and writes directly to Apple Calendar and Apple Reminders on-device via EventKit, so your standard iCloud sync and iPhone backups protect your entire schedule automatically."},
+                {"q": "What if my Home Screen monthly widget appears blank or stale?", "a": "Open iPhone Settings → Privacy & Security → Calendars (and Reminders) and confirm Full Access is granted to DateMap, then open DateMap once to refresh WidgetKit."},
+                {"q": "Strong alarm or event notifications did not alert me — how do I check?", "a": "Open iPhone Settings → Notifications → DateMap and verify Allow Notifications, Sounds, and Banners are enabled, and check that Focus / Do Not Disturb is not silencing DateMap."},
+            ],
+            "zh": [
+                {"q": "换新手机后如何恢复已买断的月览日历 Pro？", "a": "使用原购买时的同一个 Apple Account 登录 App Store，打开月览日历 → 设置 → 点击「恢复购买」即可无损恢复。"},
+                {"q": "月览日历的数据需要手动导出备份吗？", "a": "不需要。月览日历通过系统原生 EventKit 本机直连 Apple 日历与 Apple 提醒事项，开启 iCloud 日历与提醒事项同步后即可自动跨设备备份迁移。"},
+                {"q": "主屏整月小组件显示空白或未及时更新怎么解决？", "a": "前往 iPhone「设置 → 隐私与安全性 → 日历 / 提醒事项」，确认已给月览日历开启「完全访问」权限，再打开一次 App 即可触发桌面组件立即刷新。"},
+                {"q": "重要日程强闹钟或提醒未响铃如何排查？", "a": "请检查 iPhone「设置 → 通知 → 月览日历」确保允许通知与声音已打开，并在「专注模式 / 勿扰模式」中允许月览日历通知穿透。"},
+            ],
+        },
+        "oncehad": {
+            "en": [
+                {"q": "How do I restore OnceHad Pro after reinstalling or upgrading my iPhone?", "a": "Sign into the App Store with the same Apple Account, open OnceHad → Settings → tap 'Restore Purchases' to unlock Pro immediately."},
+                {"q": "How do I back up and migrate my phone, earbuds, and watch archive?", "a": "Open OnceHad → Settings → Local Backup & Export to save your offline backup file to iOS Files or iCloud Drive, then import that file on your new iPhone."},
+                {"q": "My Home Screen widget is not refreshing days in service — what should I do?", "a": "Open OnceHad once to trigger a WidgetKit refresh, or remove and re-add the widget after an iOS update."},
+                {"q": "A rare vintage phone, earbud, or watch model is missing from the 3,400+ catalog — what can I do?", "a": "Use Custom Entry to log any classic or region-specific model with your own specs, purchase date, and notes — or email phkakaka7@gmail.com to suggest adding it to the offline catalog."},
+            ],
+            "zh": [
+                {"q": "重装或换新 iPhone 后如何恢复数码收藏盒 Pro？", "a": "登录原先买断时使用的 Apple Account，进入数码收藏盒 → 设置 → 点击「恢复购买」即可立刻恢复全部 Pro 功能。"},
+                {"q": "如何备份和迁移我的手机、耳机与手表档案？", "a": "在数码收藏盒「设置」中使用本地备份导出功能，将备份文件存至系统「文件」App 或隔空投送至新手机，再一键导入恢复即可。"},
+                {"q": "桌面小组件里的现役设备服役天数没及时刷新怎么办？", "a": "轻点小组件打开一次 App 即可刷新时间线；若刚升级完 iOS 大版本，移除并重新添加小组件即可恢复正常。"},
+                {"q": "3,400+ 离线库里找不到某款冷门老手机/耳机/手表怎么办？", "a": "可使用自定义录入功能自由填写型号、参数与入手信息，也欢迎发邮件至 phkakaka7@gmail.com 提交机型建议。"},
+            ],
+        },
+    }
+
+    for app_key in ("dueswap", "datemap", "oncehad"):
+        app = site["apps"][app_key]
+        zh_t, en_t, t_path = tool_links[app_key]
+
+        for lang in ("en", "zh"):
+            is_zh = lang == "zh"
+            prefix = "/zh" if is_zh else ""
+            loc = app[lang]
+
+            # --- 1. Support Page ---
+            sup_en_path = f"/{app_key}/support/"
+            bc_s_html, bc_s_ld = breadcrumb_html_and_ld(
+                domain,
+                [
+                    ("首页" if is_zh else "Home", f"{prefix}/"),
+                    (loc["name"], f"{prefix}/{app_key}/"),
+                    ("技术支持" if is_zh else "Support", f"{prefix}{sup_en_path}"),
+                ],
+            )
+            faq_block, faq_ld = faq_html_and_ld(
+                support_faqs[app_key][lang],
+                "常见支持与排查问题" if is_zh else "Troubleshooting & Support FAQ",
+            )
+            sup_title = f"{loc['name']} 官方支持与常见问题 | PHKA Lab" if is_zh else f"{loc['name']} Official Support & FAQ | PHKA Lab"
+            sup_desc = (
+                f"{loc['full_name']} 官方技术支持页面：恢复购买、本地数据备份迁移、小组件刷新、通知排查与开发者联系邮箱 {support_email}。"
+                if is_zh
+                else f"Official support for {loc['full_name']}: restore purchases, local backup & migration, widget refresh, notification troubleshooting, and direct email {support_email}."
+            )
+            sup_body = f"""
+            <div class="container-narrow">
+              {bc_s_html}
+              <article>
+                <header class="article-header">
+                  <div class="app-card-head" style="margin-bottom:14px;">
+                    <img class="app-icon" src="{app['icon']}" alt="{esc(loc['name'])} icon" width="58" height="58">
+                    <div>
+                      <span class="pill pill-accent">{'官方技术支持 · SUPPORT' if is_zh else 'OFFICIAL SUPPORT'}</span>
+                      <h1 style="margin:6px 0 0;font-size:clamp(24px,3.6vw,34px);">{esc(loc['name'])} {'官方支持中心' if is_zh else 'Support Center'}</h1>
+                    </div>
+                  </div>
+                  <p class="hero-lead" style="margin:0;">{'遇到使用疑问、恢复购买或数据迁移问题？先查看下方高频解答，或直接邮件联系独立开发者。' if is_zh else 'Need help with restoring purchases, local backups, widgets, or notifications? Browse the troubleshooting answers below or email the developer directly.'}</p>
+                </header>
+
+                <section class="summary-box">
+                  <div class="summary-box-title">{'快速支持入口 · QUICK CONTACT' if is_zh else 'DIRECT DEVELOPER CONTACT'}</div>
+                  <p class="summary-tldr">{'官方支持邮箱：' if is_zh else 'Official Support Email: '}<a href="mailto:{esc(support_email)}"><strong>{esc(support_email)}</strong></a></p>
+                  <div class="kpi-grid">
+                    <div class="kpi-cell">
+                      <div class="kpi-label">{'当前版本' if is_zh else 'Current Version'}</div>
+                      <div class="kpi-value">v{esc(app.get('software_version', '1.0'))}</div>
+                    </div>
+                    <div class="kpi-cell">
+                      <div class="kpi-label">{'App Store 页面' if is_zh else 'App Store'}</div>
+                      <div class="kpi-value"><a href="{app['app_store_url']}" target="_blank" rel="noopener">ID {esc(app['app_store_id'])}</a></div>
+                    </div>
+                    <div class="kpi-cell">
+                      <div class="kpi-label">{'隐私政策' if is_zh else 'Privacy Policy'}</div>
+                      <div class="kpi-value"><a href="{prefix}/{app_key}/privacy/">{'查看隐私政策 →' if is_zh else 'Read Privacy →'}</a></div>
+                    </div>
+                  </div>
+                </section>
+
+                {faq_block}
+
+                <section class="card" style="margin:24px 0;">
+                  <h2 style="margin:0;font-size:20px;">{'联系我们与相关入口' if is_zh else 'Contact & Useful Links'}</h2>
+                  <p style="margin:0;color:var(--text-muted);">{'发邮件时如能附上你的 iOS 版本、App 版本号以及简要复现步骤，将能帮助我们更快为你排查解决。' if is_zh else 'When emailing support, including your iOS version, app version, and a short description helps us resolve your issue faster.'}</p>
+                  <div class="hero-actions">
+                    <a class="btn btn-primary btn-sm" href="mailto:{esc(support_email)}?subject={esc(loc['name'])}%20Support">{'发送支持邮件' if is_zh else 'Email Support'}</a>
+                    <a class="btn btn-secondary btn-sm" href="{app['app_store_url']}" target="_blank" rel="noopener">{'前往 App Store' if is_zh else 'Open App Store'}</a>
+                    <a class="btn btn-secondary btn-sm" href="{prefix}{t_path}">{esc(zh_t if is_zh else en_t)}</a>
+                    <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/">{'返回产品页' if is_zh else 'Product Page'}</a>
+                  </div>
+                </section>
+              </article>
+            </div>
+            """
+            sup_ld = {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": sup_title,
+                "url": domain + f"{prefix}{sup_en_path}",
+                "description": sup_desc,
+                "inLanguage": "zh-Hans" if is_zh else "en",
+            }
+            write_text(
+                f"zh/{app_key}/support/index.html" if is_zh else f"{app_key}/support/index.html",
+                render_page(
+                    site=site, lang=lang, en_path=sup_en_path, title=sup_title, description=sup_desc,
+                    body_html=sup_body, active_nav=app_key, json_ld=[sup_ld, faq_ld, bc_s_ld],
+                    og_image=app["header_image"],
+                ),
+            )
+            sitemap_urls.append(domain + f"{prefix}{sup_en_path}")
+
+            # --- 2. Privacy Policy Page ---
+            priv_en_path = f"/{app_key}/privacy/"
+            bc_p_html, bc_p_ld = breadcrumb_html_and_ld(
+                domain,
+                [
+                    ("首页" if is_zh else "Home", f"{prefix}/"),
+                    (loc["name"], f"{prefix}/{app_key}/"),
+                    ("隐私政策" if is_zh else "Privacy Policy", f"{prefix}{priv_en_path}"),
+                ],
+            )
+            priv_title = f"{loc['name']} 隐私政策 | PHKA Lab" if is_zh else f"{loc['name']} Privacy Policy | PHKA Lab"
+            priv_desc = (
+                f"{loc['full_name']} 官方隐私政策：纯本机离线运行、零账号注册、零广告、零第三方追踪 SDK，数据 100% 留存用户设备本地。生效日期 {effective_date}。"
+                if is_zh
+                else f"Official Privacy Policy for {loc['full_name']}: 100% offline on-device architecture, zero account, zero ads, zero third-party tracking SDKs. Effective {effective_date}."
+            )
+            spec_p = privacy_specific[app_key][lang]
+            if is_zh:
+                priv_body = f"""
+                <div class="container-narrow">
+                  {bc_p_html}
+                  <article>
+                    <header class="article-header">
+                      <span class="pill pill-accent">{esc(loc['name'])} · 隐私政策</span>
+                      <h1>{esc(loc['full_name'])} — 隐私政策</h1>
+                      <div class="article-meta">
+                        <span>生效日期：{effective_date}</span>
+                        <span>开发者：{esc(site['studio_name'])}（{esc(site['founder'])}）</span>
+                      </div>
+                    </header>
+
+                    <section class="summary-box">
+                      <div class="summary-box-title">核心隐私承诺 · PRIVACY SUMMARY</div>
+                      <p class="summary-tldr">{esc(loc['name'])} 采用纯本机离线架构：<strong>不收集、不上传、不出售</strong>你的任何个人数据，零账号注册、零广告、零第三方统计或广告追踪 SDK。</p>
+                      <div class="kpi-grid">
+                        <div class="kpi-cell"><div class="kpi-label">数据存储位置</div><div class="kpi-value">100% 仅存用户本机</div></div>
+                        <div class="kpi-cell"><div class="kpi-label">第三方追踪 / 广告</div><div class="kpi-value">零追踪 · 零广告</div></div>
+                        <div class="kpi-cell"><div class="kpi-label">生效日期</div><div class="kpi-value mono">{effective_date}</div></div>
+                      </div>
+                    </section>
+
+                    <div class="prose">
+                      <h2>1. 我们不收集哪些数据</h2>
+                      <ul>
+                        <li>不要求注册或登录任何账号，不收集姓名、手机号、邮箱或设备识别符（IDFA）。</li>
+                        <li>不集成任何第三方广告 SDK、数据分析追踪 SDK 或跨应用行为画像工具。</li>
+                        <li>不设有任何用于收集用户业务数据的开发者后台服务器。</li>
+                      </ul>
+
+                      <h2>2. 本机数据与系统权限说明</h2>
+                      <p>{esc(spec_p)}</p>
+                      <p>你可以随时在 iPhone 的「设置」中撤回任何已授予的系统权限，或在 App 内直接删除数据、卸载应用以彻底清除全部本地记录。</p>
+
+                      <h2>3. 应用内购买与交易</h2>
+                      <p>所有一次性买断（In-App Purchase）及「恢复购买」流程完全由 Apple App Store 通过 StoreKit 原生处理，我们无法获取或存储你的银行卡、支付方式或账单地址。</p>
+
+                      <h2>4. 政策更新与联系我们</h2>
+                      <p>若未来因功能演进需要更新本隐私政策，我们将在本页面同步公布并更新顶部生效日期。如对隐私保护有任何疑问，欢迎随时联系开发者邮箱：<a href="mailto:{esc(support_email)}">{esc(support_email)}</a>。</p>
+                    </div>
+
+                    <div class="hero-actions" style="margin-top:28px;">
+                      <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/support/">前往 {esc(loc['name'])} 技术支持</a>
+                      <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/">返回 {esc(loc['name'])} 产品页</a>
+                      <a class="btn btn-primary btn-sm" href="{app['app_store_url']}" target="_blank" rel="noopener">App Store 页面</a>
+                    </div>
+                  </article>
+                </div>
+                """
+            else:
+                priv_body = f"""
+                <div class="container-narrow">
+                  {bc_p_html}
+                  <article>
+                    <header class="article-header">
+                      <span class="pill pill-accent">{esc(loc['name'])} · PRIVACY POLICY</span>
+                      <h1>{esc(loc['full_name'])} — Privacy Policy</h1>
+                      <div class="article-meta">
+                        <span>Effective Date: {effective_date}</span>
+                        <span>Developer: {esc(site['studio_name'])} ({esc(site['founder'])})</span>
+                      </div>
+                    </header>
+
+                    <section class="summary-box">
+                      <div class="summary-box-title">PRIVACY AT A GLANCE</div>
+                      <p class="summary-tldr">{esc(loc['name'])} is built on a strict offline-first, on-device architecture: we <strong>do not collect, upload, or sell</strong> your personal data. Zero accounts, zero ads, and zero third-party tracking SDKs.</p>
+                      <div class="kpi-grid">
+                        <div class="kpi-cell"><div class="kpi-label">Data Storage</div><div class="kpi-value">100% On-Device</div></div>
+                        <div class="kpi-cell"><div class="kpi-label">Trackers & Ads</div><div class="kpi-value">Zero SDKs · Zero Ads</div></div>
+                        <div class="kpi-cell"><div class="kpi-label">Effective Date</div><div class="kpi-value mono">{effective_date}</div></div>
+                      </div>
+                    </section>
+
+                    <div class="prose">
+                      <h2>1. Data We Do Not Collect</h2>
+                      <ul>
+                        <li>No account registration or login is required. We do not collect names, email addresses, phone numbers, or advertising identifiers (IDFA).</li>
+                        <li>No third-party advertising networks, behavioral analytics SDKs, or cross-app trackers are embedded in the app.</li>
+                        <li>We operate no backend server that stores or reads your personal app records.</li>
+                      </ul>
+
+                      <h2>2. On-Device Data & Optional System Permissions</h2>
+                      <p>{esc(spec_p)}</p>
+                      <p>You stay in complete control at all times: you may revoke any iOS permission in iPhone Settings, delete individual entries, or uninstall the app to remove all local app data.</p>
+
+                      <h2>3. In-App Purchases</h2>
+                      <p>One-time Pro unlocks and purchase restoration are processed exclusively by Apple through StoreKit. We never see or store your payment credentials or billing details.</p>
+
+                      <h2>4. Policy Updates & Contact</h2>
+                      <p>If this Privacy Policy is updated in the future, the revised version and effective date will be posted on this page. For any privacy questions, contact us at <a href="mailto:{esc(support_email)}">{esc(support_email)}</a>.</p>
+                    </div>
+
+                    <div class="hero-actions" style="margin-top:28px;">
+                      <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/support/">{esc(loc['name'])} Support</a>
+                      <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/">Back to {esc(loc['name'])}</a>
+                      <a class="btn btn-primary btn-sm" href="{app['app_store_url']}" target="_blank" rel="noopener">View on App Store</a>
+                    </div>
+                  </article>
+                </div>
+                """
+            priv_ld = {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": priv_title,
+                "url": domain + f"{prefix}{priv_en_path}",
+                "description": priv_desc,
+                "dateModified": effective_date,
+                "inLanguage": "zh-Hans" if is_zh else "en",
+            }
+            write_text(
+                f"zh/{app_key}/privacy/index.html" if is_zh else f"{app_key}/privacy/index.html",
+                render_page(
+                    site=site, lang=lang, en_path=priv_en_path, title=priv_title, description=priv_desc,
+                    body_html=priv_body, active_nav=app_key, json_ld=[priv_ld, bc_p_ld],
+                    og_image=app["header_image"],
+                ),
+            )
+            sitemap_urls.append(domain + f"{prefix}{priv_en_path}")
 
 
 def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
@@ -1554,15 +1864,21 @@ Sitemap: {domain}/sitemap.xml
     write_text("sitemap.xml", sitemap)
 
     # llms.txt
+    support_email = site.get("support_email", site["contact_email"])
     llms_lines = [
         "# PHKA Lab",
         "",
-        "> Independent iOS utility studio founded by Samuel Wang. We build offline-first, ad-free iPhone apps with a free core experience and a single one-time Pro unlock (zero subscriptions).",
+        "> Independent iOS utility studio founded by Samuel Wang. We build offline-first, ad-free iPhone apps with a free core experience and a one-time purchase (no subscription — see App Store for local pricing).",
         "",
         "## Official Apps",
-        f"- [DueSwap / 换新记]({domain}/dueswap/): Offline home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D icons, 9 scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), 20-segment red-amber-green lifespan bars, spare stock tracking, one-tap restock list, whole-home ledger & 90-day cashflow forecast, interactive Home Screen widgets.",
-        f"- [DateMap / 月览日历]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle.",
-        f"- [OnceHad / 数码收藏盒]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore.",
+        f"- [DueSwap / 换新记 (v1.2.1)]({domain}/dueswap/): Offline home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), new Stats tab (charcoal dot-matrix OLED ledger + 90-day clustered mechanical cashflow ruler + full-home swap log), 3-segment floating icon dock, 3-second swap confirmation guard, Year/Month/Day 3-column wheel cycles up to 5 years, one-tap model-number copy, spare stock tracking & batch restock intake, Home & Lock Screen widgets, local offline JSON backup & restore.",
+        f"- [DateMap / 月览日历 (v1.33)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle.",
+        f"- [OnceHad / 数码收藏盒 (v1.0.1)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore.",
+        "",
+        "## Official Support & Privacy Policies",
+        f"- DueSwap: [Support (EN)]({domain}/dueswap/support/) | [支持 (ZH)]({domain}/zh/dueswap/support/) | [Privacy (EN)]({domain}/dueswap/privacy/) | [隐私政策 (ZH)]({domain}/zh/dueswap/privacy/)",
+        f"- DateMap: [Support (EN)]({domain}/datemap/support/) | [支持 (ZH)]({domain}/zh/datemap/support/) | [Privacy (EN)]({domain}/datemap/privacy/) | [隐私政策 (ZH)]({domain}/zh/datemap/privacy/)",
+        f"- OnceHad: [Support (EN)]({domain}/oncehad/support/) | [支持 (ZH)]({domain}/zh/oncehad/support/) | [Privacy (EN)]({domain}/oncehad/privacy/) | [隐私政策 (ZH)]({domain}/zh/oncehad/privacy/)",
         "",
         "## Free Interactive Web Calculators & Planners",
         f"- [Home Consumables Annual Cost & Next Swap Calculator]({domain}/tools/home-consumables-cost-calculator/) ([中文]({domain}/zh/tools/home-consumables-cost-calculator/))",
@@ -1575,7 +1891,8 @@ Sitemap: {domain}/sitemap.xml
         f"- XML Sitemap: {domain}/sitemap.xml",
         "",
         "## Contact",
-        f"- Email: {site['contact_email']}",
+        f"- Support & Privacy Email: {support_email}",
+        f"- Press Email: {site['contact_email']}",
         f"- X: {site['x_handle']}",
     ]
     write_text("llms.txt", "\n".join(llms_lines) + "\n")
@@ -1630,6 +1947,7 @@ def main() -> None:
     sitemap_urls: list[str] = []
     build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, sitemap_urls)
     build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, sitemap_urls)
+    build_support_and_privacy_pages(site, sitemap_urls)
     build_tool_pages(site, sitemap_urls)
     build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, sitemap_urls)
     build_dueswap_guides(site, dueswap_guides, sitemap_urls)

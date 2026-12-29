@@ -29,6 +29,7 @@ FORBIDDEN_TERMS = [
     "博朗",
     "braun",
     "brita",
+    "dyson",
     "monthglance",
     "supercalendar",
     "倒数日",
@@ -109,8 +110,8 @@ def main() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     content_html = [p for p in html_files if p.name != "404.html"]
 
-    if len(content_html) < 232:
-        errors.append(f"Expected >= 232 content HTML pages, found {len(content_html)}")
+    if len(content_html) < 246:
+        errors.append(f"Expected >= 246 content HTML pages, found {len(content_html)}")
 
     # Check required infra files
     for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
@@ -147,7 +148,13 @@ def main() -> int:
         for m in ld_re.finditer(txt):
             checked_ld += 1
             try:
-                json.loads(m.group(1))
+                parsed = json.loads(m.group(1))
+                if rel in ("dueswap/index.html", "zh/dueswap/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("softwareVersion") != "1.2.1":
+                        errors.append(f"{rel}: expected softwareVersion 1.2.1, got {parsed.get('softwareVersion')}")
+                    same_as = parsed.get("sameAs", [])
+                    if "https://apps.apple.com/app/id6850239857" not in same_as or "https://phkalab.com/dueswap/" not in same_as:
+                        errors.append(f"{rel}: SoftwareApplication sameAs missing required URLs")
             except json.JSONDecodeError as e:
                 errors.append(f"Invalid JSON-LD in {rel}: {e}")
 
@@ -181,10 +188,22 @@ def main() -> int:
         "/zh/",
         "/dueswap/",
         "/zh/dueswap/",
+        "/dueswap/support/",
+        "/zh/dueswap/support/",
+        "/dueswap/privacy/",
+        "/zh/dueswap/privacy/",
         "/datemap/",
         "/zh/datemap/",
+        "/datemap/support/",
+        "/zh/datemap/support/",
+        "/datemap/privacy/",
+        "/zh/datemap/privacy/",
         "/oncehad/",
         "/zh/oncehad/",
+        "/oncehad/support/",
+        "/zh/oncehad/support/",
+        "/oncehad/privacy/",
+        "/zh/oncehad/privacy/",
         "/tools/home-consumables-cost-calculator/",
         "/zh/tools/home-consumables-cost-calculator/",
         "/tools/year-schedule-planner/",

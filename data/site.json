@@ -3,11 +3,13 @@
   "studio_name": "PHKA Lab",
   "founder": "Samuel Wang",
   "contact_email": "phkakaka11@gmail.com",
+  "support_email": "phkakaka7@gmail.com",
   "x_handle": "@samuel50681",
-  "lastmod": "2026-12-29",
+  "lastmod": "2026-12-30",
   "apps": {
     "dueswap": {
       "id": "dueswap",
+      "software_version": "1.2.1",
       "app_store_id": "6850239857",
       "app_store_url": "https://apps.apple.com/app/id6850239857",
       "icon": "/assets/img/icon-dueswap.png",
@@ -15,88 +17,91 @@
       "en": {
         "name": "DueSwap",
         "full_name": "DueSwap: Filter & Swap Tracker",
-        "tagline": "Offline home & auto consumables lifespan gauge for iPhone",
-        "short_desc": "Track every water filter, toothbrush head, HEPA filter, car filter, and smart-lock battery with 87 matte 3D object icons, 20-segment gauges, spare stock tracking, and 90-day cashflow forecasts.",
-        "hero_desc": "Built like a precision household instrument panel. DueSwap keeps all your filters, brush heads, pet supplies, car maintenance parts, and home batteries on one clear 20-segment green-amber-red board — completely offline with zero subscriptions.",
+        "tagline": "Offline home & auto consumables lifespan gauge for iPhone (v1.2.1)",
+        "short_desc": "Track every water filter, toothbrush head, HEPA filter, car part, and smart-lock battery with 87 matte 3D icons, 9 scenes / 134 templates, a new Stats ledger (OLED total + 90-day mechanical cashflow ruler + full swap log), floating 3-tab dock, spare stock restock batching, Lock & Home Screen widgets, and local JSON backup.",
+        "hero_desc": "Built like a precision household instrument panel. DueSwap v1.2.1 combines 87 custom matte 3D object icons, 9 calibrated scenes (134 templates), a dedicated Stats tab with a charcoal dot-matrix OLED ledger, 90-day clustered mechanical cashflow ruler, and full-home swap history — paired with a 3-segment floating icon dock, 3-second swap guard, Year/Month/Day wheel cycles up to 5 years, Home & Lock Screen widgets, local JSON backup, and zero subscriptions.",
         "pricing_note": "Free core experience — one-time purchase, no subscription (see App Store for local pricing).",
         "highlights": [
-          "87 custom matte 3D object icons for instant visual recognition",
-          "9 home & auto scenes with 134 ready-made templates (including 17 Auto and 14 Power & Safety items)",
-          "20-segment green / amber / red lifespan progress bar with 3-second accidental-tap guard",
-          "Spare stock counter with automatic deduction on swap and one-tap restock shopping list",
-          "Whole-home consumable ledger & 90-day cashflow forecast ruler (category spend analytics included free)",
-          "Full-size interactive Home Screen widgets (Small, Medium, Large) & 8:00 PM home-hour reminders",
-          "100% local & offline — no account, no cloud tracking, no ads, no subscriptions"
+          "87 custom matte 3D object icons across 9 calibrated scenes with 134 ready-made templates (including 17 Auto and 14 Power & Safety items)",
+          "New top-level Stats tab: charcoal dot-matrix OLED spend ledger, 90-day clustered mechanical ruler cashflow forecast, and whole-home swap history log",
+          "3-segment floating icon dock for fast one-handed switching between Board, Restock, and Stats",
+          "20-segment green / amber / red lifespan bars with a 3-second accidental-tap guard on Swap confirmation",
+          "Year / Month / Day 3-column wheel cycle picker supporting custom intervals up to 5 years",
+          "One-tap model-number copy for instant reordering, plus spare stock auto-deduction and batch restock intake from the shopping list",
+          "Full-size interactive Home Screen widgets (Small, Medium, Large) & Lock Screen widgets with evening home-hour reminders",
+          "100% local & offline with local JSON backup & restore — no account, no cloud tracking, no ads, one-time purchase with zero subscriptions"
         ],
         "screenshots": [
-          {"src": "/assets/img/dueswap-01-icons.jpg", "caption": "87 custom matte 3D object icons across 9 daily scenes"},
-          {"src": "/assets/img/dueswap-02-board.jpg", "caption": "20-segment green-amber-red lifespan board"},
-          {"src": "/assets/img/dueswap-03-catalog.jpg", "caption": "9 scenes and 134 ready-made household & auto templates"},
-          {"src": "/assets/img/dueswap-04-cost.jpg", "caption": "Category spend analytics & 90-day cashflow forecast"}
+          {"src": "/assets/img/dueswap-01-icons.jpg", "caption": "87 custom matte 3D object icons across 9 calibrated scenes"},
+          {"src": "/assets/img/dueswap-02-board.jpg", "caption": "20-segment green-amber-red lifespan board with floating 3-tab dock"},
+          {"src": "/assets/img/dueswap-03-catalog.jpg", "caption": "9 scenes and 134 calibrated household & auto templates"},
+          {"src": "/assets/img/dueswap-04-cost.jpg", "caption": "Stats tab: OLED ledger, 90-day cashflow ruler & swap history"}
         ],
         "faqs": [
           {
             "q": "Does DueSwap require a subscription or cloud account?",
-            "a": "No. DueSwap runs 100% locally on your iPhone with no account, no ads, and no cloud tracking. You can try the core experience for free and unlock DueSwap Pro with a single one-time purchase (check the App Store for current regional pricing)."
+            "a": "No. DueSwap runs 100% locally on your iPhone with no account, no ads, and no cloud tracking. You can try the core experience for free and unlock DueSwap Pro with a single one-time purchase — no subscription (see App Store for local pricing)."
           },
           {
-            "q": "What types of household and car consumables does DueSwap support?",
-            "a": "DueSwap includes 9 scenes and 134 ready-made templates covering Water Filters, Kitchen, Personal Care, Bath & Bedding, Appliances, Pets, Auto (17 items), Tech, and Power & Safety (14 items), plus fully custom intervals from days up to 5 years."
+            "q": "What is new in DueSwap 1.2.1?",
+            "a": "The 1.2 series introduces a dedicated Stats tab (charcoal dot-matrix OLED ledger, 90-day clustered mechanical cashflow ruler, and full-home swap history), a 3-segment floating icon dock, batch restock intake into spare inventory, Lock Screen widgets alongside Home Screen widgets, and local JSON backup & restore."
           },
           {
-            "q": "Can I save exact filter model numbers and track spare inventory?",
-            "a": "Yes. Each item stores your exact replacement model number with one-tap copy for reordering, tracks your spare stock count, deducts inventory automatically when you tap Swap, and compiles a one-tap restock shopping list."
+            "q": "Can I save exact filter model numbers and manage spare inventory?",
+            "a": "Yes. Each item stores your exact replacement model number with one-tap copy for reordering, auto-deducts spare stock on swap, compiles an automatic restock shopping list, and supports one-tap batch restock intake when deliveries arrive."
           },
           {
-            "q": "Are Home Screen widgets interactive?",
-            "a": "Yes. DueSwap provides Small, Medium, and Large Home Screen widgets that display remaining lifespan bars and let you log a swap directly from your Home Screen."
+            "q": "How do I back up or transfer my DueSwap data to a new iPhone?",
+            "a": "DueSwap supports 100% local offline JSON backup export and restore directly through iOS Files — no cloud account needed."
           }
         ]
       },
       "zh": {
         "name": "换新记",
         "full_name": "换新记（DueSwap）— 耗材寿命与换新追踪",
-        "tagline": "离线优先的全屋与爱车耗材寿命仪表盘",
-        "short_desc": "内置 87 款 3D 彩色器物图标与 9 大场景 134 款模板，20 格红橙绿寿命进度条、囤货余量、一键采购清单与 90 天现金流预测，纯本机离线无订阅。",
-        "hero_desc": "像精密仪器仪表盘一样管理全屋耗材。从净水滤芯、电动牙刷头、空净滤网，到爱车 17 项常规保养耗材与 14 项电池安防器件，20 格红橙绿进度条一眼看清剩余寿命，核心功能免费体验，一次性永久买断无订阅。",
+        "tagline": "离线优先的全屋与爱车耗材寿命仪表盘（v1.2.1）",
+        "short_desc": "内置 87 款 3D 彩色实体器物图标、9 大场景 134 款精校模板与全新「盘点」一级目录（炭黑点阵 OLED 总账 + 未来 90 天聚簇机械标尺现金流预测 + 全屋换新流水），底部三段悬浮 Dock、3 秒防误触确认、囤货与采购批量入库、桌面与锁屏小组件，纯本机离线 JSON 备份、一次买断无订阅。",
+        "hero_desc": "像精密仪器仪表盘一样管理全屋耗材。换新记 v1.2.1 集成 87 款 3D 彩色实体器物图标、9 大场景 134 款精校模板与全新「盘点」一级目录——炭黑点阵 OLED 总账、未来 90 天聚簇机械标尺现金流预测与全屋换新流水一目了然；配合底部三段带图标悬浮 Dock、3 秒防误触换新确认、年/月/日三列滚轮周期（最长 5 年）、型号一键复制、全尺寸桌面与锁屏小组件及纯本机离线 JSON 备份，核心功能免费体验，一次性买断、无订阅。",
         "pricing_note": "核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。",
         "highlights": [
-          "87 款定制 3D 彩色哑光器物图标，扫一眼就能区分每一件耗材",
-          "9 大生活场景共 134 款开箱即用模板（含爱车 17 款、电池安防 14 款）",
-          "20 格红橙绿高精度寿命进度条，换新按钮带 3 秒防误触保护",
-          "囤货余量自动扣减：每次点击「换新」自动减库存，缺货自动汇总一键采购清单",
-          "全屋耗材台账与 90 天现金流预测标尺，日均 / 月均 / 年化开销免费查看",
-          "小 / 中 / 大全尺寸交互式桌面小组件，晚 8 点居家时段温和提醒",
-          "纯本机离线运行：免注册、无云端追踪、无广告、无订阅"
+          "87 款定制 3D 彩色实体器物图标 + 9 大场景 134 款精校模板（含爱车 17 款、电池安防 14 款）",
+          "全新「盘点」一级目录：炭黑点阵 OLED 总账、未来 90 天聚簇机械标尺现金流预测与全屋换新流水",
+          "底部三段带图标悬浮 Dock，单手流畅切换看板、采购清单与盘点总账",
+          "20 格红橙绿高精度寿命进度条，换新操作带 3 秒防误触确认保护",
+          "年 / 月 / 日三列滚轮周期选择器，灵活设定最长 5 年的自定义换新周期",
+          "耗材型号规格一键复制复购；囤货余量自动扣减，采购清单支持一键批量入库",
+          "全尺寸交互式桌面小组件（小 / 中 / 大）与锁屏小组件，晚 8 点居家时段温和提醒",
+          "纯本机离线运行 + 本地 JSON 备份恢复：免注册、无云端追踪、无广告、一次性买断无订阅"
         ],
         "screenshots": [
-          {"src": "/assets/img/dueswap-01-icons.jpg", "caption": "87 款定制 3D 器物图标墙"},
-          {"src": "/assets/img/dueswap-02-board.jpg", "caption": "20 格红橙绿寿命进度条总览"},
-          {"src": "/assets/img/dueswap-03-catalog.jpg", "caption": "9 大场景 134 款现成耗材模板"},
-          {"src": "/assets/img/dueswap-04-cost.jpg", "caption": "全屋台账与 90 天换新开销预测"}
+          {"src": "/assets/img/dueswap-01-icons.jpg", "caption": "87 款 3D 彩色实体器物图标墙"},
+          {"src": "/assets/img/dueswap-02-board.jpg", "caption": "20 格红橙绿寿命进度条与底部悬浮 Dock"},
+          {"src": "/assets/img/dueswap-03-catalog.jpg", "caption": "9 大场景 134 款精校耗材模板"},
+          {"src": "/assets/img/dueswap-04-cost.jpg", "caption": "全新「盘点」目录：OLED 总账、90 天机械标尺与换新流水"}
         ],
         "faqs": [
           {
             "q": "换新记需要订阅或注册账号吗？",
-            "a": "不需要。换新记纯本机离线运行，免登录、无广告、无云端追踪。核心功能免费体验，如需解锁全部高阶能力支持一次性永久买断无订阅（最新价格以 App Store 为准）。"
+            "a": "不需要。换新记纯本机离线运行，免登录、无广告、无云端追踪。核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。"
           },
           {
-            "q": "换新记内置了哪些耗材场景和模板？",
-            "a": "内置 9 大生活场景共 134 款模板，涵盖净水、厨房、个护、卫浴床品、家电、宠物、爱车（17 款）、数码配件与电池安防（14 款），也支持按年/月/天自由设定最长 5 年的自定义周期。"
+            "q": "换新记 1.2.1 新增和升级了哪些核心能力？",
+            "a": "1.2 系列带来全新「盘点」一级目录（炭黑点阵 OLED 总账、未来 90 天聚簇机械标尺现金流预测与全屋换新流水）、底部三段带图标悬浮 Dock、自动采购清单批量入库、锁屏小组件与本地 JSON 备份恢复。"
           },
           {
-            "q": "可以记录耗材型号和家里囤货数量吗？",
-            "a": "可以。每条耗材都能存精确型号并一键复制去复购；设置囤货余量后，每次换新会自动扣减库存，库存不足时自动进入一键采购清单。"
+            "q": "可以记录耗材型号、囤货余量并一键批量入库吗？",
+            "a": "可以。每条耗材都能存精确型号并一键复制去复购；换新时自动扣减囤货余量，缺货自动汇总至采购清单，到货后支持一键批量入库。"
           },
           {
-            "q": "桌面小组件支持直接操作吗？",
-            "a": "支持。换新记提供小、中、大三种尺寸交互式桌面小组件，不用打开 App 就能在主屏幕直观看到红橙绿寿命进度条并一键记录换新。"
+            "q": "换新手机时怎么备份和迁移换新记的数据？",
+            "a": "内置纯本机离线 JSON 备份与恢复功能，导出文件存到系统「文件」App 或隔空投送至新 iPhone 即可无损恢复。"
           }
         ]
       }
     },
     "datemap": {
       "id": "datemap",
+      "software_version": "1.33",
       "app_store_id": "6815423476",
       "app_store_url": "https://apps.apple.com/app/id6815423476",
       "icon": "/assets/img/icon-datemap.png",
@@ -174,6 +179,7 @@
     },
     "oncehad": {
       "id": "oncehad",
+      "software_version": "1.0.1",
       "app_store_id": "6832196270",
       "app_store_url": "https://apps.apple.com/app/id6832196270",
       "icon": "/assets/img/icon-oncehad.png",
