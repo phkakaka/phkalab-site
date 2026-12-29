@@ -1,0 +1,802 @@
+[
+  {
+    "slug": "2027-china-public-holidays-leave-planner",
+    "category": "holidays",
+    "en": {
+      "title": "2027 China Public Holidays & Adjusted Workdays: Visual Leave Planning Guide",
+      "description": "Map out 2027 lunar festivals, Golden Weeks, and weekend makeup workdays on a whole-month calendar grid so you can stretch annual leave cleanly.",
+      "tldr": "Planning 2027 travel or cross-border work around China's public holidays requires seeing both holiday blocks and shifted weekend workdays in one whole-month view. Use our free Year Schedule Planner to export an .ics file and view continuous multi-day bars in DateMap.",
+      "kpis": [
+        {"label": "Planning View", "value": "12-Month Visual Grid"},
+        {"label": "Key Trap", "value": "Shifted Weekend Workdays"},
+        {"label": "Quick Export", "value": "Standard .ics File"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Visual Month Ribbons Beat Text Holiday Tables",
+          "p": "Reading a text announcement of 2027 holiday dates makes it hard to spot where 2 or 3 days of annual leave can connect a festival into an 8-day break. Plotting continuous multi-day color bars across a monthly grid makes every bridge day obvious immediately."
+        },
+        {
+          "h2": "Step-by-Step 2027 Leave Blueprint",
+          "bullets": [
+            "Open our free Year Visual Schedule Planner to plot major 2027 holidays (New Year, Spring Festival, Qingming, Labor Day, Dragon Boat, Mid-Autumn, National Day) and your target leave blocks.",
+            "Export a standard .ics calendar file and import it directly into Apple Calendar.",
+            "Open DateMap on your iPhone Home Screen to see continuous multi-day ribbons alongside official rest/workday badges."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does DateMap update official rest and adjusted workday badges automatically?", "a": "Yes. Once official holiday schedules are published, DateMap displays clear rest and workday badges right inside each day cell."},
+        {"q": "Can I set a strong alarm only for shifted weekend workdays?", "a": "Yes — toggle Strong Alarm on individual weekend makeup workdays so you never oversleep on a working Saturday or Sunday."}
+      ]
+    },
+    "zh": {
+      "title": "2027 全年放假调休与长假拼假视觉排期攻略",
+      "description": "一张整月视觉色带看清 2027 元旦、春节、清明、五一、端午、中秋与国庆放假调休节奏，教你用最少连休年假拼出超长假期。",
+      "tldr": "纯文字放假通知很难一眼看出「请几天年假最划算」和「哪个周末要补班」。用本站免费「全年视觉月历排期规划器」标出 2027 各长假区间并导出 .ics 导入月览日历（DateMap），跨天色带与「休/班」角标一屏看全。",
+      "kpis": [
+        {"label": "排期视野", "value": "全年 12 月连续色带"},
+        {"label": "防坑重点", "value": "周末调休补班强闹钟"},
+        {"label": "一键联动", "value": "支持导出 .ics 导入 iPhone"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么拼假规划一定要看整月色带？",
+          "p": "节假日与周末夹着 2–3 个工作日时，在文字列表里极易看花眼；放进带跨天连续色带的整月视图里，只要在前后空档填上「年假」色带，连休 8–9 天的最优拼假组合瞬间跳出来。"
+        },
+        {
+          "h2": "2027 年拼假与防补班漏起三步法",
+          "bullets": [
+            "先在本站免费工具「全年视觉月历规划器」中录入 2027 各长假与拟请年假区间，直观对比全年休假分布。",
+            "点击一键导出标准 .ics 日历文件，直接导入 iPhone 系统日历。",
+            "在月览日历（DateMap）中把所有「周末调休补班日」单条开启强闹钟，彻底杜绝周六补班睡过头。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "2027 年正式放假调休通知发布后，月览日历会同步更新吗？", "a": "会的，官方通知公布后会在日历中同步呈现准确的「休 / 班」角标。"},
+        {"q": "可以和家人共享同一份 2027 出游排期日历吗？", "a": "可以，导出 .ics 导入共享的 iCloud 家庭日历后，全家人的 iPhone 与月览日历桌面小组件都会同步显示。"}
+      ]
+    }
+  },
+  {
+    "slug": "2027-us-federal-holidays-long-weekend-calendar",
+    "category": "holidays",
+    "en": {
+      "title": "2027 US Federal Holidays & Long-Weekend PTO Planner (Visual Calendar)",
+      "description": "See every 2027 US federal holiday on a visual timeline, spot 4-day and 9-day PTO opportunities, and export your personal 2027 plan as an .ics file.",
+      "tldr": "Mapping 2027 US federal holidays (MLK Day, Presidents' Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving, Christmas) onto a 12-month visual grid helps you turn 10–12 PTO days into 30+ continuous days off.",
+      "kpis": [
+        {"label": "Holiday Count", "value": "11 Federal Holidays"},
+        {"label": "Strategy", "value": "Bridge Thu/Fri & Mon/Tue"},
+        {"label": "Calendar Sync", "value": ".ics → Apple Calendar / DateMap"}
+      ],
+      "sections": [
+        {
+          "h2": "High-Leverage 2027 PTO Windows",
+          "bullets": [
+            "Monday holidays (Memorial Day, Labor Day, MLK Day): adding the preceding Friday turns a 3-day weekend into a 4-day mini-break.",
+            "Mid-week holidays (Thanksgiving Thursday, Christmas/New Year): pairing 3–4 PTO days bridges into a 9-day reset.",
+            "Plot all trips as continuous multi-day color bars in DateMap so work sprints and family travel never collide."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I build my 2027 PTO schedule right in the browser?", "a": "Yes — open our free Year Visual Schedule Planner, add your target PTO ranges, and export a standard .ics file straight into iPhone Calendar and DateMap."},
+        {"q": "Does DateMap require a subscription to display multi-day vacation bars?", "a": "No. DateMap offers a free core experience with a one-time Pro purchase and zero subscriptions (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "title": "2027 欧美公众假期与长周末拼假视觉日历（跨境协作 / 留学参考）",
+      "description": "外企、跨境团队与留学生必备：把 2027 欧美主要公众假期铺进 12 个月视觉色带，提前避开海外客户休假周并规划长周末。",
+      "tldr": "跨时区协作最怕卡在对方长假周提需求。用视觉月历把 2027 年欧美长周末与年末圣诞元旦休假铺成连续色带，并导出 .ics 导入 iPhone 日历与月览日历（DateMap），交付排期一目了然。",
+      "kpis": [
+        {"label": "适用人群", "value": "外企 / 跨境团队 / 留学生"},
+        {"label": "核心价值", "value": "提前避开海外休假阻塞"},
+        {"label": "导出格式", "value": "标准 .ics 一键导入"}
+      ],
+      "sections": [
+        {
+          "h2": "把海外假期叠进你的整月主屏",
+          "bullets": [
+            "为海外团队或客户假期建立单独浅色日历，与自己的工作日历同屏叠加。",
+            "在月览日历的大号桌面小组件中，跨天假期色带直观提醒你提前两周发评审材料。",
+            "用本站免费「全年视觉月历规划器」一键规划 2027 关键节点并导出 .ics。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "同时看国内调休和海外假期会不会让桌面太乱？", "a": "建议给海外假期选用低调中性色，只在需要跨国协作时勾选显示，界面依然清爽。"},
+        {"q": "月览日历支持多日历分色显示吗？", "a": "支持，直接沿用你在 Apple 日历中设定的每个日历颜色。"}
+      ]
+    }
+  },
+  {
+    "slug": "civil-service-exam-monthly-study-schedule",
+    "category": "exams",
+    "en": {
+      "title": "Civil Service Exam Monthly Study Schedule: Visual Blocks & Mock Test Alarms",
+      "description": "Structure a 4-to-6-month civil service exam prep plan with color-coded monthly study phases, timed mock tests, and strong registration-deadline alarms.",
+      "tldr": "Long civil service exam prep fails when daily drills disconnect from exam registration and mock-test milestones. Mapping Foundation, Drill, and Sprint blocks as multi-day bars in DateMap keeps your entire study arc visible on your iPhone Home Screen.",
+      "kpis": [
+        {"label": "Prep Horizon", "value": "3 – 6 Months"},
+        {"label": "Visual Method", "value": "Phase Bars + Mock Dates"},
+        {"label": "Zero Misses", "value": "Strong Alarm on Deadlines"}
+      ],
+      "sections": [
+        {
+          "h2": "3-Phase Monthly Grid Structure",
+          "bullets": [
+            "Months 1–2 (Foundation): color-coded weekly blocks per subject module.",
+            "Months 3–4 (Timed Drills): schedule fixed weekend full-length mock exams at the exact official exam hours.",
+            "Final 30 Days (Sprint): mark registration windows, admit-card print dates, and exam morning with per-event Strong Alarms in DateMap."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "How do I track daily practice question sets without cluttering my calendar?", "a": "Put daily drill checklists in Apple Reminders with due dates — DateMap syncs them two-way onto each day cell so you can check them off right inside the month view."},
+        {"q": "Does DateMap work offline in study rooms?", "a": "Yes, DateMap is 100% offline with zero ads or distracting feeds."}
+      ]
+    },
+    "zh": {
+      "title": "考公（国考/省考）整月复习排期怎么设？刷题阶段色带与报名强闹钟",
+      "description": "行测申论模块繁杂、报名确认和打印准考证节点又多。教你用整月视图把基础、刷题、套卷模考三阶段清晰落到 iPhone 首屏。",
+      "tldr": "考公备考最怕「每天都在埋头刷题，却看不清离模考和正式上场还剩几周」。在月览日历（DateMap）中用跨天色带铺好基础、模块强化、真题套卷三大阶段，并给报名截止与打印准考证开启单条强闹钟，全程不慌不漏。",
+      "kpis": [
+        {"label": "适用考试", "value": "国考 / 省考 / 事业编"},
+        {"label": "排期方法", "value": "阶段色带 + 周末全真模考"},
+        {"label": "防漏机制", "value": "报名/打印准考证切强闹钟"}
+      ],
+      "sections": [
+        {
+          "h2": "考公整月视觉排期三步搭好",
+          "bullets": [
+            "用跨天色带规划大块周期：例如「资料分析专项（14 天）」「申论大作文集中突破（10 天）」「近 5 年真题模考周」。",
+            "把每日刷题量（如言语 40 题、判断 40 题）建在 Apple 提醒事项里，在月览日历中直接勾选打卡，双向同步。",
+            "报名起止日、缴费截止日、准考证打印日与考试当天早起闹钟，全部单条切「强闹钟」防遗漏。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "自习室手机开飞行模式能正常用月览日历吗？", "a": "完全可以，纯本机离线运行，无广告无弹窗，适合专注备考环境。"},
+        {"q": "能不能先在电脑网页排好半年复习大纲再导进手机？", "a": "可以！直接用本站免费的「全年视觉月历规划器」排好各阶段节点并一键导出 .ics 文件导入 iPhone 日历。"}
+      ]
+    }
+  },
+  {
+    "slug": "postgraduate-exam-kaoyan-month-roadmap",
+    "category": "exams",
+    "en": {
+      "title": "Graduate School Entrance Exam: 12-Month Visual Roadmap on iPhone",
+      "description": "Break a year-long graduate school exam prep into four clear monthly visual phases — Foundation, Reinforcement, Past Papers, and Final Sprint.",
+      "tldr": "A 10-to-12-month graduate entrance exam requires pacing across four subjects without burning out early. Plotting your 4 phases on a visual year planner and syncing to DateMap's Home Screen widget keeps every month's target unmistakably clear.",
+      "kpis": [
+        {"label": "Timeline", "value": "4 Phases / 12 Months"},
+        {"label": "Daily Habits", "value": "Apple Reminders 2-Way"},
+        {"label": "Critical Dates", "value": "Pre-Reg / Confirm / Exam"}
+      ],
+      "sections": [
+        {
+          "h2": "Keeping Four Subjects Balanced Across Months",
+          "bullets": [
+            "Spring (Mar–Jun): foundation color bars for Math & English vocabulary.",
+            "Summer (Jul–Aug): intensive reinforcement blocks visible across the full 62-day break.",
+            "Autumn (Sep–Nov): past-paper sprints plus Strong Alarms for online registration and on-site/online verification.",
+            "December: mock exams timed to exact morning/afternoon test slots."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "How do I avoid missing the short registration confirmation window?", "a": "Create a dedicated event in DateMap for both the start and final day of confirmation and toggle Strong Alarm on both."},
+        {"q": "Can I see both my phase bars and daily tasks on one screen?", "a": "Yes — DateMap shows continuous multi-day phase bars at the top of each day cell and dated Apple Reminders underneath."}
+      ]
+    },
+    "zh": {
+      "title": "考研全年四阶段整月视觉排期法：进度色带与网报确认强闹钟",
+      "description": "考研战线长达一年，公共课与专业课进度容易失衡。用全年规划器 + 月览日历整月桌面小组件，把基础、强化、真题与冲刺四阶段一目了然。",
+      "tldr": "考研备考跨越 10–12 个月，最容易在暑假强化和十月真题期迷失节奏。先用跨天色带铺好基础、强化、真题、冲刺四阶段，再将每日背书/刷题任务放进 Apple 提醒事项双向同步到月览日历，预报名与网上确认务必开强闹钟。",
+      "kpis": [
+        {"label": "备考战线", "value": "基础 / 强化 / 真题 / 冲刺"},
+        {"label": "桌面呈现", "value": "iPhone 首屏大号月历"},
+        {"label": "必设闹钟", "value": "预报名 / 正式报名 / 网上确认"}
+      ],
+      "sections": [
+        {
+          "h2": "四阶段视觉色带划分参考",
+          "bullets": [
+            "3–6 月基础期：按月铺设英语阅读基础与数学/专业课一轮色带。",
+            "7–8 月暑假强化期：用连续色带把 60 天黄金提分期拆成每周专题模块。",
+            "9–11 月真题与政治背诵期：在日历中固定标注每周全真模拟日，并给预报名、正式报名、网上确认单条开强闹钟。",
+            "12 月冲刺期：严格按正式考试上下午时间演练全套模拟卷。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "备考手机尽量少装娱乐软件，月览日历有社区或资讯流吗？", "a": "完全没有，零广告零资讯零社区，打开就是纯净月视图。"},
+        {"q": "怎么快速建立全年考研里程碑日历？", "a": "先在本站免费「全年视觉月历规划器」录入关键阶段与报名节点，一键导出 .ics 导入 iPhone 即可。"}
+      ]
+    }
+  },
+  {
+    "slug": "bar-exam-legal-qualification-month-plan",
+    "category": "exams",
+    "en": {
+      "title": "Bar Exam Monthly Sprint Calendar: Balancing Objective & Essay Prep",
+      "description": "Coordinate eight legal subjects, case-law drills, and two exam stages using a clean whole-month iPhone calendar layout.",
+      "tldr": "Bar exam prep juggles multiple dense legal subjects and tight memorization windows. Organizing each subject rotation as a distinct color bar in DateMap prevents spending three weeks on one code while neglecting smaller procedural subjects.",
+      "kpis": [
+        {"label": "Subject Balance", "value": "Color-Coded Rotations"},
+        {"label": "Focus", "value": "Zero-Ad Offline View"},
+        {"label": "Deadlines", "value": "Per-Event Strong Alarm"}
+      ],
+      "sections": [
+        {
+          "h2": "Preventing Subject Imbalance on One Month Grid",
+          "bullets": [
+            "Assign distinct 5-to-10-day multi-day bars for major subjects (Civil, Criminal, Administrative, Procedural Law).",
+            "Reserve every Sunday as a dedicated wrong-question review cell.",
+            "Keep exam registration and score-release dates pinned with Strong Alarms."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can working candidates use this layout for evening-only study?", "a": "Yes — keep daytime work meetings in one color and evening bar-prep blocks in a contrasting color so every week's realistic study hours stay visible."},
+        {"q": "Is DateMap a subscription app?", "a": "No. One-time purchase, no subscription (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "title": "法考（客观题 + 主观题）月视图冲刺排期指南：八大学科均衡不偏科",
+      "description": "民法刑法体量大、小法背诵容易拖到考前？教你用跨天色带把八大学科轮转与主客观两阶段复习排进一张整月视图。",
+      "tldr": "法考备考最怕前期在民刑上耗时过长，导致诉讼法与小法背诵时间被严重挤压。用月览日历（DateMap）把八大学科一轮、二轮精讲与主观题案例模拟拆成清晰的连续色带，在职考生也能精准把控每周节奏。",
+      "kpis": [
+        {"label": "备考难点", "value": "八科体量悬殊防偏科"},
+        {"label": "适用人群", "value": "全职 / 在职法考考生"},
+        {"label": "节奏工具", "value": "跨天色带 + 提醒事项同步"}
+      ],
+      "sections": [
+        {
+          "h2": "用整月色带锁死每个学科的止损时间",
+          "bullets": [
+            "给民法、刑法、民诉、刑诉、行政、商经、理论、三国法分别划定 5–12 天连续色带，到期果断切下一科。",
+            "每周日留白作为「错题复盘与法条定位练习日」，不排新课。",
+            "客观题出分后立刻切换为主观题 30 天案例模考色带，报名与准考证节点开强闹钟。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "在职考法考白天要上班，日历里工作和备考会混在一起吗？", "a": "不会，工作日程和法考计划建为两个不同颜色的日历分组，整月视图里既能看出差冲突又能守住晚间学习时段。"},
+        {"q": "收费模式是按月订阅吗？", "a": "不是，核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。"}
+      ]
+    }
+  },
+  {
+    "slug": "cpa-exam-multi-subject-month-schedule",
+    "category": "exams",
+    "en": {
+      "title": "CPA Multi-Subject Exam Calendar: Coordinating 2 to 4 Papers in One Month Grid",
+      "description": "Studying Accounting, Audit, Tax, and Finance simultaneously? Use multi-day calendar bars and Reminders sync to keep every paper on track.",
+      "tldr": "Taking 2 to 4 CPA exam sections in one sitting demands strict parallel pacing. Assigning each subject a dedicated color inside DateMap lets you see immediately if Accounting is crowding out Audit or Tax across the month.",
+      "kpis": [
+        {"label": "Parallel Papers", "value": "2 – 4 Subjects"},
+        {"label": "Visual Check", "value": "Color Balance per Week"},
+        {"label": "Exam Logistics", "value": "Strong Alarm Reminders"}
+      ],
+      "sections": [
+        {
+          "h2": "Weekly Color-Balance Method for Multi-Subject Exams",
+          "bullets": [
+            "Give each registered CPA paper its own Apple Calendar color.",
+            "Alternate heavy calculation subjects (Accounting / Finance) with memorization subjects (Audit / Economic Law) across weekdays.",
+            "Use our Year Visual Schedule Planner to map all chapter milestones from March through August and export straight to iPhone."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What if busy tax/audit season at work disrupts my study week?", "a": "Seeing the whole month on your Home Screen lets you drag and rebalance catch-up sessions onto lighter weekends immediately."},
+        {"q": "Does DateMap sync with my Mac and iPad calendars?", "a": "Yes — via native iCloud Calendar & Reminders through EventKit."}
+      ]
+    },
+    "zh": {
+      "title": "CPA 注册会计师多科联考月视图统筹法：2–4 科并行不顾此失彼",
+      "description": "同时备考会计、审计、财管、税法容易学了这科忘了那科？用分色月视图与跨天里程碑色带统筹半年备考进度。",
+      "tldr": "CPA 联报 2–4 科最考验多线并行控制力。为每科建立独立颜色分组并在月览日历（DateMap）整月视图中铺开章节进度与机考模考日，一眼就能看出哪一科连续两周没推进。",
+      "kpis": [
+        {"label": "多线并行", "value": "2 – 4 科分色统筹"},
+        {"label": "关键周期", "value": "4 月报名 – 8 月考试"},
+        {"label": "桌面提醒", "value": "首屏大号整月进度可见"}
+      ],
+      "sections": [
+        {
+          "h2": "防顾此失彼的「双色交替」月视图排法",
+          "bullets": [
+            "把高计算量科目（会计/财管）与强理解记忆科目（审计/经济法/战略）用高对比颜色交替排布在一周内。",
+            "4 月报名期、6 月交费确认期（最易忘记！）与 8 月考前准考证打印，务必在月览日历全部开启单条强闹钟。",
+            "考前 3 周用跨天色带标出「全真机考模拟周」，提前适应电脑端公式输入节奏。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "CPA 报名和交费隔着两个月特别容易忘，怎么防漏？", "a": "在月览日历把交费开始日、交费截止前两天分别设为独立日程并打开「强闹钟」，绝不会错过交费导致报名作废。"},
+        {"q": "在 Mac 上排好的 Apple 日历会自动同步到月览日历吗？", "a": "会的，通过 iCloud 与系统 EventKit 实时同步。"}
+      ]
+    }
+  },
+  {
+    "slug": "pmp-certification-study-sprint-calendar",
+    "category": "exams",
+    "en": {
+      "title": "PMP Certification 8-Week Sprint Calendar: Agile, Mock Exams & Exam Day",
+      "description": "Most working project managers prep for PMP in 8 to 10 weeks. Map your 35-hour PDU course, Agile practice, and 4 full 180-question mocks onto one clean month grid.",
+      "tldr": "An 8-week PMP sprint fits cleanly across two consecutive months in DateMap: Weeks 1–4 for PMBOK & Agile foundations, Weeks 5–7 for full 180-question timed mocks, and Week 8 for weak-domain review and exam-day logistics.",
+      "kpis": [
+        {"label": "Sprint Length", "value": "8 – 10 Weeks"},
+        {"label": "Mock Target", "value": "4 × 180-Question Mocks"},
+        {"label": "Tooling", "value": "Year Planner + DateMap"}
+      ],
+      "sections": [
+        {
+          "h2": "8-Week PMP Milestone Breakdown",
+          "bullets": [
+            "Weeks 1–3: complete 35 contact hours and map Agile/Hybrid mindset notes.",
+            "Weeks 4–5: submit PMI application, schedule exam slot, and start domain quizzes.",
+            "Weeks 6–7: block 4 consecutive weekend mornings for full 230-minute timed mock exams.",
+            "Week 8: light review, ID check, and Strong Alarm for exam-center arrival."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I export my 8-week PMP sprint straight into iPhone Calendar?", "a": "Yes — create the sprint blocks in our free Year Visual Schedule Planner and export a standard .ics file in one click."},
+        {"q": "Does DateMap include a built-in focus timer for study blocks?", "a": "Yes, DateMap includes a clean Focus Timer right alongside your monthly schedule."}
+      ]
+    },
+    "zh": {
+      "title": "PMP 项目管理认证 8 周在职冲刺月历：敏捷思维与 180 题模考排期",
+      "description": "在职备考 PMP 往往只有 8–10 周业余时间。用两个整月视觉视图管好 35 小时培训、敏捷章节与 4 套全真 180 题模考。",
+      "tldr": "PMP 备考节奏紧凑，非常适合用两个连续整月视图推进：前 4 周攻克敏捷/混合与预测型框架，第 5–7 周锁定 4 个周末上午跑全真 230 分钟模考与复盘，第 8 周查漏补缺并对考试入场设强闹钟。",
+      "kpis": [
+        {"label": "冲刺周期", "value": "8 – 10 周在职冲刺"},
+        {"label": "核心动作", "value": "4 次全真 180 题限时模考"},
+        {"label": "联动工具", "value": "全年排期器导出 .ics"}
+      ],
+      "sections": [
+        {
+          "h2": "8 周 PMP 月视图执行节奏",
+          "bullets": [
+            "第 1–3 周：跨天色带标注基础精讲与敏捷实践指南通读。",
+            "第 4–5 周：完成英文/中文报名缴费，进入情景题刷题阶段。",
+            "第 6–7 周：连续四个周末上午固定 4 小时全真模考，下午复盘错题思维。",
+            "第 8 周：核对双证件与考场路线，给考试当天起床与出门设强闹钟。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "可以把 8 周计划在网页排好直接导进 iPhone 日历吗？", "a": "可以，使用本站免费「全年视觉月历规划器」录入阶段并导出 .ics 即可一键导入。"},
+        {"q": "月览日历里有专注计时器配合晚间刷题吗？", "a": "有的，内置简洁专注计时器，刷题模考不用来回切换其他番茄钟软件。"}
+      ]
+    }
+  },
+  {
+    "slug": "ielts-toefl-monthly-prep-schedule",
+    "category": "exams",
+    "en": {
+      "title": "IELTS & TOEFL 60-Day Monthly Prep Schedule: Listening, Reading, Writing & Speaking",
+      "description": "Keep all four language skills active without letting Writing or Speaking slip to the final week. Build a balanced 60-day visual grid in DateMap.",
+      "tldr": "Most IELTS and TOEFL candidates over-practice Reading/Listening and leave Writing and Speaking too late. Plotting rotating 2-day Writing/Speaking slots across a 60-day DateMap grid guarantees balanced four-skill output before test day.",
+      "kpis": [
+        {"label": "Prep Window", "value": "60 Days (2 Months)"},
+        {"label": "Skill Balance", "value": "L / R / W / S Rotation"},
+        {"label": "Reminders Sync", "value": "Daily Vocab & Drills"}
+      ],
+      "sections": [
+        {
+          "h2": "Balancing Input and Output Skills on One Grid",
+          "bullets": [
+            "Keep Listening & Reading drills as dated Apple Reminders synced into DateMap.",
+            "Schedule dedicated Writing essays and timed Speaking mock recordings as visible color blocks 3 times per week.",
+            "Mark speaking-test booking windows and test-center check-in times with Strong Alarms."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Why use a monthly widget instead of a simple to-do app for IELTS/TOEFL?", "a": "A month grid immediately exposes multi-day gaps where you skipped Writing or Speaking practice."},
+        {"q": "Can I track multiple test dates if I plan a backup sitting?", "a": "Yes — add both target and backup test dates as highlighted milestones."}
+      ]
+    },
+    "zh": {
+      "title": "雅思 / 托福出分前 60 天月视图排期法：听说读写四科均衡打卡",
+      "description": "刷了一堆听力和阅读真题，结果考前一周才发现口语和作文根本没练够？用 60 天整月视图锁死输出型科目训练频次。",
+      "tldr": "雅思和托福提分卡壳最常见的原因是「输入科目（听读）刷太猛，输出科目（写说）拖到最后」。在月览日历（DateMap）两月视图里固定每周三次写作与口语模考色块，一眼看穿哪一周偷懒了。",
+      "kpis": [
+        {"label": "黄金窗口", "value": "60 天（双月冲刺）"},
+        {"label": "防偏科法", "value": "每周固定 3 次写说输出块"},
+        {"label": "重要节点", "value": "口语预约 / 机考入场强闹钟"}
+      ],
+      "sections": [
+        {
+          "h2": "听说读写四科月视图排布法",
+          "bullets": [
+            "每日背词与一套听力/阅读精听放进 Apple 提醒事项，在月览日历格子里勾选完成。",
+            "每周二、四、六在月视图里用醒目色块标出「限时大作文 + 口语卡片录屏复盘」。",
+            "雅思口语场次预约开放时间与笔试当天，全部单条切强闹钟防止抢不到理想场次。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "同时备考学校课程和雅思，怎么在日历里区分？", "a": "给雅思备考单独建一个醒目颜色的日历分组，桌面小组件里一眼就能看出每天的复习空档。"},
+        {"q": "月览日历需要联网才能打卡提醒事项吗？", "a": "不需要，纯本机离线随时可勾，联网后自动通过 iCloud 同步。"}
+      ]
+    }
+  },
+  {
+    "slug": "gaokao-final-100-days-month-calendar",
+    "category": "exams",
+    "en": {
+      "title": "High School Final-Semester Exam Calendar: Mapping Mock Tests & Review Cycles",
+      "description": "Help students and parents visualize the final 3–4 months before major college entrance exams — mock exams, weak-topic sprints, and rest days in one calm grid.",
+      "tldr": "During the final 100 days before major entrance exams, clarity lowers anxiety. Putting every school mock exam, review cycle, and post-exam application milestone onto one ad-free DateMap monthly grid keeps students and parents aligned.",
+      "kpis": [
+        {"label": "Horizon", "value": "Final 3 – 4 Months"},
+        {"label": "Audience", "value": "Students & Parents"},
+        {"label": "Atmosphere", "value": "Calm, Ad-Free Grid"}
+      ],
+      "sections": [
+        {
+          "h2": "Turning Anxiety into Clear Weekly Milestones",
+          "bullets": [
+            "Plot every regional mock exam (Mock 1, Mock 2, Mock 3) as multi-day highlight bars.",
+            "Schedule short 3-to-5-day error-notebook review blocks right after each mock exam.",
+            "Keep family logistics (health check, exam hotel booking, application window) on a shared parent calendar."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can parents share the exam logistics calendar with each other?", "a": "Yes — create a shared iCloud calendar for exam logistics and view it right on DateMap's Home Screen widget."},
+        {"q": "Is DateMap completely free of ads and pop-ups?", "a": "Yes, zero ads and zero distractions."}
+      ]
+    },
+    "zh": {
+      "title": "高考冲刺期月视图节奏管理：一模二模、错题复盘与志愿时间线",
+      "description": "写给高三家长与备考家庭：把一模、二模、三模、体检、订考场酒店与志愿填报窗口铺在一张纯净整月视图里，有条不紊不焦虑。",
+      "tldr": "高考最后百日最怕信息繁杂引发全家焦虑。用月览日历（DateMap）把一模二模三模跨天色带、错题回看周、体检与考后志愿填报窗口清晰排进整月网格，家长协同后勤一目了然，纯净零广告。",
+      "kpis": [
+        {"label": "适用对象", "value": "高三家庭 / 家长后勤协同"},
+        {"label": "关键节点", "value": "模考 / 体检 / 考场 / 志愿"},
+        {"label": "视觉体验", "value": "安静克制零广告干扰"}
+      ],
+      "sections": [
+        {
+          "h2": "高三冲刺期整月日程怎么排最稳？",
+          "bullets": [
+            "把一模、二模、三模考试日标成醒目跨天色带，每次模考后顺延 3 天标出「试卷错题复盘块」。",
+            "家长把体检日、准考证领取、考场周边酒店预订、出分与志愿填报起止日建在共享家庭日历里。",
+            "志愿填报截止前一天与高考两天早晨，务必单条开启强闹钟。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "父母两人的 iPhone 怎么同步看同一份高三后勤日历？", "a": "在 Apple 日历里建一个共享日历邀请对方加入，两台手机的月览日历桌面小组件就会实时同步。"},
+        {"q": "可以把全年节点先在网页排好导出吗？", "a": "可以，直接用本站免费「全年视觉月历规划器」录入并一键导出 .ics 文件导入。"}
+      ]
+    }
+  },
+  {
+    "slug": "nurse-doctor-three-shift-rotation-calendar",
+    "category": "planning",
+    "en": {
+      "title": "Hospital, Operations & Support 3-Shift Monthly Calendar Setup on iPhone",
+      "description": "Designed for nurses, doctors, SREs, and 24/7 support teams working rotating day, evening, and night shifts. Color-code shifts and add strong wake-up alarms.",
+      "tldr": "Three-shift rotations break standard Monday-to-Friday planners. Color-coding Day, Evening, Night, and Off shifts inside DateMap puts your entire month on your iPhone Home Screen, while per-shift Strong Alarms protect early handoffs.",
+      "kpis": [
+        {"label": "Shift Types", "value": "Day / Evening / Night / Off"},
+        {"label": "Handoff Safety", "value": "Per-Shift Strong Alarm"},
+        {"label": "Family Sync", "value": "iCloud Shared Shift Layer"}
+      ],
+      "sections": [
+        {
+          "h2": "Built for Non-Standard Work Weeks",
+          "bullets": [
+            "Create 3 high-contrast shift calendars (e.g., Amber for Day, Blue for Evening, Purple for Night).",
+            "Enter irregular monthly rosters fast using DateMap's quick templates.",
+            "Toggle Strong Alarm specifically on the first Day shift after a Night-shift recovery break — the #1 shift most likely to cause oversleeping."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I share my shift calendar with my spouse so they know when I am sleeping after a night shift?", "a": "Yes. Share your shift calendar via iCloud and your partner sees every Night and Recovery day right on their month grid."},
+        {"q": "Does DateMap work without hospital Wi-Fi or cell signal?", "a": "Yes — 100% offline on-device."}
+      ]
+    },
+    "zh": {
+      "title": "三班倒（医护 / 运维 / 客服）月历排班与早夜班强闹钟设置指南",
+      "description": "白班、小夜、大夜、下夜休循环轮转总是看错班次？教你用分色月览小组件 + 快捷模板快速录班表，并给倒班后首个早班设强闹钟。",
+      "tldr": "医护、工厂、运维与 24 小时客服的三班倒排班最难的是「记住未来某天是什么班」以及「夜班倒回白班容易睡过头」。月览日历（DateMap）支持快捷模板快录、分色整月主屏直显，并可对关键早班单条切强闹钟。",
+      "kpis": [
+        {"label": "适用岗位", "value": "医护 / 运维 / 客服 / 航空"},
+        {"label": "防睡过头", "value": "倒班首个早班切强闹钟"},
+        {"label": "家人同步", "value": "共享班表免反复问询"}
+      ],
+      "sections": [
+        {
+          "h2": "三班倒月历最实用的 3 个技巧",
+          "bullets": [
+            "按「白班 / 小夜 / 大夜 / 备班」建 4 个高对比色日历，解锁手机 1 秒看清两周后的排班。",
+            "医院或部门每月发不规律排班表时，用月览日历的快捷模板 2 分钟点完一整月。",
+            "大夜下夜休后的第一个早班最容易生物钟紊乱，务必单独为该日开启「强闹钟」。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "可以把自己的夜班表共享给家人，避免白天补觉时打电话吵醒吗？", "a": "非常推荐！通过 iCloud 共享班表日历后，家人看桌面月历就知道你今天是不是下夜补觉日。"},
+        {"q": "医院地下室或机房没信号能打开看班表吗？", "a": "完全可以，纯本机离线秒开。"}
+      ]
+    }
+  },
+  {
+    "slug": "family-shared-monthly-calendar-iphone",
+    "category": "planning",
+    "en": {
+      "title": "Family Shared Monthly Calendar on iPhone: School, Bills & Errands in One Grid",
+      "description": "Coordinate pickup duties, kids' activities, utility bills, and family dinners across parents' iPhones using native iCloud sharing + DateMap's whole-month widget.",
+      "tldr": "Combine one native iCloud 'Family' calendar with DateMap's Large whole-month Home Screen widget so both parents see school pickups, dentist visits, bill due dates, and weekend trips instantly without third-party family-app subscriptions.",
+      "kpis": [
+        {"label": "Sync Engine", "value": "Native iCloud Sharing"},
+        {"label": "Extra Accounts", "value": "Zero"},
+        {"label": "Monthly Cost", "value": "Zero Subscription"}
+      ],
+      "sections": [
+        {
+          "h2": "Setting Up a Zero-Subscription Family Calendar",
+          "bullets": [
+            "In Apple Calendar, create one shared calendar named 'Family' and invite your partner or family members.",
+            "Prefix titles with simple initials or emoji (e.g., 'Pickup — Sam', 'Soccer 4pm') so responsibilities are clear on the month grid.",
+            "Place DateMap's Large month widget on both parents' first Home Screen so neither person has to ask 'What is happening this Saturday?'."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Do all family members need to create a DateMap account?", "a": "No — DateMap has no account system at all. Everything syncs natively through Apple's iCloud Calendar."},
+        {"q": "Can I keep my work calendar private while sharing only the Family calendar?", "a": "Yes. Each Apple Calendar has independent sharing permissions, while DateMap shows both together on your own screen."}
+      ]
+    },
+    "zh": {
+      "title": "家庭多成员 iPhone 日程共享指南：接送孩子、缴费与聚餐一屏统筹",
+      "description": "不用花钱买订阅制家庭共享 App。利用系统自带 iCloud 共享日历 + 月览日历大号桌面小组件，让全家日程在首屏实时同步。",
+      "tldr": "在苹果自带日历新建一个「家庭共享」日历并邀请家人，再在各自 iPhone 首屏放上月览日历（DateMap）大号整月小组件：谁接娃、哪天交物业水电、周末哪家聚餐，一眼看清零沟通成本。",
+      "kpis": [
+        {"label": "同步底座", "value": "苹果原生 iCloud 共享"},
+        {"label": "额外账号", "value": "免注册零第三方账号"},
+        {"label": "隐私隔离", "value": "工作私密日程互不打扰"}
+      ],
+      "sections": [
+        {
+          "h2": "家庭共享月历 3 分钟落地方法",
+          "bullets": [
+            "在系统日历新建「家庭」日历，点击右侧「i」图标添加伴侣或父母的 Apple Account。",
+            "日程标题用简洁前缀标明负责人（如「爸接娃」「妈家长会」「交燃气费」），格内文字一目了然。",
+            "把大号月览日历小组件摆上首屏，各自的工作日历保持私密，但能在自己手机里同屏看到是否与家庭安排撞车。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "老人或伴侣不装月览日历，用系统原生日历也能收到共享日程吗？", "a": "完全可以，因为底层是苹果原生 iCloud 日历，双方用任意兼容系统日历的客户端都能实时同步。"},
+        {"q": "可以给重要缴费或接送日单独设强闹钟吗？", "a": "可以，在月览日历里针对自己负责的那条关键事项打开强闹钟即可。"}
+      ]
+    }
+  },
+  {
+    "slug": "couple-shared-travel-and-bills-calendar",
+    "category": "planning",
+    "en": {
+      "title": "Shared Calendar for Couples: Trips, Anniversaries & Monthly Bills on One Grid",
+      "description": "Keep travel plans, rent/mortgage dates, and special anniversaries synced effortlessly between two iPhones with continuous multi-day bars.",
+      "tldr": "A single shared iCloud calendar displayed inside DateMap gives couples a calm visual overview of upcoming trips (continuous color bars), shared bill due dates, and meaningful anniversaries — completely private with no third-party server.",
+      "kpis": [
+        {"label": "Best For", "value": "Trips / Bills / Milestones"},
+        {"label": "Privacy", "value": "100% On-Device & iCloud"},
+        {"label": "Visual Style", "value": "Continuous Trip Bars"}
+      ],
+      "sections": [
+        {
+          "h2": "3 Categories Worth Sharing as a Couple",
+          "bullets": [
+            "Multi-day travel & business trips: continuous color bars immediately show when one partner is out of town.",
+            "Shared recurring bills: rent, utilities, and insurance renewals set with gentle reminders.",
+            "Annual milestones: birthdays and anniversaries set to repeat yearly with a 7-day advance reminder."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can we customize the theme color of our shared widget?", "a": "Yes — DateMap offers harmonized minimal themes that pair cleanly with your shared calendar color."},
+        {"q": "Does DateMap store our private events on external servers?", "a": "Never. All events stay strictly in your own Apple Calendar and iCloud."}
+      ]
+    },
+    "zh": {
+      "title": "伴侣共享月历怎么搭？旅行色带、纪念日与家庭账单优雅同步",
+      "description": "两人的出差排期、旅行计划、房租房贷和纪念日总靠聊天记录翻？用共享月历 + 跨天色带把共同生活排得清清楚楚。",
+      "tldr": "建一个双人共享 iCloud 日历并接入月览日历（DateMap），出差和旅行自动连成醒目的跨天色带，房租水电账单与年度纪念日提前提醒，数据纯走苹果原生通道，私密无广告。",
+      "kpis": [
+        {"label": "高频场景", "value": "出差 / 旅行 / 账单 / 纪念日"},
+        {"label": "视觉亮点", "value": "跨天行程连续色带"},
+        {"label": "隐私保障", "value": "零第三方服务器"}
+      ],
+      "sections": [
+        {
+          "h2": "双人月历最值得放进去的 3 类事",
+          "bullets": [
+            "出差与旅行：设为全天跨天日程，桌面一眼看出两人哪周都能请假一起出门。",
+            "固定周期账单：房租、房贷、车险续保设置每月/每年重复，到期不怕忘。",
+            "重要纪念日与双方父母生日：设置提前 7 天提醒，从容准备礼物和餐厅。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "双人共享日历需要两人都付费订阅吗？", "a": "不需要订阅。月览日历核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。"},
+        {"q": "农历生日也能设置每年自动重复吗？", "a": "可以，在系统日历创建农历重复事件后，月览日历会精准呈现在每年的对应公历日期格中。"}
+      ]
+    }
+  },
+  {
+    "slug": "ios-home-screen-small-medium-large-calendar-widgets",
+    "category": "widgets",
+    "en": {
+      "title": "iPhone Small, Medium & Large Calendar Widgets: Which Size Fits Your Workflow?",
+      "description": "A practical layout guide to choosing between Small, Medium, and Large iOS calendar widgets — and how to stack them cleanly with DateMap.",
+      "tldr": "Choose the Large (4×4) DateMap widget on Page 1 if you want full-month text readability and multi-day bars; choose Medium (4×2) for a focused multi-day/week glance paired with quick apps; or Smart Stack multiple sizes for a minimalist desktop.",
+      "kpis": [
+        {"label": "Large (4×4)", "value": "Full-Month Text + Bars"},
+        {"label": "Medium (4×2)", "value": "Compact Agenda + Grid"},
+        {"label": "Pro Tip", "value": "Pair with iOS Smart Stack"}
+      ],
+      "sections": [
+        {
+          "h2": "Matching Widget Size to Your Daily Habit",
+          "table": {
+            "headers": ["Widget Size", "Best Use Case", "Home Screen Footprint"],
+            "rows": [
+              ["Large (4×4)", "Whole-month planning, multi-day trips, shift schedules", "Top half of Page 1 (leaves 8 icons + Dock)"],
+              ["Medium (4×2)", "Balanced utility screen with weather or DueSwap gauge", "2 rows (leaves 16 icons + Dock)"],
+              ["Small (2×2)", "Minimalist date/today glance in a Smart Stack", "4 icon slots"]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {"q": "Can I stack a DateMap widget and a DueSwap widget together?", "a": "Yes! Drag a same-size DateMap widget onto a DueSwap widget to create an iOS Smart Stack you can swipe between vertically."},
+        {"q": "Do widgets match Light and Dark Mode?", "a": "Yes, DateMap provides clean themes designed for both light and dark wallpapers."}
+      ]
+    },
+    "zh": {
+      "title": "iPhone 主屏大、中、小三种月历小组件排版实操指南",
+      "description": "大号占半屏太满、小号字太小看不清？实测对比大/中/小三种尺寸月历小组件的适用场景，以及与智能叠放的优雅搭配法。",
+      "tldr": "想在亮屏瞬间读清全月文字与跨天色带，首选首屏上半区放置大号（4×4）月览日历小组件；如果首屏还想并排放天气或换新记耗材寿命卡片，可用中号（4×2）或把同尺寸小组件叠成「智能叠放」上下滑动切换。",
+      "kpis": [
+        {"label": "大号 (4×4)", "value": "整月文字 + 跨天色带"},
+        {"label": "中号 (4×2)", "value": "均衡留白 + 双组件共存"},
+        {"label": "进阶技巧", "value": "与换新记组成智能叠放"}
+      ],
+      "sections": [
+        {
+          "h2": "三种尺寸月历小组件选型对照",
+          "table": {
+            "headers": ["尺寸规格", "最适合的使用场景", "首屏剩余空间"],
+            "rows": [
+              ["大号 (4×4)", "整月全局规划、跨天出差/排班、法定调休一览", "下方保留 8 个高频图标 + Dock"],
+              ["中号 (4×2)", "一屏同时看日历 + 耗材寿命/天气等多工具", "下方保留 16 个图标 + Dock"],
+              ["小号 (2×2)", "极简壁纸党、放进智能叠放快速看今日日期", "仅占 4 个图标位"]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {"q": "可以把月览日历和换新记做成智能叠放吗？", "a": "完全可以！在主屏把同尺寸的月览日历和换新记小组件拖到一起即可叠放，手指上下一划就能切换看日程和看全屋耗材。"},
+        {"q": "字体大小和深浅壁纸怎么配更耐看？", "a": "深色低饱和壁纸配深炭主题、浅米色壁纸配暖纸浅色主题，文字对比度最高最护眼。"}
+      ]
+    }
+  },
+  {
+    "slug": "freelancer-project-milestones-month-view",
+    "category": "planning",
+    "en": {
+      "title": "Freelancer & Indie Maker Milestone Calendar: Managing Parallel Client Deadlines",
+      "description": "Stop double-booking client sprints and launch weeks. Use continuous multi-day bars in DateMap to visualize parallel deliverables across the entire month.",
+      "tldr": "Freelancers and indie makers rarely fail because of one task — they fail when two client deliveries and a release week overlap silently. Plotting every sprint as a continuous horizontal bar in DateMap reveals capacity bottlenecks weeks ahead.",
+      "kpis": [
+        {"label": "Core Risk", "value": "Overlapping Client Sprints"},
+        {"label": "Visual Fix", "value": "Parallel Multi-Day Bars"},
+        {"label": "Zero Overhead", "value": "No Heavy PM SaaS"}
+      ],
+      "sections": [
+        {
+          "h2": "Lightweight Milestone Tracking Without Heavy SaaS",
+          "bullets": [
+            "Assign each active client or product release a distinct color bar spanning kickoff to delivery.",
+            "Log invoice due dates and tax deadlines in Apple Reminders so they show up right on the day cell in DateMap.",
+            "Use our free Year Visual Schedule Planner to map quarterly product launches and export an .ics file."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Why use a monthly calendar instead of a complex Kanban board for deadlines?", "a": "Kanban shows task state, not time compression. A visual month grid immediately tells you whether you have capacity to accept a new client this month."},
+        {"q": "Can I set Strong Alarms for client demo calls or App Store release times?", "a": "Yes — toggle Strong Alarm per critical event inside DateMap."}
+      ]
+    },
+    "zh": {
+      "title": "自由职业与独立开发者如何用整月色带管理多项目交付节点？",
+      "description": "同时接两三个外包或推进独立产品上线，最怕交付周撞车。用跨天连续色带把多项目周期与收款日铺进整月视图，零订阅轻量统筹。",
+      "tldr": "自由职业者和独立开发者不需要臃肿的团队项目管理软件。把每个客户的开发周期与版本发布窗口作为连续跨天色带铺在月览日历（DateMap）里，一眼就能看出下个月还能不能接新单，收款与报税节点放进提醒事项同步防漏。",
+      "kpis": [
+        {"label": "核心痛点", "value": "多项目交付期隐形撞车"},
+        {"label": "轻量化方案", "value": "跨天色带 + 提醒事项"},
+        {"label": "工具成本", "value": "一次性买断零月费"}
+      ],
+      "sections": [
+        {
+          "h2": "独立工作者的 3 层极简月历结构",
+          "bullets": [
+            "项目排期层：每个客户或版本用一条跨天色带标明「启动 → 提测 → 交付」，并发不超过两条。",
+            "财务节点层：发票开具、尾款催收、个税申报放入 Apple 提醒事项，在月览日历格内勾选消项。",
+            "上线与评审会议：关键演示与发布窗口单条切强闹钟，绝不迟到。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "怎么快速在电脑上规划全年的版本发布路线图并同步到手机？", "a": "用本站免费的「全年视觉月历规划器」画好全年里程碑色带，点击导出 .ics 即可一键导入 iPhone 日历与月览日历。"},
+        {"q": "客户日程涉及保密，会上传到第三方服务器吗？", "a": "绝不上传，月览日历无开发者服务器，纯本机直读系统日历。"}
+      ]
+    }
+  },
+  {
+    "slug": "ics-calendar-import-iphone-and-datemap",
+    "category": "sync",
+    "en": {
+      "title": "How to Import an .ics Calendar File into iPhone Calendar & DateMap in 10 Seconds",
+      "description": "Exported a study plan, holiday schedule, or project roadmap as an .ics file? Here is the fastest way to add it to Apple Calendar and see it instantly in DateMap.",
+      "tldr": "iOS supports standard .ics (iCalendar) files natively. Tap any downloaded .ics file in Safari or Files, tap 'Add All' to import into your chosen Apple Calendar, and DateMap immediately displays every event and multi-day bar on your Home Screen widget.",
+      "kpis": [
+        {"label": "File Standard", "value": "RFC 5545 (.ics)"},
+        {"label": "Import Time", "value": "~10 Seconds"},
+        {"label": "Auto Sync", "value": "Instant in DateMap"}
+      ],
+      "sections": [
+        {
+          "h2": "Importing .ics Files Directly on iPhone",
+          "bullets": [
+            "Generate your custom schedule in our free Year Visual Schedule Planner and tap Export .ics.",
+            "On iPhone Safari, tap the downloaded .ics file (or open it from the Files app / AirDrop from Mac).",
+            "Review the event preview, choose the target calendar color, and tap 'Add All'.",
+            "Open DateMap — every single-day milestone and multi-day color ribbon appears immediately via native EventKit."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I create a separate calendar first so imported .ics events are easy to toggle or delete?", "a": "Yes! Creating a dedicated calendar (e.g., '2027 Plan') in Apple Calendar before importing lets you hide, recolor, or remove the whole batch anytime."},
+        {"q": "Do multi-day ranges in .ics files show up as continuous bars in DateMap?", "a": "Yes — standard all-day DTSTART/DTEND ranges render automatically as continuous multi-day bars."}
+      ]
+    },
+    "zh": {
+      "title": "如何把导出的 .ics 日历文件 10 秒导入 iPhone 日历与月览日历？",
+      "description": "在网页规划好全年节点、考试排期或假期清单后，教你一步把标准 .ics 文件导入苹果系统日历，并在月览日历桌面小组件中立刻呈现。",
+      "tldr": "iPhone 原生完美支持标准 .ics 日历文件。在 Safari 或「文件」App 中轻点导出的 .ics 文件，选择目标日历分组并点击「全部添加」，月览日历（DateMap）即刻通过系统本机通道同步显示全部单日节点与跨天色带。",
+      "kpis": [
+        {"label": "标准格式", "value": "通用 RFC 5545 (.ics)"},
+        {"label": "导入耗时", "value": "约 10 秒"},
+        {"label": "跨天支持", "value": "自动渲染连续横向色带"}
+      ],
+      "sections": [
+        {
+          "h2": "iPhone 一键导入 .ics 步骤",
+          "bullets": [
+            "在本站免费「全年视觉月历规划器」排好重要节点后，点击「导出 .ics 日历文件」。",
+            "在 iPhone 上直接点开下载好的 .ics 文件（或从电脑隔空投送至 iPhone）。",
+            "建议先在系统日历建一个专属分组（如「2027 规划」），导入时选进该分组，后续一键改色或整体删除都极方便。",
+            "回到主屏，月览日历小组件会自动呈现所有导入的节点与跨天色带。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "如果导错了想撤回，怎么批量删掉刚导入的 .ics 日程？", "a": "只要导入前先建了一个独立的日历分组，直接删除该日历分组就能 1 秒清空整批日程，不影响原有日程。"},
+        {"q": "导出的 .ics 文件里支持中文标题和备注吗？", "a": "完全支持 UTF-8 中文标题、分类标签与备注，导入苹果日历不会乱码。"}
+      ]
+    }
+  }
+]

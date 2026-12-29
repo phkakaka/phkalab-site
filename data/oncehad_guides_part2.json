@@ -1,0 +1,510 @@
+[
+  {
+    "slug": "smartphone-upgrade-cycle-2-3-4-years-cost",
+    "category": "cost",
+    "en": {
+      "title": "Upgrading Your Phone Every 2, 3, or 4 Years? Real Cost-Per-Day Comparison",
+      "description": "Compare total net spend and real cost per day across 2-year, 3-year, and 4-year smartphone upgrade cycles — including battery replacement and trade-in resale.",
+      "tldr": "Keeping a $999 flagship phone for 3 to 4 years cuts its daily ownership cost nearly in half compared to upgrading every 1–2 years. Even adding one $89 battery swap at year 3 yields the lowest cost per day (~$0.55–$0.65/day).",
+      "kpis": [
+        {"label": "2-Year Cycle", "value": "~$0.75 – $0.90 / day"},
+        {"label": "3-Year Cycle", "value": "~$0.60 – $0.70 / day"},
+        {"label": "4-Year + Battery", "value": "~$0.55 – $0.62 / day"}
+      ],
+      "sections": [
+        {
+          "h2": "Side-by-Side Cost-Per-Day Breakdown ($999 Flagship)",
+          "table": {
+            "headers": ["Ownership Length", "Typical Trade-In", "Battery Swap", "Net Cost", "Real Cost / Day"],
+            "rows": [
+              ["1 Year (365d)", "$520", "$0", "$479", "$1.31 / day"],
+              ["2 Years (730d)", "$380", "$0", "$619", "$0.85 / day"],
+              ["3 Years (1,095d)", "$250", "$0", "$749", "$0.68 / day"],
+              ["4 Years (1,460d)", "$150", "$89", "$938", "$0.64 / day"]
+            ]
+          }
+        },
+        {
+          "h2": "Track Your Own Real Numbers Offline",
+          "p": "Every user's resale timing and purchase discount differs. Log each phone in OnceHad to automatically match specs from 3,400+ models and watch your actual cost per day drop every single week."
+        }
+      ],
+      "faqs": [
+        {"q": "Is replacing a phone battery at year 3 really worth it?", "a": "Yes. Spending under $100 on a fresh official battery restores all-day endurance and easily unlocks another 12 to 24 smooth months."},
+        {"q": "Does OnceHad track phones alongside earbuds and smartwatches?", "a": "Yes — OnceHad is built exclusively for phones, earbuds/headphones, and smartwatches."}
+      ]
+    },
+    "zh": {
+      "title": "手机 2 年、3 年还是 4 年一换最划算？真实日均持有成本实测对照",
+      "description": "年年换新、两年一换还是三年换块电池再用两年？用真实二手残值与服役天数算清不同换机周期的日均持有成本。",
+      "tldr": "以 ¥6,999 旗舰手机为例：一年一换净折损往往达 ¥2,200+（约 ¥6.0/天）；踏实用满 3–4 年并在第 3 年花几百元换一块新电池，真实日均持有成本可压低至 ¥3.5–¥4.5/天，性价比拐点通常出现在第 3 年前后。",
+      "kpis": [
+        {"label": "1 年一换", "value": "约 ¥5.8 – ¥6.8 / 天"},
+        {"label": "3 年一换", "value": "约 ¥4.2 – ¥4.8 / 天"},
+        {"label": "4 年+换电", "value": "约 ¥3.6 – ¥4.2 / 天"}
+      ],
+      "sections": [
+        {
+          "h2": "同一台 ¥6,999 主力手机不同换机周期成本实测",
+          "table": {
+            "headers": ["服役时长", "参考二手残值", "第 3 年换电", "净持有成本", "真实日均成本"],
+            "rows": [
+              ["1 年（365 天）", "¥4,600", "无", "¥2,399", "¥6.57 / 天"],
+              ["2 年（730 天）", "¥3,200", "无", "¥3,799", "¥5.20 / 天"],
+              ["3 年（1,095 天）", "¥2,000", "无", "¥4,999", "¥4.57 / 天"],
+              ["4 年（1,460 天）", "¥1,200", "¥688", "¥6,487", "¥4.44 / 天"]
+            ]
+          }
+        },
+        {
+          "h2": "用自己的真实数据跑出最优换机节奏",
+          "p": "每个人的购入折扣和出二手时机都不同。先在本站免费的「日均持有成本计算器」试算，再用数码收藏盒（OnceHad）把历代手机、耳机与手表长期记下来，换机前看一眼日均曲线就不再冲动消费。"
+        }
+      ],
+      "faqs": [
+        {"q": "主力机用到第 3 年电池健康度掉到 79%，该换电池还是换新机？", "a": "如果芯片流畅度和屏幕都还满意，花几百元换一块官方电池再战 1.5–2 年往往是日均成本最低的方案。"},
+        {"q": "数码收藏盒支持记录手机、耳机和电子手表吗？", "a": "是的，专注手机、耳机与电子手表三类随身设备，内置 3,400+ 款离线机型参数库。"}
+      ]
+    }
+  },
+  {
+    "slug": "phone-resale-value-depreciation-review",
+    "category": "cost",
+    "en": {
+      "title": "Smartphone Resale Value & Depreciation Review: When Is the Best Time to Sell?",
+      "description": "Phone values drop in steps — right before launch season and after year 3. Learn how logging purchase and resale prices reveals your smartest trade-in window.",
+      "tldr": "Smartphones suffer their steepest depreciation in the first 12 months (35–50%) and again right after a successor is announced. Selling cleanly 4–6 weeks before the autumn flagship event typically recovers 10–15% more resale value.",
+      "kpis": [
+        {"label": "Year-1 Drop", "value": "35% – 50%"},
+        {"label": "Best Sell Window", "value": "4–6 Wks Pre-Launch"},
+        {"label": "Key Factor", "value": "Battery & Screen Condition"}
+      ],
+      "sections": [
+        {
+          "h2": "3 Habits That Protect Resale Value",
+          "bullets": [
+            "Keep the original box and log exact storage tier & purchase date in OnceHad so listing specs later takes 10 seconds.",
+            "Avoid letting a retired phone sit in a drawer for 18 months — drawer storage destroys both resale value and battery health.",
+            "Compare trade-in quotes against direct local resale before upgrading."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Should I enter the actual resale price I received in OnceHad?", "a": "Yes! Recording the exact resale amount when retiring a phone locks in your true net cost and historical cost per day."},
+        {"q": "Do wireless earbuds retain much resale value?", "a": "Very little due to hygiene and tiny sealed batteries — plan earbud budgets assuming zero resale value."}
+      ]
+    },
+    "zh": {
+      "title": "手机二手残值折旧复盘：什么时间出二手回血率最高？",
+      "description": "新款一发布老款二手价立刻跳水？复盘手机 1–4 年折旧曲线，教你避开抽屉贬值陷阱，选对最佳出二手回血窗口。",
+      "tldr": "智能手机折旧最快发生在首年（跌幅约 30%–45%）以及每年秋季新品发布会前后两周。提前 4–6 周出掉计划退役的主力机，通常比发布后再卖多回血 10%–15%，同时切忌把旧机锁进抽屉闲置贬值。",
+      "kpis": [
+        {"label": "首年折旧", "value": "约 30% – 45%"},
+        {"label": "黄金出手期", "value": "新品发布前 4–6 周"},
+        {"label": "最大忌讳", "value": "放抽屉闲置 1 年再卖"}
+      ],
+      "sections": [
+        {
+          "h2": "提高旧手机回血率的 3 个实操细节",
+          "bullets": [
+            "入手当天在数码收藏盒（OnceHad）记清购买渠道、容量、配色与实付价，出二手写详情页参数秒齐。",
+            "决意换新后 2 周内就处理掉旧机，不要以「留着当备用」为由放抽屉吃灰一年，否则残值腰斩。",
+            "记录每台退役设备的实际成交回收价，几年复盘下来就能看出哪个品牌保值率最高。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "已经卖掉的旧手机还能在数码收藏盒里保留记录吗？", "a": "当然可以！设为已退役并填入二手回血价后，系统会永久定格它的服役天数与真实日均持有成本。"},
+        {"q": "电子手表二手残值高吗？", "a": "主流旗舰电子手表前两年残值尚可，但第 3 年后跌幅加快，同样建议用净成本核算。"}
+      ]
+    }
+  },
+  {
+    "slug": "tws-earbuds-cost-per-day-comparison",
+    "category": "cost",
+    "en": {
+      "title": "Flagship ANC Earbuds vs Budget Earbuds: 3-Year Cost-Per-Day Reality Check",
+      "description": "True wireless earbuds are effectively 2-to-3-year consumables due to sealed micro-batteries. Compare real daily audio cost across price tiers.",
+      "tldr": "A $249 pair of flagship ANC earbuds worn daily for 2.5 years (912 days) costs just $0.27/day — often less than buying three $60 budget pairs that fail or lose ANC comfort every 10 months.",
+      "kpis": [
+        {"label": "Flagship ($249 / 2.5y)", "value": "$0.27 / day"},
+        {"label": "Mid-Range ($120 / 2y)", "value": "$0.16 / day"},
+        {"label": "Typical Lifespan", "value": "2 – 3 Years (Battery)"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Earbuds Have the Highest Usage-to-Cost Ratio",
+          "p": "If you commute, exercise, or take calls 2 hours a day, earbuds log 1,500+ hours over two years. Tracking every pair in OnceHad shows your exact daily cost per pair and helps you notice which models hold battery health longest."
+        }
+      ],
+      "faqs": [
+        {"q": "Does OnceHad's 3,400+ catalog include wireless earbuds and headphones?", "a": "Yes — major true wireless earbuds and over-ear headphones are built into the offline catalog with auto-matched specs."},
+        {"q": "How should I log a replacement single earbud?", "a": "You can note the replacement cost inside the device memo or adjust total spend so your daily cost remains accurate."}
+      ]
+    },
+    "zh": {
+      "title": "旗舰降噪耳机 vs 入门无线耳机：3 年真实日均持有成本实测对比",
+      "description": "真无线耳机受限于微型电池通常服役 2–3 年。把 ¥1,500 旗舰降噪耳机和 ¥300 入门耳机折算到每天，到底哪款更值？",
+      "tldr": "一副 ¥1,499 的旗舰降噪耳机如果陪伴通勤 2.5 年（约 912 天），日均持有成本仅 ¥1.64/天；如果每天戴 2 小时，相当于每小时降噪体验不到 1 元。记在数码收藏盒里算清真实日均，买耳机更有底气。",
+      "kpis": [
+        {"label": "旗舰款 (¥1,499/2.5年)", "value": "约 ¥1.64 / 天"},
+        {"label": "中端款 (¥699/2年)", "value": "约 1 元以内 / 天"},
+        {"label": "核心瓶颈", "value": "微型电池约 2–3 年衰减"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么降噪耳机是最值得算「日均成本」的随身装备？",
+          "p": "耳机是除手机外每天陪伴时长最长的随身电子产品。在数码收藏盒（OnceHad）里记录你历代用过的有线与真无线耳机，能直观看出哪一副续航掉得最快、哪一副陪伴天数最长。"
+        }
+      ],
+      "faqs": [
+        {"q": "数码收藏盒内置机型库支持主流降噪耳机和头戴耳机吗？", "a": "支持，3,400+ 离线参数库覆盖主流真无线耳机与头戴式耳机，选型号即可自动匹配规格。"},
+        {"q": "丢了一只单耳补配的花费能记进去吗？", "a": "可以记在备注或计入总投入里，让日均持有成本更贴近真实花费。"}
+      ]
+    }
+  },
+  {
+    "slug": "smartwatch-upgrade-cycle-and-daily-cost",
+    "category": "cost",
+    "en": {
+      "title": "Is Upgrading Your Smartwatch Every Year Worth It? 3-Year vs 5-Year Cost Breakdown",
+      "description": "Smartwatch features evolve incrementally while batteries last 3–4 years. See the daily ownership math for keeping a watch 3 to 5 years.",
+      "tldr": "Annual smartwatch upgrades rarely deliver major everyday gains while costing $0.60+ per day in depreciation. Wearing a $399 smartwatch for 3.5 to 4 years drops its net daily cost to roughly $0.25–$0.30/day.",
+      "kpis": [
+        {"label": "1-Year Upgrade", "value": "~$0.65 / day"},
+        {"label": "3.5-Year Service", "value": "~$0.28 / day"},
+        {"label": "Sweet Spot", "value": "3 – 4 Years"}
+      ],
+      "sections": [
+        {
+          "h2": "When a Smartwatch Actually Deserves Replacing",
+          "bullets": [
+            "Battery no longer lasts a full day plus workout tracking.",
+            "OS security and watchOS/WearOS updates have ended.",
+            "Logging purchase dates in OnceHad keeps you from chasing minor yearly spec bumps."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Are smartwatches and fitness bands included in OnceHad's database?", "a": "Yes — mainstream smartwatches are included in the 3,400+ offline model library."},
+        {"q": "Can I show my active watch's days-in-service on my iPhone Home Screen?", "a": "Yes, via OnceHad's native Home Screen widgets."}
+      ]
+    },
+    "zh": {
+      "title": "智能电子手表值得年年换新吗？3 年与 5 年服役期成本拆解",
+      "description": "智能手表每年升级幅度小、但电池 3–4 年后会明显掉续航。算清电子手表不同服役年限的日均成本，找到最舒服的换表节奏。",
+      "tldr": "智能电子手表核心体验（通知、运动记录、NFC 门禁交通卡）迭代平缓，一块 ¥2,999 的手表戴满 3.5–4 年，扣除二手残值后日均成本仅 ¥1.6–¥1.9/天，远比年年追新划算。",
+      "kpis": [
+        {"label": "1 年一换", "value": "约 ¥3.8 / 天"},
+        {"label": "3.5–4 年服役", "value": "约 ¥1.7 / 天"},
+        {"label": "最佳换新时机", "value": "续航撑不满全天或停更系统"}
+      ],
+      "sections": [
+        {
+          "h2": "判断电子手表该换新的 3 个实在信号",
+          "bullets": [
+            "充满电已撑不过「白天通勤 + 1 小时运动记录」需要一天两充。",
+            "表身系统停止大版本安全更新，或屏幕明显划伤老化。",
+            "在数码收藏盒（OnceHad）里看看当前已服役天数和日均曲线，轻松抵挡发布会冲动。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "运动手表和智能手表都能在数码收藏盒里匹配参数吗？", "a": "主流智能手表与运动电子手表均已收录在 3,400+ 离线库中，冷门款也可快速自定义录入。"},
+        {"q": "换新表时旧表送给家人怎么记？", "a": "设为已退役、二手残值填 0 并在备注写上「传给家人继续服役」，回忆和账目都很清晰。"}
+      ]
+    }
+  },
+  {
+    "slug": "minimalist-personal-device-timeline-method",
+    "category": "archive",
+    "en": {
+      "title": "The Minimalist 10-Year Personal Device Timeline: Phones, Earbuds & Watches Only",
+      "description": "Why focusing your personal archive strictly on your daily-carry trio — phones, earbuds, and smartwatches — creates a cleaner, more meaningful life timeline.",
+      "tldr": "Trying to catalog every cable, charger, and household gadget turns into busywork. Limiting your archive strictly to the three personal devices you carry every single day — phones, earbuds, and watches — keeps your 10-year timeline crisp and maintainable.",
+      "kpis": [
+        {"label": "Archive Focus", "value": "Phones / Earbuds / Watches"},
+        {"label": "Maintenance", "value": "1–2 Updates per Year"},
+        {"label": "Output", "value": "Dot-Matrix Lifeline Poster"}
+      ],
+      "sections": [
+        {
+          "h2": "Less Noise, Higher Nostalgia Value",
+          "p": "Over a decade, most people own 4 to 6 phones, 3 to 5 pairs of earbuds, and 2 to 3 watches — roughly 12 meaningful entries total. OnceHad turns those 12 milestones into a clean dot-matrix lifeline track you actually enjoy revisiting."
+        }
+      ],
+      "faqs": [
+        {"q": "How long does it take to enter 10 years of phones, earbuds, and watches?", "a": "About 10–15 minutes because OnceHad auto-fills hardware specs from its 3,400+ offline database."},
+        {"q": "Is OnceHad a subscription service?", "a": "No. One-time purchase, no subscription (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "title": "极简个人数码档案整理法：只记手机、耳机与手表的十年演变",
+      "description": "把家里每一根数据线都录进清单反而坚持不下去。聚焦每天随身携带的三大件——手机、耳机与电子手表，15 分钟建好陪伴十年的极简时间线。",
+      "tldr": "越克制的收藏越能长久维护。一个人十年下来真正深刻陪伴日常的，往往就是 4–6 台手机、3–5 副耳机与 2–3 块电子手表。数码收藏盒（OnceHad）专注这三类随身设备，自动补全 3,400+ 机型参数，让你 15 分钟沉淀出耐看十年的时间线。",
+      "kpis": [
+        {"label": "精选品类", "value": "手机 / 耳机 / 电子手表"},
+        {"label": "维护成本", "value": "每年仅更新 1–2 次"},
+        {"label": "视觉成果", "value": "点阵生命线时间轴"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么只记三大随身设备反而更有成就感？",
+          "p": "泛泛记录几十件杂物很快就会半途而废；而把焦点收束在贴身陪伴的手机、耳机与手表上，每条记录都自带清晰的时间坐标、服役天数与生活记忆，翻看体验像翻一本个人编年史。"
+        }
+      ],
+      "faqs": [
+        {"q": "整理过去十年的设备大概需要多久？", "a": "由于 3,400+ 机型规格全部离线自动匹配，录完十几台设备通常只需 10–15 分钟。"},
+        {"q": "收费方式是买断还是订阅？", "a": "核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。"}
+      ]
+    }
+  },
+  {
+    "slug": "offline-private-gadget-inventory-checklist",
+    "category": "privacy",
+    "en": {
+      "title": "Building a Private Offline Personal Device Inventory for Warranty & Travel Safety",
+      "description": "Keep purchase dates, exact models, storage tiers, and warranty notes stored 100% locally on your iPhone with portable file backup.",
+      "tldr": "When a phone or watch needs warranty service or gets lost while traveling, digging through 3-year-old email receipts is frustrating. Keeping an offline OnceHad archive with local file backups keeps every model spec and purchase date one tap away — with zero cloud exposure.",
+      "kpis": [
+        {"label": "Privacy", "value": "100% Local On-Device"},
+        {"label": "Backup", "value": "Portable Local Archive File"},
+        {"label": "Access", "value": "Works in Airplane Mode"}
+      ],
+      "sections": [
+        {
+          "h2": "4 Details Worth Logging on Day One of Ownership",
+          "bullets": [
+            "Exact model, color, and storage tier (auto-matched in OnceHad).",
+            "Activation / purchase date and retailer or carrier note.",
+            "Actual net price paid (for warranty, insurance, and daily cost math).",
+            "Export a local backup file to Files/iCloud Drive once or twice a year."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does OnceHad send my purchase prices or inventory to any cloud server?", "a": "Never. Zero accounts, zero cloud uploads, and zero ad trackers."},
+        {"q": "How do I restore my archive if I switch to a new iPhone?", "a": "Import your saved local backup file on the new iPhone to restore every device card and memory intact."}
+      ]
+    },
+    "zh": {
+      "title": "本地离线个人数码资产清单：保修备查、防丢与换机迁移模板",
+      "description": "手机耳机送修找不见购买日期、出差理赔记不清精确型号和入手价？教你用纯本机离线档案管理随身数码清单，隐私零外泄。",
+      "tldr": "把每台手机、耳机与电子手表的精确型号、颜色容量、激活日期与实付价存在纯本机离线的数码收藏盒（OnceHad）中，送修查保修期、出二手核参数、换新机本地文件一键恢复，全程不传云端零泄露风险。",
+      "kpis": [
+        {"label": "存储架构", "value": "100% 纯本机离线"},
+        {"label": "换机迁移", "value": "本地文件一键备份恢复"},
+        {"label": "离线可用", "value": "飞行模式秒开查阅"}
+      ],
+      "sections": [
+        {
+          "h2": "新设备拆箱第一天顺手记好这 4 项",
+          "bullets": [
+            "在数码收藏盒搜索型号，一键自动带出屏幕、芯片、发布年份等官方参数。",
+            "填好激活日期、存储容量与实际成交价。",
+            "在备注栏简单记下购买渠道与保修截止月，日后找售后一秒定位。",
+            "每半年导出一次本地备份文件存进系统「文件」App 或电脑，双保险长存。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "不联网、不注册账号，我的消费记录会泄露吗？", "a": "完全不会，没有任何开发者服务器与云端账号，数据只属于你的 iPhone。"},
+        {"q": "导出本地备份文件需要开通会员吗？", "a": "备份迁移安心可靠，具体功能与最新买断方案请以 App Store 页面为准。"}
+      ]
+    }
+  },
+  {
+    "slug": "export-watermark-free-tech-timeline-poster",
+    "category": "poster",
+    "en": {
+      "title": "5 Ways to Style Watermark-Free HD Tech Timeline Posters in OnceHad",
+      "description": "Explore 5 industrial 1080×2700 poster styles and light/dark Device Spec Cards — crisp typography with zero watermarks.",
+      "tldr": "OnceHad Poster Studio turns your phone, earbuds, and watch archive into 5 distinct 1080×2700 watermark-free industrial posters plus single-device Spec Cards — ideal for year-end recaps, tech forums, or minimalist lock-screen keepsakes.",
+      "kpis": [
+        {"label": "Export Size", "value": "1080 × 2700 px HD"},
+        {"label": "Watermarks", "value": "None (Zero Branding)"},
+        {"label": "Card Modes", "value": "Timeline + Single Spec Card"}
+      ],
+      "sections": [
+        {
+          "h2": "Tips for Publication-Grade Device Posters",
+          "bullets": [
+            "Sort chronologically from your earliest phone to your current daily driver to highlight hardware evolution.",
+            "Toggle price visibility off when sharing publicly on social feeds while keeping total days in service visible.",
+            "Use single Light/Dark Device Spec Cards when writing a long-term review of one favorite phone or watch."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Do exported posters look sharp on Retina displays and social platforms?", "a": "Yes — 1080×2700 native rendering stays razor-sharp even after platform image compression."},
+        {"q": "Can I export posters completely offline?", "a": "Yes, all poster rendering happens locally on your iPhone."}
+      ]
+    },
+    "zh": {
+      "title": "无水印高清数码时间线海报玩法：5 套极简工业风模板搭配指南",
+      "description": "不用自己拼图、不被强行打上难看水印。用数码收藏盒海报工坊的 5 套工业风模板与单机参数卡，一键导出 1080×2700 高清长图。",
+      "tldr": "数码收藏盒（OnceHad）海报工坊内置 5 套极简工业设计模板，离线本机直接渲染 1080×2700 高清无水印时间线长图与浅/深色单机规格卡，发年终复盘或自留电子档案都极有质感。",
+      "kpis": [
+        {"label": "高清分辨率", "value": "1080 × 2700 像素"},
+        {"label": "水印情况", "value": "零水印零推广码"},
+        {"label": "支持形态", "value": "总时间线 + 单机参数卡"}
+      ],
+      "sections": [
+        {
+          "h2": "让换机海报更有质感的 3 个小技巧",
+          "bullets": [
+            "按服役年份升序排列，从人生第一台手机一路延伸到现役主力机，故事感最强。",
+            "对外分享时可按需隐藏敏感入手价，只展示机型演进、服役天数与点阵生命线。",
+            "写单台手机或耳机的长期使用体验帖时，直接导出单机深色/浅色规格卡做配图，高级又省事。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "导出海报需要联网上传图片吗？", "a": "不需要，完全在 iPhone 本机实时渲染保存至系统相册。"},
+        {"q": "免费体验版也能导出无水印时间线海报吗？", "a": "可以，免费版即支持记录核心设备并体验时间线海报导出。"}
+      ]
+    }
+  },
+  {
+    "slug": "compare-ios-vs-android-phone-ownership-history",
+    "category": "archive",
+    "en": {
+      "title": "Dual-Phone & Cross-Platform Users: Unifying iOS & Android History in One Timeline",
+      "description": "Switched back and forth between iPhone, Pixel, Samsung, or Xiaomi over the years? Put every generation on one neutral offline timeline.",
+      "tldr": "Platform-locked account histories only show half your story. OnceHad's offline catalog covers 3,400+ phones, earbuds, and watches across Apple, Samsung, Google, Sony, Xiaomi, Huawei, OnePlus, and classic brands since 2000 — unified on one clean timeline.",
+      "kpis": [
+        {"label": "Brand Coverage", "value": "All Major Brands Since 2000"},
+        {"label": "Catalog Size", "value": "3,400+ Models Offline"},
+        {"label": "Parallel Tracks", "value": "Dual-Phone Lifelines"}
+      ],
+      "sections": [
+        {
+          "h2": "Seeing Overlapping Dual-Phone Periods Clearly",
+          "p": "Many tech enthusiasts carry a primary iPhone alongside a secondary Android handset. OnceHad's dot-matrix lifeline tracks show overlapping active service windows side by side so dual-phone periods look crisp instead of messy."
+        }
+      ],
+      "faqs": [
+        {"q": "Does OnceHad include older Nokia, Blackberry, or Sony Ericsson classics?", "a": "Yes — the built-in catalog spans back to 2000, and custom entries let you record any rare vintage handset."},
+        {"q": "Can two phones be marked Active at the same time?", "a": "Yes, you can mark multiple devices as currently active simultaneously."}
+      ]
+    },
+    "zh": {
+      "title": "双机党与跨平台用户如何用一张时间线梳理 iOS 与 Android 历代手机？",
+      "description": "十几年里在诺基亚、安卓旗舰与 iPhone 之间来回切换，或者常年双持？用中立离线机型库把所有品牌并排呈现在同一条时间轴上。",
+      "tldr": "厂商自带的设备列表只能看到自家产品。数码收藏盒（OnceHad）离线内置 2000 年以来 3,400+ 款跨品牌手机、耳机与电子手表规格，支持多台现役设备并行展示点阵生命线，双机党与老极客一看就懂。",
+      "kpis": [
+        {"label": "品牌覆盖", "value": "2000 年至今全主流品牌"},
+        {"label": "离线参数库", "value": "3,400+ 款自动匹配"},
+        {"label": "双持支持", "value": "多台现役并行生命线"}
+      ],
+      "sections": [
+        {
+          "h2": "在一张图里看清自己的跨平台迁徙史",
+          "p": "不管是大学时代的经典功能机、折腾刷机的安卓旗舰，还是如今主力双持的 iPhone 与耳机手表，放在同一条无品牌偏见的时间轴里，能直观对比各平台设备的平均服役天数与日均成本。"
+        }
+      ],
+      "faqs": [
+        {"q": "可以同时把两台手机都标为「现役」吗？", "a": "可以，双机党可以同时追踪主力机、备用机以及各自配对的耳机与手表。"},
+        {"q": "特别冷门的海外小众机型库里没有怎么办？", "a": "支持手动创建自定义设备条目并自由填写关键参数。"}
+      ]
+    }
+  },
+  {
+    "slug": "secondary-backup-phone-cost-tracking",
+    "category": "cost",
+    "en": {
+      "title": "Keeping an Old Flagship as a Backup Phone? How to Log Its Real Cost Per Day",
+      "description": "When your primary phone retires into backup or home-remote duty, should its service clock stop? Here is the cleanest way to track backup devices.",
+      "tldr": "If you actively use a retired phone as a dedicated navigation, media, or backup handset, keeping it Active (with resale set to 0) lets its cost per day keep dropping honestly. If it sits powered off in a drawer, mark it Retired on the day you stopped using it.",
+      "kpis": [
+        {"label": "Active Backup", "value": "Keep Clock Running (Resale 0)"},
+        {"label": "Drawer Storage", "value": "Set Exact Retirement Date"},
+        {"label": "Benefit", "value": "Honest Cost Analytics"}
+      ],
+      "sections": [
+        {
+          "h2": "One Simple Rule for Accurate Ownership Math",
+          "p": "Ask yourself: 'Did I actually pick up and use this phone at least once a week?' If yes, it is still earning its keep; if no, freeze its retirement date so your historical average lifespan stays truthful."
+        }
+      ],
+      "faqs": [
+        {"q": "Can I change a device from Retired back to Active later?", "a": "Yes — you can update dates and status anytime inside OnceHad."},
+        {"q": "Does OnceHad show my overall portfolio cost per day across all devices?", "a": "Yes, the Insights tab summarizes total spend, active devices, and daily cost trends across your entire archive."}
+      ]
+    },
+    "zh": {
+      "title": "老旗舰退居备用机继续服役，日均持有成本怎么记才准确？",
+      "description": "主力机换新后把旧手机留着当车载导航、备用机或家里音乐机，服役天数该不该继续算？一条简单原则让统计不失真。",
+      "tldr": "判断标准很简单：如果这台旧手机每周仍在真实使用（如收验证码、导航、副卡），保留「现役」状态且残值填 0，让日均成本继续诚实摊薄；如果只是关机躺抽屉留纪念，则在停用那天设为「已退役」定格真实服役期。",
+      "kpis": [
+        {"label": "真实在用备用机", "value": "保持现役（残值填 0）"},
+        {"label": "关机抽屉收藏", "value": "停用日设为已退役"},
+        {"label": "统计价值", "value": "客观反映真实换机周期"}
+      ],
+      "sections": [
+        {
+          "h2": "避免「抽屉虚增寿命」的小原则",
+          "p": "把关机吃灰三年的老手机一直标成现役，会让平均服役时长虚高。坚持「在用才计天、停用即退役」原则，数码收藏盒（OnceHad）统计出的年均投入与日均成本才最有决策参考价值。"
+        }
+      ],
+      "faqs": [
+        {"q": "以后把退役的旧手机重新拿出来当备用机，状态能改回来吗？", "a": "可以，随时在设备详情页调整服役状态与备注。"},
+        {"q": "能看到全部设备的总投入统计吗？", "a": "可以，统计面板会自动汇总历年总投入、现役数量与各设备日均成本排行。"}
+      ]
+    }
+  },
+  {
+    "slug": "year-end-digital-gear-review-template",
+    "category": "poster",
+    "en": {
+      "title": "Year-End Personal Tech Review Template: Total Spend, Service Days & Best Value",
+      "description": "Run a 10-minute annual checkup on your phones, earbuds, and smartwatches — celebrate your highest-value gear and export a clean year-end timeline poster.",
+      "tldr": "Every December, spend 10 minutes reviewing your OnceHad archive: retire any drawer gadgets, update resale recoveries, spot your lowest cost-per-day champion, and export a watermark-free 1080×2700 timeline poster to close out the year.",
+      "kpis": [
+        {"label": "Annual Ritual", "value": "10 Mins Every December"},
+        {"label": "Key Awards", "value": "Longest Service & Lowest $/Day"},
+        {"label": "Shareable Output", "value": "1080×2700 HD Poster"}
+      ],
+      "sections": [
+        {
+          "h2": "4-Question Year-End Tech Checkup",
+          "bullets": [
+            "Which phone, pair of earbuds, or watch delivered the lowest real cost per day this year?",
+            "Did any impulse purchase sit unused — and what does that teach next year's budget?",
+            "Are any active devices approaching year 3–4 battery wear so I can plan next year calmly?",
+            "Export an updated local backup file and a fresh year-end timeline poster."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I preview my device cost per day right now on the web?", "a": "Yes — try our free Device Cost-Per-Day Calculator right in your browser, then move your full multi-year archive into OnceHad on iPhone."},
+        {"q": "Are there any ads or subscriptions in OnceHad?", "a": "Zero ads and zero subscriptions — free core experience with a one-time Pro purchase (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "title": "年终个人随身数码复盘模板：总投入、服役天数与最值单品排行",
+      "description": "每年年底花 10 分钟给自己的手机、耳机与电子手表做一次年度结算：找出日均最划算的年度功臣，导出一张高清无水印年度时间线海报。",
+      "tldr": "每年 12 月打开数码收藏盒（OnceHad）做一次 10 分钟年终复盘：更新退役设备的二手残值、盘点今年日均持有成本最低的「年度最值单品」、顺手导出一次本地备份文件与高清无水印海报，理性开启下一年。",
+      "kpis": [
+        {"label": "复盘耗时", "value": "每年年底 10 分钟"},
+        {"label": "核心看点", "value": "最长服役 & 最低日均成本"},
+        {"label": "年度留念", "value": "无水印高清时间线长图"}
+      ],
+      "sections": [
+        {
+          "h2": "年终数码复盘 4 问清单",
+          "bullets": [
+            "今年陪伴我最久、日均成本最低的手机/耳机/手表是哪一件？",
+            "今年有没有冲动买入后很快吃灰的设备？明年预算如何更克制？",
+            "现役设备里有没有满 3 年该换电池或预留换新预算的？",
+            "顺手导出年度高清无水印海报留念，并保存一份最新本地备份文件。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "现在可以在网页上先试算一下今年主力机的日均成本吗？", "a": "可以，点开本站免费的「数码产品日均持有成本计算器」即可立刻试算，长期多设备归档推荐使用数码收藏盒 iOS App。"},
+        {"q": "导出的年度复盘海报适合发社交平台吗？", "a": "非常适合，1080×2700 竖版高清无水印，支持按需隐藏敏感价格。"}
+      ]
+    }
+  }
+]

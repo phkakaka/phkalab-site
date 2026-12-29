@@ -891,6 +891,101 @@ table.spec-table tr:last-child td {
   margin-bottom: 6px;
 }
 
+/* Year Visual Schedule Planner */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+
+.month-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.month-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.month-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.month-strip {
+  display: grid;
+  grid-template-columns: repeat(31, 1fr);
+  gap: 2px;
+  height: 12px;
+}
+
+.day-cell {
+  border-radius: 2px;
+  background: rgba(26, 28, 32, 0.07);
+}
+
+.day-cell.empty {
+  background: transparent;
+}
+
+.day-cell.cat-exam { background: #D64A1C; }
+.day-cell.cat-project { background: #2563EB; }
+.day-cell.cat-holiday { background: #1E7E4F; }
+.day-cell.cat-milestone { background: #C97D10; }
+.day-cell.cat-other { background: #6D28D9; }
+
+.month-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 20px;
+}
+
+.month-tag {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.cat-dot.cat-exam { background: #D64A1C; }
+.cat-dot.cat-project { background: #2563EB; }
+.cat-dot.cat-holiday { background: #1E7E4F; }
+.cat-dot.cat-milestone { background: #C97D10; }
+.cat-dot.cat-other { background: #6D28D9; }
+
+@media (max-width: 900px) {
+  .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .year-grid { grid-template-columns: 1fr; }
+}
+
 /* Guide directory filters */
 .filter-bar {
   display: flex;

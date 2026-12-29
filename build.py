@@ -141,6 +141,7 @@ def render_page(
     tools_prefix = "/zh" if lang == "zh" else ""
     t_home_calc = "全屋耗材年花费计算器" if lang == "zh" else "Home Consumables Calculator"
     t_dev_calc = "数码产品日均成本计算器" if lang == "zh" else "Device Cost-Per-Day Calculator"
+    t_year_plan = "全年视觉月历排期规划器" if lang == "zh" else "Year Visual Schedule Planner"
     t_guides = "全部指南库" if lang == "zh" else "All Guides"
     t_sitemap = "站点地图 (XML)" if lang == "zh" else "Sitemap (XML)"
 
@@ -213,6 +214,7 @@ def render_page(
           <h4>{esc(footer_tools)}</h4>
           <ul>
             <li><a href="{tools_prefix}/tools/home-consumables-cost-calculator/">{esc(t_home_calc)}</a></li>
+            <li><a href="{tools_prefix}/tools/year-schedule-planner/">{esc(t_year_plan)}</a></li>
             <li><a href="{tools_prefix}/tools/device-cost-per-day-calculator/">{esc(t_dev_calc)}</a></li>
             <li><a href="{tools_prefix}/guides/">{esc(t_guides)}</a></li>
           </ul>
@@ -380,6 +382,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             </a>
             """)
 
+        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides)
         if is_zh:
             body = f"""
             <section class="hero">
@@ -389,8 +392,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <p class="hero-lead">我们只做三件事：把高频生活痛点做成打开即用的原生工具，把数据 100% 留在你的 iPhone 本机，用透明的一次性买断替代无休止的自动续费。</p>
                 <div class="hero-actions">
                   <a class="btn btn-primary" href="#apps">浏览三款 iOS App</a>
-                  <a class="btn btn-secondary" href="/zh/tools/">打开免费在线计算器</a>
-                  <a class="btn btn-secondary" href="/zh/guides/">阅读 53 篇实用指南</a>
+                  <a class="btn btn-secondary" href="/zh/tools/">打开 3 款免费在线工具</a>
+                  <a class="btn btn-secondary" href="/zh/guides/">阅读 {total_guides} 篇实用指南</a>
                 </div>
                 <div class="principles">
                   <div class="principle-item"><strong>100% 本机离线</strong><span>免注册、无云端追踪、飞行模式秒开可用。</span></div>
@@ -417,23 +420,29 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>免费在线实用计算器</h2>
-                    <p class="section-sub">无需登录、纯浏览器本机运行，帮你算清全屋耗材年花费与数码产品真实日均成本。</p>
+                    <h2>3 款免费在线实用工具</h2>
+                    <p class="section-sub">无需登录、纯浏览器本机运行：耗材年花费计算、全年视觉月历排期（支持导出 .ics）与数码日均持有成本计算。</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/zh/tools/">查看全部工具 →</a>
                 </div>
-                <div class="grid-2">
+                <div class="grid-3">
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">换新记配套工具</span>
-                    <h3 style="margin:0;">全屋耗材年花费 & 下次换新日期计算器</h3>
-                    <p style="margin:0;color:var(--text-muted);">内置 16 款常见耗材预设（RO 滤芯、牙刷头、HEPA 滤网、猫砂、汽车空滤、门锁电池等），自由修改单价与周期，实时算出日均/月均/年化开销与最近到期日。</p>
-                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;" href="/zh/tools/home-consumables-cost-calculator/">立即计算 →</a>
+                    <h3 style="margin:0;">全屋耗材年花费 & 下次换新计算器</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">内置 16 款常见耗材预设，自由修改单价与周期，实时算出日均/月均/年化开销与最近到期日。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/home-consumables-cost-calculator/">立即计算 →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">月览日历配套工具</span>
+                    <h3 style="margin:0;">全年视觉月历与重要节点排期规划器</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">添加考试、项目、假期与纪念日单日/跨天区间，实时渲染 12 个月色带总览并一键导出标准 .ics 导入 iPhone。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/year-schedule-planner/">开始排期 →</a>
                   </div>
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">数码收藏盒配套工具</span>
                     <h3 style="margin:0;">手机 / 耳机 / 手表日均持有成本计算器</h3>
-                    <p style="margin:0;color:var(--text-muted);">输入入手日期、实际入手价与可选二手残值，即时算出已服役天数、真实日均持有成本与 20 格回本进度条。</p>
-                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;" href="/zh/tools/device-cost-per-day-calculator/">立即计算 →</a>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">输入入手日期、实际入手价与可选二手残值，即时算出已服役天数、真实日均持有成本与回本进度条。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/device-cost-per-day-calculator/">立即计算 →</a>
                   </div>
                 </div>
               </div>
@@ -444,9 +453,9 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <div class="section-head">
                   <div>
                     <h2>精选权威指南库</h2>
-                    <p class="section-sub">涵盖 35 篇全屋与爱车耗材更换周期指南、10 篇 iPhone 整月日历技巧与 8 篇数码档案指南。</p>
+                    <p class="section-sub">涵盖 {len(dueswap_guides)} 篇全屋与爱车耗材更换周期指南、{len(datemap_guides)} 篇 iPhone 整月日历技巧与 {len(oncehad_guides)} 篇数码档案指南。</p>
                   </div>
-                  <a class="btn btn-secondary btn-sm" href="/zh/guides/">浏览全部 53 篇指南 →</a>
+                  <a class="btn btn-secondary btn-sm" href="/zh/guides/">浏览全部 {total_guides} 篇指南 →</a>
                 </div>
                 <div class="related-grid">{"".join(guide_cards)}</div>
               </div>
@@ -461,8 +470,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <p class="hero-lead">We craft calm, tactile native iOS utilities that keep your data 100% local on your iPhone, respect your attention with zero ads, and unlock permanently with a single one-time purchase.</p>
                 <div class="hero-actions">
                   <a class="btn btn-primary" href="#apps">Explore Our 3 Apps</a>
-                  <a class="btn btn-secondary" href="/tools/">Try Free Web Calculators</a>
-                  <a class="btn btn-secondary" href="/guides/">Read 53 Practical Guides</a>
+                  <a class="btn btn-secondary" href="/tools/">Try 3 Free Web Tools</a>
+                  <a class="btn btn-secondary" href="/guides/">Read {total_guides} Practical Guides</a>
                 </div>
                 <div class="principles">
                   <div class="principle-item"><strong>100% Offline & Local</strong><span>No accounts, no cloud trackers, instant launch in Airplane Mode.</span></div>
@@ -489,23 +498,29 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>Free Interactive Web Calculators</h2>
-                    <p class="section-sub">Client-side, private, zero login. Estimate annual household consumable spend or real daily device ownership cost in seconds.</p>
+                    <h2>3 Free Interactive Web Tools</h2>
+                    <p class="section-sub">Client-side, private, zero login. Estimate annual consumable costs, map a full-year visual schedule with .ics export, or calculate real device cost per day.</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/tools/">All Tools →</a>
                 </div>
-                <div class="grid-2">
+                <div class="grid-3">
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">DueSwap Companion</span>
-                    <h3 style="margin:0;">Home Consumables Annual Cost & Next Swap Calculator</h3>
-                    <p style="margin:0;color:var(--text-muted);">Toggle 16 common household and car presets (RO membranes, toothbrush heads, HEPA filters, cat litter, cabin air filters, smart-lock batteries), customize prices & cycles, and get instant daily/monthly/annual totals.</p>
-                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;" href="/tools/home-consumables-cost-calculator/">Open Calculator →</a>
+                    <h3 style="margin:0;">Home Consumables Annual Cost Calculator</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Toggle 16 home & auto presets, customize prices and swap cycles, and see daily/monthly/annual upkeep totals plus next swap dates.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/home-consumables-cost-calculator/">Open Calculator →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">DateMap Companion</span>
+                    <h3 style="margin:0;">Year Visual Schedule & Milestone Planner</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Plot exams, project sprints, holidays, and anniversaries across 12 visual color strips and export a standard .ics calendar straight to iPhone.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/year-schedule-planner/">Open Planner →</a>
                   </div>
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">OnceHad Companion</span>
-                    <h3 style="margin:0;">Phone, Earbuds & Watch Cost-Per-Day Calculator</h3>
-                    <p style="margin:0;color:var(--text-muted);">Enter purchase date, price paid, and optional resale value to calculate active service days, real cost per day, and a 20-segment target-lifespan gauge.</p>
-                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;" href="/tools/device-cost-per-day-calculator/">Open Calculator →</a>
+                    <h3 style="margin:0;">Phone, Earbuds & Watch Cost-Per-Day</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Enter purchase date, price paid, and optional resale value to calculate active service days, real cost per day, and target lifespan progress.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/device-cost-per-day-calculator/">Open Calculator →</a>
                   </div>
                 </div>
               </div>
@@ -516,9 +531,9 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <div class="section-head">
                   <div>
                     <h2>Featured Reference Guides</h2>
-                    <p class="section-sub">35 household & auto replacement cycle guides, 10 iPhone monthly calendar guides, and 8 personal device archive guides.</p>
+                    <p class="section-sub">{len(dueswap_guides)} home & auto replacement cycle guides, {len(datemap_guides)} iPhone monthly calendar guides, and {len(oncehad_guides)} personal device archive guides.</p>
                   </div>
-                  <a class="btn btn-secondary btn-sm" href="/guides/">Browse All 53 Guides →</a>
+                  <a class="btn btn-secondary btn-sm" href="/guides/">Browse All {total_guides} Guides →</a>
                 </div>
                 <div class="related-grid">{"".join(guide_cards)}</div>
               </div>
@@ -572,6 +587,7 @@ def build_app_pages(
     }
     tool_links = {
         "dueswap": ("全屋耗材年花费计算器", "Home Consumables Calculator", "/tools/home-consumables-cost-calculator/"),
+        "datemap": ("全年视觉月历排期规划器", "Year Visual Schedule Planner", "/tools/year-schedule-planner/"),
         "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
     }
 
@@ -702,31 +718,37 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
         bc_html, bc_ld = breadcrumb_html_and_ld(
             domain, [("首页" if is_zh else "Home", f"{prefix}/"), ("免费工具" if is_zh else "Free Tools", f"{prefix}/tools/")]
         )
-        title = "免费实用在线工具 — 全屋耗材计算器与数码日均成本计算器 | PHKA Lab" if is_zh else "Free Offline-Style Web Calculators | PHKA Lab"
+        title = "免费实用在线工具 — 全屋耗材计算器、全年视觉月历规划器与数码日均成本计算器 | PHKA Lab" if is_zh else "3 Free Offline-Style Web Tools & Calculators | PHKA Lab"
         desc = (
-            "纯前端、免登录、零追踪的免费在线工具：全屋耗材年花费与下次换新日期计算器、手机/耳机/手表日均持有成本计算器。"
+            "纯前端、免登录、零追踪的 3 款免费在线工具：全屋耗材年花费计算器、全年视觉月历排期规划器（支持导出 .ics）与手机/耳机/手表日均持有成本计算器。"
             if is_zh
-            else "Free client-side web tools with zero sign-up: Home Consumables Annual Cost & Next Swap Calculator and Phone/Earbuds/Watch Cost-Per-Day Calculator."
+            else "3 free client-side web tools with zero sign-up: Home Consumables Cost Calculator, Year Visual Schedule & Milestone Planner (.ics export), and Phone/Earbuds/Watch Cost-Per-Day Calculator."
         )
         body = f"""
         <div class="container">
           {bc_html}
           <section class="hero" style="padding-top:16px;">
             <span class="hero-eyebrow">{'免费工具 · 纯浏览器本机运算' if is_zh else 'FREE TOOLS · 100% CLIENT-SIDE'}</span>
-            <h1>{'免费实用在线计算器' if is_zh else 'Free Interactive Calculators'}</h1>
-            <p class="hero-lead">{'所有计算均在你的浏览器本地完成，不上传任何个人数据。算完即可一键复制摘要，或搭配 PHKA Lab 原生 iOS 工具长期自动追踪。' if is_zh else 'Every calculation runs locally in your browser with zero server uploads. Estimate your numbers in seconds, copy your summary, or pair with our offline iOS apps for long-term tracking.'}</p>
-            <div class="grid-2" style="margin-top:24px;">
+            <h1>{'3 款免费实用在线工具' if is_zh else '3 Free Interactive Web Tools'}</h1>
+            <p class="hero-lead">{'所有计算与排期均在你的浏览器本地完成，不上传任何个人数据。支持复制摘要或一键导出标准 .ics 日历文件，并可搭配 PHKA Lab 原生 iOS 工具长期追踪。' if is_zh else 'Every calculation and calendar export runs locally in your browser with zero server uploads. Copy summaries, export standard .ics files, or pair with our offline iOS apps.'}</p>
+            <div class="grid-3" style="margin-top:24px;">
               <article class="card">
                 <span class="pill pill-accent" style="align-self:flex-start;">{'换新记 DueSwap 配套' if is_zh else 'DueSwap Companion'}</span>
-                <h2 style="margin:0;font-size:22px;">{'全屋耗材年花费 & 下次换新日期计算器' if is_zh else 'Home Consumables Annual Cost & Next Swap Calculator'}</h2>
-                <p style="margin:0;color:var(--text-muted);">{'勾选 16 款常见家用与汽车耗材预设，自由编辑单价、周期与上次换新日，即时算清日均/月均/年化总开销及最近到期提醒日。' if is_zh else 'Pick from 16 home & auto consumable presets, edit prices and swap intervals, and calculate daily, monthly, and annual spend alongside your next swap dates.'}</p>
-                <a class="btn btn-primary btn-sm" style="align-self:flex-start;" href="{prefix}/tools/home-consumables-cost-calculator/">{'打开耗材计算器 →' if is_zh else 'Open Consumables Calculator →'}</a>
+                <h2 style="margin:0;font-size:20px;">{'全屋耗材年花费 & 下次换新日期计算器' if is_zh else 'Home Consumables Annual Cost & Next Swap Calculator'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'勾选 16 款常见家用与汽车耗材预设，自由编辑单价、周期与上次换新日，即时算清日均/月均/年化总开销及最近到期提醒日。' if is_zh else 'Pick from 16 home & auto consumable presets, edit prices and swap intervals, and calculate daily, monthly, and annual spend alongside your next swap dates.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/home-consumables-cost-calculator/">{'打开耗材计算器 →' if is_zh else 'Open Consumables Calculator →'}</a>
+              </article>
+              <article class="card">
+                <span class="pill pill-accent" style="align-self:flex-start;">{'月览日历 DateMap 配套' if is_zh else 'DateMap Companion'}</span>
+                <h2 style="margin:0;font-size:20px;">{'全年视觉月历与重要节点排期规划器' if is_zh else 'Year Visual Schedule & Milestone Planner'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'添加/编辑考试、项目、假期、纪念日等单日或跨天区间，实时渲染 12 个月色带总览与剩余天数统计，一键导出标准 .ics 导入 iPhone 日历。' if is_zh else 'Add single-day or multi-day milestones (exams, projects, holidays, anniversaries), preview 12-month color strips, and export standard .ics files straight into iPhone Calendar & DateMap.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/year-schedule-planner/">{'打开全年排期规划器 →' if is_zh else 'Open Year Schedule Planner →'}</a>
               </article>
               <article class="card">
                 <span class="pill pill-accent" style="align-self:flex-start;">{'数码收藏盒 OnceHad 配套' if is_zh else 'OnceHad Companion'}</span>
-                <h2 style="margin:0;font-size:22px;">{'手机 / 耳机 / 手表日均持有成本计算器' if is_zh else 'Phone, Earbuds & Watch Cost-Per-Day Calculator'}</h2>
-                <p style="margin:0;color:var(--text-muted);">{'输入设备名称、入手日期、入手价与可选二手残值，即时核算已服役天数、真实日均成本与目标服役期回本进度条。' if is_zh else 'Enter purchase date, price paid, and optional resale value to calculate active days in service, real cost per day, and target-lifespan progress.'}</p>
-                <a class="btn btn-primary btn-sm" style="align-self:flex-start;" href="{prefix}/tools/device-cost-per-day-calculator/">{'打开日均成本计算器 →' if is_zh else 'Open Cost-Per-Day Calculator →'}</a>
+                <h2 style="margin:0;font-size:20px;">{'手机 / 耳机 / 手表日均持有成本计算器' if is_zh else 'Phone, Earbuds & Watch Cost-Per-Day Calculator'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'输入设备名称、入手日期、入手价与可选二手残值，即时核算已服役天数、真实日均成本与目标服役期回本进度条。' if is_zh else 'Enter purchase date, price paid, and optional resale value to calculate active days in service, real cost per day, and target-lifespan progress.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/device-cost-per-day-calculator/">{'打开日均成本计算器 →' if is_zh else 'Open Cost-Per-Day Calculator →'}</a>
               </article>
             </div>
           </section>
@@ -977,6 +999,149 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
             body_html=body, active_nav="tools", json_ld=[app_ld, bc_ld]
         )
         write_text("zh/tools/device-cost-per-day-calculator/index.html" if is_zh else "tools/device-cost-per-day-calculator/index.html", html_out)
+        sitemap_urls.append(domain + f"{prefix}{en_path}")
+
+    # 4. Year Visual Schedule & Milestone Planner (.ics Export)
+    for lang in ("en", "zh"):
+        is_zh = lang == "zh"
+        prefix = "/zh" if is_zh else ""
+        en_path = "/tools/year-schedule-planner/"
+        bc_html, bc_ld = breadcrumb_html_and_ld(
+            domain,
+            [
+                ("首页" if is_zh else "Home", f"{prefix}/"),
+                ("免费工具" if is_zh else "Free Tools", f"{prefix}/tools/"),
+                ("全年视觉月历排期规划器" if is_zh else "Year Visual Schedule Planner", f"{prefix}{en_path}"),
+            ],
+        )
+        title = (
+            "全年视觉月历与重要节点排期规划器（支持一键导出 .ics）| PHKA Lab"
+            if is_zh
+            else "Year Visual Schedule & Milestone Planner (Free .ics Calendar Export) | PHKA Lab"
+        )
+        desc = (
+            "免费纯前端全年视觉月历工具：添加考试、项目里程碑、假期与纪念日单日/跨天区间，实时渲染 12 个月视觉色带、统计剩余天数周数，并一键导出标准 .ics 导入 iPhone 日历与月览日历。"
+            if is_zh
+            else "Free browser-based 12-month visual schedule planner: add single-day or multi-day exams, sprints, holidays, and milestones, track remaining days/weeks, and export standard .ics files to iPhone Calendar & DateMap."
+        )
+        body = f"""
+        <div class="container">
+          {bc_html}
+          <section class="article-header">
+            <span class="hero-eyebrow">{'免费工具 · 12 个月视觉色带 + 一键导出 .ics' if is_zh else 'FREE PLANNER · 12-MONTH COLOR STRIPS + .ICS EXPORT'}</span>
+            <h1>{'全年视觉月历与重要节点排期规划器' if is_zh else 'Year Visual Schedule & Milestone Planner'}</h1>
+            <p class="hero-lead" style="margin-bottom:0;">{'把全年的考试备考、项目里程碑、长假拼假与家庭纪念日铺进一张 12 个月视觉色带总览，纯本机运行零上传，排完一键导出标准 .ics 文件直接导入 iPhone 日历与月览日历（DateMap）。' if is_zh else 'Map exams, project sprints, vacations, and anniversaries across a 12-month visual ribbon overview. Runs 100% in your browser and exports standard .ics calendar files straight into Apple Calendar and DateMap.'}</p>
+          </section>
+
+          <section id="year-schedule-planner" data-lang="{lang}" class="calc-panel">
+            <div class="calc-stats">
+              <div class="stat-card highlight">
+                <div class="stat-label">{'最近节点距今' if is_zh else 'Next Upcoming In'}</div>
+                <div class="stat-val" style="font-size:20px;" id="yp-stat-next">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">{'当前视图节点数' if is_zh else 'Total Milestones'}</div>
+                <div class="stat-val" id="yp-stat-total">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">{'待到来 / 进行中' if is_zh else 'Upcoming / Active'}</div>
+                <div class="stat-val" id="yp-stat-upcoming">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">{'排期覆盖总天数' if is_zh else 'Scheduled Span'}</div>
+                <div class="stat-val" id="yp-stat-days">—</div>
+              </div>
+            </div>
+
+            <div class="calc-toolbar">
+              <div id="yp-filters" class="chip-group" style="margin:0;">
+                <button type="button" class="chip-btn active" data-yp-filter="all">{'全部类别' if is_zh else 'All'}</button>
+                <button type="button" class="chip-btn" data-yp-filter="exam"><span class="cat-dot cat-exam" style="margin-right:5px;"></span>{'考试/备考' if is_zh else 'Exam'}</button>
+                <button type="button" class="chip-btn" data-yp-filter="project"><span class="cat-dot cat-project" style="margin-right:5px;"></span>{'项目/里程碑' if is_zh else 'Project'}</button>
+                <button type="button" class="chip-btn" data-yp-filter="holiday"><span class="cat-dot cat-holiday" style="margin-right:5px;"></span>{'假期/出行' if is_zh else 'Holiday'}</button>
+                <button type="button" class="chip-btn" data-yp-filter="milestone"><span class="cat-dot cat-milestone" style="margin-right:5px;"></span>{'纪念日/个人' if is_zh else 'Anniversary'}</button>
+                <button type="button" class="chip-btn" data-yp-filter="other"><span class="cat-dot cat-other" style="margin-right:5px;"></span>{'其他' if is_zh else 'Other'}</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <label for="yp-year" style="font-size:13px;color:var(--text-muted);">{'年份：' if is_zh else 'Year:'}</label>
+                <select id="yp-year" class="calc-input" style="width:auto;">
+                  <option value="2026">2026</option>
+                  <option value="2027" selected>2027</option>
+                  <option value="2028">2028</option>
+                </select>
+                <button type="button" id="yp-copy" class="btn btn-secondary btn-sm">{'复制文本排期' if is_zh else 'Copy Text'}</button>
+                <button type="button" id="yp-export-ics" class="btn btn-primary btn-sm">{'一键导出 .ics 日历' if is_zh else 'Export .ics Calendar'}</button>
+              </div>
+            </div>
+
+            <div id="yp-grid" class="year-grid" aria-label="{'全年 12 个月视觉色带总览' if is_zh else '12-Month Visual Ribbon Overview'}"></div>
+
+            <form id="yp-form" style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;margin-bottom:20px;">
+              <div class="form-grid" style="margin-bottom:12px;">
+                <div class="form-field">
+                  <label for="yp-title">{'节点名称' if is_zh else 'Milestone / Event Title'}</label>
+                  <input id="yp-title" class="calc-input" type="text" required placeholder="{'例如：考研冲刺 / 五一出行 / 版本发布' if is_zh else 'e.g., PMP Exam / Summer Trip / Launch Week'}">
+                </div>
+                <div class="form-field">
+                  <label for="yp-cat">{'所属类别' if is_zh else 'Category'}</label>
+                  <select id="yp-cat" class="calc-input">
+                    <option value="exam">{'考试 / 备考' if is_zh else 'Exam / Study'}</option>
+                    <option value="project">{'项目 / 里程碑' if is_zh else 'Project / Work'}</option>
+                    <option value="holiday">{'假期 / 出行' if is_zh else 'Holiday / Trip'}</option>
+                    <option value="milestone">{'纪念日 / 个人' if is_zh else 'Anniversary / Personal'}</option>
+                    <option value="other">{'其他' if is_zh else 'Other'}</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="yp-start">{'开始日期' if is_zh else 'Start Date'}</label>
+                  <input id="yp-start" class="calc-input" type="date" required>
+                </div>
+                <div class="form-field">
+                  <label for="yp-end">{'结束日期（单日留同开始日）' if is_zh else 'End Date (same as start for single-day)'}</label>
+                  <input id="yp-end" class="calc-input" type="date">
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <input id="yp-note" class="calc-input" style="flex:1;min-width:220px;" type="text" placeholder="{'可选备注（同步写入 .ics 日历描述）' if is_zh else 'Optional note (included in exported .ics description)'}">
+                <button type="submit" id="yp-submit" class="btn btn-dark btn-sm">{'+ 添加节点' if is_zh else '+ Add Milestone'}</button>
+                <button type="button" id="yp-cancel-edit" class="btn btn-secondary btn-sm" style="display:none;">{'取消编辑' if is_zh else 'Cancel'}</button>
+              </div>
+            </form>
+
+            <div class="table-wrap" style="margin:0;">
+              <table class="calc-table">
+                <thead>
+                  <tr>
+                    <th>{'节点与备注' if is_zh else 'Milestone & Note'}</th>
+                    <th>{'类别' if is_zh else 'Category'}</th>
+                    <th>{'日期区间' if is_zh else 'Date Range'}</th>
+                    <th>{'剩余天数 / 周数' if is_zh else 'Remaining'}</th>
+                    <th>{'操作' if is_zh else 'Actions'}</th>
+                  </tr>
+                </thead>
+                <tbody id="yp-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          {app_cta_box(site, "datemap", lang, ("如何 10 秒导入 .ics 到 iPhone" if is_zh else "How to Import .ics on iPhone", f"{prefix}/guides/datemap/ics-calendar-import-iphone-and-datemap/"))}
+        </div>
+        """
+        app_ld = {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": title,
+            "url": domain + f"{prefix}{en_path}",
+            "applicationCategory": "ProductivityApplication",
+            "operatingSystem": "Any",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        }
+        html_out = render_page(
+            site=site, lang=lang, en_path=en_path, title=title, description=desc,
+            body_html=body, active_nav="tools", json_ld=[app_ld, bc_ld],
+            og_image="/assets/img/datemap-01-month.jpg",
+        )
+        write_text("zh/tools/year-schedule-planner/index.html" if is_zh else "tools/year-schedule-planner/index.html", html_out)
         sitemap_urls.append(domain + f"{prefix}{en_path}")
 
 
@@ -1240,6 +1405,11 @@ def build_editorial_guides(
                     "打开日均成本计算器" if is_zh else "Open Cost-Per-Day Calculator",
                     f"{prefix}/tools/device-cost-per-day-calculator/",
                 )
+            elif app_key == "datemap":
+                extra_cta = (
+                    "打开全年视觉排期规划器" if is_zh else "Open Year Schedule Planner",
+                    f"{prefix}/tools/year-schedule-planner/",
+                )
 
             body = f"""
             <div class="container-narrow">
@@ -1394,8 +1564,9 @@ Sitemap: {domain}/sitemap.xml
         f"- [DateMap / 月览日历]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle.",
         f"- [OnceHad / 数码收藏盒]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore.",
         "",
-        "## Free Interactive Web Calculators",
+        "## Free Interactive Web Calculators & Planners",
         f"- [Home Consumables Annual Cost & Next Swap Calculator]({domain}/tools/home-consumables-cost-calculator/) ([中文]({domain}/zh/tools/home-consumables-cost-calculator/))",
+        f"- [Year Visual Schedule & Milestone Planner (.ics Export)]({domain}/tools/year-schedule-planner/) ([中文]({domain}/zh/tools/year-schedule-planner/))",
         f"- [Phone, Earbuds & Smartwatch Cost-Per-Day Calculator]({domain}/tools/device-cost-per-day-calculator/) ([中文]({domain}/zh/tools/device-cost-per-day-calculator/))",
         "",
         "## Bilingual Reference Guides",
@@ -1413,9 +1584,9 @@ Sitemap: {domain}/sitemap.xml
     full_lines = list(llms_lines)
     full_lines.append("")
     full_lines.append("## Pricing Policy (All 3 Apps)")
-    full_lines.append("- Free core experience with a single one-time Pro unlock — zero subscriptions, zero ads, zero accounts (check the App Store for current regional pricing).")
+    full_lines.append("- Free core experience — one-time purchase, no subscription (see App Store for local pricing). Zero ads, zero accounts.")
     full_lines.append("")
-    full_lines.append("## DueSwap Consumable Replacement Guides (35 Topics, EN + ZH)")
+    full_lines.append(f"## DueSwap Consumable Replacement Guides ({len(dueswap_guides)} Topics, EN + ZH)")
     for g in dueswap_guides:
         en_u = f"{domain}/guides/dueswap/{g['slug']}/"
         zh_u = f"{domain}/zh/guides/dueswap/{g['slug']}/"
@@ -1423,14 +1594,14 @@ Sitemap: {domain}/sitemap.xml
         full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
         full_lines.append(f"  - 摘要 (ZH): {g['zh']['tldr']}")
     full_lines.append("")
-    full_lines.append("## DateMap Calendar & Widget Guides (10 Topics, EN + ZH)")
+    full_lines.append(f"## DateMap Calendar & Widget Guides ({len(datemap_guides)} Topics, EN + ZH)")
     for g in datemap_guides:
         en_u = f"{domain}/guides/datemap/{g['slug']}/"
         zh_u = f"{domain}/zh/guides/datemap/{g['slug']}/"
         full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
         full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
     full_lines.append("")
-    full_lines.append("## OnceHad Personal Device Archive Guides (8 Topics, EN + ZH)")
+    full_lines.append(f"## OnceHad Personal Device Archive Guides ({len(oncehad_guides)} Topics, EN + ZH)")
     for g in oncehad_guides:
         en_u = f"{domain}/guides/oncehad/{g['slug']}/"
         zh_u = f"{domain}/zh/guides/oncehad/{g['slug']}/"
@@ -1442,9 +1613,14 @@ Sitemap: {domain}/sitemap.xml
 def main() -> None:
     t0 = time.perf_counter()
     site = load_json(DATA_DIR / "site.json")
-    dueswap_guides = load_json(DATA_DIR / "dueswap_guides_part1.json") + load_json(DATA_DIR / "dueswap_guides_part2.json")
-    datemap_guides = load_json(DATA_DIR / "datemap_guides.json")
-    oncehad_guides = load_json(DATA_DIR / "oncehad_guides.json")
+    dueswap_guides = (
+        load_json(DATA_DIR / "dueswap_guides_part1.json")
+        + load_json(DATA_DIR / "dueswap_guides_part2.json")
+        + load_json(DATA_DIR / "dueswap_guides_part3.json")
+        + load_json(DATA_DIR / "dueswap_guides_part4.json")
+    )
+    datemap_guides = load_json(DATA_DIR / "datemap_guides.json") + load_json(DATA_DIR / "datemap_guides_part2.json")
+    oncehad_guides = load_json(DATA_DIR / "oncehad_guides.json") + load_json(DATA_DIR / "oncehad_guides_part2.json")
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)

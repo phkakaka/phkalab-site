@@ -4,14 +4,15 @@ Bilingual (English + Simplified Chinese) static website and SEO/GEO knowledge hu
 
 ## Architecture
 
-- **Zero dependencies**: Pure Python 3 standard library static site generator (`build.py`). No `npm`, no `pip install`, builds 122+ bilingual HTML pages + `sitemap.xml` + `robots.txt` + `llms.txt` + `llms-full.txt` in under 1 second.
+- **Zero dependencies**: Pure Python 3 standard library static site generator (`build.py`). No `npm`, no `pip install`, builds 234+ bilingual HTML pages + `sitemap.xml` + `robots.txt` + `llms.txt` + `llms-full.txt` in under 1 second.
 - **Structured data (`data/`)**:
   - `data/site.json` — Studio metadata, 3 apps details, highlights, screenshots, and FAQs.
-  - `data/dueswap_guides_part1.json` + `data/dueswap_guides_part2.json` — 35 authoritative household & auto consumable replacement guides (EN + ZH = 70 pages).
-  - `data/datemap_guides.json` — 10 iPhone monthly calendar widget & strong alarm guides (EN + ZH = 20 pages).
-  - `data/oncehad_guides.json` — 8 phone, earbuds & smartwatch archive and cost-per-day guides (EN + ZH = 16 pages).
+  - `data/dueswap_guides_part1..4.json` — 65 authoritative household & auto consumable replacement guides (EN + ZH = 130 pages).
+  - `data/datemap_guides.json` + `data/datemap_guides_part2.json` — 25 iPhone monthly calendar widget, holiday, exam & shift guides (EN + ZH = 50 pages).
+  - `data/oncehad_guides.json` + `data/oncehad_guides_part2.json` — 18 phone, earbuds & smartwatch archive and cost-per-day guides (EN + ZH = 36 pages).
 - **Interactive web tools (`assets/js/tools.js`)**:
   - `/tools/home-consumables-cost-calculator/` (EN + ZH)
+  - `/tools/year-schedule-planner/` (EN + ZH, 12-month visual ribbons + standard `.ics` export)
   - `/tools/device-cost-per-day-calculator/` (EN + ZH)
 - **SEO & GEO ready**:
   - Exact `<link rel="canonical">` and bidirectional `hreflang="en"` / `hreflang="zh-Hans"` / `hreflang="x-default"` on every page.

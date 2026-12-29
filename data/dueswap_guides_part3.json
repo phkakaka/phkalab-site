@@ -1,0 +1,786 @@
+[
+  {
+    "slug": "post-carbon-water-filter",
+    "scene": "water",
+    "en": {
+      "name": "Post-Carbon Water Filter (T33)",
+      "title": "How Often to Replace a Post-Carbon (T33) Water Filter? Taste & Cycle Guide",
+      "description": "The final T33 activated carbon stage polishes drinking water taste after the RO membrane. Learn the 12-month replacement schedule and flush steps.",
+      "cycle": "12 months",
+      "cost": "$10 – $22 / cartridge",
+      "signs": ["Drinking water tastes flat, stale, or slightly rubbery from the storage tank", "Over 12 months elapsed since installation", "Noticeable odor after returning from a trip"],
+      "tldr": "Replace your under-sink post-carbon (T33) polishing filter every 12 months. Even though the RO membrane removes dissolved solids, the final coconut-shell carbon stage refreshes taste and absorbs odors from pressure tanks and tubing.",
+      "specs": [
+        ["Typical Cycle", "12 months (sync with annual pre-filter swap)"],
+        ["Typical Cost", "$10 – $22 USD"],
+        ["Media Type", "Coconut-shell granular activated carbon"],
+        ["Install Arrow", "Align the FLOW arrow toward the faucet"]
+      ],
+      "buying_tips": [
+        "Verify whether your T33 uses 1/4-inch quick-connect push fittings or threaded fittings before ordering.",
+        "Flush 2 to 3 liters through a fresh post-carbon cartridge until gray carbon fines run completely clear.",
+        "Pair your T33 post-carbon filter with your PP pre-filter on an annual cadence in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Do tankless RO purifiers also have a post-carbon stage?", "a": "Many tankless systems integrate post-carbon into a composite PCB/C cartridge or dedicated final stage — check your manual for its 12-month cycle."},
+        {"q": "Why does water taste sweet or weird right after changing a T33 filter?", "a": "Fresh coconut-shell carbon releases fine minerals and trapped air initially; flushing 3–5 minutes clears it completely."},
+        {"q": "Can skipping the T33 filter hurt the RO membrane?", "a": "No, because T33 sits downstream of the RO membrane, but an expired wet carbon cartridge can degrade taste and hygiene."}
+      ]
+    },
+    "zh": {
+      "name": "后置活性炭滤芯（T33）",
+      "title": "净水器后置活性炭滤芯（T33）多久换一次？改善口感与 12 个月周期",
+      "description": "RO 膜后面的小 T33 后置活性炭滤芯到底要不要按时换？详解 12 个月更换周期、直饮口感发闷原因与冲洗要点。",
+      "cycle": "12 个月",
+      "cost": "¥25 – ¥90 / 支",
+      "signs": ["直饮水重新出现淡淡塑料味、橡胶味或口感发涩", "距离上次换芯已满 12 个月", "长假出远门回来放水后依然有陈水味"],
+      "tldr": "厨下净水器的后置活性炭滤芯（小 T33）建议每 12 个月更换一次。它位于 RO 膜之后，负责吸附压力桶与管路异味、调节直饮口感，超期长期泡水容易滋生细菌影响直饮卫生。",
+      "specs": [
+        ["推荐参考周期", "12 个月（可与年度前置滤芯同日更换）"],
+        ["典型更换成本", "¥25 – ¥90 / 支"],
+        ["核心滤料", "椰壳烧结或颗粒活性炭"],
+        ["安装方向", "看清壳体 FLOW 水流箭头指向水龙头方向"]
+      ],
+      "buying_tips": [
+        "核对两端接头是 2 分快插口还是外丝螺纹接口，顺便在换新记里存好规格编码。",
+        "新装后置碳芯务必先放水 3–5 分钟，把初始灰黑色细微碳粉彻底冲净。",
+        "无桶大通量机型若为多合一复合芯，按复合芯整体 12 个月周期同步管理。"
+      ],
+      "faqs": [
+        {"q": "后置活性炭滤芯过期不换会影响 RO 膜吗？", "a": "不会伤 RO 膜（它在 RO 膜下游），但它是直饮前最后一道关卡，过期最容易让出水口感变差甚至二次滋生细菌。"},
+        {"q": "刚换完 T33 出水有点发白是怎么回事？", "a": "那是微米级微小气泡，静置几秒就会消散变清澈，属于正常物理现象。"},
+        {"q": "小 T33 通用芯和品牌专用芯可以互换吗？", "a": "传统带压力桶机型多用标准 2 分快接通用 T33；集成无桶机型需按整机专用卡口型号购买。"}
+      ]
+    }
+  },
+  {
+    "slug": "hrv-fresh-air-system-filters",
+    "scene": "appliances",
+    "en": {
+      "name": "Fresh Air (HRV/ERV) System Filters",
+      "title": "How Often to Replace Fresh Air (HRV/ERV) System Filters? G4, F7 & H13 Guide",
+      "description": "Keep indoor CO2 low and PM2.5 out. Complete replacement schedule for whole-home fresh air G4 pre-filters, F7 medium filters, and H13 HEPA cores.",
+      "cycle": "G4: 3 mo / F7: 6 mo / H13: 6–12 mo",
+      "cost": "$25 – $80 / set",
+      "signs": ["Supply vent airflow weakens noticeably", "Indoor PM2.5 creeps up during hazy days", "Fan noise rises due to high static resistance"],
+      "tldr": "In whole-home HRV/ERV fresh air systems, clean or swap the G4 coarse pre-filter every 2 to 3 months, replace the F7 medium filter every 6 months, and replace the H13 HEPA filter every 6 to 12 months depending on outdoor air quality.",
+      "specs": [
+        ["G4 Coarse Pre-Filter", "Clean or swap every 2 – 3 months"],
+        ["F7 Medium Filter", "Replace every 4 – 6 months"],
+        ["H13 High-Efficiency HEPA", "Replace every 6 – 12 months"],
+        ["Heat Exchanger Core", "Vacuum gently every 12 months"]
+      ],
+      "buying_tips": [
+        "Measure exact millimeter dimensions (Length × Width × Thickness) and seal gasket style for each stage and store them in DueSwap.",
+        "Never skip the inexpensive G4 pre-filter — it catches insects, pollen, and cottonwood fluff before they choke the pricier H13 core.",
+        "Check filters right after spring pollen/catkins season and before winter smog."
+      ],
+      "faqs": [
+        {"q": "Can I wash the H13 HEPA filter in my fresh air system?", "a": "No. Washing paper HEPA media destroys electrostatic fibers and swells the pleats. Only wash metal or foam pre-filters explicitly labeled washable."},
+        {"q": "Why does my ERV unit sound louder after 6 months?", "a": "Clogged intake filters force the EC motor to spin faster to maintain target airflow — swapping the filter restores quiet operation."},
+        {"q": "Should I shut off the fresh air system before opening the filter hatch?", "a": "Yes, always power off the unit first so loose dust does not get sucked into the heat exchanger."}
+      ]
+    },
+    "zh": {
+      "name": "新风系统初效 / 中效 / 高效滤网",
+      "title": "新风系统初效、中效和高效（H13）滤网分别多久换一次？",
+      "description": "吊顶式与壁挂式新风系统三层滤网寿命各不相同。详解 G4 初效 3 个月、F7 中效 6 个月、H13 高效 6–12 个月周期及换芯避坑。",
+      "cycle": "初效 3 月 / 中效 6 月 / 高效 6–12 月",
+      "cost": "¥120 – ¥450 / 套",
+      "signs": ["送风口风量明显变小、房间二氧化碳下降变慢", "雾霾天开新风室内 PM2.5 依然偏高", "主机风噪明显增大（滤网风阻过高导致）"],
+      "tldr": "家用新风系统的 G4 初效滤网建议每 2–3 个月清洗或更换，F7 中效滤网每 4–6 个月更换，H13 高效滤网每 6–12 个月更换（北方春季杨柳絮与冬季采暖季后务必检查）。",
+      "specs": [
+        ["G4 初效滤网", "每 2 – 3 个月更换（可洗款吸尘水洗晾干）"],
+        ["F7 中效滤网", "每 4 – 6 个月更换"],
+        ["H13 高效 HEPA", "每 6 – 12 个月更换"],
+        ["全热交换芯体", "每 12 个月用吸尘器轻吸表面浮尘"]
+      ],
+      "buying_tips": [
+        "在换新记里同时记下新风主机型号以及每层滤网精确毫米尺寸（长×宽×厚），避免买错漏风。",
+        "初效滤网最便宜也最关键，按时换初效能让昂贵的 H13 高效滤网寿命延长一倍。",
+        "更换滤网前务必先断电关机，并确认边框密封海绵条完整贴合。"
+      ],
+      "faqs": [
+        {"q": "吊顶新风检修口打开换滤网需要找售后吗？", "a": "绝大多数机型打开检修口拧开手拧螺丝即可抽出滤网，自己 5 分钟就能换好，省下上门费。"},
+        {"q": "全热交换芯体需要每年更换吗？", "a": "不需要。常规全热交换芯寿命可达 5–10 年，每年断电吸除两端浮灰即可。"},
+        {"q": "为什么春季柳絮季过后新风风量骤降？", "a": "室外进风口防虫网和初效滤网最易被柳絮糊死，五月中旬务必集中清理一次。"}
+      ]
+    }
+  },
+  {
+    "slug": "air-purifier-activated-carbon-filter",
+    "scene": "appliances",
+    "en": {
+      "name": "Air Purifier Carbon Filter",
+      "title": "How Often to Replace an Air Purifier Activated Carbon Filter? VOC & Odor Guide",
+      "description": "Separate carbon pre-filters saturate faster than HEPA pleats. Learn the 3–6 month swap cycle for kitchen odors, pet smells, and post-renovation VOCs.",
+      "cycle": "3 – 6 months",
+      "cost": "$15 – $40 / filter",
+      "signs": ["Cooking, pet, or smoke odors linger longer than usual", "A sour or vinegary smell blows from the purifier in humid weather", "Filter feels heavy and damp after rainy months"],
+      "tldr": "Standalone activated carbon filters in air purifiers typically saturate in 3 to 6 months — faster than the HEPA stage in kitchens, pet rooms, or newly renovated spaces. Replace immediately if humidity causes a sour odor.",
+      "specs": [
+        ["Typical Cycle", "3 – 6 months (new paint/furniture: 3 months)"],
+        ["Typical Cost", "$15 – $40 USD"],
+        ["Carbon Type", "Pelletized carbon holds far more VOCs than thin carbon-foam sheets"],
+        ["Humidity Sensitivity", "High indoor humidity (>70% RH) accelerates saturation"]
+      ],
+      "buying_tips": [
+        "Store spare sealed carbon filters in their original airtight plastic wrap until the day you install them.",
+        "If your purifier separates the carbon and HEPA cartridges, track both independently in DueSwap so you do not discard a healthy HEPA filter early.",
+        "Open windows for 10 minutes after heavy cooking to keep carbon pellets from saturating prematurely."
+      ],
+      "faqs": [
+        {"q": "Can baking or sun-drying regenerate an expired carbon filter?", "a": "Sunlight only drives off a tiny fraction of moisture; true thermal regeneration requires industrial kilns. Replacing saturated carbon is the reliable fix."},
+        {"q": "Why do thin black carbon-sponge pre-filters stop working so fast?", "a": "Thin carbon-dusted foam holds very little carbon weight and is mainly meant for light odors and lint."}
+      ]
+    },
+    "zh": {
+      "name": "空气净化器活性炭滤网",
+      "title": "空气净化器活性炭除味滤网多久换一次？饱和发酸与新房除醛参考",
+      "description": "独立式活性炭滤网比 HEPA 饱和更快。详解 3–6 个月更换周期、新装修期缩短建议与防回潮发酸保存技巧。",
+      "cycle": "3 – 6 个月",
+      "cost": "¥60 – ¥180 / 枚",
+      "signs": ["油烟味、宠物味或新家具气味消除速度明显变慢", "潮湿闷热天气下出风口吹出酸味", "在刚装修的房间连续高档运行已满 3 个月"],
+      "tldr": "独立式空气净化器活性炭滤网通常每 3–6 个月更换一次（新房除醛期或养宠/重油烟客厅建议 3 个月）。活性炭属于物理吸附耗材，饱和后容易在潮湿天反吐异味。",
+      "specs": [
+        ["推荐参考周期", "3 – 6 个月（新房通风除醛期建议 3 个月）"],
+        ["典型更换成本", "¥60 – ¥180 / 枚"],
+        ["材质对比", "柱状颗粒炭吸附容量远高于薄款海绵浸炭网"],
+        ["防潮要点", "室内湿度长期 >70% 时炭层最易吸潮饱和"]
+      ],
+      "buying_tips": [
+        "囤货的备用活性炭滤网切忌提前拆开密封塑封袋，否则放在柜子里也会默默吸湿失效。",
+        "若空净采用「HEPA + 活性炭」分离设计，在换新记里分开建两张卡，省下提前换 HEPA 的钱。",
+        "炒菜爆香或刚喷完香水时可短时开窗通风，减少活性炭瞬间过载。"
+      ],
+      "faqs": [
+        {"q": "活性炭滤网拿去暴晒能彻底恢复吸附力吗？", "a": "暴晒只能蒸发部分水分、暂时减轻酸味，无法把已吸附进微孔的有机气体彻底脱附，饱和后仍需换新。"},
+        {"q": "除醛版和普通版空净滤网差别大吗？", "a": "除醛版通常会增加改性活性炭克重或催化分解层，适合新装修或添置新家具的房间。"}
+      ]
+    }
+  },
+  {
+    "slug": "dishwasher-salt-and-filter",
+    "scene": "kitchen",
+    "en": {
+      "name": "Dishwasher Salt & Drain Filter",
+      "title": "How Often to Refill Dishwasher Salt & Clean the Bottom Filter? Care Guide",
+      "description": "Cloudy glasses and gritty dishes come from empty softener salt or a greasy drain screen. Learn the weekly rinse and monthly salt-refill cadence.",
+      "cycle": "Filter rinse 7–14 days / Salt 30–60 days",
+      "cost": "$5 – $12 / box of salt",
+      "signs": ["White chalky limescale film on clear glassware", "Refill Salt indicator glows on the control panel", "Food grit left on upper-rack cups or damp odor inside"],
+      "tldr": "Rinse your dishwasher's bottom mesh drain filter every 1 to 2 weeks, refill dedicated dishwasher softening salt every 30 to 60 days (based on water hardness), and run a hot machine-cleaner cycle every 1 to 2 months.",
+      "specs": [
+        ["Bottom Drain Filter", "Rinse under warm water every 7 – 14 days"],
+        ["Softening Salt Refill", "Every 30 – 60 days (hard water: ~30 days)"],
+        ["Rinse Aid Refill", "Every 30 – 45 days for spotless drying"],
+        ["Machine Cleaner Cycle", "Every 30 – 60 days on 65°C+ hot cycle"]
+      ],
+      "buying_tips": [
+        "Use only coarse, pure dishwasher regeneration salt — never table salt (iodine and anti-caking agents ruin the resin ion-exchanger).",
+        "Top up salt right before running a normal wash so any spilled brine gets rinsed away and never pits the stainless tub.",
+        "Track salt stock, rinse aid, and monthly tub cleaning together in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Do I still need dishwasher salt if I use all-in-one detergent pods?", "a": "In medium-to-hard water areas (>150 ppm), yes. Pods cannot regenerate the dishwasher's built-in water softener resin."},
+        {"q": "Why do glasses come out cloudy even with fresh salt?", "a": "Check your water-hardness gear setting in the dishwasher menu and make sure rinse aid is topped up."}
+      ]
+    },
+    "zh": {
+      "name": "洗碗机软水盐与滤网清理",
+      "title": "洗碗机软水盐多久加一次？滤网清洗、亮碟剂与机体清洁周期",
+      "description": "洗完的玻璃杯发白起水垢、洗碗机里有一股馊味？详解软水盐 30–60 天补盐、底部滤网每周冲洗及机体清洁周期。",
+      "cycle": "滤网 7–14 天洗 / 软水盐 30–60 天加",
+      "cost": "¥16 – ¥35 / 盒软水盐",
+      "signs": ["透明玻璃杯和不锈钢锅洗完留下一层白雾水垢", "面板「缺盐」指示灯亮起", "打开舱门有明显油腥味或碗底残留细渣"],
+      "tldr": "洗碗机底部的三层残渣滤网建议每 7–14 天取出冲洗一次，专用软水盐与漂洗剂（亮碟剂）每 30–60 天补充一次，每 1–2 个月用洗碗机专用机体清洁剂跑一次高温空洗。",
+      "specs": [
+        ["底部滤网冲洗", "每 7 – 14 天拆下刷洗油膜"],
+        ["软水盐补充", "每 30 – 60 天（北方硬水地区约 30 天）"],
+        ["漂洗剂/亮碟剂", "每 30 – 45 天（提升烘干不留水渍）"],
+        ["机体清洁剂", "每 30 – 60 天运行一次 70°C 强力空洗"]
+      ],
+      "buying_tips": [
+        "严禁用食用精盐代替洗碗机软水盐！食用盐含碘与抗结剂会直接毁掉昂贵的软水树脂仓。",
+        "加完软水盐如果撒出盐粒到不锈钢内胆，务必立刻运行一次常规洗碗，防止浓盐水长期滞留腐蚀内胆点蚀。",
+        "在换新记里建好「软水盐」「洗碗块」「机体清洁」三张卡并开启囤货追踪。"
+      ],
+      "faqs": [
+        {"q": "用了多效合一洗碗凝珠，还需要加软水盐吗？", "a": "国内多数城市水质偏硬，多效合一凝珠无法替代洗碗机内置软水器的树脂再生功能，建议照常加软水盐。"},
+        {"q": "为什么洗碗机里洗完总有一股鱼腥味？", "a": "多半是底部细滤网粘满油膜未洗，或喷淋臂喷孔被米粒蛋壳卡住，拆洗滤网并跑一次高温机体清洁即可消除。"}
+      ]
+    }
+  },
+  {
+    "slug": "espresso-machine-descaling-cycle",
+    "scene": "kitchen",
+    "en": {
+      "name": "Espresso Machine Descaling & Gasket",
+      "title": "How Often to Descale an Espresso Machine & Replace the Group Head Gasket?",
+      "description": "Keep extraction pressure steady and prevent boiler leaks. Learn the 2–3 month descaling interval and 12-month silicone group gasket upgrade.",
+      "cycle": "Descale 2–3 mo / Gasket 12 mo",
+      "cost": "$8 – $18 / descaler or gasket",
+      "signs": ["Water leaks around the portafilter ears during extraction", "Steam wand pressure drops or sputters", "Portafilter locks far past the 6 o'clock position"],
+      "tldr": "Descale home espresso and drip coffee makers every 2 to 3 months (or every 200–300 shots), backflush weekly on 3-way solenoid machines, and swap the rubber group head gasket every 12 months (silicone lasts 18–24 months).",
+      "specs": [
+        ["Descaling Cycle", "Every 2 – 3 months (soft water: 4 – 6 months)"],
+        ["Backflush (Cafiza)", "Every 1 – 2 weeks for 3-way valve espresso machines"],
+        ["Group Head Gasket", "Every 12 months (rubber) / 18–24 months (silicone)"],
+        ["Typical Cost", "$8 – $18 USD"]
+      ],
+      "buying_tips": [
+        "Avoid household vinegar in espresso boilers — it leaves a lingering smell and can corrode brass fittings; use citric-acid or lactic-acid coffee descaler.",
+        "Measure your exact group gasket size (e.g., 58mm × 8mm vs 8.5mm) and save it in DueSwap.",
+        "Upgrade from standard black rubber to food-grade blue/red silicone gaskets for easier future removal."
+      ],
+      "faqs": [
+        {"q": "Why is water spraying out the side of my portafilter?", "a": "Either coffee grounds are stuck on the basket rim, or the rubber group gasket has hardened and flattened — replacing the gasket fixes it in 5 minutes."},
+        {"q": "Should I remove the water tank filter before running descaler?", "a": "Yes! Always remove the tank water filter before adding descaling solution to the reservoir."}
+      ]
+    },
+    "zh": {
+      "name": "咖啡机除垢与冲煮头胶圈",
+      "title": "意式/全自动咖啡机多久除垢一次？冲煮头密封胶圈更换周期",
+      "description": "萃取时手柄边缘漏水、蒸汽变弱甚至萃取温度不稳？详解 2–3 个月除垢周期、反冲洗频率与 12 个月换硅胶密封圈技巧。",
+      "cycle": "除垢 2–3 个月 / 胶圈 12–18 个月",
+      "cost": "¥30 – ¥90 / 次",
+      "signs": ["锁紧手柄萃取时边缘渗水或喷咖啡液", "手柄需要拧过头很远才能锁紧", "蒸汽棒出气断续、加热时间明显变长"],
+      "tldr": "家用咖啡机建议每 2–3 个月（或累计约 200–300 杯）使用专用咖啡机除垢剂除垢一次；带三通电磁阀的半自动机每 1–2 周用清洁粉反冲洗一次；冲煮头密封胶圈每 12–18 个月更换一次。",
+      "specs": [
+        ["除垢周期", "每 2 – 3 个月（长期用 RO 纯水可放宽至 4–6 个月）"],
+        ["反冲洗清洁", "每 1 – 2 周（去除分水网陈年咖啡油脂）"],
+        ["冲煮头胶圈", "橡胶款约 12 个月 / 硅胶款约 18–24 个月"],
+        ["典型耗材成本", "¥30 – ¥90"]
+      ],
+      "buying_tips": [
+        "除垢前务必先取出水箱里的过滤滤芯，不要让除垢液泡毁水箱滤芯。",
+        "尽量使用咖啡机专用乳酸/柠檬酸除垢剂，不要随便用食用白醋（残留醋味难散且可能腐蚀金属件）。",
+        "记录准确的冲煮头口径与胶圈厚度（如 58mm × 8.5mm）在换新记中，换胶圈推荐直接升级食品级硅胶款。"
+      ],
+      "faqs": [
+        {"q": "旧橡胶冲煮头胶圈硬得抠不下来怎么办？", "a": "橡胶高温烤久了会碳化变硬，可用小锥子或尖嘴工具斜挑取出；换成蓝色/红色食品级硅胶圈后下次徒手就能轻松取下。"},
+        {"q": "全自动咖啡机冲煮器需要定期涂润滑脂吗？", "a": "是的，建议每 2–3 个月按说明书冲洗冲煮器并给导轨薄涂食品级硅脂。"}
+      ]
+    }
+  },
+  {
+    "slug": "water-flosser-nozzle-tips",
+    "scene": "personal_care",
+    "en": {
+      "name": "Water Flosser Nozzle Tips",
+      "title": "How Often to Replace Water Flosser Tips? 3–6 Month Hygiene & Pressure Guide",
+      "description": "Mineral deposits inside narrow water flosser nozzles weaken stream pressure and trap grime. Learn the 3–6 month swap rule for jet and orthodontic tips.",
+      "cycle": "3 – 6 months",
+      "cost": "$6 – $15 / 2-pack",
+      "signs": ["Water stream splits, sputters, or loses pressure", "White mineral crust rings the tiny nozzle orifice", "Bristles on orthodontic or plaque tips fray"],
+      "tldr": "Replace standard classic jet water flosser tips every 6 months, and specialty brush/orthodontic tips every 3 months. Hard water minerals gradually narrow the micro-orifice and degrade cleaning pressure.",
+      "specs": [
+        ["Classic Jet Tip", "Replace every 6 months"],
+        ["Orthodontic / Brush Tip", "Replace every 3 months"],
+        ["Tank & Tubing Care", "Empty tank after use; soak tips in diluted vinegar monthly"],
+        ["Typical Cost", "$6 – $15 USD per multi-pack"]
+      ],
+      "buying_tips": [
+        "Nozzle latch shapes are brand-specific — save your water flosser model number in DueSwap.",
+        "Always empty leftover water from the reservoir after brushing and leave the lid open to air-dry.",
+        "Color-coded rings on tips make it easy for family members to share one countertop base safely."
+      ],
+      "faqs": [
+        {"q": "Can I soak clogged water flosser tips in vinegar?", "a": "Yes, soaking tips in a 1:2 white vinegar and warm water mix for 10 minutes dissolves limescale, though tips should still be replaced every 3–6 months."},
+        {"q": "Can I share a countertop water flosser base with my partner?", "a": "Yes — just use separate color-coded nozzle tips and swap them on schedule."}
+      ]
+    },
+    "zh": {
+      "name": "冲牙器 / 水牙线喷嘴",
+      "title": "冲牙器喷嘴多久换一次？标准喷嘴与正畸喷嘴更换周期",
+      "description": "冲牙器出水变歪、压力变小或喷嘴根部发黑发霉？详解标准喷嘴 6 个月与带刷毛/正畸喷嘴 3 个月更换周期。",
+      "cycle": "3 – 6 个月",
+      "cost": "¥20 – ¥55 / 2 支装",
+      "signs": ["水柱出现分叉、偏斜或冲击力明显变弱", "细小喷口周围结满白色水垢", "正畸/牙菌斑喷嘴顶部小刷毛卷曲分叉"],
+      "tldr": "冲牙器标准高压喷嘴建议每 6 个月更换一次，带软毛的正畸/牙菌斑喷嘴建议每 3 个月更换一次。细小水路内壁极易积攒水垢与生物膜，定期更换才能保证水柱聚拢与口腔卫生。",
+      "specs": [
+        ["标准细嘴喷头", "每 6 个月更换"],
+        ["正畸 / 带刷毛喷头", "每 3 个月更换"],
+        ["水箱保养", "每次用完倒空余水，打开注水盖晾干防长黑斑"],
+        ["典型更换成本", "¥20 – ¥55 / 2 支装"]
+      ],
+      "buying_tips": [
+        "便携式与台式冲牙器喷嘴卡扣各不相同，在换新记里存好主机型号防止买错。",
+        "尽量不要往冲牙器水箱里灌浓漱口水或精油，容易腐蚀内部密封圈并堵塞微孔。",
+        "家庭共用一台台式冲牙器时，用不同色环区分各自喷嘴并分别记周期。"
+      ],
+      "faqs": [
+        {"q": "便携式冲牙器水箱内壁长黑点怎么清？", "a": "用温水加少量食品级柠檬酸或小苏打浸泡摇晃，并用细长奶瓶刷刷洗，平时用完务必倒空敞开晾干。"},
+        {"q": "冲牙器能完全代替电动牙刷吗？", "a": "不能，冲牙器擅长冲走牙缝残渣，需与电动牙刷配合使用。"}
+      ]
+    }
+  },
+  {
+    "slug": "electric-shaver-foil-head",
+    "scene": "personal_care",
+    "en": {
+      "name": "Electric Shaver Head & Foil",
+      "title": "How Often to Replace an Electric Shaver Foil & Cutter Block? Signs & Care",
+      "description": "Over 18 months, electric shaver blades cut millions of hairs. Learn the 12–18 month replacement schedule for foil and rotary heads to stop tugging.",
+      "cycle": "12 – 18 months",
+      "cost": "$25 – $55 / head",
+      "signs": ["Shaver pulls hairs or requires multiple passes on the neck", "Head heats up quickly during a normal 3-minute shave", "Micro-cracks or dents appear in the outer foil screen"],
+      "tldr": "Replace foil-style electric shaver cassettes every 12 to 18 months and rotary cutter heads every 12 to 24 months. A worn foil causes friction heat and skin irritation — and a cracked foil should be swapped immediately.",
+      "specs": [
+        ["Foil Shaver Head", "12 – 18 months"],
+        ["Rotary Shaver Blades", "12 – 24 months"],
+        ["Maintenance", "Brush dry hairs weekly; add 1 drop of clipper oil monthly"],
+        ["Typical Cost", "$25 – $55 USD"]
+      ],
+      "buying_tips": [
+        "Save the exact shaver series and replacement head code in DueSwap — head latches change across generations.",
+        "Always replace the outer foil and inner cutter block together so uneven wear does not ruin a new foil.",
+        "Never tap a foil head against the bathroom sink edge; the paper-thin metal mesh dents effortlessly."
+      ],
+      "faqs": [
+        {"q": "Can a drop of light machine oil really extend electric shaver head life?", "a": "Yes. Applying one drop of light clipper/shaver oil to the foil every 2–4 weeks lowers friction heat and keeps the motor running effortlessly."},
+        {"q": "Why does my shaver feel hot on my cheek?", "a": "Dull inner blades create friction against the foil mesh — a sure sign it is time for a fresh cutter head."}
+      ]
+    },
+    "zh": {
+      "name": "电动剃须刀刀头与刀网",
+      "title": "电动剃须刀刀头和刀网多久换一次？发烫拉扯信号与保养指南",
+      "description": "电动剃须刀越刮越烫、下巴要来回刮五六遍？详解往复式与旋转式刀头 12–24 个月更换周期及上油防磨损技巧。",
+      "cycle": "12 – 24 个月",
+      "cost": "¥120 – ¥320 / 套",
+      "signs": ["刮胡子需要同一部位反复来回刮，甚至出现拉扯感", "开机剃两分钟刀网就明显发烫、皮肤泛红", "外层极薄金属刀网出现微裂纹、凹陷或破洞"],
+      "tldr": "往复式电动剃须刀刀网与内刀头建议每 12–18 个月成套更换，旋转式三刀头建议每 12–24 个月更换。一旦刀网破损必须立即停用更换，避免刮伤皮肤。",
+      "specs": [
+        ["往复式刀头刀网", "12 – 18 个月"],
+        ["旋转式三刀头", "12 – 24 个月"],
+        ["日常养护", "每周冲洗晾干，每月滴 1 滴专用剃须刀润滑油"],
+        ["典型更换成本", "¥120 – ¥320 / 套"]
+      ],
+      "buying_tips": [
+        "在换新记里存好机身背面准确型号与对应刀头配件号，不同代际卡口常不通用。",
+        "往复式剃须刀尽量刀网与刀头成套换，只换刀网不换磨损内刀会很快磨坏新刀网。",
+        "清理胡渣时切忌把刀网往洗手台边缘猛磕，超薄金属网极易变形报废。"
+      ],
+      "faqs": [
+        {"q": "电动剃须刀头能水洗吗？", "a": "机身标注 IPX7 或干湿两用的可直接水龙头冲洗，洗后拆开刀头自然晾干再扣回，不要用毛巾硬擦刀网。"},
+        {"q": "为什么换原厂刀头这么贵？", "a": "精密冲压刀网与自研磨刀片公差极小，算下来用 18 个月每天仅几毛钱，舒适度远高于劣质刀网。"}
+      ]
+    }
+  },
+  {
+    "slug": "mattress-protector-duvet-care",
+    "scene": "bath",
+    "en": {
+      "name": "Mattress Protector & Duvet Care",
+      "title": "How Often to Wash Mattress Protectors, Flip Mattresses & Replace Duvets?",
+      "description": "Keep sleep surfaces fresh for years. Complete schedule for washing mattress protectors (30 days), rotating mattresses (6 months), and replacing duvets (3–5 years).",
+      "cycle": "Wash protector 30d / Rotate 6 mo / Duvet 3–5 yrs",
+      "cost": "$25 – $60 (protector) / $60 – $180 (duvet)",
+      "signs": ["Waterproof backing peels or crackles loudly", "Duvet fill clumps unevenly leaving cold spots", "Mattress develops noticeable body indentations"],
+      "tldr": "Wash your mattress protector every 30 to 60 days, rotate your mattress 180 degrees every 6 months to prevent sagging, replace synthetic duvets every 3 to 5 years, and replace waterproof mattress protectors every 2 to 3 years.",
+      "specs": [
+        ["Mattress Protector Wash", "Every 30 – 60 days"],
+        ["Mattress 180° Rotation", "Every 6 months (head-to-foot)"],
+        ["Mattress Protector Swap", "Every 2 – 3 years"],
+        ["Duvet / Comforter Swap", "3 – 5 years (synthetic) / 7–10 years (down)"]
+      ],
+      "buying_tips": [
+        "Always check whether your mattress is single-sided (rotate head-to-foot only) or dual-sided (flip and rotate).",
+        "Avoid high-heat tumble drying on TPU waterproof mattress protectors — medium/low heat keeps the membrane intact.",
+        "Track your 6-month mattress rotation in DueSwap so wear stays even for a full decade."
+      ],
+      "faqs": [
+        {"q": "Do mattress protectors actually extend mattress life?", "a": "Yes. Sweat and body oils break down mattress foam over time — a breathable washable protector preserves both hygiene and warranty eligibility."},
+        {"q": "How often should I vacuum a mattress?", "a": "Every 2–3 months when changing and washing the mattress protector."}
+      ]
+    },
+    "zh": {
+      "name": "床垫除螨调头与防螨保护套",
+      "title": "床垫多久调头翻面一次？防螨床笠与被芯清洗更换周期指南",
+      "description": "床垫睡两年就中间塌陷？详解每 6 个月首尾 180° 调头保养、防螨保护垫每月机洗及化纤/羽绒被芯 3–8 年寿命参考。",
+      "cycle": "保护垫 30–60 天洗 / 床垫 6 月调头",
+      "cost": "保护垫 ¥80–¥260 / 被芯 ¥200–¥800",
+      "signs": ["防水/防螨床笠背面 TPU 膜开始起皮掉渣", "被芯内部纤维结块移位、盖着冷热不均", "床垫常睡一侧出现肉眼可见的压痕凹陷"],
+      "tldr": "床垫防螨保护套建议每 30–60 天机洗一次（每 2–3 年更换），床垫本体每 6 个月首尾 180° 调头一次防止局部塌陷；化纤/大豆被芯约 3–5 年更换，优质羽绒被妥善通风可用 7–10 年。",
+      "specs": [
+        ["防螨保护套清洗", "每 30 – 60 天温水机洗"],
+        ["床垫首尾调头", "每 6 个月旋转 180°（单面床垫只调头不翻面）"],
+        ["床垫吸尘除螨", "每 1 – 2 个月配合吸尘器/除螨仪清洁"],
+        ["被芯参考寿命", "化纤/棉花被 3–5 年，羽绒被 7–10 年"]
+      ],
+      "buying_tips": [
+        "带 TPU 防水层的床笠严禁高温烘干或暴晒，低温柔烘或阴干能避免防水膜开裂。",
+        "绝大多数现代弹簧+乳胶舒适层床垫为「单面设计」，只能头尾调头，不可上下翻面。",
+        "把「床垫 180° 调头」设成半年期卡片放进换新记，一张好床垫轻松多睡五年不塌。"
+      ],
+      "faqs": [
+        {"q": "已经套了床单，还需要加床垫保护套吗？", "a": "非常建议。普通床单挡不住夜间汗液与皮屑渗进床垫海绵层，保护套可机洗且能大幅延长床垫寿命。"},
+        {"q": "被芯发黄了洗不掉怎么办？", "a": "汗渍长期氧化渗透进芯材难以彻底洗净，使用满 3–5 年的化纤被芯直接换新更蓬松保暖。"}
+      ]
+    }
+  },
+  {
+    "slug": "refrigerator-water-and-odor-filter",
+    "scene": "appliances",
+    "en": {
+      "name": "Fridge Water & Odor Filter",
+      "title": "How Often to Replace a Refrigerator Water Filter & Deodorizer? 6-Month Rule",
+      "description": "Cloudy ice cubes and slow fridge dispensers point to an expired water filter. Learn the 6-month swap rule for fridge water and air/odor filters.",
+      "cycle": "6 months",
+      "cost": "$20 – $50 (water) / $8 – $18 (odor)",
+      "signs": ["Ice cubes taste odd, look cloudy, or shrink in size", "Water dispenser slows noticeably", "Fridge filter indicator turns amber or red"],
+      "tldr": "Replace refrigerator water filters and internal activated-carbon air/odor filters every 6 months (or ~200 gallons). Waiting longer lets chlorine and sediment affect ice quality and can restrict the icemaker solenoid valve.",
+      "specs": [
+        ["Fridge Water Filter", "Every 6 months (or 200 gal / 750 L)"],
+        ["Fridge Carbon Odor Filter", "Every 6 months"],
+        ["Flush Requirement", "Dispense & discard 2–3 gallons after installing new filter"],
+        ["Typical Cost", "$20 – $50 USD (water) / $8 – $18 (odor)"]
+      ],
+      "buying_tips": [
+        "Save the exact filter model code printed on the cartridge body (not just the refrigerator series) in DueSwap.",
+        "Discard the first 1–2 batches of ice after changing the water filter to purge air and carbon fines.",
+        "Also vacuum the rear or bottom condenser coils once every 12 months to keep compressor energy use low."
+      ],
+      "faqs": [
+        {"q": "If I already have an under-sink RO system feeding my fridge, do I still need a fridge filter?", "a": "Check your fridge manual — many models provide a bypass plug when fed by an external RO system so you do not double-filter and lose water pressure."},
+        {"q": "Why does my fridge dispenser sputter after a filter swap?", "a": "Trapped air in the new cartridge. Run water in 15-second bursts for 2–3 minutes until the stream is smooth."}
+      ]
+    },
+    "zh": {
+      "name": "冰箱净水滤芯与除味盒",
+      "title": "冰箱制冰滤芯和除味盒多久换一次？6 个月周期与异味排查",
+      "description": "带制冰功能的冰箱冰块有异味、出水变慢，或者冷藏室串味？详解冰箱净水滤芯与内置除味模块 6 个月更换周期。",
+      "cycle": "6 个月",
+      "cost": "净水芯 ¥120–¥300 / 除味盒 ¥25–¥60",
+      "signs": ["制冰机出的冰块变浑浊、发小或带异味", "冰箱冷水口出水流明显变慢", "冷藏室打开闻到明显剩菜混杂异味"],
+      "tldr": "带外接水源制冰的冰箱净水滤芯建议每 6 个月（约 750 升水）更换一次；内置活性炭除味滤芯或独立冰箱除味盒同样每 6 个月更换一次，同时每年清理一次冰箱底部散热口浮尘。",
+      "specs": [
+        ["制冰/饮水滤芯", "每 6 个月更换"],
+        ["冰箱除味盒/炭滤网", "每 3 – 6 个月更换"],
+        ["新芯冲洗", "装完先放掉约 5–10 升水，并倒掉前两批新制冰块"],
+        ["门封条自检", "每年夹一张 A4 纸测试吸力是否漏冷"]
+      ],
+      "buying_tips": [
+        "在换新记里存好滤芯筒身上的精确型号，避免按冰箱外包装型号买错接口。",
+        "如果冰箱进水管前端已经接入全屋或厨下 RO 纯水，部分机型可安装原厂旁通塞免装内置芯。",
+        "别忘了顺便在每 6 个月清空检查一次冰箱门封条褶皱里的霉点。"
+      ],
+      "faqs": [
+        {"q": "冰箱里放柚子皮或橘子皮能代替除味盒吗？", "a": "果皮只能短暂遮盖味道，放久了反而会发霉变质，正规活性炭或氧化分解除味盒更省心安全。"},
+        {"q": "刚换完冰箱滤芯出水断断续续喷气正常吗？", "a": "正常，新滤芯内部有空气，持续放水 2–3 分钟排空空气就会恢复顺滑水流。"}
+      ]
+    }
+  },
+  {
+    "slug": "dryer-lint-and-condenser-filter",
+    "scene": "appliances",
+    "en": {
+      "name": "Heat-Pump Dryer Filters",
+      "title": "How Often to Clean & Replace Heat-Pump Dryer Lint & Condenser Sponge Filters?",
+      "description": "Long drying cycles and damp clothes mean a clogged condenser sponge. Learn the every-load lint routine and 6–12 month sponge filter replacement cycle.",
+      "cycle": "Lint: every load / Sponge: wash 30d, swap 6–12 mo",
+      "cost": "$8 – $20 / sponge filter",
+      "signs": ["Drying times stretch 30–60 minutes longer than normal", "Clothes come out warm but still damp", "Foam condenser sponge tears, flattens, or clogs permanently"],
+      "tldr": "Empty the door lint screen after every single drying load, rinse the lower heat-pump condenser foam filter every 2 to 4 weeks, and replace the foam filter every 6 to 12 months once it compacts or tears.",
+      "specs": [
+        ["Door Lint Screen", "Clear after every single load; wash monthly with warm water"],
+        ["Condenser Foam Sponge", "Rinse every 15–30 days; replace every 6 – 12 months"],
+        ["Safety Benefit", "Prevents overheating and keeps energy use minimal"],
+        ["Typical Cost", "$8 – $20 USD (multi-pack)"]
+      ],
+      "buying_tips": [
+        "Keep a 2-pack of exact-fit condenser foam filters so you can snap in a dry sponge while the washed one air-dries.",
+        "Dryer sheets leave an invisible waxy film on fine lint mesh — scrub the mesh gently with dish soap every month if water beads up on it.",
+        "Track your monthly mesh wash and 6-month sponge replacement in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Why does my heat-pump dryer suddenly take 3 hours to dry towels?", "a": "Usually restricted airflow through either a waxy lint screen or a dust-packed lower condenser sponge."},
+        {"q": "Can I vacuum the metal condenser fins behind the sponge?", "a": "Yes — gently with a soft brush attachment moving strictly parallel to the fins so you never bend them."}
+      ]
+    },
+    "zh": {
+      "name": "热泵烘干机绒毛与蒸发器滤棉",
+      "title": "热泵烘干机绒毛滤网和蒸发器海绵滤棉多久洗、多久换？",
+      "description": "烘干机越烘时间越长、烘完衣服还是潮？详解每次清双层绒毛网、每月洗海绵滤棉及 6–12 个月换新滤棉的保养周期。",
+      "cycle": "绒毛网每次清 / 滤棉 30 天洗、6–12 月换",
+      "cost": "¥20 – ¥60 / 片滤棉",
+      "signs": ["同样衣量烘干时间比新机多出半小时以上", "烘完拿出来发烫但依然潮乎乎", "底部蒸发器海绵滤棉压扁变薄、破损或洗不干净"],
+      "tldr": "热泵烘干机门框双层绒毛滤网需每次烘完随手清理，底部冷凝器/蒸发器海绵滤棉建议每 15–30 天清水冲洗阴干，每 6–12 个月更换全新滤棉，防止细毛糊死翅片导致能耗飙升。",
+      "specs": [
+        ["门框双层绒毛网", "每次烘完清理，每月温水刷洗一次"],
+        ["底部蒸发器海绵滤棉", "每 15 – 30 天水洗，每 6 – 12 个月换新"],
+        ["蒸发器翅片", "每 3 – 6 个月用软毛刷顺纹路轻吸浮毛"],
+        ["典型耗材成本", "¥20 – ¥60 / 片"]
+      ],
+      "buying_tips": [
+        "家里常备 2 片同型号底部海绵滤棉，洗一片晾干时立刻装上干的一片，切忌湿滤棉直接开机。",
+        "如果平时常用柔顺纸，门框滤网容易形成一层隐形蜡膜透风变差，每月用少量洗洁精刷一次立刻恢复通畅。",
+        "在换新记里建好 30 天洗棉 + 6 个月换棉卡片，并存好精确机型尺寸。"
+      ],
+      "faqs": [
+        {"q": "烘干机带「冷凝器自清洁」功能是不是就不用换底部滤棉了？", "a": "带自清洁的机型没有可拆海绵滤棉，但仍需严格每次清理门框双层绒毛网并每月水洗细网。"},
+        {"q": "底部海绵滤棉破了一个小口还能凑合用吗？", "a": "不能。细碎毛絮会从小口直接吸进潮湿的蒸发器翅片里结成毛毡，拆机清洗费用极高，破损务必立刻更换。"}
+      ]
+    }
+  },
+  {
+    "slug": "kitchen-faucet-aerator-screen",
+    "scene": "kitchen",
+    "en": {
+      "name": "Faucet Aerator Screen",
+      "title": "How Often to Descale or Replace a Faucet Aerator Screen? Flow & Splash Guide",
+      "description": "Wild splashing or weak sink pressure usually takes a 5-minute aerator clean or $4 swap. Learn the 6–12 month maintenance schedule.",
+      "cycle": "Clean 6 mo / Replace 12–24 mo",
+      "cost": "$3 – $10 / aerator",
+      "signs": ["Faucet stream sprays sideways or splashes wildly", "Noticeably weaker flow than neighboring sinks", "White chalky limescale rims the nozzle screen"],
+      "tldr": "Unscrew and soak kitchen and bathroom faucet aerators in warm citric acid or white vinegar every 6 months to clear sand and scale, and replace worn plastic aerators every 12 to 24 months.",
+      "specs": [
+        ["Descaling Clean", "Every 6 months (15-min soak in vinegar/citric acid)"],
+        ["Full Replacement", "Every 12 – 24 months (or when rubber washer flattens)"],
+        ["Common Sizes", "M22 female or M24 male threads (check hidden cache keys)"],
+        ["Typical Cost", "$3 – $10 USD"]
+      ],
+      "buying_tips": [
+        "Keep the little plastic aerator wrench key that came with hidden-thread faucets in your toolbox.",
+        "Measure exact thread diameter (M22 vs M24) and save it in DueSwap so replacements screw right in.",
+        "Always check the small black rubber O-ring when reassembling so water does not spray sideways from the threads."
+      ],
+      "faqs": [
+        {"q": "Why did only one faucet in my house suddenly lose water pressure?", "a": "Pipe grit or mineral flakes after municipal water work almost always lodge right behind that single faucet's aerator screen."},
+        {"q": "Can I remove the aerator permanently for faster flow?", "a": "Not recommended — without an aerator, water splashes everywhere and wastes 30–50% more water."}
+      ]
+    },
+    "zh": {
+      "name": "水龙头起泡器滤网",
+      "title": "水龙头起泡器滤网多久清洗或更换？出水乱溅变小 5 分钟解决",
+      "description": "洗手池或厨房水龙头出水变细、四处乱溅？详解 6 个月柠檬酸泡洗周期与 12–24 个月换新起泡器尺寸核对。",
+      "cycle": "每 6 个月除垢 / 12–24 个月换新",
+      "cost": "¥8 – ¥30 / 个",
+      "signs": ["水流分叉乱溅，一开水溅湿衣服", "单只龙头水压明显小于家里其他水龙头", "出水口边缘结满白色水垢或藏有细沙石"],
+      "tldr": "厨房与卫生间水龙头起泡器建议每 6 个月拧下用柠檬酸温水浸泡 15 分钟冲净泥沙与水垢，塑料内芯老化或胶圈渗水时每 12–24 个月换新一次，花几块钱就能让水流焕然一新。",
+      "specs": [
+        ["浸泡除垢周期", "每 6 个月（柠檬酸温水泡 15 分钟）"],
+        ["换新周期", "12 – 24 个月"],
+        ["常见螺纹规格", "内丝 M22 / 外丝 M24（暗装款需用专用塑料拆装钥匙）"],
+        ["典型更换成本", "¥8 – ¥30 / 个"]
+      ],
+      "buying_tips": [
+        "拧开起泡器时注意不要弄丢里面那枚黑色橡胶密封垫片，否则装回去会从螺纹缝隙漏水。",
+        "家里不同水龙头口径可能不同，量好尺寸记在换新记里方便一次配齐。",
+        "小区停水再来水后若单个龙头变细，九成是起泡器被管网泥沙堵住了。"
+      ],
+      "faqs": [
+        {"q": "起泡器锈死拧不下来怎么办？", "a": "用毛巾垫在钳口防刮花电镀层再轻拧，或用装满白醋/柠檬酸水的小塑料袋捆在龙头嘴上浸泡 1 小时软化水垢后再拧。"},
+        {"q": "厨房万向起泡器也需要定期换吗？", "a": "需要，内部细网和橡胶球头同样会积垢老化，建议 12–18 个月更换。"}
+      ]
+    }
+  },
+  {
+    "slug": "smart-toilet-water-filter",
+    "scene": "bath",
+    "en": {
+      "name": "Smart Bidet Toilet Filter",
+      "title": "How Often to Replace a Smart Bidet Toilet Water Filter? Hygiene & Heater Guide",
+      "description": "Protect your smart bidet's instant heater and wash nozzle from rust and sediment. Learn the 6-month inline filter swap schedule.",
+      "cycle": "6 months",
+      "cost": "$12 – $25 / filter",
+      "signs": ["Warm-water spray pressure feels weaker than usual", "Over 6 months elapsed since installation", "Visible brown tint in transparent filter housings"],
+      "tldr": "Replace inline sediment/scale filters on smart bidet toilets every 6 months. Clean water prevents rust and limescale from clogging micro-nozzles and instant-heating ceramic cores.",
+      "specs": [
+        ["Typical Cycle", "6 months (old plumbing: 4 – 6 months)"],
+        ["Typical Cost", "$12 – $25 USD"],
+        ["Connection", "Usually 1/2-inch G1/2 threaded or push-fit inline cartridge"],
+        ["Extra Check", "Clean the built-in stainless mesh strainer every 6 months"]
+      ],
+      "buying_tips": [
+        "Always shut off the wall angle valve and flush/relieve pressure before unscrewing the inline bidet filter.",
+        "Record your exact bidet brand, filter model, and thread type in DueSwap.",
+        "If you live in a hard-water region, pick an inline filter with polyphosphate scale protection."
+      ],
+      "faqs": [
+        {"q": "Do all smart bidet seats come with a replaceable inline filter?", "a": "Many do, and even models without an external cartridge usually have a small removable inlet mesh strainer at the water hose connection."},
+        {"q": "What happens if a bidet filter is never replaced?", "a": "Spray pressure drops and limescale builds up inside the instant water heater, leading to uneven water temperatures."}
+      ]
+    },
+    "zh": {
+      "name": "智能马桶前置滤芯",
+      "title": "智能马桶外置/内置过滤滤芯多久换一次？护即热芯与喷嘴指南",
+      "description": "智能马桶清洗水流变弱、加热偶发忽冷忽热？详解 6 个月更换角阀前置滤芯的重要性与停水泄压步骤。",
+      "cycle": "6 个月",
+      "cost": "¥30 – ¥90 / 支",
+      "signs": ["臀洗/妇洗水柱压力明显变弱或分叉", "透明外壳滤芯已明显发黄发褐", "距离上次换芯已满 6 个月"],
+      "tldr": "智能马桶角阀处的外置过滤滤芯建议每 6 个月更换一次（老小区铁锈多建议 4–6 个月）。干净的进水不仅直接关乎冲洗卫生，更能防止泥沙水垢堵塞昂贵的即热陶瓷加热管与精细喷头。",
+      "specs": [
+        ["推荐参考周期", "6 个月（视当地泥沙与水垢情况）"],
+        ["典型更换成本", "¥30 – ¥90 / 支"],
+        ["常见接口", "4 分外丝通用接口或品牌专用快插口"],
+        ["联动保养", "每 6 个月同时取出清洗进水口自带不锈钢小滤网"]
+      ],
+      "buying_tips": [
+        "换芯前先顺时针关紧墙面角阀，按下马桶冲水键泄压，下方垫一条干毛巾接余水。",
+        "在换新记里存好智能马桶型号与滤芯接口规格，顺便把主卫、客卫分开追踪。",
+        "装好新滤芯后缓慢拧开角阀，观察接口 1 分钟确认无渗水。"
+      ],
+      "faqs": [
+        {"q": "已经装了全屋前置过滤器，智能马桶还需要装小滤芯吗？", "a": "全屋前置是 40 微米粗滤，智能马桶专用 PP 棉/除垢滤芯精度通常达 5 微米且可抑垢，装上对即热模块保护更好。"},
+        {"q": "智能马桶喷嘴需要额外手洗吗？", "a": "虽然自带自清洁，仍建议每 1–2 个月开启「喷嘴伸出清洁」模式用软牙刷蘸中性清洁液轻刷一次。"}
+      ]
+    }
+  },
+  {
+    "slug": "whole-house-water-softener-salt",
+    "scene": "water",
+    "en": {
+      "name": "Whole-House Water Softener Salt",
+      "title": "How Often to Refill Water Softener Salt? Check Schedule & Salt Bridge Tips",
+      "description": "Keep shower glass spotless and water heaters scale-free. Learn the 30–60 day softener salt check routine and how to spot hidden salt bridges.",
+      "cycle": "Check 30 days / Refill 1–2 months",
+      "cost": "$8 – $15 / 40-lb bag",
+      "signs": ["Soap stops lathering richly in the shower", "Brine tank salt level drops below one-third full", "White scale spots reappear on dark faucets"],
+      "tldr": "Check your whole-house water softener brine tank every 30 days and top up with high-purity evaporated salt pellets whenever the level drops below half (typically every 1 to 2 months for a family of 3–4).",
+      "specs": [
+        ["Check Cadence", "Every 30 days"],
+        ["Typical Consumption", "1–2 bags (40 lb / 18 kg) every 1 – 2 months"],
+        ["Recommended Salt", "99.5%+ pure evaporated salt pellets (less tank mushing)"],
+        ["Annual Care", "Check for hard salt bridges and rinse brine tank every 12–24 months"]
+      ],
+      "buying_tips": [
+        "Keep the brine tank between half and two-thirds full — overfilling to the rim in humid garages encourages hard salt bridges.",
+        "Use resin cleaner once every 6 to 12 months if your source water contains iron.",
+        "Track your spare salt bags and monthly tank check in DueSwap."
+      ],
+      "faqs": [
+        {"q": "What is a water softener salt bridge?", "a": "A hard crust of salt that forms above the water line, making the tank look full while leaving empty air underneath. Gently prod the salt crust with a broom handle if water feels hard."},
+        {"q": "How long does the resin inside a water softener last?", "a": "Quality ion-exchange resin typically lasts 10 to 15 years on municipal water with routine regeneration."}
+      ]
+    },
+    "zh": {
+      "name": "全屋软水机再生盐",
+      "title": "全屋软水机多久加一次软水盐？补盐周期、盐桥排查与选盐指南",
+      "description": "家里装了中央软水机，怎么判断该加盐了？详解每 30 天巡检、1–2 个月补盐规律与防止盐箱结块「盐桥」技巧。",
+      "cycle": "每 30 天巡检 / 1–2 个月补盐",
+      "cost": "¥45 – ¥90 / 袋（10–20kg）",
+      "signs": ["洗澡时沐浴露起泡变少、花洒水渍重新发白", "盐箱内盐面低于箱体三分之一或已露出水面", "软水机面板提示缺盐或超过 6 周未检查"],
+      "tldr": "全屋中央软水机建议每 30 天开盖巡检一次盐位，三口至四口之家通常每 1–2 个月补充 1 袋（10–20kg）高纯度专用软水盐。保持盐位在半箱到三分之二处最稳妥，既不缺盐也不易板结成块。",
+      "specs": [
+        ["巡检频率", "每 30 天开盖看一次盐位"],
+        ["补盐节奏", "约 1 – 2 个月 1 袋（视水质硬度与用水量）"],
+        ["选盐标准", "氯化钠纯度 ≥ 99.5% 的压制球状/片状专用软水盐"],
+        ["深度维护", "每 12–24 个月清理一次盐箱底部泥沙并排查盐桥"]
+      ],
+      "buying_tips": [
+        "不要为了省事一次性把盐倒到齐平箱口，潮湿环境下极易在表层板结成悬空「盐桥」，看着满箱其实底下已空。",
+        "如果发现盐面几个月纹丝不动但水变硬了，用木棍轻戳一下盐面即可打破盐桥。",
+        "在换新记里同时追踪「软水盐巡检」和「家存盐袋数」，余 1 袋提前网购搬运上门。"
+      ],
+      "faqs": [
+        {"q": "软水机出来的软水可以直接烧开喝吗？", "a": "软水通过钠离子置换钙镁离子，含钠量略高，最适合沐浴洗衣与护地暖热水器；饮用做饭建议走厨下 RO 净水器。"},
+        {"q": "软水机里面的树脂多久需要换一次？", "a": "正常使用合格软水盐再生，优质树脂寿命可达 8–15 年，无需频繁更换。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-tire-rotation-and-tread",
+    "scene": "auto",
+    "en": {
+      "name": "Car Tire Rotation & Lifespan",
+      "title": "How Often to Rotate Car Tires & Replace Them by Age or Tread Depth?",
+      "description": "Front tires wear twice as fast on FWD and EV models. Learn the 6-month / 5,000-mile rotation rule, 2/32\" tread limit, and 6-year tire age rule.",
+      "cycle": "Rotate 6 mo (5k–7.5k mi) / Replace 5–6 yrs",
+      "cost": "$20 – $50 (rotation) / $400 – $900 (set of 4)",
+      "signs": ["Tread depth approaches 3/32\" (2.4 mm) or touches wear bars", "Sidewall shows fine weather-cracking or bulges", "Tire DOT manufacture date is over 6 years old"],
+      "tldr": "Rotate car tires every 5,000 to 7,500 miles (or every 6 months) to equalize wear and extend tire life by 20–30%. Replace tires when tread reaches 3/32\" (legal minimum 2/32\" / 1.6 mm), or after 6 years from the DOT manufacture date even with tread remaining.",
+      "specs": [
+        ["Tire Rotation", "Every 5,000 – 7,500 miles (8,000 – 10,000 km) or 6 months"],
+        ["Safe Replacement Tread", "Replace around 3 mm (wet grip drops steeply below 3 mm)"],
+        ["Rubber Age Limit", "Inspect closely at year 5; replace by year 6 – 8 max"],
+        ["Monthly Check", "Verify cold tire pressure monthly & before road trips"]
+      ],
+      "buying_tips": [
+        "Read the 4-digit DOT code on the sidewall (e.g., '2824' = 28th week of 2024) before accepting newly installed tires.",
+        "Save your exact tire size (e.g., 235/55 R18) and recommended cold PSI in DueSwap.",
+        "EVs are heavier with instant torque — rotating tires strictly every 5,000–6,000 miles saves hundreds over the set's life."
+      ],
+      "faqs": [
+        {"q": "Can staggered tires (wider rear than front) be rotated front-to-back?", "a": "No. Staggered non-directional tires can only be swapped side-to-side; directional staggered tires cannot be rotated normally without dismounting."},
+        {"q": "Do I need a wheel alignment every time I rotate tires?", "a": "Not necessarily — get an alignment if you see uneven edge wear, steering pull, or after hitting a severe pothole."}
+      ]
+    },
+    "zh": {
+      "name": "汽车轮胎换位与胎龄更换",
+      "title": "汽车轮胎多久前后换位一次？花纹深度红线与 5–6 年胎龄更换指南",
+      "description": "前驱车与电车前轮磨损比后轮快得多。详解 1 万公里轮胎换位周期、3mm 雨天安全花纹深度以及 4 位 DOT 生产日期怎么看。",
+      "cycle": "换位 1 万公里 / 换胎 5–6 年或 5–8 万公里",
+      "cost": "换位 ¥50–¥120 / 四条胎 ¥1,600–¥4,500",
+      "signs": ["胎沟深度接近磨损极限标记块（1.6mm，建议 3mm 即准备换）", "胎侧出现细密龟裂纹、鼓包或多次扎胎补胎", "胎壁 4 位生产日期已满 5–6 年（橡胶已硬化）"],
+      "tldr": "家用车建议每 8,000–10,000 公里或 12 个月做一次前后轮胎换位，让四条胎均匀磨损延长寿命；当胎纹深度降至 3mm 以下或出厂满 5–6 年出现老化细裂纹时，即使公里数不多也建议更换。",
+      "specs": [
+        ["轮胎换位周期", "每 8,000 – 10,000 公里（可随年度保养顺便做）"],
+        ["安全花纹红线", "法定极限 1.6mm；雨天湿地性能在 3mm 以下明显衰减"],
+        ["橡胶老化年限", "出厂 5–6 年重点检查，最长不建议超 7–8 年"],
+        ["胎压自检", "每月及跑长途前检查冷胎胎压（看主驾 B 柱铭牌）"]
+      ],
+      "buying_tips": [
+        "买新胎一定核对胎壁 4 位数字生产日期（如 2826 代表 2026 年第 28 周生产），尽量选 1 年内新胎。",
+        "在换新记里存好准确轮胎规格（如 235/55 R19）、载重速度级别和标准胎压值。",
+        "新能源车自重大、扭矩大，按时换位对防止吃胎偏磨尤为划算。"
+      ],
+      "faqs": [
+        {"q": "前后轮胎规格不一样（鸳鸯胎）能前后换位吗？", "a": "不能前后对调，非单导向花纹仅可左右对调。"},
+        {"q": "只磨坏一条胎，可以只换一条吗？", "a": "同轴左右两条胎花纹深度差异过大容易跑偏或触发四驱差速器负担，若另一条磨损过半建议同轴两条一起换。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-transmission-fluid",
+    "scene": "auto",
+    "en": {
+      "name": "Transmission Fluid (AT/CVT/DCT)",
+      "title": "How Often to Change Transmission Fluid? AT, CVT & Dual-Clutch Schedules",
+      "description": "Even 'lifetime' transmission fluid breaks down under heat and city traffic. Learn realistic 40,000–60,000 mile intervals for AT, CVT, and DCT gearboxes.",
+      "cycle": "3 – 5 years (or 40,000 – 60,000 mi)",
+      "cost": "$150 – $350 / service",
+      "signs": ["Rough, delayed, or jerky gear shifts when cold", "Whining or humming noise from a CVT belt", "Fluid smells burnt or turns dark brown/black"],
+      "tldr": "Ignore vague 'lifetime fluid' marketing if you plan to keep your car past warranty. Change CVT and dual-clutch (DCT) transmission fluid every 30,000–45,000 miles, and conventional automatic (AT) fluid every 45,000–60,000 miles (or 4–5 years).",
+      "specs": [
+        ["CVT / Wet DCT", "30,000 – 45,000 miles (50,000 – 60,000 km)"],
+        ["Traditional AT", "45,000 – 60,000 miles (60,000 – 80,000 km)"],
+        ["Manual Gearbox", "45,000 – 60,000 miles"],
+        ["Typical Cost", "$150 – $350 USD (always use exact OEM-spec fluid)"]
+      ],
+      "buying_tips": [
+        "Always use the exact OEM fluid specification (wrong friction modifiers can destroy a CVT or DCT quickly).",
+        "Drain-and-fill (gravity change) with a fresh transmission filter is generally safer for high-mileage transmissions than aggressive high-pressure power flushes.",
+        "Log your last transmission service date, mileage, and OEM fluid code in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Why do some automakers claim transmission fluid is 'lifetime'?", "a": "'Lifetime' usually refers to the powertrain warranty period (~100k miles), not 15 years of ownership. Fresh fluid prevents expensive valve-body and clutch wear."},
+        {"q": "Do electric cars have transmission fluid?", "a": "Single-speed EV reduction gearboxes still use gear oil, typically recommended around 40,000–80,000 miles depending on the automaker."}
+      ]
+    },
+    "zh": {
+      "name": "汽车变速箱油（AT/CVT/双离合）",
+      "title": "变速箱油多久换一次？AT、CVT、双离合周期与「终身免维护」真相",
+      "description": "说明书写着变速箱油终身免维护，真的永远不用换吗？详解 CVT、湿式双离合与 AT 变速箱 6–8 万公里换油周期及重力换油建议。",
+      "cycle": "4 – 5 年（或 6 – 8 万公里）",
+      "cost": "¥600 – ¥1,800 / 次",
+      "signs": ["冷车换挡顿挫感明显加重、升挡迟滞", "CVT 加速时出现轻微哨声或打滑感", "旧油放出呈深黑焦糊状或含细微铁屑"],
+      "tldr": "如果你打算长期开这台车，切勿轻信「终身免维护」口号。CVT 与湿式双离合变速箱建议每 6 万公里左右更换原厂规格变速箱油（及滤芯），传统 AT 变速箱建议每 6–8 万公里（约 4–5 年）更换一次。",
+      "specs": [
+        ["CVT / 湿式双离合", "每 6 万公里（约 4 年）"],
+        ["传统 AT 自动变速箱", "每 6 – 8 万公里（约 4 – 5 年）"],
+        ["干式双离合 / 手动挡", "齿轮油约 6 – 8 万公里"],
+        ["换油方式建议", "常规家用车推荐重力换油 + 更换变速箱滤芯"]
+      ],
+      "buying_tips": [
+        "变速箱油对摩擦系数极其敏感，务必严格使用原厂认证规格油液，切忌随便用所谓「万能通用油」。",
+        "高里程从未换过油的老车（如超 12 万公里），优先采用温和重力换油，不要轻易用高压循环机强冲。",
+        "在换新记里记录准确的变速箱型号、原厂油件号与上次更换里程。"
+      ],
+      "faqs": [
+        {"q": "重力换油和循环机换油哪个更好？", "a": "循环机换得更彻底但耗油量大（多一倍油钱）且高里程车有冲起油泥堵阀体风险；定期 6 万公里重力换油+换滤网性价比和安全性最高。"},
+        {"q": "纯电车需要换变速箱油吗？", "a": "纯电车没有多挡变速箱，但有「减速器齿轮油」，多数厂家建议每 6–8 万公里更换一次，费用通常仅两三百元。"}
+      ]
+    }
+  }
+]

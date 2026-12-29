@@ -1,0 +1,782 @@
+[
+  {
+    "slug": "car-brake-pads-inspection",
+    "scene": "auto",
+    "en": {
+      "name": "Car Brake Pads",
+      "title": "How Often to Replace Car Brake Pads? Thickness Limit, Squeal & EV Differences",
+      "description": "Learn when brake pads actually need replacing — 3mm safety limit, wear-indicator squeal, and why regenerative braking makes EV pads last much longer.",
+      "cycle": "Inspect 12 mo / Replace 30k–60k mi",
+      "cost": "$150 – $350 / axle",
+      "signs": ["High-pitched metallic squeal when braking lightly", "Remaining friction material measures ≤ 3 mm", "Longer stopping distance or steering vibration under braking"],
+      "tldr": "Inspect brake pad thickness every 12 months (or at every tire rotation). Front pads typically last 30,000–50,000 miles on gas cars (60,000–100,000+ miles on EVs/hybrids with regenerative braking). Replace once friction material nears 3 mm.",
+      "specs": [
+        ["Inspection Cadence", "Every 12 months or 10,000 miles"],
+        ["Replacement Threshold", "3 mm remaining friction pad (new pads are ~10–12 mm)"],
+        ["Front vs Rear", "Front pads do ~70% of braking and usually wear first"],
+        ["EV Note", "Regen slows pad wear, but inspect for rust-seized caliper pins"]
+      ],
+      "buying_tips": [
+        "Never wait for metal-on-metal grinding — grinding ruins brake rotors and doubles your repair bill.",
+        "Always replace pads in pairs across the same axle (both front wheels together or both rear wheels together).",
+        "Track your annual brake-pad inspection and last axle swap date in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Do brake rotors always need to be replaced with brake pads?", "a": "Not always. If rotors are above minimum thickness, smooth, and free of pulsation, they can often serve two sets of pads."},
+        {"q": "Why do my EV brakes squeak even though the pads are barely worn?", "a": "Light surface rust builds up on rotors because regenerative braking handles most stops. Occasional firm braking cleans the rotors."}
+      ]
+    },
+    "zh": {
+      "name": "汽车刹车片厚度检查",
+      "title": "汽车刹车片多久换一次？3 毫米更换红线、异响与电车差异",
+      "description": "4S 店总催着换刹车片，到底剩多厚才必须换？详解 3mm 安全红线、金属报警片尖叫声以及新能源车动能回收对寿命的影响。",
+      "cycle": "每年检查 / 约 4 – 8 万公里更换",
+      "cost": "¥350 – ¥900 / 轴（一对）",
+      "signs": ["轻踩刹车发出持续尖锐的金属摩擦吱吱声", "透过轮毂观察摩擦层厚度仅剩 3mm 左右", "刹车踏板行程明显变长或制动力发软"],
+      "tldr": "刹车片没有固定公里数，建议每年或每 1 万公里随保养检查一次厚度：新片约 10–12mm，磨至 3mm 左右即可安排更换（燃油车前片约 4–6 万公里，电车/混动因动能回收常可达 8–12 万公里）。",
+      "specs": [
+        ["检查频率", "每 12 个月或每 1 万公里"],
+        ["更换安全红线", "摩擦层剩余约 3mm（极限约 2mm）"],
+        ["前后差异", "前轮承担约 70% 制动力，通常比后片先磨完"],
+        ["纯电车提醒", "虽磨损慢，但长期少踩刹车需防刹车盘生锈与导向销卡滞"]
+      ],
+      "buying_tips": [
+        "刹车片必须同轴左右成对更换，切忌只换单边。",
+        "不要等到发出刺耳金属铁磨铁声才换，磨伤刹车盘会把维修费直接翻倍。",
+        "在换新记里记下每次保养测得的剩余毫米数，轻松预判下一次换片窗口。"
+      ],
+      "faqs": [
+        {"q": "换刹车片必须连刹车盘一起换吗？", "a": "不需要。只要刹车盘没有严重起槽、抖动且厚度高于最小极限值，通常一副刹车盘可配两套刹车片。"},
+        {"q": "刚换完新刹车片为什么感觉刹车偏软？", "a": "新片与旧盘需要约 200–300 公里磨合贴合，前几天行车保持安全车距、避免急刹即可恢复饱满脚感。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-ev-battery-12v-and-cabin-hepa",
+    "scene": "auto",
+    "en": {
+      "name": "EV Routine Consumables Checklist",
+      "title": "Electric Vehicle (EV) Maintenance Checklist: What Actually Needs Replacing?",
+      "description": "EVs skip oil changes and spark plugs, but still need 6 routine consumables. Complete interval table for cabin HEPA, wipers, brake fluid, 12V battery, tires, and gear oil.",
+      "cycle": "Cabin 6–12 mo / Brake fluid 2–3 yrs / 12V 3–4 yrs",
+      "cost": "$80 – $220 / year average",
+      "signs": ["Musty cabin AC smell or weak vent flow", "Faster front tire wear from high EV torque", "Low 12V auxiliary battery warning on screen"],
+      "tldr": "Pure electric vehicles eliminate engine oil, spark plugs, and engine air filters, but still require 6 routine maintenance items: cabin/HEPA filters (6–12 mo), wiper blades (6–12 mo), tire rotations (6 mo), brake fluid (2–3 yrs), 12V auxiliary battery (3–4 yrs), and reduction gear oil (4–5 yrs).",
+      "specs": [
+        ["Cabin Air / HEPA Filter", "Every 6 – 12 months (HEPA bio-defense: 24–36 months)"],
+        ["Tire Rotation", "Every 5,000 – 6,000 miles (heavy instant torque)"],
+        ["Brake Fluid", "Every 2 – 3 years (moisture check ≥ 3%)"],
+        ["12V Auxiliary Battery", "Every 3 – 4 years (critical for vehicle boot-up)"]
+      ],
+      "buying_tips": [
+        "Set all 6 EV consumables inside DueSwap's Auto scene so you never miss the few items an EV still depends on.",
+        "Check your manual for low-conductivity battery coolant intervals (commonly 4–5 years on specific models).",
+        "Lubricate brake caliper slide pins every 2 years in snowy road-salt regions since regen means calipers move less."
+      ],
+      "faqs": [
+        {"q": "Why do EVs still have a small 12V battery?", "a": "The 12V battery powers door locks, computers, and the relay that engages the high-voltage pack. If it dies, the EV will not start."},
+        {"q": "Do EV tires really wear out faster?", "a": "Yes, due to higher vehicle weight and instant torque. Strict 6-month rotations and keeping proper cold PSI extend tire life dramatically."}
+      ]
+    },
+    "zh": {
+      "name": "新能源纯电车保养耗材清单",
+      "title": "纯电动车不用换机油，那哪些耗材必须按时换？6 项完整周期表",
+      "description": "纯电车省去了机油机滤火花塞，但空调滤、雨刮、轮胎换位、刹车油、12V 小电瓶与减速器油一样不能忘。一张表理清纯电保养周期。",
+      "cycle": "空滤雨刮 1 年 / 刹车油 2–3 年 / 小电瓶 3–4 年",
+      "cost": "年均约 ¥400 – ¥1,200",
+      "signs": ["空调吹出潮湿酸味或 HEPA 防护滤网到期", "前轮轮胎内侧磨损明显快于后轮", "车机提示 12V 低压蓄电池电量偏低"],
+      "tldr": "纯电车虽免去了机油、机滤、空滤和火花塞，但仍有 6 项核心耗材需要周期维护：空调滤芯（6–12 月）、雨刮条（6–12 月）、轮胎换位（1 万公里）、刹车油（2–3 年）、12V 小电瓶（3–4 年）及减速器齿轮油（6–8 万公里）。",
+      "specs": [
+        ["空调滤芯 / HEPA 滤网", "普通空调滤 6–12 月；前备箱大型 HEPA 约 2–3 年"],
+        ["轮胎前后换位", "每 8,000 – 10,000 公里（车重扭矩大必做）"],
+        ["刹车油", "每 2 – 3 年检测含水量（≥ 3% 更换）"],
+        ["12V 低压电瓶 / 减速器油", "12V 铅酸小电瓶 3–4 年；减速器油 6–8 万公里"]
+      ],
+      "buying_tips": [
+        "纯电车减速器油与低电导率电池冷却液必须严格使用原厂专供油液，切勿混用普通防冻液。",
+        "新款配 16V 锂电低压电池的电车小电瓶寿命远超传统 12V 铅酸电池，可先查随车手册确认类型。",
+        "在换新记「爱车」场景把这 6 项一次建好卡片，彻底告别过度保养和漏保养。"
+      ],
+      "faqs": [
+        {"q": "纯电车需要每年去 4S 店做大保养吗？", "a": "日常以检查底盘电池包护板、轮胎、刹车与更换空调滤为主，按官方手册项目逐项核对即可，避免多余清洗套餐。"},
+        {"q": "纯电车空调滤芯能自己换吗？", "a": "多数主流纯电车空调滤芯位于手套箱后或中控下方，网上几十元买同型号 5–10 分钟即可自己更换。"}
+      ]
+    }
+  },
+  {
+    "slug": "car-tire-pressure-tpms-battery",
+    "scene": "auto",
+    "en": {
+      "name": "TPMS Sensor Battery & Valve Stems",
+      "title": "How Long Do TPMS Tire Pressure Sensor Batteries Last? 5–7 Year Guide",
+      "description": "Flashing TPMS warning light with properly inflated tires usually means a dead sensor battery. Learn the 5–7 year lifespan and tire-swap bundling tip.",
+      "cycle": "5 – 7 years",
+      "cost": "$45 – $90 / sensor",
+      "signs": ["TPMS light blinks for 60 seconds at startup then stays solid", "One wheel displays '--' instead of PSI on the dash", "Sensor drops out intermittently in cold winter weather"],
+      "tldr": "Direct TPMS tire pressure sensor batteries are sealed inside the wheel and typically last 5 to 7 years (or 60,000–100,000 miles). When one fails past year 6, replacing all four during a tire change saves extra dismounting labor.",
+      "specs": [
+        ["Typical Lifespan", "5 – 7 years (sealed lithium battery — replace full sensor)"],
+        ["Rubber Valve Stems", "Replace every time new tires are mounted"],
+        ["Typical Cost", "$45 – $90 USD per sensor (bundled with tire swap saves labor)"],
+        ["Indirect TPMS Note", "ABS-based indirect systems have no wheel sensors or batteries"]
+      ],
+      "buying_tips": [
+        "When buying a fresh set of tires on a 5-to-6-year-old car, replace aging TPMS sensors at the same time to avoid paying tire-dismount fees twice.",
+        "Always keep plastic or metal valve caps screwed on tightly to stop moisture and road salt from corroding the valve core.",
+        "Log your TPMS sensor installation year in DueSwap's Auto scene."
+      ],
+      "faqs": [
+        {"q": "Can I just swap the coin battery inside a TPMS sensor?", "a": "No. Factory TPMS sensors are potted in waterproof epoxy to survive wheel speeds and moisture — the whole sensor unit is replaced."},
+        {"q": "Why does my TPMS light turn on on the first chilly autumn morning?", "a": "Tire pressure drops roughly 1 PSI for every 10°F (5.5°C) drop in air temperature. Top up cold tires to the door-jamb spec first."}
+      ]
+    },
+    "zh": {
+      "name": "胎压传感器（TPMS）电池",
+      "title": "汽车内置胎压监测传感器电池能用几年？5–7 年寿命与换胎省钱技巧",
+      "description": "胎压明明正常，仪表盘却一直闪胎压故障灯或显示「--」？详解内置胎压传感器 5–7 年寿命及趁换轮胎顺带更换省工时技巧。",
+      "cycle": "5 – 7 年",
+      "cost": "¥120 – ¥300 / 只",
+      "signs": ["启动时胎压故障灯持续闪烁约 1 分钟后常亮", "仪表盘某个轮胎气压位置长期显示「--」无读数", "冬季低温清晨传感器频繁掉线，跑热后才恢复"],
+      "tldr": "直接式内置胎压传感器（TPMS）采用密封锂电池，典型寿命为 5–7 年。由于单独拆胎换传感器需要支付拆装与动平衡工时费，车龄满 5–6 年换新轮胎时顺带更换性价比最高。",
+      "specs": [
+        ["传感器寿命", "5 – 7 年（内部灌胶密封，通常整只更换）"],
+        ["橡胶气门嘴", "每次换新轮胎务必同步换新（十几元防慢漏气）"],
+        ["典型更换成本", "¥120 – ¥300 / 只"],
+        ["区分间接式", "靠轮速差监测的间接式胎压监测无轮内传感器电池"]
+      ],
+      "buying_tips": [
+        "如果一只原厂传感器在第 6 年没电了，其余三只往往也会在半年内陆续失效，趁换胎一次换齐最省工时。",
+        "平时一定拧紧气门嘴防尘帽，防止泥水盐分腐蚀气门芯导致慢撒气。",
+        "外置拧在气门嘴上的后装胎压传感器通常可自行拧开换 CR1632 纽扣电池（约 1–2 年一换）。"
+      ],
+      "faqs": [
+        {"q": "换季降温突然报四个轮胎胎压偏低，是传感器坏了吗？", "a": "不是。气温每降 10°C 胎压自然下降约 0.1 bar，补足冷胎标准胎压即可消除报警。"},
+        {"q": "换完新内置胎压传感器需要匹配吗？", "a": "多数车型需用解码器写入或跑几公里自动学习匹配，轮胎店几分钟即可完成。"}
+      ]
+    }
+  },
+  {
+    "slug": "spring-home-consumables-checklist",
+    "scene": "appliances",
+    "en": {
+      "name": "Spring Home Swap Checklist",
+      "title": "Spring Home Consumables Reset Checklist: 8 Items to Swap Before Pollen Season",
+      "description": "Prepare your home and car for spring pollen and rain. A concise 8-item swap checklist covering HVAC, air purifiers, wipers, and water filters.",
+      "cycle": "Annual (March – April)",
+      "cost": "$90 – $200 total",
+      "signs": ["Spring pollen triggers sneezing indoors", "Winter heating dust cakes AC & ERV filters", "Wipers chatter in early spring showers"],
+      "tldr": "Every March or April, inspect and refresh 8 spring-priority consumables: HVAC/AC filters, air purifier HEPA, fresh-air G4 pre-filter, car cabin air filter, windshield wipers, water purifier PP pre-filter, humidifier off-season disposal, and smoke detector test.",
+      "specs": [
+        ["Best Timing", "Late March to Mid-April"],
+        ["Air & Allergy Focus", "HEPA filter, ERV pre-filter, car cabin filter"],
+        ["Rain & Water Focus", "Car wiper blades, under-sink PP pre-filter"],
+        ["Winter Shutdown", "Discard used humidifier wick & store tank bone-dry"]
+      ],
+      "buying_tips": [
+        "Discard winter humidifier wicks instead of storing them damp over summer — start next winter with a fresh cartridge.",
+        "Wash mini-split AC screens now so the first warm week does not blow winter dust across the bedroom.",
+        "Load all seasonal items into DueSwap so your 20-segment gauges surface every spring task automatically."
+      ],
+      "faqs": [
+        {"q": "Should I replace my car cabin filter before or after peak pollen season?", "a": "If pollen is heavy where you live, check it before spring and swap right after peak pollen drops so it stays fresh through summer AC season."},
+        {"q": "Why group household swaps by season?", "a": "Bundling 5–8 quick swaps into one Saturday morning takes under an hour and prevents forgotten filters all year."}
+      ]
+    },
+    "zh": {
+      "name": "春季全屋耗材换新清单",
+      "title": "春季全屋与爱车耗材换新清单：花粉杨柳絮季前必查 8 件事",
+      "description": "开春升温、花粉杨柳絮与春雨齐至。一份可直接照做的春季 8 项耗材自查换新清单，涵盖新风、空净、加湿器收尾与爱车雨刮。",
+      "cycle": "每年春季（3 – 4 月）",
+      "cost": "按需约 ¥200 – ¥600",
+      "signs": ["开春室内灰尘与花粉过敏明显加重", "冬季用了一整季的加湿器准备收纳停用", "春雨季开车发现雨刮跳动有水膜"],
+      "tldr": "每年 3–4 月花 1 小时集中处理 8 项春季耗材：停用加湿器并丢弃旧滤网、清理新风初效网、检查空净 HEPA、清洗空调滤网准备入夏、换新汽车雨刮与空调滤芯、检查厨下 PP 棉前置芯、更换衣柜除湿盒备战回南天。",
+      "specs": [
+        ["最佳执行窗口", "每年 3 月下旬 – 4 月下旬"],
+        ["呼吸防护重点", "新风初效、空净 HEPA、汽车空调滤芯"],
+        ["换季收尾重点", "加湿器彻底洗净晾干，旧滤网直接报废"],
+        ["南方潮湿重点", "提前铺设衣柜/鞋柜氯化钙除湿盒"]
+      ],
+      "buying_tips": [
+        "加湿器切忌带着旧滤网和余水直接塞进储物间，来年冬天打开必发霉发臭。",
+        "北方杨柳絮高发区，可在 5 月中旬絮期结束后再集中清一次新风与汽车空调滤。",
+        "把 8 项耗材录入换新记，利用 90 天现金流标尺提前看出春季需要补哪些货。"
+      ],
+      "faqs": [
+        {"q": "春天必须把这 8 项全部换新吗？", "a": "不用一刀切，借助换新记的 20 格寿命进度条，只换已进橙/红区或达标寿命的耗材，既省钱又不漏项。"},
+        {"q": "衣柜除湿盒什么时间放最有效？", "a": "南方在 3 月回南天来临前、长江流域在 5 月底梅雨季前提前放入效果最好。"}
+      ]
+    }
+  },
+  {
+    "slug": "summer-home-consumables-checklist",
+    "scene": "appliances",
+    "en": {
+      "name": "Summer Home Swap Checklist",
+      "title": "Summer Home Consumables Checklist: AC, Drinking Water & Pet Hygiene",
+      "description": "Heat and humidity accelerate microbial growth in water filters, sponges, and pet fountains. Check these 7 summer consumables to stay cool and clean.",
+      "cycle": "Annual (June – July)",
+      "cost": "$60 – $150 total",
+      "signs": ["AC airflow weakens during peak heatwaves", "Water pitcher or pet fountain develops odors faster", "Closets feel muggy in summer storms"],
+      "tldr": "High summer heat speeds up biofilm growth and AC load. Focus on 7 items every June–July: monthly AC filter rinses, fresh water pitcher/fountain cartridges, kitchen sponges (14 days), closet moisture absorbers, shower filters, washing machine tub clean, and car tire pressure check.",
+      "specs": [
+        ["Cooling Efficiency", "Wash mini-split AC filters every 30 days all summer"],
+        ["Water & Pet Hygiene", "Shorten pitcher & pet fountain swaps to 14–30 days"],
+        ["Humidity Control", "Refresh wardrobe moisture boxes every 30–45 days"],
+        ["Car Heat Safety", "Check wiper rubber & tire pressure before summer trips"]
+      ],
+      "buying_tips": [
+        "Store countertop water pitchers inside the refrigerator during July and August.",
+        "Run a hot washing-machine tub clean every 30 days when sweaty workout clothes double laundry loads.",
+        "Use DueSwap's spare stock counter so you never run out of AC or water filters mid-summer."
+      ],
+      "faqs": [
+        {"q": "Why do filters and sponges smell faster in summer?", "a": "Warm ambient temperatures (26–32°C) double bacterial reproduction rates inside damp carbon media and sponges."},
+        {"q": "Does heat hurt car batteries more than winter cold?", "a": "Yes — summer heat accelerates internal battery plate corrosion, which then shows up as a dead battery in autumn or winter."}
+      ]
+    },
+    "zh": {
+      "name": "夏季全屋耗材换新清单",
+      "title": "夏季全屋耗材换新清单：高温潮湿季最易发臭失效的 7 项耗材",
+      "description": "三伏天高温高湿会加速滤芯、海绵和宠物饮水机滋生异味。一份夏季 7 项必查耗材清单，省电又清爽。",
+      "cycle": "每年夏季（6 – 7 月）",
+      "cost": "按需约 ¥150 – ¥450",
+      "signs": ["空调连开半月后风量变弱、电费飙升", "洗碗海绵、滤水壶与宠物饮水机更快发滑发味", "空净活性炭在梅雨桑拿天吹出酸风"],
+      "tldr": "夏季高温高湿会成倍加快湿润耗材的老化与滋菌速度。6–7 月重点盯紧 7 项：空调滤网每 30 天清洗、滤水壶/宠物饮水机缩短至 14–30 天换芯、洗碗海绵 14 天一换、空净防酸味检查、洗衣机每月槽清洁、衣柜除湿盒及时换、爱车胎压与雨刮自检。",
+      "specs": [
+        ["空调省电重点", "整个夏季坚持每 30 天冲洗一次滤网"],
+        ["涉水卫生重点", "滤水壶进冰箱冷藏，宠物饮水机 14 天换芯洗泵"],
+        ["防霉除湿重点", "梅雨季除湿盒 30–45 天即满水需换"],
+        ["衣物清洁重点", "出汗换洗频次翻倍，洗衣机每月高温槽自洁"]
+      ],
+      "buying_tips": [
+        "高温天洗脸毛巾和浴巾尽量展开通风晾晒，暗卫建议开换气扇避免闷出酸味。",
+        "夏季多雷阵雨，提前确认汽车雨刮刮水干净、玻璃无油膜。",
+        "在换新记中为高频夏季耗材微调周期，入秋后再切回常规周期。"
+      ],
+      "faqs": [
+        {"q": "夏天空调滤网 30 天洗一次是不是太勤了？", "a": "每天开机 8 小时以上时，30 天滤网就会积满一层灰毯，花 3 分钟冲洗一次能省 5%–15% 电费并明显提升冷风量。"},
+        {"q": "夏天汽车胎压需要特意放低一点防爆胎吗？", "a": "不要盲目放气！低压行驶反而会导致胎壁剧烈弯折发热更易爆胎，保持厂商标准冷胎胎压即可。"}
+      ]
+    }
+  },
+  {
+    "slug": "autumn-home-consumables-checklist",
+    "scene": "appliances",
+    "en": {
+      "name": "Autumn Home Swap Checklist",
+      "title": "Autumn Home & Auto Consumables Checklist: Prep Before Cold Weather",
+      "description": "Before windows close for winter, refresh air filters, test smoke detectors, and check car batteries and antifreeze with this 7-item autumn checklist.",
+      "cycle": "Annual (October – November)",
+      "cost": "$100 – $250 total",
+      "signs": ["Windows stay closed more as temperatures drop", "Humidifier is coming out of storage", "Car cranks slightly slower on crisp mornings"],
+      "tldr": "Every October–November, run a 7-item pre-winter reset: install a brand-new humidifier wick, replace HVAC/air purifier filters before sealing windows, swap smoke & gas meter batteries, test your car's 12V battery & coolant freezing point, and refill winter washer fluid.",
+      "specs": [
+        ["Indoor Air Prep", "Fresh HEPA & ERV filters before windows stay shut"],
+        ["Safety Batteries", "Annual smoke detector & gas meter AA/9V swap"],
+        ["Humidifier Start", "Start the dry season with a brand-new wick"],
+        ["Car Winterization", "12V battery CCA test, wiper check, -30°C washer fluid"]
+      ],
+      "buying_tips": [
+        "Switch summer bug-wash windshield fluid to freezing-rated winter washer fluid before the first frost.",
+        "Pairing your annual smoke-alarm battery swap with the autumn clock change makes it effortless to remember.",
+        "Use DueSwap's restock list to order winter wicks and batteries in one cart."
+      ],
+      "faqs": [
+        {"q": "Why replace smoke detector batteries in autumn?", "a": "Colder winter nights cause aging batteries to dip in voltage and start chirping at 3 AM — swapping annually in autumn prevents midnight surprises."},
+        {"q": "Can I reuse last winter's humidifier wick if it looks dry?", "a": "Not recommended — dried mineral crust and dormant spores reduce output and smell musty when wet again."}
+      ]
+    },
+    "zh": {
+      "name": "秋季全屋耗材换新清单",
+      "title": "秋季全屋与爱车耗材清单：入冬关窗供暖前必换 7 项耗材",
+      "description": "天气转凉、即将关窗供暖与迎来寒潮。用这份秋季 7 项换新清单提前备齐加湿器滤网、空净、烟感燃气电池与爱车入冬防冻检查。",
+      "cycle": "每年秋季（10 – 11 月）",
+      "cost": "按需约 ¥200 – ¥700",
+      "signs": ["早晚转凉开始减少开窗通风", "准备重新启用闲置半年的加湿器", "北方即将进入零下气温，防冻玻璃水与电瓶需核验"],
+      "tldr": "每年 10–11 月入冬前做好 7 项准备：给加湿器装全新蒸发滤网、换好新风/空净滤网备战关窗季、统一更换烟雾报警器与燃气表电池、检查智能门锁电量、北方车主换冰点达标的冬季玻璃水、满 3 年爱车测一次 12V 电瓶与防冻液冰点。",
+      "specs": [
+        ["关窗呼吸重点", "空净 HEPA 与新风滤网提前换新"],
+        ["家居安防重点", "烟感电池、燃气表电池年度集中换新"],
+        ["供暖湿度重点", "无雾加湿器启用全新滤网（不复用去年旧网）"],
+        ["爱车防寒重点", "换冬季防冻玻璃水、测 12V 电瓶健康度"]
+      ],
+      "buying_tips": [
+        "北方地区务必在首场寒潮前用光夏季 0°C 以上玻璃水，换成 -25°C 或 -35°C 防冻玻璃水，防止冻裂水壶与管路。",
+        "家里几处安全类电池定在每年秋季统一换，整个冬天不会半夜滴滴报警或做饭断气。",
+        "在换新记的 90 天现金流视图中一眼看清秋冬换季预算。"
+      ],
+      "faqs": [
+        {"q": "南方不供暖冬天也需要注意哪些耗材？", "a": "南方冬季开空调制热前同样建议洗一次空调滤网，并检查智能门锁与燃气表电池防低温掉电。"},
+        {"q": "双十一适合囤哪些家庭耗材？", "a": "最适合囤标准保质期长的耗材：电动牙刷头、PP 棉前置芯、滤水壶多支装、扫地机尘袋、洗碗块与猫砂，录进换新记防囤过量。"}
+      ]
+    }
+  },
+  {
+    "slug": "winter-home-consumables-checklist",
+    "scene": "appliances",
+    "en": {
+      "name": "Winter Home Swap Checklist",
+      "title": "Winter Home Maintenance & Consumables Checklist: Dry Air & Heating Care",
+      "description": "Closed windows and non-stop heating push humidifiers, air purifiers, and dryers hardest in winter. Track these 6 winter essentials effortlessly.",
+      "cycle": "Annual (December – February)",
+      "cost": "$50 – $140 total",
+      "signs": ["Indoor humidity drops below 30% despite humidifier running", "Dryer runs longer with bulky winter coats and bedding", "Heated rooms feel stuffy overnight"],
+      "tldr": "During peak winter (Dec–Feb), stay on top of 6 high-load items: swap humidifier wicks mid-season (every 60 days), clean heat-pump dryer filters after heavy bedding loads, vacuum air purifier pre-meshes every 2 weeks, inspect smart-lock batteries in cold doors, and check car tire pressure drops.",
+      "specs": [
+        ["Mid-Winter Humidifier", "Swap wick around day 60; weekly tank descaling"],
+        ["Dryer Care", "Rinse condenser sponge every 2–3 weeks"],
+        ["Cold-Door Smart Lock", "Cold metal doors drain alkaline AA batteries faster"],
+        ["Car Cold-Snap Check", "Top up tire PSI after big temperature drops"]
+      ],
+      "buying_tips": [
+        "If your exterior door gets freezing cold, swap smart-lock batteries at 25% instead of waiting for 5%.",
+        "Keep a spare humidifier wick ready in January so you never wait on winter shipping.",
+        "Log your mid-winter checks in DueSwap's evening 8:00 PM reminder slot."
+      ],
+      "faqs": [
+        {"q": "Why does indoor air feel dusty in winter?", "a": "Closed windows trap lint from sweaters and blankets while heating convection circulates it — vacuuming purifier pre-filters every 2 weeks helps immensely."},
+        {"q": "Why did my car's RO/tap water flow slow down in winter?", "a": "Cold incoming tap water is more viscous, temporarily reducing RO membrane output by 20–30% even when the filter is healthy."}
+      ]
+    },
+    "zh": {
+      "name": "冬季全屋耗材换新清单",
+      "title": "冬季全屋耗材维护清单：供暖季高频消耗的 6 项核心耗材",
+      "description": "寒冬关窗供暖、烘干机与加湿器满负荷运转。盘点 12–2 月最该盯紧的 6 项耗材，让家里湿润洁净又安全。",
+      "cycle": "每年冬季（12 – 2 月）",
+      "cost": "按需约 ¥150 – ¥400",
+      "signs": ["加湿器连开两个月滤网顶部结满硬水垢", "厚被子毛衣烘干后烘干机时间明显拉长", "入户防盗门冰凉导致智能门锁电量掉得比平时快"],
+      "tldr": "隆冬 12–2 月重点关注 6 项高负荷耗材：加湿器滤网供暖季中段（约 60 天）换新、热泵烘干机底部滤棉勤洗防毛絮堵塞、空净与新风初效每 2–4 周吸尘、低温防盗门智能锁电池提前关注、RO 净水冬日出慢先测 TDS 不误换、寒潮降温后补足汽车冷胎胎压。",
+      "specs": [
+        ["加湿器中段换芯", "供暖满 60 天换第 2 枚滤网，每周刷洗水箱"],
+        ["烘干机负荷重点", "厚衣物绒毛多，每 2–3 周洗一次底部海绵滤棉"],
+        ["低温电池重点", "冷门智能锁碱性电池电量到 20% 即提前换"],
+        ["净水防误判", "冬季水温低 RO 出水天然变慢，测 TDS 正常无需提前换"]
+      ],
+      "buying_tips": [
+        "春节出远门超过一周前，关掉净水器进水阀、倒空加湿器与宠物饮水机水箱。",
+        "冬天洗澡时间长、花洒热水流量大，花洒除氯/PP 棉滤芯消耗比夏天更快。",
+        "在换新记里一眼扫清绿橙红进度条，安心过个清清爽爽的春节。"
+      ],
+      "faqs": [
+        {"q": "春节回老家两周，净水器需要断电关水吗？", "a": "建议关闭橱柜内进水三通阀并拔掉净水器电源，回来后通电放水 5 分钟即可安心直饮。"},
+        {"q": "冬天室内湿度保持在多少最舒服？", "a": "40%–55% 相对湿度最舒适，湿度长期高于 65% 反而容易让窗边墙角结露发霉。"}
+      ]
+    }
+  },
+  {
+    "slug": "pet-grooming-clipper-and-litter-deodorizer",
+    "scene": "pets",
+    "en": {
+      "name": "Pet Litter Deodorizer & Pump Sponge",
+      "title": "How Often to Replace Litter Box Carbon Filters, Deodorizers & Fountain Sponges?",
+      "description": "Small hidden pet accessories keep odors down and fountain pumps alive. Learn the 30-day replacement cycle for litter carbon pads and foam pre-filters.",
+      "cycle": "30 – 60 days",
+      "cost": "$3 – $10 / refill",
+      "signs": ["Covered litter box smells even right after scooping", "Water fountain pump hums loudly or clogs with fur", "Deodorizer gel or bead pack shrinks dry"],
+      "tldr": "Replace covered litter box top carbon filters and deodorizer cartridges every 30 to 60 days, and swap pet fountain foam pump sponges every 30 to 60 days (rinsing weekly) to stop pet hair from burning out the impeller.",
+      "specs": [
+        ["Litter Box Carbon Pad", "Every 30 – 60 days"],
+        ["Auto Litter Box Deodorizer", "Every 30 days"],
+        ["Fountain Foam Pump Sponge", "Rinse weekly, replace every 30 – 60 days"],
+        ["Typical Cost", "$3 – $10 USD"]
+      ],
+      "buying_tips": [
+        "Choose unscented activated carbon over heavy artificial fragrances — cats have sensitive noses.",
+        "Buy universal cut-to-fit carbon sheets if your litter box model is discontinued.",
+        "Bundle all pet consumables (litter, fountain filter, pump sponge, deodorizer) inside DueSwap's Pets scene."
+      ],
+      "faqs": [
+        {"q": "Why does my pet fountain pump stop working after 4 months?", "a": "Without a clean foam pre-filter, hair wraps tightly around the magnetic impeller shaft until it seizes. Cleaning the impeller every 2 weeks solves it."},
+        {"q": "Are scented litter deodorizer sprays safe for cats?", "a": "Strong perfumes can discourage cats from using the box; unscented carbon filters and timely full litter changes work better."}
+      ]
+    },
+    "zh": {
+      "name": "宠物除臭盒与饮水机水泵海绵",
+      "title": "猫砂盆除臭盒、活性炭滤片与饮水机水泵海绵多久换一次？",
+      "description": "除了猫砂和主滤芯，这些不起眼的宠物小耗材才是控味和保护水泵的关键。详解 30–60 天更换周期与避坑指南。",
+      "cycle": "30 – 60 天",
+      "cost": "¥10 – ¥35 / 枚",
+      "signs": ["封闭式或自动猫砂盆刚铲完依然飘味", "宠物饮水机水泵异响、水流变小", "除臭凝胶块干瘪萎缩或炭片满是猫毛粉尘"],
+      "tldr": "猫砂盆顶部活性炭片与自动猫砂盆除臭盒建议每 30–60 天更换一次；宠物饮水机水泵前端的小海绵过滤棉建议每周冲洗、每 30–60 天换新，防止浮毛缠死水泵转子。",
+      "specs": [
+        ["封闭猫砂盆炭滤片", "每 30 – 60 天更换"],
+        ["自动猫砂盆除臭块/液", "每 30 天更换"],
+        ["饮水机水泵过滤海绵", "每周清水捏洗，每 30 – 60 天换新"],
+        ["典型更换成本", "¥10 – ¥35 / 枚"]
+      ],
+      "buying_tips": [
+        "猫咪嗅觉极灵敏，尽量选无香型活性炭或低味植物除臭，避开浓烈香精款防止猫咪嫌弃猫砂盆。",
+        "在换新记「宠物」场景把猫砂、饮水机主芯、水泵海绵和除臭盒放在一起管，月底一次打包搞定。",
+        "海绵过滤棉非常便宜，买 10 片装囤着，发黄发黏直接换新不心疼。"
+      ],
+      "faqs": [
+        {"q": "自动猫砂盆不装除臭盒可以吗？", "a": "可以，只要勤倒集便仓垃圾袋（3–5 天一倒）并每 2–3 周清洗球仓，异味同样可控。"},
+        {"q": "饮水机水泵海绵发黄了洗不白还能用吗？", "a": "发黄老化说明孔隙已藏污纳垢且弹性变差，直接花两三块钱换一片最卫生。"}
+      ]
+    }
+  },
+  {
+    "slug": "microwave-charcoal-filter-and-oven-seal",
+    "scene": "kitchen",
+    "en": {
+      "name": "Microwave Filter & Steamer Descaling",
+      "title": "How Often to Replace Microwave Charcoal Filters & Descale Steam Ovens?",
+      "description": "Over-the-range microwaves hide charcoal exhaust filters, and steam ovens need periodic descaling. Learn the 3–6 month care routine.",
+      "cycle": "Steamer descale 3 mo / Charcoal filter 6–12 mo",
+      "cost": "$8 – $20 / filter or descaler",
+      "signs": ["Cooking smells linger when using the over-the-range fan", "Steam oven prompts descaling or white powder coats the cavity", "Door gasket feels greasy or fails to seal steam"],
+      "tldr": "Replace over-the-range microwave charcoal exhaust filters every 6 to 12 months (wash the bottom metal grease screen every 1–2 months), and run a citric-acid descaling cycle on countertop or built-in steam ovens every 2 to 3 months.",
+      "specs": [
+        ["OTR Microwave Charcoal Filter", "Replace every 6 – 12 months"],
+        ["Bottom Metal Grease Mesh", "Wash every 30 – 60 days"],
+        ["Steam Oven Descaling", "Every 2 – 3 months (faster with hard tap water)"],
+        ["Door Gasket Wipe", "Wipe weekly so grease does not dry and crack rubber"]
+      ],
+      "buying_tips": [
+        "Using RO or filtered water in steam ovens cuts limescale buildup by over 80%.",
+        "Measure exact microwave charcoal filter dimensions before ordering aftermarket replacements.",
+        "Track steam-oven descaling and grease-screen washing in DueSwap's Kitchen scene."
+      ],
+      "faqs": [
+        {"q": "Why does my steam oven leave white dust on the stainless floor?", "a": "Hard tap-water minerals evaporate and crystallize as limescale. Switch to filtered water and run a citric-acid descale cycle."},
+        {"q": "Can microwave charcoal filters be washed in the dishwasher?", "a": "No — only the metal grease mesh underneath is washable; the charcoal filter must be replaced."}
+      ]
+    },
+    "zh": {
+      "name": "蒸烤箱除垢与门封条保养",
+      "title": "蒸烤箱多久除垢一次？水垢清理周期与门封条防老化保养",
+      "description": "蒸烤箱内胆出现白色水垢斑点、出蒸汽变慢甚至门缝漏汽？详解 2–3 个月柠檬酸除垢周期与硅胶门封条日常保养。",
+      "cycle": "除垢 2–3 个月 / 门封条定期擦拭",
+      "cost": "¥10 – ¥30 / 次除垢",
+      "signs": ["纯蒸后不锈钢内胆底部留下一层白色水垢粉", "面板弹出除垢提示或蒸汽发生器出汽变弱", "门封硅胶条沾满焦黄油垢、关门边缘偶发漏蒸汽"],
+      "tldr": "家用台式或嵌入式蒸烤箱建议每 2–3 个月（或累计使用约 30–50 次纯蒸后）运行一次柠檬酸除垢程序；每次用完擦干内胆积水与门封条油渍，尽量加 RO 纯净水能把结垢减少八成以上。",
+      "specs": [
+        ["蒸汽发生器除垢", "每 2 – 3 个月运行一次除垢模式"],
+        ["推荐用水", "RO 纯净水（大幅减少蒸发盘结垢）"],
+        ["门封条保养", "每周温湿布擦净油渍，防止高温烤硬开裂"],
+        ["典型耗材成本", "食品级柠檬酸除垢剂约 ¥10–¥30"]
+      ],
+      "buying_tips": [
+        "除垢完成后务必按提示用清水再跑一次漂洗程序，确保管路内无酸性残留。",
+        "不要用钢丝球猛擦蒸烤箱内胆陶瓷/搪瓷涂层，先纯蒸 10 分钟软化油垢再用海绵擦最省力。",
+        "在换新记里建一条 60 天「蒸烤箱除垢」卡片，保护几千元的厨房大件。"
+      ],
+      "faqs": [
+        {"q": "一直用 RO 纯水蒸东西，还需要定期除垢吗？", "a": "用 RO 纯水几乎不结水垢，可将除垢周期拉长至 6–12 个月或仅在机器提示时执行。"},
+        {"q": "蒸烤箱门封条变形漏蒸汽能单独换吗？", "a": "可以，绝大多数嵌入式与台式蒸烤箱的硅胶门封条都是卡槽式设计，联系售后或按型号买原厂件即可替换。"}
+      ]
+    }
+  },
+  {
+    "slug": "water-dispenser-descaling-cycle",
+    "scene": "water",
+    "en": {
+      "name": "Instant Hot Water Dispenser",
+      "title": "How Often to Descale an Instant Hot Water Dispenser & Swap Its Filter?",
+      "description": "Instant countertop hot-water dispensers heat water in seconds — making scale buildup their #1 enemy. Learn the 2–3 month descaling and filter schedule.",
+      "cycle": "Descale 2–3 mo / Filter 3–6 mo",
+      "cost": "$5 – $25 / cycle",
+      "signs": ["Water sputters with steam or dispenses cooler than selected", "Internal heating tube sounds loud and crackly", "Machine flashes a descaling or filter reminder"],
+      "tldr": "Descale countertop instant hot-water dispensers every 2 to 3 months with food-grade citric acid (unless fed exclusively with RO water), and replace any built-in tank filter every 3 to 6 months.",
+      "specs": [
+        ["Descaling Cycle", "Every 2 – 3 months (tap/mineral water); 6–12 mo (RO water)"],
+        ["Built-In Tank Filter", "Every 3 – 6 months if equipped"],
+        ["Weekly Hygiene", "Rinse removable water tank and wipe spout weekly"],
+        ["Typical Cost", "$5 – $25 USD"]
+      ],
+      "buying_tips": [
+        "Feeding an instant dispenser with RO purified water keeps the quartz/thick-film heating element spotless for years.",
+        "Always run 2–3 full tanks of plain water after descaling before making tea or formula.",
+        "Track both filter swaps and descaling intervals in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Why does my instant hot water dispenser suddenly spit steam and shut off?", "a": "Limescale inside the narrow heating tube causes localized boiling and trips the thermal safety sensor. Descaling usually restores smooth flow."},
+        {"q": "Can I pour mineral water into an instant hot water dispenser?", "a": "High-mineral water leaves rapid limescale inside thin heating pipes; low-TDS purified water is strongly preferred."}
+      ]
+    },
+    "zh": {
+      "name": "即热饮水机 / 管线机除垢",
+      "title": "即热饮水机和管线机多久除垢一次？防止干烧喷蒸汽与滤芯周期",
+      "description": "即热饮水机出水变细、噗噗喷蒸汽或水温不准？详解 2–3 个月柠檬酸除垢周期、内置滤芯周期及为何推荐用 RO 纯水。",
+      "cycle": "除垢 2–3 个月 / 内置滤芯 3–6 个月",
+      "cost": "除垢 ¥5–¥16 / 滤芯 ¥40–¥120",
+      "signs": ["出热水时伴随噗噗喷蒸汽、水流断断续续", "设定 95°C 实际出水温度偏低或加热声变响", "机身面板亮起除垢/换芯提示灯"],
+      "tldr": "台式即热饮水机与壁挂管线机若使用非纯水，建议每 2–3 个月用食品级柠檬酸运行一次除垢程序；若带水箱过滤芯，滤芯每 3–6 个月更换。长期接入 RO 纯水可大幅延长加热管寿命。",
+      "specs": [
+        ["除垢周期", "普通水 2–3 个月；RO 纯水 6–12 个月"],
+        ["水箱内置滤芯", "3 – 6 个月（如机型配备）"],
+        ["水箱周洗", "每周倒空刷洗水箱内壁防止发滑"],
+        ["典型耗材成本", "柠檬酸每次约 ¥5，滤芯约 ¥40–¥120"]
+      ],
+      "buying_tips": [
+        "切勿往即热饮水机水箱里倒高矿物质矿泉水，纳米厚膜/石英加热细管极易结垢堵塞。",
+        "除垢后务必用清水连续排出 1–2 升水彻底冲净酸味。",
+        "在换新记「净水」场景同时追踪 RO 净水器与即热管线机，喝水链路全托管。"
+      ],
+      "faqs": [
+        {"q": "即热饮水机可以长期插电不拔吗？", "a": "可以，待机功率极低；但如果外出旅游超过 3 天，建议倒空水箱并断电。"},
+        {"q": "壁挂管线机接了厨下 RO 机还需要定期清洗吗？", "a": "水垢很少，但仍建议每 6–12 个月用温水冲洗一次内部硅胶管路与出水口保持清新。"}
+      ]
+    }
+  },
+  {
+    "slug": "electric-kettle-descaling-and-filter",
+    "scene": "kitchen",
+    "en": {
+      "name": "Electric Kettle Descaling",
+      "title": "How Often to Descale an Electric Kettle? 30–60 Day Citric Acid Guide",
+      "description": "Thick white scale on your kettle base slows boiling and flakes into tea. Learn the 10-minute citric-acid descaling cycle and spout mesh check.",
+      "cycle": "Every 30 – 60 days",
+      "cost": "$1 – $3 / descale",
+      "signs": ["Chalky white or rusty-tan crust covers the stainless heating plate", "Kettle sounds noticeably louder while heating", "Flakes float in freshly poured tea or coffee"],
+      "tldr": "Descale electric kettles every 30 to 60 days in hard-water regions (every 3–6 months with filtered water) by boiling 1 tablespoon of food-grade citric acid in half a kettle of water, resting 15 minutes, and rinsing twice.",
+      "specs": [
+        ["Hard Tap Water", "Every 30 – 60 days"],
+        ["Filtered / Soft Water", "Every 3 – 6 months"],
+        ["Best Agent", "Food-grade citric acid (odorless, fast, safe on stainless steel)"],
+        ["Spout Mesh Filter", "Rinse & inspect every 2 – 3 months"]
+      ],
+      "buying_tips": [
+        "Citric acid powder beats vinegar because it leaves zero pungent smell in your kitchen.",
+        "Never scrape kettle scale with a metal knife or steel wool — scratches make future scale grip even faster.",
+        "Set a simple 45-day kettle descale reminder in DueSwap."
+      ],
+      "faqs": [
+        {"q": "Are those brown spots on my stainless kettle rust?", "a": "Usually mineral iron deposits from tap water sitting on top of stainless steel. One hot citric-acid soak dissolves them right off."},
+        {"q": "Does limescale waste electricity?", "a": "Yes — thick mineral crust insulates the heating plate and forces the kettle to run longer every boil."}
+      ]
+    },
+    "zh": {
+      "name": "电热水壶除垢与壶嘴滤网",
+      "title": "电热水壶多久除一次水垢？10 分钟柠檬酸除垢法与安全周期",
+      "description": "烧水壶底部发白起厚垢、烧水噪音变大还掉白渣进茶杯？详解 30–60 天食品级柠檬酸无味除垢法与壶嘴滤网保养。",
+      "cycle": "30 – 60 天（纯水 3–6 个月）",
+      "cost": "¥2 – ¥5 / 次",
+      "signs": ["不锈钢壶底覆盖一层白色或淡黄色斑点硬垢", "烧水时嘶嘶沸腾声明显比新壶吵", "倒出的开水或茶汤表面漂浮细小白片"],
+      "tldr": "使用自来水烧水时，电热水壶建议每 30–60 天除垢一次：倒入半壶水加 1 勺食品级柠檬酸烧开静置 15 分钟倒掉，再用清水涮洗两遍即可光亮如新，且完全没有白醋刺鼻气味。",
+      "specs": [
+        ["自来水/硬水地区", "每 30 – 60 天除垢一次"],
+        ["滤水壶/RO 水", "每 3 – 6 个月除垢一次"],
+        ["推荐除垢剂", "食品级柠檬酸颗粒（无异味、不伤 304 不锈钢）"],
+        ["壶嘴防垢网", "每 2–3 个月顺手拆下泡洗，破损即换"]
+      ],
+      "buying_tips": [
+        "千万不要用钢丝球或金属勺硬刮壶底水垢，刮花不锈钢表面后下次结垢更牢更难清。",
+        "如果壶底是透明玻璃壶身，水垢一旦肉眼可见就及时泡洗，顺便把浸泡完的热柠檬酸水倒进洗手池还能给下水道顺手除垢。",
+        "在换新记里设一条 45 天提醒，每次只需 10 分钟。"
+      ],
+      "faqs": [
+        {"q": "壶底出现褐色圆点是不是不锈钢生锈了？", "a": "大多数情况不是生锈，而是水中铁锰矿物质沉积在表面，用柠檬酸热水泡 15 分钟通常就能完全溶掉。"},
+        {"q": "水垢喝进肚子会有危害吗？", "a": "水垢主要是碳酸钙和碳酸镁，少量饮入无害，但厚水垢会严重影响烧水效率、损坏温控器并破坏茶饮口感。"}
+      ]
+    }
+  },
+  {
+    "slug": "smart-home-sensor-coin-batteries",
+    "scene": "safety",
+    "en": {
+      "name": "Smart Home Sensor Batteries",
+      "title": "How Long Do Smart Home Sensor Batteries Last? CR2032, CR2450 & Zigbee Guide",
+      "description": "Keep door, motion, water-leak, and temperature sensors online without silent dropouts. Learn the 12–24 month coin-cell schedule and battery-code logging.",
+      "cycle": "12 – 24 months",
+      "cost": "$1 – $3 / coin cell",
+      "signs": ["Smart-home app shows sensor offline or battery under 15%", "Automations (like hallway lights) respond sluggishly", "Water-leak sensor has not been tested in over 12 months"],
+      "tldr": "Zigbee and Thread smart-home sensors (door/window, motion, temperature, and water-leak detectors) typically run 12 to 24 months on a CR2032, CR2450, or CR1632 coin cell. Log every sensor's exact cell code so you never open a drawer to the wrong size.",
+      "specs": [
+        ["Door / Window & Temp Sensors", "12 – 24 months (CR1632 / CR2032 / AAA)"],
+        ["Motion / Presence Sensors", "12 – 18 months (CR2450 / CR2477)"],
+        ["Water-Leak Sensors", "18 – 24 months (test damp cloth annually)"],
+        ["Safety Rule", "Store spare coin batteries locked away from children"]
+      ],
+      "buying_tips": [
+        "High-traffic hallway motion sensors drain twice as fast as spare-bedroom window sensors.",
+        "Record exact cell codes (CR1632 vs CR2032 vs CR2450) per sensor group in DueSwap.",
+        "Once a year, touch a damp paper towel to under-sink water-leak sensors to verify alerts still fire."
+      ],
+      "faqs": [
+        {"q": "Why do Wi-Fi sensors die much faster than Zigbee/Thread sensors?", "a": "Wi-Fi radios consume far more standby and wake-up power than low-energy Zigbee/Thread mesh protocols."},
+        {"q": "Why did my sensor battery percentage jump from 40% straight to offline?", "a": "Lithium coin cells hold a flat 3V curve until near the end, then drop steeply — replace around 15–20% or month 18."}
+      ]
+    },
+    "zh": {
+      "name": "智能家居传感器电池",
+      "title": "智能家居门窗、人体与水浸传感器电池能用多久？型号归档指南",
+      "description": "家里装了十几个门窗、人体、温湿度和水浸传感器，总记不住哪个用 CR2032 哪个用 CR2450？详解 12–24 个月更换周期与统一管理法。",
+      "cycle": "12 – 24 个月",
+      "cost": "¥3 – ¥12 / 粒",
+      "signs": ["智能家居 App 提示设备离线或电量低于 15%", "走廊人体感应开灯出现明显延迟或漏触发", "橱柜下方的水浸传感器超过 1 年未测试"],
+      "tldr": "Zigbee / 蓝牙 Mesh / Thread 协议的智能门窗、人体、温湿度与水浸传感器电池寿命通常为 12–24 个月。由于各品牌使用的纽扣电池规格极杂（CR1632 / CR2032 / CR2450 / 7 号电池），提前归档型号最省心。",
+      "specs": [
+        ["门窗 / 温湿度传感器", "12 – 24 个月（常见 CR1632 / CR2032）"],
+        ["人体红外传感器", "12 – 18 个月（常见 CR2450 / CR2477）"],
+        ["水浸报警传感器", "18 – 24 个月（每年用湿纸巾测一次联防）"],
+        ["儿童安全", "纽扣电池务必高处密封收纳，严防儿童误吞"]
+      ],
+      "buying_tips": [
+        "入户门、走廊高频触发的传感器耗电比次卧快一倍，分开记周期更准。",
+        "锂锰纽扣电池放电曲线很平，App 显示 30% 时往往很快就会断崖式掉线，建议 15%–20% 就顺手换掉。",
+        "在换新记「电池安防」场景按电池规格记录对应传感器清单，家里常备 1 板 CR2032 与 CR2450 即可。"
+      ],
+      "faqs": [
+        {"q": "买到便宜的散装纽扣电池为什么两三个月就没电？", "a": "劣质或库存过久的纽扣电池自放电严重、内阻高，优先选知名品牌近期生产日期的产品。"},
+        {"q": "水浸传感器放在橱柜底下怎么知道还灵不灵？", "a": "每年把底部两个金属触点轻贴在湿润纸巾上，确认手机能立刻收到漏水告警通知再擦干放回。"}
+      ]
+    }
+  },
+  {
+    "slug": "ups-and-emergency-flashlight-battery",
+    "scene": "safety",
+    "en": {
+      "name": "Home UPS & Emergency Gear Battery",
+      "title": "How Often to Replace a Home UPS Backup Battery & Check Emergency Flashlights?",
+      "description": "A home NAS or router UPS silently loses capacity after 3 years. Learn the 3–5 year SLA battery cycle and 6-month flashlight/power-bank check.",
+      "cycle": "UPS battery 3–5 yrs / Check gear 6 mo",
+      "cost": "$25 – $65 (UPS battery)",
+      "signs": ["UPS beeps red 'Replace Battery' or drops power instantly during a blink", "Runtime drops under 2 minutes on light load", "Emergency flashlight dims or alkaline cells show white crust"],
+      "tldr": "Sealed lead-acid (SLA) batteries inside desktop UPS units for routers, NAS boxes, and workstations typically last 3 to 5 years. Test your UPS and recharge emergency power banks/flashlights every 6 months.",
+      "specs": [
+        ["UPS SLA Battery", "Replace every 3 – 5 years (heat shortens life to ~3 yrs)"],
+        ["UPS Self-Test", "Run a brief load test every 6 months"],
+        ["Emergency Flashlights", "Inspect & recharge every 6 months (avoid leaking alkaline cells)"],
+        ["Typical UPS Battery Cost", "$25 – $65 USD (DIY swap takes 5 minutes)"]
+      ],
+      "buying_tips": [
+        "Save your exact UPS battery specs (commonly 12V 7Ah or 12V 9Ah with F2 terminals) in DueSwap.",
+        "Keep emergency flashlights loaded with lithium AA cells (10-year shelf life, leak-free) or rechargeable USB-C cells rather than standard alkaline batteries.",
+        "Store a home UPS in a cool, ventilated spot — every 10°C above 25°C cuts lead-acid battery life roughly in half."
+      ],
+      "faqs": [
+        {"q": "Do I need to buy a whole new UPS when the battery dies?", "a": "No. Most consumer UPS units have a bottom or front access door letting you swap the standard 12V SLA battery in minutes for a fraction of the price."},
+        {"q": "How should I dispose of an old UPS lead-acid battery?", "a": "Always recycle it at an electronics store or municipal hazardous-waste drop-off — never throw lead-acid batteries in household trash."}
+      ]
+    },
+    "zh": {
+      "name": "家用 UPS 电池与应急手电维护",
+      "title": "NAS/路由器 UPS 电池能用几年？3–5 年寿命与应急装备半年巡检",
+      "description": "停电那一秒 NAS 还是直接断电了？多半是 UPS 里的铅酸电池悄悄老化了。详解 3–5 年更换周期与应急手电/充电宝半年补电习惯。",
+      "cycle": "UPS 电池 3–5 年 / 应急装备每 6 个月自检",
+      "cost": "¥90 – ¥260 / 块（12V 铅酸电池）",
+      "signs": ["UPS 面板亮起电池故障红灯或周期性蜂鸣", "拔掉市电测试，续航从十几分钟跌到不足 1 分钟", "应急手电亮度变暗或长期闲置电池出现漏液白霜"],
+      "tldr": "家用 NAS、软路由或台式机配备的 UPS 内部密封铅酸蓄电池典型寿命为 3–5 年（高温闷热柜子里约 3 年）。建议每 6 个月做一次短时断电测试，并顺手给家用应急手电与备用充电宝补电。",
+      "specs": [
+        ["UPS 铅酸电池", "每 3 – 5 年更换（常见 12V 7Ah / 9Ah）"],
+        ["UPS 断电自检", "每 6 个月短时测试一次实际带载切换"],
+        ["应急手电 / 充电宝", "每 6 个月补电至 60%–80%"],
+        ["放置环境", "通风阴凉处，避免紧贴发热主机导致电池提前鼓包"]
+      ],
+      "buying_tips": [
+        "UPS 电池老化不用整台扔掉，拆开底部挡板花百元左右买同规格 12V 密封铅酸电池 5 分钟即可满血复活。",
+        "家里应急手电尽量选内置锂电或装 10 年保质期的 1.5V 一次性锂铁 5 号电池，彻底避免普通碱性电池放久漏液毁手电。",
+        "在换新记「电池安防」场景建好 UPS 电池（36 个月）与应急装备半年巡检卡片。"
+      ],
+      "faqs": [
+        {"q": "UPS 电池一直插着电从没停过电，也会 3–5 年老化吗？", "a": "会的。铅酸电池长期处于浮充状态，极板同样会随时间硫化失水，满 3 年后务必实测一次断电续航。"},
+        {"q": "换下来的旧铅酸电池怎么处理？", "a": "切勿混入普通生活垃圾，应交由正规废旧电池回收点或电动自行车维修点环保回收。"}
+      ]
+    }
+  },
+  {
+    "slug": "home-fire-extinguisher-inspection",
+    "scene": "safety",
+    "en": {
+      "name": "Home Fire Extinguisher",
+      "title": "How Often to Inspect & Replace a Home Fire Extinguisher? Pressure & Expiry Guide",
+      "description": "A fire extinguisher only helps if the needle is in the green. Learn the monthly 5-second gauge check and 5–12 year replacement lifespan.",
+      "cycle": "Check 30d / Replace 5–10 yrs",
+      "cost": "$25 – $55 / unit",
+      "signs": ["Pressure gauge needle drops out of the green zone", "Safety pin, tamper seal, or hose is cracked or missing", "Unit has passed its 5-to-12-year manufacture expiry date"],
+      "tldr": "Glance at your home fire extinguisher's pressure gauge once a month to confirm the needle sits firmly in the green zone. Replace disposable dry-chemical units every 10–12 years (or water-based/aerosol home canisters every 3–5 years per label), and replace immediately after any discharge.",
+      "specs": [
+        ["Visual Gauge Check", "Every 30 days (5-second glance at green zone)"],
+        ["Dry-Chemical (ABC) Unit", "Typically 10 – 12 years (rechargeable: 6-year service)"],
+        ["Compact Water-Mist / Aerosol", "Typically 3 – 5 years (check printed expiry date)"],
+        ["Golden Rule", "Even a 1-second test spray requires immediate replacement"]
+      ],
+      "buying_tips": [
+        "Mount kitchen extinguishers near the exit doorway — not right next to the stove where flames could block access.",
+        "Record the exact expiration month printed on the cylinder neck inside DueSwap's Power & Safety scene.",
+        "Consider adding a fiberglass fire blanket beside the stove — it never loses pressure and needs no maintenance."
+      ],
+      "faqs": [
+        {"q": "Should I gently shake a dry-powder fire extinguisher once a year?", "a": "Yes — inverting and gently tapping a dry-chemical cylinder every 6–12 months helps keep the powder from settling hard at the bottom."},
+        {"q": "Can I use a fire extinguisher after it is slightly past its expiration date?", "a": "Even if the needle is green, internal seals and propellants age over years. Replacing a $35 unit on schedule is cheap peace of mind."}
+      ]
+    },
+    "zh": {
+      "name": "家用灭火器巡检与有效期",
+      "title": "家用灭火器多久检查、多久报废换新？压力表红绿黄区与有效期指南",
+      "description": "买回家放在角落吃灰的灭火器关键时刻能喷出来吗？详解压力表每月一眼自检、干粉与水基型 3–10 年有效期差异。",
+      "cycle": "每月看压力表 / 有效期 3–10 年",
+      "cost": "¥40 – ¥150 / 具",
+      "signs": ["压力表指针掉进左侧红色欠压区（已失效）", "瓶体超过铭牌标注的报废或换药有效期", "喷管老化开裂、保险销松脱或瓶底严重锈蚀"],
+      "tldr": "家用灭火器建议每 30 天瞄一眼压力表确保指针停在绿色正常区；便携水基型/气溶胶灭火器有效期通常为 3–4 年，常见 ABC 干粉灭火器筒体报废年限通常为 10 年（出厂满 5 年需检修充装或直接换新），一经喷射即需更换。",
+      "specs": [
+        ["压力表自检", "每 30 天看一眼（绿区正常、红区欠压失效）"],
+        ["水基型家用灭火器", "通常 3 – 4 年（看瓶身标注有效期）"],
+        ["ABC 干粉灭火器", "筒体最长 10 年（满 5 年检修或换新，家用直接换新更省心）"],
+        ["摆放原则", "放在厨房门外或玄关顺手处，不要紧挨灶台死角"]
+      ],
+      "buying_tips": [
+        "水基型灭火器扑救初期厨房油锅或电器起火后易清理，家庭首选；干粉型每半年可轻晃倒置几次防干粉结块。",
+        "严禁出于好奇按压试喷一秒，一旦启封内部驱动气体会缓慢漏光导致整瓶报废。",
+        "把瓶身出厂与到期年月录入换新记「电池安防」场景，到期自动标红提醒。"
+      ],
+      "faqs": [
+        {"q": "指针指在黄色超压区能用吗？", "a": "黄区表示内部压力偏高（常见于高温暴晒），虽可喷射但存在安全隐患，切勿放阳台暴晒或暖气旁。"},
+        {"q": "车里放的便携灭火器有效期更短吗？", "a": "车内夏季高温温差大，建议选正规耐高温款并严格按瓶身 2–3 年有效期更换。"}
+      ]
+    }
+  },
+  {
+    "slug": "baby-bottle-nipple-and-straw-cup-swap",
+    "scene": "kitchen",
+    "en": {
+      "name": "Silicone Straws & Bottle Seals",
+      "title": "How Often to Replace Silicone Drink Straws, Water Bottle Seals & Kids' Cup Parts?",
+      "description": "Cloudy silicone straws and dark spots under bottle lid gaskets trap grime fast. Learn the 1–3 month replacement schedule for reusable drinkware parts.",
+      "cycle": "1 – 3 months (straws) / 6–12 mo (gaskets)",
+      "cost": "$4 – $12 / replacement kit",
+      "signs": ["Silicone straw turns cloudy, sticky, or shows bite tears", "Dark mold specks hide underneath the lid silicone O-ring", "Bottle starts leaking in bags or smells stale after washing"],
+      "tldr": "Replace soft silicone drinking straws on kids' cups and sports bottles every 1 to 3 months (or immediately if chewed or torn), and inspect or replace lid silicone sealing gaskets every 6 to 12 months. Always pry out gaskets weekly to scrub underneath.",
+      "specs": [
+        ["Soft Silicone Straws", "Every 1 – 3 months"],
+        ["Lid Silicone Gaskets / O-Rings", "Pull & wash weekly; replace every 6 – 12 months"],
+        ["Daily Cleaning", "Use a dedicated narrow straw brush & air-dry disassembled"],
+        ["Typical Cost", "$4 – $12 USD per refill pack"]
+      ],
+      "buying_tips": [
+        "Save your insulated bottle or kids' cup model code in DueSwap so ordering exact-fit replacement straws and gaskets takes seconds.",
+        "Never screw a lid tightly onto a damp bottle for storage — trapped humidity grows black mildew under the gasket.",
+        "Keep 1–2 spare straw kits in stock so bite tears never leave a favorite bottle unusable."
+      ],
+      "faqs": [
+        {"q": "Why does my stainless steel water bottle smell bad even though I wash it daily?", "a": "90% of the time the culprit is hidden moisture and residue trapped behind the removable silicone gasket inside the lid."},
+        {"q": "Can boiling water ruin silicone straws?", "a": "Food-grade silicone tolerates brief boiling water well, though repeated high-heat cycles gradually soften it over 2–3 months."}
+      ]
+    },
+    "zh": {
+      "name": "水杯硅胶吸管与密封圈",
+      "title": "保温杯、儿童水杯硅胶吸管和密封圈多久换一次？防发黑发霉指南",
+      "description": "保温杯每天洗却还是有一股闷味、吸管咬毛发白甚至盖子胶圈底下藏黑斑？详解 1–3 个月换吸管与 6–12 个月换密封圈周期。",
+      "cycle": "吸管 1–3 个月 / 密封圈 6–12 个月",
+      "cost": "¥16 – ¥45 / 套",
+      "signs": ["硅胶吸管发白变雾、发黏或被咬出细裂口", "撬开杯盖硅胶密封圈背面发现洗不掉的小黑点", "水杯装包开始渗水或洗净后仍有异味"],
+      "tldr": "儿童水杯与运动吸管杯的软硅胶吸管建议每 1–3 个月更换一次（发现咬痕裂口立即换），杯盖硅胶密封圈建议每周挑出刷洗晾干、每 6–12 个月更换新圈，彻底杜绝盖内隐蔽霉斑。",
+      "specs": [
+        ["软硅胶吸管/吸嘴", "每 1 – 3 个月更换"],
+        ["杯盖硅胶密封圈", "每周挑出清洗，每 6 – 12 个月更换"],
+        ["日常清洁", "配细长吸管刷刷洗内壁，彻底晾干后再拧盖"],
+        ["典型更换成本", "¥16 – ¥45 / 原厂替换套装"]
+      ],
+      "buying_tips": [
+        "不同品牌保温杯的吸管口径与胶圈卡槽不通用，买杯子第一天就把型号和替换件编码存进换新记。",
+        "洗完水杯不要湿漉漉立刻拧紧盖子收纳，潮湿密闭环境最容易在密封圈凹槽长黑霉。",
+        "家里常备 1–2 套儿童水杯备用吸管，咬破随时能换。"
+      ],
+      "faqs": [
+        {"q": "硅胶吸管发黄或被果汁染色还能用吗？", "a": "天然色素轻微染色本身无害，但若伴随发黏、异味或使用已满 2–3 个月，直接换新更清爽卫生。"},
+        {"q": "密封圈发黑用沸水煮能去掉吗？", "a": "霉菌色素一旦渗入硅胶内部很难煮白，几块钱直接换一条原厂新密封圈最安心。"}
+      ]
+    }
+  }
+]

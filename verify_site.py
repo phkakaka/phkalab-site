@@ -41,9 +41,21 @@ FORBIDDEN_TERMS = [
     "医疗",
     "medication",
     "contact lens",
-    # OnceHad scope redlines
-    "微信小程序",
+    # OnceHad / platform / competitor redlines
+    "小程序",
+    "微信",
+    "持物",
+    "有数",
+    # Fixed promotional price redlines
+    "$1.99",
+    "$2.99",
+    "0元",
     "$0 免费送",
+]
+
+FORBIDDEN_REGEX = [
+    (r"(?<!\d)¥15(?!\d)", "¥15"),
+    (r"(?<!\d)¥0(?!\d)", "¥0"),
 ]
 
 ONCEHAD_SCOPE_FORBIDDEN = [
@@ -60,6 +72,9 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
     for term in FORBIDDEN_TERMS:
         if term.lower() in low:
             hits.append(f"{rel_path}: forbidden term '{term}'")
+    for pattern, label in FORBIDDEN_REGEX:
+        if re.search(pattern, text):
+            hits.append(f"{rel_path}: forbidden price token '{label}'")
     if "oncehad" in rel_path.lower() or "device-cost-per-day" in rel_path.lower():
         for term in ONCEHAD_SCOPE_FORBIDDEN:
             if term.lower() in low:
@@ -94,8 +109,8 @@ def main() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     content_html = [p for p in html_files if p.name != "404.html"]
 
-    if len(content_html) < 110:
-        errors.append(f"Expected >= 110 content HTML pages, found {len(content_html)}")
+    if len(content_html) < 232:
+        errors.append(f"Expected >= 232 content HTML pages, found {len(content_html)}")
 
     # Check required infra files
     for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
@@ -172,14 +187,20 @@ def main() -> int:
         "/zh/oncehad/",
         "/tools/home-consumables-cost-calculator/",
         "/zh/tools/home-consumables-cost-calculator/",
+        "/tools/year-schedule-planner/",
+        "/zh/tools/year-schedule-planner/",
         "/tools/device-cost-per-day-calculator/",
         "/zh/tools/device-cost-per-day-calculator/",
         "/guides/",
         "/zh/guides/",
         "/guides/dueswap/ro-membrane-filter/",
         "/zh/guides/dueswap/ro-membrane-filter/",
+        "/guides/dueswap/hrv-fresh-air-system-filters/",
+        "/zh/guides/dueswap/car-ev-battery-12v-and-cabin-hepa/",
         "/guides/datemap/samsung-to-iphone-full-month-calendar-widget/",
+        "/zh/guides/datemap/2027-china-public-holidays-leave-planner/",
         "/zh/guides/oncehad/how-to-calculate-real-cost-per-day-phone/",
+        "/guides/oncehad/smartphone-upgrade-cycle-2-3-4-years-cost/",
         "/llms.txt",
         "/llms-full.txt",
         "/sitemap.xml",

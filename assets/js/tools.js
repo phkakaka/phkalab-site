@@ -340,4 +340,411 @@
 
     recalcDevice();
   }
+
+  // =========================================================================
+  // Calculator 3: Year Visual Schedule & Milestone Planner + .ics Export
+  // =========================================================================
+  const yearPlanner = document.getElementById("year-schedule-planner");
+  if (yearPlanner) {
+    const lang = yearPlanner.getAttribute("data-lang") || "en";
+    const isZh = lang === "zh";
+    const yearSelect = document.getElementById("yp-year");
+    const filterGroup = document.getElementById("yp-filters");
+    const gridEl = document.getElementById("yp-grid");
+    const tbody = document.getElementById("yp-tbody");
+    const form = document.getElementById("yp-form");
+    const elTitle = document.getElementById("yp-title");
+    const elCat = document.getElementById("yp-cat");
+    const elStart = document.getElementById("yp-start");
+    const elEnd = document.getElementById("yp-end");
+    const elNote = document.getElementById("yp-note");
+    const exportBtn = document.getElementById("yp-export-ics");
+    const copyBtn = document.getElementById("yp-copy");
+    const submitBtn = document.getElementById("yp-submit");
+    const cancelEditBtn = document.getElementById("yp-cancel-edit");
+
+    const CAT_META = {
+      exam: { en: "Exam / Study", zh: "考试 / 备考" },
+      project: { en: "Project / Work", zh: "项目 / 里程碑" },
+      holiday: { en: "Holiday / Trip", zh: "假期 / 出行" },
+      milestone: { en: "Anniversary / Personal", zh: "纪念日 / 个人" },
+      other: { en: "Other", zh: "其他" }
+    };
+
+    const MONTHS = isZh
+      ? ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
+      : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    let activeFilter = "all";
+    let editingIndex = -1;
+
+    let events = isZh
+      ? [
+          { title: "春节长假与返乡", cat: "holiday", start: "2027-02-05", end: "2027-02-12", note: "提前订票与核对调休补班" },
+          { title: "春季资格考试 / 省考冲刺", cat: "exam", start: "2027-03-10", end: "2027-03-27", note: "每周六全真限时模考" },
+          { title: "五一小长假拼假出游", cat: "holiday", start: "2027-05-01", end: "2027-05-05", note: "跨天行程色带" },
+          { title: "年中核心项目 v2.0 交付", cat: "project", start: "2027-06-15", end: "2027-06-25", note: "上线前预留 3 天回归测试" },
+          { title: "重要家庭纪念日", cat: "milestone", start: "2027-09-18", end: "2027-09-18", note: "提前 7 天准备" },
+          { title: "国庆黄金周", cat: "holiday", start: "2027-10-01", end: "2027-10-07", note: "长假出行计划" }
+        ]
+      : [
+          { title: "Q1 Product Release Sprint", cat: "project", start: "2027-02-15", end: "2027-02-26", note: "Freeze scope 5 days prior" },
+          { title: "Certification Exam Window", cat: "exam", start: "2027-04-10", end: "2027-04-24", note: "Timed full-length mocks" },
+          { title: "Memorial Day Long Weekend", cat: "holiday", start: "2027-05-29", end: "2027-06-01", note: "Book flights early" },
+          { title: "Summer Family Trip", cat: "holiday", start: "2027-08-07", end: "2027-08-14", note: "Continuous multi-day bar" },
+          { title: "Annual Anniversary", cat: "milestone", start: "2027-09-18", end: "2027-09-18", note: "Reserve dinner 1 week ahead" },
+          { title: "Thanksgiving Holiday Break", cat: "holiday", start: "2027-11-25", end: "2027-11-28", note: "4-day break" }
+        ];
+
+    function daysInMonth(year, monthIdx) {
+      return new Date(year, monthIdx + 1, 0).getDate();
+    }
+
+    function parseISO(s) {
+      if (!s) return null;
+      const d = new Date(s + "T00:00:00");
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function formatYYYYMMDD(d) {
+      return d.getFullYear() +
+        String(d.getMonth() + 1).padStart(2, "0") +
+        String(d.getDate()).padStart(2, "0");
+    }
+
+    function daysBetween(a, b) {
+      return Math.round((b.getTime() - a.getTime()) / 86400000);
+    }
+
+    function filteredEvents() {
+      const yr = parseInt(yearSelect ? yearSelect.value : "2027", 10);
+      return events
+        .map(function (ev, idx) { return { ev: ev, idx: idx }; })
+        .filter(function (item) {
+          if (activeFilter !== "all" && item.ev.cat !== activeFilter) return false;
+          const s = parseISO(item.ev.start);
+          const e = parseISO(item.ev.end || item.ev.start);
+          if (!s || !e) return false;
+          return s.getFullYear() <= yr && e.getFullYear() >= yr;
+        })
+        .sort(function (a, b) { return a.ev.start.localeCompare(b.ev.start); });
+    }
+
+    function renderStats(list) {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      let upcoming = 0;
+      let nextDelta = null;
+      let totalSpanDays = 0;
+
+      list.forEach(function (item) {
+        const s = parseISO(item.ev.start);
+        const e = parseISO(item.ev.end || item.ev.start);
+        if (!s || !e) return;
+        const span = Math.max(1, daysBetween(s, e) + 1);
+        totalSpanDays += span;
+        const diff = daysBetween(now, s);
+        if (daysBetween(now, e) >= 0) {
+          upcoming += 1;
+          if (diff >= 0 && (nextDelta === null || diff < nextDelta)) {
+            nextDelta = diff;
+          } else if (diff < 0 && nextDelta === null) {
+            nextDelta = 0;
+          }
+        }
+      });
+
+      const elTotal = document.getElementById("yp-stat-total");
+      const elUp = document.getElementById("yp-stat-upcoming");
+      const elNext = document.getElementById("yp-stat-next");
+      const elSpan = document.getElementById("yp-stat-days");
+      if (elTotal) elTotal.textContent = String(list.length);
+      if (elUp) elUp.textContent = String(upcoming);
+      if (elSpan) elSpan.textContent = totalSpanDays + (isZh ? " 天" : " d");
+      if (elNext) {
+        if (nextDelta === null) {
+          elNext.textContent = "—";
+        } else if (nextDelta === 0) {
+          elNext.textContent = isZh ? "进行中 / 今天" : "Today / Active";
+        } else {
+          const wks = (nextDelta / 7).toFixed(1);
+          elNext.textContent = isZh ? (nextDelta + " 天 (" + wks + "周)") : (nextDelta + "d (" + wks + "w)");
+        }
+      }
+    }
+
+    function renderYearGrid(list) {
+      if (!gridEl) return;
+      const yr = parseInt(yearSelect ? yearSelect.value : "2027", 10);
+      gridEl.innerHTML = "";
+
+      for (let m = 0; m < 12; m++) {
+        const dim = daysInMonth(yr, m);
+        const card = document.createElement("div");
+        card.className = "month-card";
+
+        const monthItems = [];
+        const dayCats = new Array(31).fill("");
+        const dayTitles = new Array(31).fill("");
+
+        list.forEach(function (item) {
+          const s = parseISO(item.ev.start);
+          const e = parseISO(item.ev.end || item.ev.start);
+          if (!s || !e) return;
+          const mStart = new Date(yr, m, 1);
+          const mEnd = new Date(yr, m, dim);
+          if (e < mStart || s > mEnd) return;
+          monthItems.push(item.ev);
+          const clampedS = s < mStart ? mStart : s;
+          const clampedE = e > mEnd ? mEnd : e;
+          for (let d = clampedS.getDate(); d <= clampedE.getDate(); d++) {
+            dayCats[d - 1] = "cat-" + item.ev.cat;
+            dayTitles[d - 1] = dayTitles[d - 1]
+              ? (dayTitles[d - 1] + " / " + item.ev.title)
+              : (yr + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0") + ": " + item.ev.title);
+          }
+        });
+
+        let stripHtml = '<div class="month-strip">';
+        for (let d = 1; d <= 31; d++) {
+          if (d > dim) {
+            stripHtml += '<span class="day-cell empty"></span>';
+          } else {
+            const cls = dayCats[d - 1] ? ("day-cell " + dayCats[d - 1]) : "day-cell";
+            const tip = dayTitles[d - 1] ? (' title="' + dayTitles[d - 1].replace(/"/g, "&quot;") + '"') : "";
+            stripHtml += '<span class="' + cls + '"' + tip + '></span>';
+          }
+        }
+        stripHtml += "</div>";
+
+        let tagsHtml = '<div class="month-tags">';
+        if (monthItems.length === 0) {
+          tagsHtml += '<span class="month-tag" style="color:var(--text-light);">' + (isZh ? "暂无排期节点" : "Open month") + '</span>';
+        } else {
+          monthItems.slice(0, 3).forEach(function (ev) {
+            tagsHtml += '<span class="month-tag"><span class="cat-dot cat-' + ev.cat + '"></span>' +
+              ev.title.replace(/</g, "&lt;") + '</span>';
+          });
+          if (monthItems.length > 3) {
+            tagsHtml += '<span class="month-tag" style="color:var(--text-light);">+' + (monthItems.length - 3) + (isZh ? " 项更多" : " more") + '</span>';
+          }
+        }
+        tagsHtml += "</div>";
+
+        card.innerHTML =
+          '<div class="month-card-head"><span>' + MONTHS[m] + '</span><span class="month-count">' +
+          monthItems.length + (isZh ? " 项" : " ev") + '</span></div>' +
+          stripHtml + tagsHtml;
+        gridEl.appendChild(card);
+      }
+    }
+
+    function renderTable(list) {
+      if (!tbody) return;
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      tbody.innerHTML = "";
+
+      if (list.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td colspan="6" style="text-align:center;color:var(--text-light);padding:20px;">' +
+          (isZh ? "当前筛选下暂无节点，请在上方添加。" : "No milestones in this view yet. Add one above.") + '</td>';
+        tbody.appendChild(tr);
+        return;
+      }
+
+      list.forEach(function (item) {
+        const ev = item.ev;
+        const s = parseISO(ev.start);
+        const e = parseISO(ev.end || ev.start);
+        const span = s && e ? Math.max(1, daysBetween(s, e) + 1) : 1;
+        const diff = s ? daysBetween(now, s) : 0;
+        let remainText = "";
+        if (diff > 0) {
+          remainText = isZh ? (diff + " 天 (" + (diff / 7).toFixed(1) + "周)") : (diff + "d (" + (diff / 7).toFixed(1) + "w)");
+        } else if (e && daysBetween(now, e) >= 0) {
+          remainText = isZh ? "进行中" : "In progress";
+        } else {
+          remainText = isZh ? "已结束" : "Past";
+        }
+        const dateRange = ev.end && ev.end !== ev.start ? (ev.start + " → " + ev.end + " (" + span + (isZh ? "天" : "d") + ")") : ev.start;
+        const catLabel = CAT_META[ev.cat] ? CAT_META[ev.cat][isZh ? "zh" : "en"] : ev.cat;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td><strong>' + ev.title.replace(/</g, "&lt;") + '</strong>' +
+          (ev.note ? '<div style="font-size:12px;color:var(--text-light);">' + ev.note.replace(/</g, "&lt;") + '</div>' : '') + '</td>' +
+          '<td><span class="pill"><span class="cat-dot cat-' + ev.cat + '" style="margin-right:5px;"></span>' + catLabel + '</span></td>' +
+          '<td class="mono" style="font-size:13px;">' + dateRange + '</td>' +
+          '<td class="mono">' + remainText + '</td>' +
+          '<td style="white-space:nowrap;">' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-edit="' + item.idx + '" style="margin-right:6px;">' + (isZh ? "编辑" : "Edit") + '</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-del="' + item.idx + '">' + (isZh ? "删除" : "Delete") + '</button>' +
+          '</td>';
+
+        tr.querySelector("[data-edit]").addEventListener("click", function () {
+          editingIndex = item.idx;
+          if (elTitle) elTitle.value = ev.title;
+          if (elCat) elCat.value = ev.cat;
+          if (elStart) elStart.value = ev.start;
+          if (elEnd) elEnd.value = ev.end || ev.start;
+          if (elNote) elNote.value = ev.note || "";
+          if (submitBtn) submitBtn.textContent = isZh ? "保存修改" : "Save Changes";
+          if (cancelEditBtn) cancelEditBtn.style.display = "";
+          if (elTitle) elTitle.focus();
+        });
+
+        tr.querySelector("[data-del]").addEventListener("click", function () {
+          events.splice(item.idx, 1);
+          if (editingIndex === item.idx) resetForm();
+          renderAll();
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function resetForm() {
+      editingIndex = -1;
+      if (form) form.reset();
+      const yr = yearSelect ? yearSelect.value : "2027";
+      if (elStart) elStart.value = yr + "-06-01";
+      if (elEnd) elEnd.value = yr + "-06-03";
+      if (submitBtn) submitBtn.textContent = isZh ? "+ 添加节点" : "+ Add Milestone";
+      if (cancelEditBtn) cancelEditBtn.style.display = "none";
+    }
+
+    function renderAll() {
+      const list = filteredEvents();
+      renderStats(list);
+      renderYearGrid(list);
+      renderTable(list);
+    }
+
+    function escapeICS(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+    }
+
+    function exportICS() {
+      const list = filteredEvents();
+      if (!list.length) return;
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//PHKA Lab//Year Schedule Planner//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH"
+      ];
+      list.forEach(function (item, i) {
+        const ev = item.ev;
+        const s = parseISO(ev.start);
+        const e = parseISO(ev.end || ev.start);
+        if (!s || !e) return;
+        const endExclusive = new Date(e.getTime());
+        endExclusive.setDate(endExclusive.getDate() + 1);
+        const catLabel = CAT_META[ev.cat] ? CAT_META[ev.cat][isZh ? "zh" : "en"] : ev.cat;
+        lines.push("BEGIN:VEVENT");
+        lines.push("UID:phkalab-" + Date.now() + "-" + i + "@phkalab.com");
+        lines.push("DTSTAMP:" + nowStamp);
+        lines.push("DTSTART;VALUE=DATE:" + formatYYYYMMDD(s));
+        lines.push("DTEND;VALUE=DATE:" + formatYYYYMMDD(endExclusive));
+        lines.push("SUMMARY:" + escapeICS(ev.title));
+        lines.push("CATEGORIES:" + escapeICS(catLabel));
+        if (ev.note) lines.push("DESCRIPTION:" + escapeICS(ev.note));
+        lines.push("END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+
+      const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "phkalab-schedule-" + (yearSelect ? yearSelect.value : "2027") + ".ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const title = elTitle ? elTitle.value.trim() : "";
+        const start = elStart ? elStart.value : "";
+        let end = elEnd ? elEnd.value : start;
+        if (!title || !start) return;
+        if (!end || end < start) end = start;
+        const item = {
+          title: title,
+          cat: elCat ? elCat.value : "milestone",
+          start: start,
+          end: end,
+          note: elNote ? elNote.value.trim() : ""
+        };
+        if (editingIndex >= 0) {
+          events[editingIndex] = item;
+        } else {
+          events.push(item);
+        }
+        resetForm();
+        renderAll();
+      });
+    }
+
+    if (cancelEditBtn) {
+      cancelEditBtn.addEventListener("click", resetForm);
+    }
+
+    if (yearSelect) {
+      yearSelect.addEventListener("change", function () {
+        if (editingIndex < 0) {
+          const yr = yearSelect.value;
+          if (elStart) elStart.value = yr + "-06-01";
+          if (elEnd) elEnd.value = yr + "-06-03";
+        }
+        renderAll();
+      });
+    }
+
+    if (filterGroup) {
+      filterGroup.querySelectorAll("[data-yp-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterGroup.querySelectorAll("[data-yp-filter]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeFilter = btn.getAttribute("data-yp-filter") || "all";
+          renderAll();
+        });
+      });
+    }
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", exportICS);
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        const list = filteredEvents();
+        const text = list.map(function (item) {
+          const ev = item.ev;
+          const range = ev.end && ev.end !== ev.start ? (ev.start + " ~ " + ev.end) : ev.start;
+          return "- [" + range + "] " + ev.title + (ev.note ? (" — " + ev.note) : "");
+        }).join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = isZh ? "已复制排期 ✓" : "Copied Schedule ✓";
+            setTimeout(function () { copyBtn.textContent = orig; }, 1800);
+          });
+        }
+      });
+    }
+
+    resetForm();
+    renderAll();
+  }
 })();
