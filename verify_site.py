@@ -33,6 +33,26 @@ FORBIDDEN_TERMS = [
     "monthglance",
     "supercalendar",
     "倒数日",
+    # MistAtlas trademark / game IP / competitor / scope redlines
+    "questmap",
+    "mapquest",
+    "gta",
+    "cyberpunk",
+    "minecraft",
+    "zelda",
+    "elden ring",
+    "pokemon",
+    "塞尔达",
+    "荒野之息",
+    "我的世界",
+    "赛博朋克",
+    "playermap",
+    "game maps irl",
+    "世界迷雾",
+    "fog of world",
+    "实时语音导航",
+    "turn-by-turn navigation",
+    "carplay",
     # Medical / pharmacy terms
     "处方药",
     "服药",
@@ -110,8 +130,8 @@ def main() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     content_html = [p for p in html_files if p.name != "404.html"]
 
-    if len(content_html) < 246:
-        errors.append(f"Expected >= 246 content HTML pages, found {len(content_html)}")
+    if len(content_html) < 278:
+        errors.append(f"Expected >= 278 content HTML pages, found {len(content_html)}")
 
     # Check required infra files
     for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
@@ -204,14 +224,24 @@ def main() -> int:
         "/zh/oncehad/support/",
         "/oncehad/privacy/",
         "/zh/oncehad/privacy/",
+        "/mistatlas/",
+        "/zh/mistatlas/",
+        "/mistatlas/support/",
+        "/zh/mistatlas/support/",
+        "/mistatlas/privacy/",
+        "/zh/mistatlas/privacy/",
         "/tools/home-consumables-cost-calculator/",
         "/zh/tools/home-consumables-cost-calculator/",
         "/tools/year-schedule-planner/",
         "/zh/tools/year-schedule-planner/",
         "/tools/device-cost-per-day-calculator/",
         "/zh/tools/device-cost-per-day-calculator/",
+        "/tools/travel-exploration-calculator/",
+        "/zh/tools/travel-exploration-calculator/",
         "/guides/",
         "/zh/guides/",
+        "/guides/mistatlas/four-original-game-inspired-map-themes/",
+        "/zh/guides/mistatlas/citywalk-route-planning-and-fog-clearing/",
         "/guides/dueswap/ro-membrane-filter/",
         "/zh/guides/dueswap/ro-membrane-filter/",
         "/guides/dueswap/hrv-fresh-air-system-filters/",

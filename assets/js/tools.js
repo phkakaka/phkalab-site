@@ -747,4 +747,147 @@
     resetForm();
     renderAll();
   }
+
+  // =========================================================================
+  // Calculator 4: Travel Exploration Area & Fog Coverage Calculator (MistAtlas)
+  // =========================================================================
+  const exploreCalc = document.getElementById("travel-exploration-calc");
+  if (exploreCalc) {
+    const lang = exploreCalc.getAttribute("data-lang") || "en";
+    const isZh = lang === "zh";
+    const elCity = document.getElementById("te-city");
+    const elCustomCity = document.getElementById("te-custom-city");
+    const elCityArea = document.getElementById("te-city-area");
+    const elWalkKm = document.getElementById("te-walk-km");
+    const elBikeKm = document.getElementById("te-bike-km");
+    const elRadiusKm = document.getElementById("te-radius-km");
+    const elWidthM = document.getElementById("te-width-m");
+    const elGauge = document.getElementById("te-gauge");
+    const copyBtn = document.getElementById("te-copy");
+
+    const CITIES = {
+      tokyo: { en: "Tokyo (23 Wards)", zh: "东京 23 区", area: 627 },
+      manhattan: { en: "Manhattan, NYC", zh: "纽约曼哈顿", area: 59.1 },
+      paris: { en: "Paris (City Proper)", zh: "巴黎市区", area: 105.4 },
+      london: { en: "Inner London", zh: "伦敦内城", area: 319 },
+      shanghai: { en: "Shanghai (Inner Ring)", zh: "上海内环内", area: 120 },
+      beijing: { en: "Beijing (Within 3rd Ring)", zh: "北京三环内", area: 159 },
+      kyoto: { en: "Kyoto (Urban Core)", zh: "京都主城区", area: 147 },
+      sanfrancisco: { en: "San Francisco", zh: "旧金山", area: 121.4 },
+      custom: { en: "Custom City", zh: "自定义城市", area: 100 }
+    };
+
+    const RANKS = isZh
+      ? [
+          { min: 0, name: "Lv.1 初出茅庐行者" },
+          { min: 1, name: "Lv.2 街区漫步者" },
+          { min: 5, name: "Lv.3 城市探索者" },
+          { min: 15, name: "Lv.4 迷雾开拓官" },
+          { min: 40, name: "Lv.5 跨域远行者" },
+          { min: 100, name: "Lv.6 传奇制图师" }
+        ]
+      : [
+          { min: 0, name: "Lv.1 Trail Novice" },
+          { min: 1, name: "Lv.2 Street Wanderer" },
+          { min: 5, name: "Lv.3 City Pathfinder" },
+          { min: 15, name: "Lv.4 Fog Pioneer" },
+          { min: 40, name: "Lv.5 Horizon Ranger" },
+          { min: 100, name: "Lv.6 Master Cartographer" }
+        ];
+
+    function getRank(km2) {
+      let cur = RANKS[0].name;
+      RANKS.forEach(function (r) {
+        if (km2 >= r.min) cur = r.name;
+      });
+      return cur;
+    }
+
+    function recalcExplore() {
+      const cityKey = elCity ? elCity.value : "tokyo";
+      const cityObj = CITIES[cityKey] || CITIES.custom;
+      const cityArea = Math.max(1, parseFloat(elCityArea ? elCityArea.value : cityObj.area) || cityObj.area);
+      const walkKm = Math.max(0, parseFloat(elWalkKm ? elWalkKm.value : "0") || 0);
+      const bikeKm = Math.max(0, parseFloat(elBikeKm ? elBikeKm.value : "0") || 0);
+      const radiusKm = Math.max(0, parseFloat(elRadiusKm ? elRadiusKm.value : "0") || 0);
+      const widthM = Math.max(20, parseFloat(elWidthM ? elWidthM.value : "80") || 80);
+
+      // Unique route cleared area (accounting for mild route overlap: 0.72 factor) + daily home neighborhood exploration fraction
+      const routeKm2 = (walkKm * 0.78 + bikeKm * 0.65) * (widthM / 1000);
+      const homeAreaKm2 = Math.PI * radiusKm * radiusKm * 0.14;
+      const totalKm2 = routeKm2 + homeAreaKm2;
+      const totalSqMi = totalKm2 * 0.386102;
+      const pitches = Math.round(totalKm2 / 0.00714);
+      const coveragePct = Math.min(100, (totalKm2 / cityArea) * 100);
+      const rank = getRank(totalKm2);
+
+      const outKm2 = document.getElementById("te-out-km2");
+      const outPitches = document.getElementById("te-out-pitches");
+      const outCov = document.getElementById("te-out-cov");
+      const outRank = document.getElementById("te-out-rank");
+      const outNote = document.getElementById("te-out-note");
+
+      if (outKm2) outKm2.textContent = totalKm2.toFixed(2) + " km²";
+      if (outPitches) outPitches.textContent = pitches.toLocaleString();
+      if (outCov) outCov.textContent = coveragePct.toFixed(2) + "%";
+      if (outRank) outRank.textContent = rank;
+
+      if (elGauge) {
+        const filled = Math.min(20, Math.max(totalKm2 > 0 ? 1 : 0, Math.round((Math.min(100, coveragePct * 2) / 100) * 20)));
+        elGauge.querySelectorAll(".gauge-seg").forEach(function (s, i) {
+          s.className = "gauge-seg";
+          if (i < filled) {
+            if (coveragePct >= 20) s.classList.add("g-green");
+            else if (coveragePct >= 5) s.classList.add("g-amber");
+            else s.classList.add("g-red");
+          }
+        });
+      }
+
+      const cityName = (cityKey === "custom" && elCustomCity && elCustomCity.value.trim())
+        ? elCustomCity.value.trim()
+        : (isZh ? cityObj.zh : cityObj.en);
+
+      if (outNote) {
+        if (isZh) {
+          outNote.textContent = "累计探索约 " + totalKm2.toFixed(2) + " km²（" + totalSqMi.toFixed(2) +
+            " 平方英里），约等于 " + pitches.toLocaleString() + " 个标准足球场，占「" + cityName +
+            "」（" + cityArea + " km²）面积的 " + coveragePct.toFixed(2) + "%，当前冒险等级：" + rank + "。";
+        } else {
+          outNote.textContent = "Estimated cleared area: " + totalKm2.toFixed(2) + " km² (" + totalSqMi.toFixed(2) +
+            " sq mi) — roughly " + pitches.toLocaleString() + " standard soccer pitches, or " +
+            coveragePct.toFixed(2) + "% of " + cityName + " (" + cityArea + " km²). Current rank: " + rank + ".";
+        }
+      }
+    }
+
+    if (elCity) {
+      elCity.addEventListener("change", function () {
+        const obj = CITIES[elCity.value] || CITIES.custom;
+        if (elCityArea) elCityArea.value = obj.area;
+        if (elCustomCity) elCustomCity.style.display = elCity.value === "custom" ? "" : "none";
+        recalcExplore();
+      });
+    }
+
+    [elCustomCity, elCityArea, elWalkKm, elBikeKm, elRadiusKm, elWidthM].forEach(function (el) {
+      if (el) el.addEventListener("input", recalcExplore);
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        const noteEl = document.getElementById("te-out-note");
+        const txt = noteEl ? noteEl.textContent : "";
+        if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = isZh ? "已复制战绩 ✓" : "Copied Stats ✓";
+            setTimeout(function () { copyBtn.textContent = orig; }, 1800);
+          });
+        }
+      });
+    }
+
+    recalcExplore();
+  }
 })();

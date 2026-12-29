@@ -101,9 +101,10 @@ def render_page(
     if lang == "zh":
         nav_items = [
             ("home", "/zh/", "首页"),
-            ("dueswap", "/zh/dueswap/", "换新记 DueSwap"),
-            ("datemap", "/zh/datemap/", "月览日历 DateMap"),
-            ("oncehad", "/zh/oncehad/", "数码收藏盒 OnceHad"),
+            ("dueswap", "/zh/dueswap/", "换新记"),
+            ("datemap", "/zh/datemap/", "月览日历"),
+            ("oncehad", "/zh/oncehad/", "数码收藏盒"),
+            ("mistatlas", "/zh/mistatlas/", "迷雾图志"),
             ("tools", "/zh/tools/", "免费工具"),
             ("guides", "/zh/guides/", "指南库"),
         ]
@@ -121,6 +122,7 @@ def render_page(
             ("dueswap", "/dueswap/", "DueSwap"),
             ("datemap", "/datemap/", "DateMap"),
             ("oncehad", "/oncehad/", "OnceHad"),
+            ("mistatlas", "/mistatlas/", "MistAtlas"),
             ("tools", "/tools/", "Free Tools"),
             ("guides", "/guides/", "Guides"),
         ]
@@ -142,6 +144,7 @@ def render_page(
     t_home_calc = "全屋耗材年花费计算器" if lang == "zh" else "Home Consumables Calculator"
     t_dev_calc = "数码产品日均成本计算器" if lang == "zh" else "Device Cost-Per-Day Calculator"
     t_year_plan = "全年视觉月历排期规划器" if lang == "zh" else "Year Visual Schedule Planner"
+    t_explore_calc = "旅行探索面积计算器" if lang == "zh" else "Travel Exploration Calculator"
     t_guides = "全部指南库" if lang == "zh" else "All Guides"
     t_sitemap = "站点地图 (XML)" if lang == "zh" else "Sitemap (XML)"
 
@@ -208,6 +211,7 @@ def render_page(
             <li><a href="{tools_prefix}/dueswap/">{esc(site['apps']['dueswap'][lang]['name'])}</a> · <a href="{tools_prefix}/dueswap/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/dueswap/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
             <li><a href="{tools_prefix}/datemap/">{esc(site['apps']['datemap'][lang]['name'])}</a> · <a href="{tools_prefix}/datemap/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/datemap/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
             <li><a href="{tools_prefix}/oncehad/">{esc(site['apps']['oncehad'][lang]['name'])}</a> · <a href="{tools_prefix}/oncehad/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/oncehad/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
+            <li><a href="{tools_prefix}/mistatlas/">{esc(site['apps']['mistatlas'][lang]['name'])}</a> · <a href="{tools_prefix}/mistatlas/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/mistatlas/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -216,6 +220,7 @@ def render_page(
             <li><a href="{tools_prefix}/tools/home-consumables-cost-calculator/">{esc(t_home_calc)}</a></li>
             <li><a href="{tools_prefix}/tools/year-schedule-planner/">{esc(t_year_plan)}</a></li>
             <li><a href="{tools_prefix}/tools/device-cost-per-day-calculator/">{esc(t_dev_calc)}</a></li>
+            <li><a href="{tools_prefix}/tools/travel-exploration-calculator/">{esc(t_explore_calc)}</a></li>
             <li><a href="{tools_prefix}/guides/">{esc(t_guides)}</a></li>
           </ul>
         </div>
@@ -288,11 +293,20 @@ def faq_html_and_ld(faqs: list[dict[str, str]], heading: str) -> tuple[str, dict
     return block, ld
 
 
+def app_store_action_btn(app: dict[str, Any], lang: str, prefix: str, small: bool = False) -> str:
+    is_zh = lang == "zh"
+    sz = " btn-sm" if small else ""
+    if app.get("coming_soon") or not app.get("app_store_url"):
+        label = "即将上线 App Store（海外首发）" if is_zh else "Coming Soon on the App Store"
+        return f'<a class="btn btn-dark{sz}" href="{prefix}/{app["id"]}/support/">{esc(label)}</a>'
+    label = ("App Store 下载" if small else "前往 App Store 下载") if is_zh else ("App Store" if small else "Download on the App Store")
+    return f'<a class="btn btn-primary{sz}" href="{app["app_store_url"]}" target="_blank" rel="noopener">{esc(label)}</a>'
+
+
 def app_cta_box(site: dict[str, Any], app_key: str, lang: str, extra_link: tuple[str, str] | None = None) -> str:
     app = site["apps"][app_key]
     loc = app[lang]
     prefix = "/zh" if lang == "zh" else ""
-    dl_label = "App Store 下载" if lang == "zh" else "Download on App Store"
     learn_label = "了解详情" if lang == "zh" else "Explore App"
     extra_btn = ""
     if extra_link:
@@ -308,7 +322,7 @@ def app_cta_box(site: dict[str, Any], app_key: str, lang: str, extra_link: tuple
         </div>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-sm" href="{app['app_store_url']}" target="_blank" rel="noopener">{esc(dl_label)}</a>
+        {app_store_action_btn(app, lang, prefix, small=True)}
         <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/">{esc(learn_label)}</a>
         {extra_btn}
       </div>
@@ -316,28 +330,34 @@ def app_cta_box(site: dict[str, Any], app_key: str, lang: str, extra_link: tuple
     """
 
 
-def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
+def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
     domain = site["domain"].rstrip("/")
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
         prefix = "/zh" if is_zh else ""
         en_path = "/"
         title = (
-            "PHKA Lab — 离线优先、买断制无订阅的独立 iOS 工具工作室"
+            "PHKA Lab — 离线优先、克制耐用的独立 iOS 工具工作室"
             if is_zh
-            else "PHKA Lab — Offline-First, No-Subscription Indie iOS Utilities"
+            else "PHKA Lab — Offline-First, Privacy-Focused Indie iOS Utilities"
         )
         desc = (
-            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap（全屋与爱车耗材寿命）、月览日历 DateMap（整月桌面小组件）、数码收藏盒 OnceHad（手机耳机手表换机时间线），附免费在线计算器与实用指南库。"
+            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad 与迷雾图志 MistAtlas（即将上线），附 4 款免费在线交互工具与实用指南库。"
             if is_zh
-            else "PHKA Lab builds offline-first, one-time purchase iOS utilities with zero subscriptions: DueSwap (home & auto filter tracker), DateMap (whole-month calendar widgets), and OnceHad (phone, earbuds & watch timeline archive)."
+            else "PHKA Lab builds offline-first, ad-free iOS utilities: DueSwap (home & auto filter tracker), DateMap (whole-month calendar widgets), OnceHad (phone, earbuds & watch archive), and MistAtlas (game-inspired fog exploration map)."
         )
 
         app_cards = []
-        for idx, key in enumerate(("dueswap", "datemap", "oncehad")):
+        for idx, key in enumerate(("dueswap", "datemap", "oncehad", "mistatlas")):
             app = site["apps"][key]
             loc = app[lang]
-            gauge = gauge_bar_html(17 if idx == 0 else (14 if idx == 1 else 19), "green" if idx != 1 else "amber")
+            gauge = gauge_bar_html([17, 14, 19, 12][idx], ["green", "amber", "green", "amber"][idx])
+            pricing_pill = (
+                ("试用订阅 / 终身买断" if is_zh else "Trial Sub / Lifetime")
+                if key == "mistatlas"
+                else ("一次性买断无订阅" if is_zh else "One-Time Unlock")
+            )
+            privacy_pill = ("本机 + 可选 iCloud" if is_zh else "Local + Optional iCloud") if key == "mistatlas" else ("纯本机离线" if is_zh else "100% Offline")
             app_cards.append(f"""
             <article class="card">
               <div class="app-card-head">
@@ -351,11 +371,11 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <p style="margin:0;color:var(--text-muted);font-size:15px;">{esc(loc['short_desc'])}</p>
               <div class="pill-list">
                 <span class="pill">iOS</span>
-                <span class="pill">{'纯本机离线' if is_zh else '100% Offline'}</span>
-                <span class="pill pill-accent">{'一次性买断无订阅' if is_zh else 'One-Time Unlock'}</span>
+                <span class="pill">{privacy_pill}</span>
+                <span class="pill pill-accent">{pricing_pill}</span>
               </div>
               <div class="hero-actions" style="margin-top:auto;padding-top:6px;">
-                <a class="btn btn-primary btn-sm" href="{app['app_store_url']}" target="_blank" rel="noopener">{'App Store 下载' if is_zh else 'App Store'}</a>
+                {app_store_action_btn(app, lang, prefix, small=True)}
                 <a class="btn btn-secondary btn-sm" href="{prefix}/{key}/">{'产品详情' if is_zh else 'Learn More'}</a>
               </div>
             </article>
@@ -364,10 +384,10 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
         featured_guides = [
             (dueswap_guides[0], "dueswap"),
             (dueswap_guides[9], "dueswap"),
-            (dueswap_guides[15], "dueswap"),
-            (dueswap_guides[24], "dueswap"),
             (datemap_guides[0], "datemap"),
             (oncehad_guides[0], "oncehad"),
+            (mistatlas_guides[2], "mistatlas"),
+            (mistatlas_guides[3], "mistatlas"),
         ]
         guide_cards = []
         for g, app_k in featured_guides:
@@ -382,24 +402,24 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             </a>
             """)
 
-        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides)
+        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides)
         if is_zh:
             body = f"""
             <section class="hero">
               <div class="container">
                 <span class="hero-eyebrow">PHKA LAB · 独立 iOS 精密工具工作室</span>
-                <h1>离线优先、买断制无订阅的日常 iPhone 精密工具</h1>
-                <p class="hero-lead">我们只做三件事：把高频生活痛点做成打开即用的原生工具，把数据 100% 留在你的 iPhone 本机，用透明的一次性买断替代无休止的自动续费。</p>
+                <h1>本地优先、克制耐用的日常 iPhone 精密工具</h1>
+                <p class="hero-lead">我们把高频生活与探索场景做成打开即用的原生 iOS 工具，把数据留存在你的 iPhone 本机，零广告打扰，提供透明的买断制方案。</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#apps">浏览三款 iOS App</a>
-                  <a class="btn btn-secondary" href="/zh/tools/">打开 3 款免费在线工具</a>
+                  <a class="btn btn-primary" href="#apps">浏览 4 款 iOS App</a>
+                  <a class="btn btn-secondary" href="/zh/tools/">打开 4 款免费在线工具</a>
                   <a class="btn btn-secondary" href="/zh/guides/">阅读 {total_guides} 篇实用指南</a>
                 </div>
                 <div class="principles">
-                  <div class="principle-item"><strong>100% 本机离线</strong><span>免注册、无云端追踪、飞行模式秒开可用。</span></div>
-                  <div class="principle-item"><strong>一次性永久买断</strong><span>核心功能免费体验，零订阅、零开屏广告。</span></div>
+                  <div class="principle-item"><strong>本地优先隐私</strong><span>免注册、无开发者后台上传、零广告追踪。</span></div>
+                  <div class="principle-item"><strong>透明商业模式</strong><span>支持一次性买断选项，绝无暗箱扣费。</span></div>
                   <div class="principle-item"><strong>工业仪表美学</strong><span>高对比度等宽数字与直观进度条，一眼读懂状态。</span></div>
-                  <div class="principle-item"><strong>原生桌面小组件</strong><span>主屏直接掌控耗材寿命、整月日程与现役数码。</span></div>
+                  <div class="principle-item"><strong>原生桌面小组件</strong><span>主屏直接掌控耗材寿命、整月日程、现役数码与探索足迹。</span></div>
                 </div>
               </div>
             </section>
@@ -408,11 +428,11 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>三款独立 iOS 应用</h2>
-                    <p class="section-sub">从全屋耗材寿命、整月日程网格，到个人历代数码档案——均可在 App Store 免费下载体验。</p>
+                    <h2>4 款独立 iOS 应用</h2>
+                    <p class="section-sub">覆盖全屋耗材寿命、整月日程网格、个人历代数码档案，以及即将海外首发的迷雾探索地图。</p>
                   </div>
                 </div>
-                <div class="grid-3">{"".join(app_cards)}</div>
+                <div class="grid-2">{"".join(app_cards)}</div>
               </div>
             </section>
 
@@ -420,12 +440,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>3 款免费在线实用工具</h2>
-                    <p class="section-sub">无需登录、纯浏览器本机运行：耗材年花费计算、全年视觉月历排期（支持导出 .ics）与数码日均持有成本计算。</p>
+                    <h2>4 款免费在线实用工具</h2>
+                    <p class="section-sub">无需登录、纯浏览器本机运行：耗材年花费计算、全年视觉月历排期（支持导出 .ics）、数码日均成本计算与旅行探索面积计算器。</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/zh/tools/">查看全部工具 →</a>
                 </div>
-                <div class="grid-3">
+                <div class="grid-2">
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">换新记配套工具</span>
                     <h3 style="margin:0;">全屋耗材年花费 & 下次换新计算器</h3>
@@ -444,6 +464,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                     <p style="margin:0;color:var(--text-muted);font-size:15px;">输入入手日期、实际入手价与可选二手残值，即时算出已服役天数、真实日均持有成本与回本进度条。</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/device-cost-per-day-calculator/">立即计算 →</a>
                   </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">迷雾图志配套工具</span>
+                    <h3 style="margin:0;">旅行探索面积与城市迷雾覆盖率计算器</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">输入步行/骑行公里数与探索城市，实时算出已点亮面积（km² / 平方英里）、相当于多少个标准足球场及城市城区占比。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/travel-exploration-calculator/">开始测算 →</a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -453,7 +479,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <div class="section-head">
                   <div>
                     <h2>精选权威指南库</h2>
-                    <p class="section-sub">涵盖 {len(dueswap_guides)} 篇全屋与爱车耗材更换周期指南、{len(datemap_guides)} 篇 iPhone 整月日历技巧与 {len(oncehad_guides)} 篇数码档案指南。</p>
+                    <p class="section-sub">涵盖 {len(dueswap_guides)} 篇耗材更换指南、{len(datemap_guides)} 篇月历排期技巧、{len(oncehad_guides)} 篇数码档案指南与 {len(mistatlas_guides)} 篇足迹迷雾探索指南。</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/zh/guides/">浏览全部 {total_guides} 篇指南 →</a>
                 </div>
@@ -466,18 +492,18 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             <section class="hero">
               <div class="container">
                 <span class="hero-eyebrow">PHKA LAB · INDEPENDENT iOS UTILITY STUDIO</span>
-                <h1>Offline-first iPhone instruments built to last — with zero subscriptions.</h1>
-                <p class="hero-lead">We craft calm, tactile native iOS utilities that keep your data 100% local on your iPhone, respect your attention with zero ads, and unlock permanently with a single one-time purchase.</p>
+                <h1>Local-first iPhone instruments built to last — with zero ads.</h1>
+                <p class="hero-lead">We craft calm, tactile native iOS utilities that keep your data on your iPhone, respect your attention with zero ad trackers, and offer transparent lifetime unlock options.</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#apps">Explore Our 3 Apps</a>
-                  <a class="btn btn-secondary" href="/tools/">Try 3 Free Web Tools</a>
+                  <a class="btn btn-primary" href="#apps">Explore Our 4 Apps</a>
+                  <a class="btn btn-secondary" href="/tools/">Try 4 Free Web Tools</a>
                   <a class="btn btn-secondary" href="/guides/">Read {total_guides} Practical Guides</a>
                 </div>
                 <div class="principles">
-                  <div class="principle-item"><strong>100% Offline & Local</strong><span>No accounts, no cloud trackers, instant launch in Airplane Mode.</span></div>
-                  <div class="principle-item"><strong>One-Time Pro Unlock</strong><span>Try the core app free; zero recurring subscriptions or ad banners.</span></div>
-                  <div class="principle-item"><strong>Precision Instrument UI</strong><span>Tabular numbers, crisp color gauges, and zero visual noise.</span></div>
-                  <div class="principle-item"><strong>Native Home Widgets</strong><span>Track swaps, full-month schedules, and active gear right on your Home Screen.</span></div>
+                  <div class="principle-item"><strong>Local-First Privacy</strong><span>No accounts, no third-party tracking SDKs, zero developer server uploads.</span></div>
+                  <div class="principle-item"><strong>Fair Pricing</strong><span>One-time lifetime unlock options across our apps, zero ad banners.</span></div>
+                  <div class="principle-item"><strong>Precision Instrument UI</strong><span>Tabular numbers, crisp gauges, original map skins, and zero visual noise.</span></div>
+                  <div class="principle-item"><strong>Native Home Widgets</strong><span>Track swaps, full-month schedules, active gear, and cleared exploration fog.</span></div>
                 </div>
               </div>
             </section>
@@ -486,11 +512,11 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>Three Focused iOS Utilities</h2>
-                    <p class="section-sub">Household & auto consumables, whole-month calendar widgets, and personal phone/earbuds/watch archives.</p>
+                    <h2>Four Focused iOS Utilities</h2>
+                    <p class="section-sub">Household & auto consumables, whole-month calendar widgets, personal device archives, and game-inspired exploration maps.</p>
                   </div>
                 </div>
-                <div class="grid-3">{"".join(app_cards)}</div>
+                <div class="grid-2">{"".join(app_cards)}</div>
               </div>
             </section>
 
@@ -498,12 +524,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>3 Free Interactive Web Tools</h2>
-                    <p class="section-sub">Client-side, private, zero login. Estimate annual consumable costs, map a full-year visual schedule with .ics export, or calculate real device cost per day.</p>
+                    <h2>4 Free Interactive Web Tools</h2>
+                    <p class="section-sub">Client-side, private, zero login. Estimate annual consumable costs, plan a full year with .ics export, compute device cost per day, or calculate your explored fog area.</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/tools/">All Tools →</a>
                 </div>
-                <div class="grid-3">
+                <div class="grid-2">
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">DueSwap Companion</span>
                     <h3 style="margin:0;">Home Consumables Annual Cost Calculator</h3>
@@ -522,6 +548,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                     <p style="margin:0;color:var(--text-muted);font-size:15px;">Enter purchase date, price paid, and optional resale value to calculate active service days, real cost per day, and target lifespan progress.</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/device-cost-per-day-calculator/">Open Calculator →</a>
                   </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">MistAtlas Companion</span>
+                    <h3 style="margin:0;">Travel Exploration Area & Fog Coverage Calculator</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Convert walking/cycling kilometers and daily radius into cleared km² / sq mi, equivalent soccer pitches, city coverage percentage, and explorer rank.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/travel-exploration-calculator/">Open Calculator →</a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -531,7 +563,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <div class="section-head">
                   <div>
                     <h2>Featured Reference Guides</h2>
-                    <p class="section-sub">{len(dueswap_guides)} home & auto replacement cycle guides, {len(datemap_guides)} iPhone monthly calendar guides, and {len(oncehad_guides)} personal device archive guides.</p>
+                    <p class="section-sub">{len(dueswap_guides)} swap-cycle guides, {len(datemap_guides)} calendar guides, {len(oncehad_guides)} device archive guides, and {len(mistatlas_guides)} fog exploration guides.</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/guides/">Browse All {total_guides} Guides →</a>
                 </div>
@@ -577,6 +609,7 @@ def build_app_pages(
     dueswap_guides: list[dict[str, Any]],
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
+    mistatlas_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
@@ -584,14 +617,16 @@ def build_app_pages(
         "dueswap": dueswap_guides[:6],
         "datemap": datemap_guides[:6],
         "oncehad": oncehad_guides[:6],
+        "mistatlas": mistatlas_guides[:6],
     }
     tool_links = {
         "dueswap": ("全屋耗材年花费计算器", "Home Consumables Calculator", "/tools/home-consumables-cost-calculator/"),
         "datemap": ("全年视觉月历排期规划器", "Year Visual Schedule Planner", "/tools/year-schedule-planner/"),
         "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
+        "mistatlas": ("旅行探索面积计算器", "Travel Exploration Calculator", "/tools/travel-exploration-calculator/"),
     }
 
-    for app_key in ("dueswap", "datemap", "oncehad"):
+    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas"):
         app = site["apps"][app_key]
         for lang in ("en", "zh"):
             is_zh = lang == "zh"
@@ -615,13 +650,19 @@ def build_app_pages(
             )
 
             banner_html = ""
-            if app_key == "dueswap":
+            if app_key in ("dueswap", "mistatlas"):
                 banner_html = f'<div class="hero-banner"><img src="{app["header_image"]}" alt="{esc(loc["full_name"])}"></div>'
 
             tool_btn = ""
             if app_key in tool_links:
                 zh_l, en_l, t_path = tool_links[app_key]
                 tool_btn = f'<a class="btn btn-secondary" href="{prefix}{t_path}">{esc(zh_l if is_zh else en_l)}</a>'
+
+            eyebrow_text = (
+                ("iOS · 即将上线海外首发 · 本地优先" if is_zh else "iOS · COMING SOON · LOCAL-FIRST")
+                if app.get("coming_soon")
+                else ("iOS · 离线无订阅" if is_zh else "iOS · OFFLINE · NO SUBSCRIPTION")
+            )
 
             body = f"""
             <div class="container">
@@ -630,14 +671,14 @@ def build_app_pages(
                 <div class="app-card-head" style="margin-bottom:18px;">
                   <img class="app-icon app-icon-lg" src="{app['icon']}" alt="{esc(loc['name'])} icon" width="76" height="76">
                   <div>
-                    <span class="hero-eyebrow" style="margin-bottom:6px;">iOS · {'离线无订阅' if is_zh else 'OFFLINE · NO SUBSCRIPTION'}</span>
+                    <span class="hero-eyebrow" style="margin-bottom:6px;">{eyebrow_text}</span>
                     <h1 style="margin:0;">{esc(loc['full_name'])}</h1>
                   </div>
                 </div>
                 <p class="hero-lead">{esc(loc['hero_desc'])}</p>
                 <p style="font-size:14px;color:var(--text-light);margin:-12px 0 24px;">{esc(loc['pricing_note'])}</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="{app['app_store_url']}" target="_blank" rel="noopener">{'前往 App Store 下载' if is_zh else 'Download on the App Store'}</a>
+                  {app_store_action_btn(app, lang, prefix, small=False)}
                   {tool_btn}
                   <a class="btn btn-secondary" href="{prefix}/guides/">{'查看相关指南' if is_zh else 'Browse Guides'}</a>
                   <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/support/">{'官方支持' if is_zh else 'Support'}</a>
@@ -657,7 +698,7 @@ def build_app_pages(
 
               <section class="section">
                 <div class="section-head">
-                  <h2>{'产品界面实拍' if is_zh else 'App Screenshots'}</h2>
+                  <h2>{'视觉与界面预览' if is_zh else 'Visual Preview'}</h2>
                 </div>
                 <div class="shot-grid">{shots_html}</div>
               </section>
@@ -676,16 +717,14 @@ def build_app_pages(
             </div>
             """
 
-            soft_ld = {
+            soft_ld: dict[str, Any] = {
                 "@context": "https://schema.org",
                 "@type": "SoftwareApplication",
                 "name": loc["full_name"],
                 "softwareVersion": app.get("software_version", "1.0"),
                 "operatingSystem": "iOS",
-                "applicationCategory": "UtilitiesApplication",
+                "applicationCategory": "TravelApplication" if app_key == "mistatlas" else "UtilitiesApplication",
                 "url": domain + f"{prefix}/{app_key}/",
-                "downloadUrl": app["app_store_url"],
-                "sameAs": [app["app_store_url"], f"{domain}/{app_key}/"],
                 "description": loc["short_desc"],
                 "author": {"@type": "Organization", "name": site["studio_name"]},
                 "offers": {
@@ -695,6 +734,11 @@ def build_app_pages(
                     "description": loc["pricing_note"],
                 },
             }
+            if app.get("app_store_url"):
+                soft_ld["downloadUrl"] = app["app_store_url"]
+                soft_ld["sameAs"] = [app["app_store_url"], f"{domain}/{app_key}/"]
+            else:
+                soft_ld["sameAs"] = [f"{domain}/{app_key}/"]
 
             html_out = render_page(
                 site=site,
@@ -721,6 +765,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         "dueswap": ("全屋耗材年花费计算器", "Home Consumables Calculator", "/tools/home-consumables-cost-calculator/"),
         "datemap": ("全年视觉月历排期规划器", "Year Visual Schedule Planner", "/tools/year-schedule-planner/"),
         "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
+        "mistatlas": ("旅行探索面积计算器", "Travel Exploration Calculator", "/tools/travel-exploration-calculator/"),
     }
 
     privacy_specific = {
@@ -735,6 +780,10 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         "oncehad": {
             "en": "Your entire personal archive of phones, earbuds, and smartwatches — including purchase dates, prices, resale values, and personal notes — stays 100% locally on your iPhone. OnceHad includes offline local backup file export and restore via iOS Files and never uploads your records to any server.",
             "zh": "你的全部手机、耳机与电子手表个人档案（含入手日期、购买价格、二手残值与备注）均 100% 保存在你的 iPhone 本地。数码收藏盒内置纯本机离线备份文件导出与恢复功能，绝不向任何云端服务器上传记录。",
+        },
+        "mistatlas": {
+            "en": "MistAtlas accesses device GPS location (standard WGS-84 coordinates) strictly to clear your personal exploration fog and compute explored area, distance, and regional achievements on your iPhone. All location history stays locally on your device and optionally syncs only to your private Apple iCloud container — it is never uploaded to any developer server, never shared with advertisers, and never sold.",
+            "zh": "迷雾图志（MistAtlas）仅在你授权后读取设备 GPS 定位（标准 WGS-84 坐标），用于在本地实时点亮你的探索迷雾并统计探索面积、里程与区域成就。全部地理位置数据仅保存在你的设备本地及你可选开启的个人 Apple iCloud 私有空间，绝不上传至任何开发者服务器，零广告、零第三方定位追踪。",
         },
     }
 
@@ -781,9 +830,23 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 {"q": "3,400+ 离线库里找不到某款冷门老手机/耳机/手表怎么办？", "a": "可使用自定义录入功能自由填写型号、参数与入手信息，也欢迎发邮件至 phkakaka7@gmail.com 提交机型建议。"},
             ],
         },
+        "mistatlas": {
+            "en": [
+                {"q": "Which iOS Location permission should I choose for MistAtlas?", "a": "Choose 'While Using the App' for foreground walks, or switch to 'Always' with Precise Location enabled in iPhone Settings → Privacy & Security → Location Services → MistAtlas if you want pocket background fog clearing while your screen is locked."},
+                {"q": "How do I optimize battery life during full-day hikes or city walks?", "a": "Lock your iPhone screen while walking so adaptive background GPS distance filtering runs without OLED display drain, keep Wi-Fi enabled outdoors for faster urban GPS lock, and pause recording when stationary indoors."},
+                {"q": "How does personal iCloud sync work when switching to a new iPhone?", "a": "Enable optional iCloud Sync in MistAtlas Settings while signed into your Apple Account. Your cleared map grid and achievements sync strictly inside your private iCloud container — zero developer servers involved."},
+                {"q": "How do I restore my subscription or lifetime unlock on another iPhone?", "a": "Sign into the App Store with the same Apple Account used for your subscription or one-time lifetime unlock, then open MistAtlas → Settings → tap 'Restore Purchases'."},
+            ],
+            "zh": [
+                {"q": "迷雾图志应该开启哪一档 iOS 定位权限？", "a": "前台散步使用可选择「使用 App 期间」；若希望锁屏放口袋持续点亮探索迷雾，请前往 iPhone「设置 → 隐私与安全性 → 定位服务 → 迷雾图志」开启「始终」并打开「精确位置」。"},
+                {"q": "全天徒步或城市漫步如何更省电？", "a": "行走时放心锁屏放进口袋，依靠后台距离滤波采样可大幅降低屏幕耗电；室外保留 Wi-Fi 开关可加速高楼区定位收敛，长时间停留室内时暂停记录即可。"},
+                {"q": "换新 iPhone 时怎么通过个人 iCloud 同步我的迷雾地图？", "a": "在迷雾图志「设置」中开启可选的个人 iCloud 同步，换新机登录同一 Apple Account 即可自动同步已点亮区域与成就统计，全程不经过任何开发者服务器。"},
+                {"q": "如何恢复我的订阅或一次性终身买断权限？", "a": "使用原购买时的同一 Apple Account 登录 App Store，打开迷雾图志 → 设置 → 点击「恢复购买」即可恢复全部权益。"},
+            ],
+        },
     }
 
-    for app_key in ("dueswap", "datemap", "oncehad"):
+    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas"):
         app = site["apps"][app_key]
         zh_t, en_t, t_path = tool_links[app_key]
 
@@ -836,8 +899,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                       <div class="kpi-value">v{esc(app.get('software_version', '1.0'))}</div>
                     </div>
                     <div class="kpi-cell">
-                      <div class="kpi-label">{'App Store 页面' if is_zh else 'App Store'}</div>
-                      <div class="kpi-value"><a href="{app['app_store_url']}" target="_blank" rel="noopener">ID {esc(app['app_store_id'])}</a></div>
+                      <div class="kpi-label">{'App Store 状态' if is_zh else 'App Store'}</div>
+                      <div class="kpi-value">{(f'<a href="{app["app_store_url"]}" target="_blank" rel="noopener">ID {esc(app["app_store_id"])}</a>') if app.get('app_store_url') else ('即将上线海外首发' if is_zh else 'Coming Soon')}</div>
                     </div>
                     <div class="kpi-cell">
                       <div class="kpi-label">{'隐私政策' if is_zh else 'Privacy Policy'}</div>
@@ -853,7 +916,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                   <p style="margin:0;color:var(--text-muted);">{'发邮件时如能附上你的 iOS 版本、App 版本号以及简要复现步骤，将能帮助我们更快为你排查解决。' if is_zh else 'When emailing support, including your iOS version, app version, and a short description helps us resolve your issue faster.'}</p>
                   <div class="hero-actions">
                     <a class="btn btn-primary btn-sm" href="mailto:{esc(support_email)}?subject={esc(loc['name'])}%20Support">{'发送支持邮件' if is_zh else 'Email Support'}</a>
-                    <a class="btn btn-secondary btn-sm" href="{app['app_store_url']}" target="_blank" rel="noopener">{'前往 App Store' if is_zh else 'Open App Store'}</a>
+                    {app_store_action_btn(app, lang, prefix, small=True)}
                     <a class="btn btn-secondary btn-sm" href="{prefix}{t_path}">{esc(zh_t if is_zh else en_t)}</a>
                     <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/">{'返回产品页' if is_zh else 'Product Page'}</a>
                   </div>
@@ -942,7 +1005,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     <div class="hero-actions" style="margin-top:28px;">
                       <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/support/">前往 {esc(loc['name'])} 技术支持</a>
                       <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/">返回 {esc(loc['name'])} 产品页</a>
-                      <a class="btn btn-primary btn-sm" href="{app['app_store_url']}" target="_blank" rel="noopener">App Store 页面</a>
+                      {app_store_action_btn(app, lang, prefix, small=True)}
                     </div>
                   </article>
                 </div>
@@ -993,7 +1056,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     <div class="hero-actions" style="margin-top:28px;">
                       <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/support/">{esc(loc['name'])} Support</a>
                       <a class="btn btn-secondary btn-sm" href="{prefix}/{app_key}/">Back to {esc(loc['name'])}</a>
-                      <a class="btn btn-primary btn-sm" href="{app['app_store_url']}" target="_blank" rel="noopener">View on App Store</a>
+                      {app_store_action_btn(app, lang, prefix, small=True)}
                     </div>
                   </article>
                 </div>
@@ -1028,20 +1091,20 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
         bc_html, bc_ld = breadcrumb_html_and_ld(
             domain, [("首页" if is_zh else "Home", f"{prefix}/"), ("免费工具" if is_zh else "Free Tools", f"{prefix}/tools/")]
         )
-        title = "免费实用在线工具 — 全屋耗材计算器、全年视觉月历规划器与数码日均成本计算器 | PHKA Lab" if is_zh else "3 Free Offline-Style Web Tools & Calculators | PHKA Lab"
+        title = "免费实用在线工具 — 4 款零登录本机计算与排期工具 | PHKA Lab" if is_zh else "4 Free Offline-Style Web Tools & Calculators | PHKA Lab"
         desc = (
-            "纯前端、免登录、零追踪的 3 款免费在线工具：全屋耗材年花费计算器、全年视觉月历排期规划器（支持导出 .ics）与手机/耳机/手表日均持有成本计算器。"
+            "纯前端、免登录、零追踪的 4 款免费在线工具：全屋耗材年花费计算器、全年视觉月历排期规划器（.ics 导出）、数码日均成本计算器与旅行探索面积计算器。"
             if is_zh
-            else "3 free client-side web tools with zero sign-up: Home Consumables Cost Calculator, Year Visual Schedule & Milestone Planner (.ics export), and Phone/Earbuds/Watch Cost-Per-Day Calculator."
+            else "4 free client-side web tools with zero sign-up: Home Consumables Cost Calculator, Year Visual Schedule Planner (.ics export), Device Cost-Per-Day Calculator, and Travel Exploration Area Calculator."
         )
         body = f"""
         <div class="container">
           {bc_html}
           <section class="hero" style="padding-top:16px;">
             <span class="hero-eyebrow">{'免费工具 · 纯浏览器本机运算' if is_zh else 'FREE TOOLS · 100% CLIENT-SIDE'}</span>
-            <h1>{'3 款免费实用在线工具' if is_zh else '3 Free Interactive Web Tools'}</h1>
-            <p class="hero-lead">{'所有计算与排期均在你的浏览器本地完成，不上传任何个人数据。支持复制摘要或一键导出标准 .ics 日历文件，并可搭配 PHKA Lab 原生 iOS 工具长期追踪。' if is_zh else 'Every calculation and calendar export runs locally in your browser with zero server uploads. Copy summaries, export standard .ics files, or pair with our offline iOS apps.'}</p>
-            <div class="grid-3" style="margin-top:24px;">
+            <h1>{'4 款免费实用在线工具' if is_zh else '4 Free Interactive Web Tools'}</h1>
+            <p class="hero-lead">{'所有计算与排期均在你的浏览器本地完成，不上传任何个人数据。支持复制摘要或一键导出标准 .ics 日历文件，并可搭配 PHKA Lab 原生 iOS 工具长期使用。' if is_zh else 'Every calculation and calendar export runs locally in your browser with zero server uploads. Copy summaries, export standard .ics files, or pair with our native iOS apps.'}</p>
+            <div class="grid-2" style="margin-top:24px;">
               <article class="card">
                 <span class="pill pill-accent" style="align-self:flex-start;">{'换新记 DueSwap 配套' if is_zh else 'DueSwap Companion'}</span>
                 <h2 style="margin:0;font-size:20px;">{'全屋耗材年花费 & 下次换新日期计算器' if is_zh else 'Home Consumables Annual Cost & Next Swap Calculator'}</h2>
@@ -1059,6 +1122,12 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
                 <h2 style="margin:0;font-size:20px;">{'手机 / 耳机 / 手表日均持有成本计算器' if is_zh else 'Phone, Earbuds & Watch Cost-Per-Day Calculator'}</h2>
                 <p style="margin:0;color:var(--text-muted);font-size:15px;">{'输入设备名称、入手日期、入手价与可选二手残值，即时核算已服役天数、真实日均成本与目标服役期回本进度条。' if is_zh else 'Enter purchase date, price paid, and optional resale value to calculate active days in service, real cost per day, and target-lifespan progress.'}</p>
                 <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/device-cost-per-day-calculator/">{'打开日均成本计算器 →' if is_zh else 'Open Cost-Per-Day Calculator →'}</a>
+              </article>
+              <article class="card">
+                <span class="pill pill-accent" style="align-self:flex-start;">{'迷雾图志 MistAtlas 配套' if is_zh else 'MistAtlas Companion'}</span>
+                <h2 style="margin:0;font-size:20px;">{'旅行探索面积与城市迷雾覆盖率计算器' if is_zh else 'Travel Exploration Area & Fog Coverage Calculator'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'选择探索城市并输入步行/骑行公里数与日常活动半径，实时换算已点亮面积（km² / 平方英里）、相当于标准足球场数、城区占比与冒险等级。' if is_zh else 'Pick a reference city and enter walking/cycling distance plus daily radius to compute cleared area (km² / sq mi), soccer pitches, city coverage, and explorer rank.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/travel-exploration-calculator/">{'打开探索面积计算器 →' if is_zh else 'Open Exploration Calculator →'}</a>
               </article>
             </div>
           </section>
@@ -1454,16 +1523,153 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
         write_text("zh/tools/year-schedule-planner/index.html" if is_zh else "tools/year-schedule-planner/index.html", html_out)
         sitemap_urls.append(domain + f"{prefix}{en_path}")
 
+    # 5. Travel Exploration Area & Fog Coverage Calculator (MistAtlas)
+    for lang in ("en", "zh"):
+        is_zh = lang == "zh"
+        prefix = "/zh" if is_zh else ""
+        en_path = "/tools/travel-exploration-calculator/"
+        bc_html, bc_ld = breadcrumb_html_and_ld(
+            domain,
+            [
+                ("首页" if is_zh else "Home", f"{prefix}/"),
+                ("免费工具" if is_zh else "Free Tools", f"{prefix}/tools/"),
+                ("旅行探索面积计算器" if is_zh else "Travel Exploration Calculator", f"{prefix}{en_path}"),
+            ],
+        )
+        title = (
+            "旅行探索面积与城市迷雾覆盖率计算器（免费在线）| PHKA Lab"
+            if is_zh
+            else "Travel Exploration Area & Fog Coverage Calculator (Free) | PHKA Lab"
+        )
+        desc = (
+            "免费在线换算步行、骑行与日常活动半径点亮的地图探索面积（km² / 平方英里）、折合标准足球场数、典型城市城区占比与冒险等级。"
+            if is_zh
+            else "Free interactive calculator to convert walking/cycling kilometers and daily radius into cleared map area (km² / sq mi), equivalent soccer pitches, city coverage percentage, and explorer rank."
+        )
+        city_options = (
+            """
+            <option value="shanghai" selected>上海内环内 (120 km²)</option>
+            <option value="beijing">北京三环内 (159 km²)</option>
+            <option value="tokyo">东京 23 区 (627 km²)</option>
+            <option value="kyoto">京都主城区 (147 km²)</option>
+            <option value="paris">巴黎市区 (105.4 km²)</option>
+            <option value="manhattan">纽约曼哈顿 (59.1 km²)</option>
+            <option value="london">伦敦内城 (319 km²)</option>
+            <option value="sanfrancisco">旧金山 (121.4 km²)</option>
+            <option value="custom">自定义城市...</option>
+            """
+            if is_zh
+            else """
+            <option value="manhattan" selected>Manhattan, NYC (59.1 km²)</option>
+            <option value="paris">Paris City Proper (105.4 km²)</option>
+            <option value="sanfrancisco">San Francisco (121.4 km²)</option>
+            <option value="tokyo">Tokyo 23 Wards (627 km²)</option>
+            <option value="london">Inner London (319 km²)</option>
+            <option value="kyoto">Kyoto Urban Core (147 km²)</option>
+            <option value="shanghai">Shanghai Inner Ring (120 km²)</option>
+            <option value="beijing">Beijing 3rd Ring (159 km²)</option>
+            <option value="custom">Custom City...</option>
+            """
+        )
+        default_city_area = "120" if is_zh else "59.1"
+        body = f"""
+        <div class="container">
+          {bc_html}
+          <section class="article-header">
+            <span class="hero-eyebrow">{'免费工具 · 迷雾点亮面积 & 城市占比' if is_zh else 'FREE CALCULATOR · FOG COVERAGE & AREA MATH'}</span>
+            <h1>{'旅行探索面积与城市迷雾覆盖率计算器' if is_zh else 'Travel Exploration Area & Fog Coverage Calculator'}</h1>
+            <p class="hero-lead" style="margin-bottom:0;">{'选择一座参照城市，输入你累计探索的新路步行/骑行公里数与日常活动半径，实时算出点亮面积、折合足球场数与冒险探索等级。' if is_zh else 'Pick a reference city and enter your walking/cycling exploration distance plus daily neighborhood radius to calculate cleared area, equivalent soccer pitches, city coverage, and explorer rank.'}</p>
+          </section>
+
+          <section id="travel-exploration-calc" data-lang="{lang}" class="calc-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="te-city">{'参照对比城市' if is_zh else 'Reference City'}</label>
+                <select id="te-city" class="calc-input">{city_options}</select>
+                <input id="te-custom-city" class="calc-input" type="text" style="display:none;margin-top:8px;" placeholder="{'输入自定义城市名' if is_zh else 'Enter custom city name'}">
+              </div>
+              <div class="form-field">
+                <label for="te-city-area">{'参照城区面积 (km²)' if is_zh else 'Reference City Area (km²)'}</label>
+                <input id="te-city-area" class="calc-input" type="number" min="1" step="0.1" value="{default_city_area}">
+              </div>
+              <div class="form-field">
+                <label for="te-walk-km">{'累计步行 / Citywalk / 徒步公里数 (km)' if is_zh else 'Walking / Hiking Distance (km)'}</label>
+                <input id="te-walk-km" class="calc-input" type="number" min="0" step="1" value="80">
+              </div>
+              <div class="form-field">
+                <label for="te-bike-km">{'累计骑行 / 慢跑探索公里数 (km)' if is_zh else 'Cycling / Running Exploration (km)'}</label>
+                <input id="te-bike-km" class="calc-input" type="number" min="0" step="5" value="120">
+              </div>
+              <div class="form-field">
+                <label for="te-radius-km">{'日常常驻活动半径 (km)' if is_zh else 'Daily Home Neighborhood Radius (km)'}</label>
+                <input id="te-radius-km" class="calc-input" type="number" min="0" max="50" step="0.5" value="2.5">
+              </div>
+              <div class="form-field">
+                <label for="te-width-m">{'迷雾点亮可视带宽 (米)' if is_zh else 'Fog Clearing Corridor Width (meters)'}</label>
+                <input id="te-width-m" class="calc-input" type="number" min="20" max="200" step="10" value="80">
+              </div>
+            </div>
+
+            <div class="calc-stats">
+              <div class="stat-card highlight">
+                <div class="stat-label">{'预计已点亮面积' if is_zh else 'Estimated Cleared Area'}</div>
+                <div class="stat-val" id="te-out-km2">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">{'相当于标准足球场' if is_zh else 'Standard Soccer Pitches'}</div>
+                <div class="stat-val" id="te-out-pitches">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">{'参照城区覆盖占比' if is_zh else 'City Core Coverage'}</div>
+                <div class="stat-val" id="te-out-cov">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">{'冒险探索等级' if is_zh else 'Explorer Rank'}</div>
+                <div class="stat-val" style="font-size:17px;" id="te-out-rank">—</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">{'20 格迷雾探索进度条' if is_zh else '20-Segment Fog Exploration Gauge'}</div>
+              <div id="te-gauge" class="gauge-bar">{''.join('<span class="gauge-seg"></span>' for _ in range(20))}</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <p id="te-out-note" style="margin:0;font-size:15px;color:var(--text-muted);flex:1;"></p>
+              <button type="button" id="te-copy" class="btn btn-dark btn-sm">{'复制探索战绩' if is_zh else 'Copy Stats'}</button>
+            </div>
+          </section>
+
+          {app_cta_box(site, "mistatlas", lang, ("阅读足迹迷雾探索指南" if is_zh else "Read Fog Exploration Guides", f"{prefix}/guides/"))}
+        </div>
+        """
+        app_ld = {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": title,
+            "url": domain + f"{prefix}{en_path}",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Any",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        }
+        html_out = render_page(
+            site=site, lang=lang, en_path=en_path, title=title, description=desc,
+            body_html=body, active_nav="tools", json_ld=[app_ld, bc_ld],
+            og_image="/assets/img/mistatlas-preview.svg",
+        )
+        write_text("zh/tools/travel-exploration-calculator/index.html" if is_zh else "tools/travel-exploration-calculator/index.html", html_out)
+        sitemap_urls.append(domain + f"{prefix}{en_path}")
+
 
 def build_guides_index(
     site: dict[str, Any],
     dueswap_guides: list[dict[str, Any]],
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
+    mistatlas_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
-    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides)
+    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides)
 
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
@@ -1471,11 +1677,11 @@ def build_guides_index(
         bc_html, bc_ld = breadcrumb_html_and_ld(
             domain, [("首页" if is_zh else "Home", f"{prefix}/"), ("指南库" if is_zh else "Guides", f"{prefix}/guides/")]
         )
-        title = f"实用指南库（{total} 篇）：全屋耗材更换周期、iPhone 月历技巧与数码档案 | PHKA Lab" if is_zh else f"Practical Guides ({total}): Home Swap Cycles, iPhone Calendar & Device Archives | PHKA Lab"
+        title = f"实用指南库（{total} 篇）：耗材周期、月历排期、数码档案与迷雾探索 | PHKA Lab" if is_zh else f"Practical Guides ({total}): Swap Cycles, Calendars, Device Archives & Fog Maps | PHKA Lab"
         desc = (
-            f"PHKA Lab 原创实用知识库：35 篇全屋与爱车耗材更换周期指南、10 篇 iPhone 整月日历与强闹钟教程、8 篇手机耳机手表归档指南。"
+            f"PHKA Lab 原创实用知识库：{len(dueswap_guides)} 篇耗材更换周期指南、{len(datemap_guides)} 篇月历排期教程、{len(oncehad_guides)} 篇数码档案指南与 {len(mistatlas_guides)} 篇足迹迷雾探索指南。"
             if is_zh
-            else f"Browse {total} zero-fluff reference guides covering 35 home & auto replacement intervals, 10 iPhone monthly calendar guides, and 8 personal device archive guides."
+            else f"Browse {total} zero-fluff reference guides covering {len(dueswap_guides)} swap-cycle guides, {len(datemap_guides)} calendar guides, {len(oncehad_guides)} device archive guides, and {len(mistatlas_guides)} fog exploration guides."
         )
 
         cards = []
@@ -1507,21 +1713,31 @@ def build_guides_index(
                 f'<span>{esc(gl["tldr"][:90])}…</span>'
                 f'</a>'
             )
+        for g in mistatlas_guides:
+            gl = g[lang]
+            cards.append(
+                f'<a class="related-card" data-guide-cat="mistatlas" href="{prefix}/guides/mistatlas/{g["slug"]}/">'
+                f'<span class="pill" style="margin-bottom:6px;display:inline-block;">{esc(site["apps"]["mistatlas"][lang]["name"])}</span>'
+                f'<strong>{esc(gl["title"])}</strong>'
+                f'<span>{esc(gl["tldr"][:90])}…</span>'
+                f'</a>'
+            )
 
         body = f"""
         <div class="container">
           {bc_html}
           <section class="article-header">
             <span class="hero-eyebrow">{f'PHKA LAB 知识库 · 共 {total} 篇双语指南' if is_zh else f'PHKA LAB KNOWLEDGE HUB · {total} GUIDES'}</span>
-            <h1>{'全屋耗材、iPhone 日历与数码归档指南库' if is_zh else 'Reference Guides: Swap Cycles, Monthly Calendars & Device Archives'}</h1>
+            <h1>{'全屋耗材、月历排期、数码归档与迷雾探索指南库' if is_zh else 'Reference Guides: Swap Cycles, Calendars, Device Archives & Exploration'}</h1>
             <p class="hero-lead" style="margin-bottom:0;">{'每篇指南顶部直给核心结论、周期参数与避坑清单，零水文、即查即用。' if is_zh else 'Every guide opens with a crisp quick-answer summary box, reference specs, and practical FAQs — zero filler.'}</p>
           </section>
 
           <div class="filter-bar" role="tablist">
             <button type="button" class="filter-tab active" data-filter="all">{f'全部 ({total})' if is_zh else f'All ({total})'}</button>
-            <button type="button" class="filter-tab" data-filter="dueswap">{f'耗材换新指南 ({len(dueswap_guides)})' if is_zh else f'Consumables & Swaps ({len(dueswap_guides)})'}</button>
-            <button type="button" class="filter-tab" data-filter="datemap">{f'iPhone 月历技巧 ({len(datemap_guides)})' if is_zh else f'DateMap Calendar ({len(datemap_guides)})'}</button>
-            <button type="button" class="filter-tab" data-filter="oncehad">{f'数码收藏与成本 ({len(oncehad_guides)})' if is_zh else f'OnceHad Archives ({len(oncehad_guides)})'}</button>
+            <button type="button" class="filter-tab" data-filter="dueswap">{f'耗材换新 ({len(dueswap_guides)})' if is_zh else f'DueSwap ({len(dueswap_guides)})'}</button>
+            <button type="button" class="filter-tab" data-filter="datemap">{f'月历排期 ({len(datemap_guides)})' if is_zh else f'DateMap ({len(datemap_guides)})'}</button>
+            <button type="button" class="filter-tab" data-filter="oncehad">{f'数码档案 ({len(oncehad_guides)})' if is_zh else f'OnceHad ({len(oncehad_guides)})'}</button>
+            <button type="button" class="filter-tab" data-filter="mistatlas">{f'迷雾探索 ({len(mistatlas_guides)})' if is_zh else f'MistAtlas ({len(mistatlas_guides)})'}</button>
           </div>
 
           <div class="guide-list-grid">{"".join(cards)}</div>
@@ -1720,6 +1936,11 @@ def build_editorial_guides(
                     "打开全年视觉排期规划器" if is_zh else "Open Year Schedule Planner",
                     f"{prefix}/tools/year-schedule-planner/",
                 )
+            elif app_key == "mistatlas":
+                extra_cta = (
+                    "打开旅行探索面积计算器" if is_zh else "Open Exploration Calculator",
+                    f"{prefix}/tools/travel-exploration-calculator/",
+                )
 
             body = f"""
             <div class="container-narrow">
@@ -1784,6 +2005,7 @@ def build_infra_files(
     dueswap_guides: list[dict[str, Any]],
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
+    mistatlas_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
@@ -1874,16 +2096,19 @@ Sitemap: {domain}/sitemap.xml
         f"- [DueSwap / 换新记 (v1.2.1)]({domain}/dueswap/): Offline home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), new Stats tab (charcoal dot-matrix OLED ledger + 90-day clustered mechanical cashflow ruler + full-home swap log), 3-segment floating icon dock, 3-second swap confirmation guard, Year/Month/Day 3-column wheel cycles up to 5 years, one-tap model-number copy, spare stock tracking & batch restock intake, Home & Lock Screen widgets, local offline JSON backup & restore.",
         f"- [DateMap / 月览日历 (v1.33)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle.",
         f"- [OnceHad / 数码收藏盒 (v1.0.1)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore.",
+        f"- [MistAtlas / 迷雾图志 (Coming Soon)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (global launch coming soon on the App Store). 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing with explored area/distance/regional achievements, theme-synced Small & Medium WidgetKit widgets, local-first WGS-84 privacy with optional personal iCloud sync, zero ads. Pricing: flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
         "",
         "## Official Support & Privacy Policies",
         f"- DueSwap: [Support (EN)]({domain}/dueswap/support/) | [支持 (ZH)]({domain}/zh/dueswap/support/) | [Privacy (EN)]({domain}/dueswap/privacy/) | [隐私政策 (ZH)]({domain}/zh/dueswap/privacy/)",
         f"- DateMap: [Support (EN)]({domain}/datemap/support/) | [支持 (ZH)]({domain}/zh/datemap/support/) | [Privacy (EN)]({domain}/datemap/privacy/) | [隐私政策 (ZH)]({domain}/zh/datemap/privacy/)",
         f"- OnceHad: [Support (EN)]({domain}/oncehad/support/) | [支持 (ZH)]({domain}/zh/oncehad/support/) | [Privacy (EN)]({domain}/oncehad/privacy/) | [隐私政策 (ZH)]({domain}/zh/oncehad/privacy/)",
+        f"- MistAtlas: [Support (EN)]({domain}/mistatlas/support/) | [支持 (ZH)]({domain}/zh/mistatlas/support/) | [Privacy (EN)]({domain}/mistatlas/privacy/) | [隐私政策 (ZH)]({domain}/zh/mistatlas/privacy/)",
         "",
         "## Free Interactive Web Calculators & Planners",
         f"- [Home Consumables Annual Cost & Next Swap Calculator]({domain}/tools/home-consumables-cost-calculator/) ([中文]({domain}/zh/tools/home-consumables-cost-calculator/))",
         f"- [Year Visual Schedule & Milestone Planner (.ics Export)]({domain}/tools/year-schedule-planner/) ([中文]({domain}/zh/tools/year-schedule-planner/))",
         f"- [Phone, Earbuds & Smartwatch Cost-Per-Day Calculator]({domain}/tools/device-cost-per-day-calculator/) ([中文]({domain}/zh/tools/device-cost-per-day-calculator/))",
+        f"- [Travel Exploration Area & Fog Coverage Calculator]({domain}/tools/travel-exploration-calculator/) ([中文]({domain}/zh/tools/travel-exploration-calculator/))",
         "",
         "## Bilingual Reference Guides",
         f"- [All Guides Directory (EN)]({domain}/guides/) | [中文指南库]({domain}/zh/guides/)",
@@ -1924,6 +2149,13 @@ Sitemap: {domain}/sitemap.xml
         zh_u = f"{domain}/zh/guides/oncehad/{g['slug']}/"
         full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
         full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
+    full_lines.append("")
+    full_lines.append(f"## MistAtlas Fog Exploration & Travel Map Guides ({len(mistatlas_guides)} Topics, EN + ZH)")
+    for g in mistatlas_guides:
+        en_u = f"{domain}/guides/mistatlas/{g['slug']}/"
+        zh_u = f"{domain}/zh/guides/mistatlas/{g['slug']}/"
+        full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
+        full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
     write_text("llms-full.txt", "\n".join(full_lines) + "\n")
 
 
@@ -1938,6 +2170,7 @@ def main() -> None:
     )
     datemap_guides = load_json(DATA_DIR / "datemap_guides.json") + load_json(DATA_DIR / "datemap_guides_part2.json")
     oncehad_guides = load_json(DATA_DIR / "oncehad_guides.json") + load_json(DATA_DIR / "oncehad_guides_part2.json")
+    mistatlas_guides = load_json(DATA_DIR / "mistatlas_guides.json")
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
@@ -1945,21 +2178,22 @@ def main() -> None:
     shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
 
     sitemap_urls: list[str] = []
-    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, sitemap_urls)
-    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, sitemap_urls)
+    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, sitemap_urls)
+    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, sitemap_urls)
     build_support_and_privacy_pages(site, sitemap_urls)
     build_tool_pages(site, sitemap_urls)
-    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, sitemap_urls)
+    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, sitemap_urls)
     build_dueswap_guides(site, dueswap_guides, sitemap_urls)
     build_editorial_guides(site, "datemap", datemap_guides, sitemap_urls)
     build_editorial_guides(site, "oncehad", oncehad_guides, sitemap_urls)
-    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, sitemap_urls)
+    build_editorial_guides(site, "mistatlas", mistatlas_guides, sitemap_urls)
+    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, sitemap_urls)
 
     elapsed = time.perf_counter() - t0
     html_count = len(list(DIST_DIR.rglob("*.html")))
     print(f"Built PHKA Lab static site -> {DIST_DIR}")
     print(f"  HTML pages: {html_count} (sitemap URLs: {len(set(sitemap_urls))})")
-    print(f"  Guides: DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2")
+    print(f"  Guides: DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2")
     print(f"  Elapsed: {elapsed:.2f}s")
 
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="MistAtlas Four Original Map Skins">
+  <rect width="960" height="440" rx="20" fill="#FAF7F1"/>
+  <!-- 1. Cyber Neon -->
+  <g transform="translate(24,24)">
+    <rect width="214" height="392" rx="16" fill="#0F1522" stroke="#24324A" stroke-width="2"/>
+    <path d="M24 270 L78 210 L114 226 L176 130" fill="none" stroke="#22D3EE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 270 L78 210 L114 226 L176 130" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle cx="176" cy="130" r="8" fill="#22D3EE"/>
+    <text x="20" y="340" fill="#F8FAFC" font-family="-apple-system,sans-serif" font-size="16" font-weight="700">Cyber Neon</text>
+    <text x="20" y="364" fill="#94A3B8" font-family="-apple-system,sans-serif" font-size="13">赛博霓虹</text>
+  </g>
+  <!-- 2. Pixel Quest -->
+  <g transform="translate(256,24)">
+    <rect width="214" height="392" rx="16" fill="#1E3A2F" stroke="#356651" stroke-width="2"/>
+    <g fill="#4ADE80" opacity="0.22">
+      <rect x="28" y="92" width="24" height="24"/><rect x="52" y="116" width="24" height="24"/>
+      <rect x="76" y="140" width="24" height="24"/><rect x="100" y="140" width="24" height="24"/>
+      <rect x="124" y="116" width="24" height="24"/><rect x="148" y="92" width="24" height="24"/>
+    </g>
+    <polyline points="40,260 40,200 100,200 100,152 160,152 160,104" fill="none" stroke="#FACC15" stroke-width="8" stroke-linejoin="miter"/>
+    <rect x="152" y="96" width="16" height="16" fill="#EF4444"/>
+    <text x="20" y="340" fill="#ECFDF5" font-family="-apple-system,sans-serif" font-size="16" font-weight="700">Pixel Quest</text>
+    <text x="20" y="364" fill="#A7F3D0" font-family="-apple-system,sans-serif" font-size="13">像素 RPG</text>
+  </g>
+  <!-- 3. Parchment Atlas -->
+  <g transform="translate(488,24)">
+    <rect width="214" height="392" rx="16" fill="#F3E7CE" stroke="#CBB58A" stroke-width="2"/>
+    <path d="M28 260 C68 230, 82 180, 120 175 C150 170, 158 126, 182 104" fill="none" stroke="#B45309" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="182" cy="104" r="9" fill="#D64A1C" stroke="#FAF7F1" stroke-width="3"/>
+    <text x="20" y="340" fill="#3F2E1A" font-family="-apple-system,sans-serif" font-size="16" font-weight="700">Parchment Atlas</text>
+    <text x="20" y="364" fill="#7C5E3A" font-family="-apple-system,sans-serif" font-size="13">羊皮纸冒险</text>
+  </g>
+  <!-- 4. Ink Scroll -->
+  <g transform="translate(720,24)">
+    <rect width="214" height="392" rx="16" fill="#ECEAE4" stroke="#B8B4A8" stroke-width="2"/>
+    <path d="M30 250 Q72 200 108 190 T180 112" fill="none" stroke="#1F2937" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="180" cy="112" r="8" fill="#C8372D"/>
+    <text x="20" y="340" fill="#1A1C20" font-family="-apple-system,sans-serif" font-size="16" font-weight="700">Ink Scroll</text>
+    <text x="20" y="364" fill="#565B66" font-family="-apple-system,sans-serif" font-size="13">古风水墨</text>
+  </g>
+</svg>
