@@ -52,7 +52,29 @@ FORBIDDEN_TERMS = [
     "fog of world",
     "实时语音导航",
     "turn-by-turn navigation",
-    "carplay",
+    # CabinReel trademark / streaming / prohibited redlines
+    "parkcinema",
+    "car cinema",
+    "car tv",
+    "cartube",
+    "youtube",
+    "netflix",
+    "disney+",
+    "bilibili",
+    "爱奇艺",
+    "腾讯视频",
+    "优酷",
+    "行车观看",
+    "开车看剧",
+    "解除限速",
+    "绕过驻车",
+    "破解 carplay",
+    "越狱",
+    "内置片源",
+    "免费看电影",
+    "watch while driving",
+    "bypass",
+    "jailbreak",
     # Medical / pharmacy terms
     "处方药",
     "服药",
@@ -112,6 +134,9 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         for term in MISTATLAS_COMPLIANCE_FORBIDDEN:
             if term.lower() in low:
                 hits.append(f"{rel_path}: MistAtlas compliance forbidden term '{term}'")
+        main_m = re.search(r"<main>(.*?)</main>", text, re.DOTALL | re.IGNORECASE)
+        if main_m and "carplay" in main_m.group(1).lower():
+            hits.append(f"{rel_path}: MistAtlas <main> body contains forbidden term 'carplay'")
     return hits
 
 
@@ -142,8 +167,8 @@ def main() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     content_html = [p for p in html_files if p.name != "404.html"]
 
-    if len(content_html) < 278:
-        errors.append(f"Expected >= 278 content HTML pages, found {len(content_html)}")
+    if len(content_html) < 310:
+        errors.append(f"Expected >= 310 content HTML pages, found {len(content_html)}")
 
     # Check required infra files
     for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
@@ -166,6 +191,18 @@ def main() -> int:
             for required_token in ("OpenFreeMap", "tiles.openfreemap.org"):
                 if required_token not in ptxt:
                     errors.append(f"{priv_rel}: missing required tile disclosure '{required_token}'")
+    # CabinReel privacy disclosure assertions (BYOC & Keychain / no NAS credential upload)
+    for priv_rel, reqs in (
+        ("cabinreel/privacy/index.html", ("BYOC", "Keychain")),
+        ("zh/cabinreel/privacy/index.html", ("BYOC", "钥匙串")),
+    ):
+        priv_path = DIST / priv_rel
+        if priv_path.exists():
+            ptxt = priv_path.read_text(encoding="utf-8")
+            for required_token in reqs:
+                if required_token not in ptxt:
+                    errors.append(f"{priv_rel}: missing required disclosure '{required_token}'")
+
     for llm_name in ("llms.txt", "llms-full.txt"):
         llm_path = DIST / llm_name
         if llm_path.exists():
@@ -260,6 +297,12 @@ def main() -> int:
         "/zh/mistatlas/support/",
         "/mistatlas/privacy/",
         "/zh/mistatlas/privacy/",
+        "/cabinreel/",
+        "/zh/cabinreel/",
+        "/cabinreel/support/",
+        "/zh/cabinreel/support/",
+        "/cabinreel/privacy/",
+        "/zh/cabinreel/privacy/",
         "/tools/home-consumables-cost-calculator/",
         "/zh/tools/home-consumables-cost-calculator/",
         "/tools/year-schedule-planner/",
@@ -268,10 +311,14 @@ def main() -> int:
         "/zh/tools/device-cost-per-day-calculator/",
         "/tools/travel-exploration-calculator/",
         "/zh/tools/travel-exploration-calculator/",
+        "/tools/carplay-parked-video-checker/",
+        "/zh/tools/carplay-parked-video-checker/",
         "/guides/",
         "/zh/guides/",
         "/guides/mistatlas/four-original-game-inspired-map-themes/",
         "/zh/guides/mistatlas/citywalk-route-planning-and-fog-clearing/",
+        "/guides/cabinreel/ev-charging-wait-parked-carplay-video-guide/",
+        "/zh/guides/cabinreel/ios-26-4-carplay-video-firmware-requirements/",
         "/guides/dueswap/ro-membrane-filter/",
         "/zh/guides/dueswap/ro-membrane-filter/",
         "/guides/dueswap/hrv-fresh-air-system-filters/",

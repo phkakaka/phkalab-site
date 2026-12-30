@@ -105,6 +105,7 @@ def render_page(
             ("datemap", "/zh/datemap/", "月览日历"),
             ("oncehad", "/zh/oncehad/", "数码收藏盒"),
             ("mistatlas", "/zh/mistatlas/", "迷雾图志"),
+            ("cabinreel", "/zh/cabinreel/", "驻车影院"),
             ("tools", "/zh/tools/", "免费工具"),
             ("guides", "/zh/guides/", "指南库"),
         ]
@@ -123,6 +124,7 @@ def render_page(
             ("datemap", "/datemap/", "DateMap"),
             ("oncehad", "/oncehad/", "OnceHad"),
             ("mistatlas", "/mistatlas/", "MistAtlas"),
+            ("cabinreel", "/cabinreel/", "CabinReel"),
             ("tools", "/tools/", "Free Tools"),
             ("guides", "/guides/", "Guides"),
         ]
@@ -145,6 +147,7 @@ def render_page(
     t_dev_calc = "数码产品日均成本计算器" if lang == "zh" else "Device Cost-Per-Day Calculator"
     t_year_plan = "全年视觉月历排期规划器" if lang == "zh" else "Year Visual Schedule Planner"
     t_explore_calc = "旅行探索面积计算器" if lang == "zh" else "Travel Exploration Calculator"
+    t_cp_checker = "CarPlay 驻车视频自查工具" if lang == "zh" else "CarPlay Video Checker"
     t_guides = "全部指南库" if lang == "zh" else "All Guides"
     t_sitemap = "站点地图 (XML)" if lang == "zh" else "Sitemap (XML)"
 
@@ -212,6 +215,7 @@ def render_page(
             <li><a href="{tools_prefix}/datemap/">{esc(site['apps']['datemap'][lang]['name'])}</a> · <a href="{tools_prefix}/datemap/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/datemap/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
             <li><a href="{tools_prefix}/oncehad/">{esc(site['apps']['oncehad'][lang]['name'])}</a> · <a href="{tools_prefix}/oncehad/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/oncehad/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
             <li><a href="{tools_prefix}/mistatlas/">{esc(site['apps']['mistatlas'][lang]['name'])}</a> · <a href="{tools_prefix}/mistatlas/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/mistatlas/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
+            <li><a href="{tools_prefix}/cabinreel/">{esc(site['apps']['cabinreel'][lang]['name'])}</a> · <a href="{tools_prefix}/cabinreel/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/cabinreel/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -221,6 +225,7 @@ def render_page(
             <li><a href="{tools_prefix}/tools/year-schedule-planner/">{esc(t_year_plan)}</a></li>
             <li><a href="{tools_prefix}/tools/device-cost-per-day-calculator/">{esc(t_dev_calc)}</a></li>
             <li><a href="{tools_prefix}/tools/travel-exploration-calculator/">{esc(t_explore_calc)}</a></li>
+            <li><a href="{tools_prefix}/tools/carplay-parked-video-checker/">{esc(t_cp_checker)}</a></li>
             <li><a href="{tools_prefix}/guides/">{esc(t_guides)}</a></li>
           </ul>
         </div>
@@ -297,7 +302,10 @@ def app_store_action_btn(app: dict[str, Any], lang: str, prefix: str, small: boo
     is_zh = lang == "zh"
     sz = " btn-sm" if small else ""
     if app.get("coming_soon") or not app.get("app_store_url"):
-        label = "即将上线 App Store（海外首发）" if is_zh else "Coming Soon on the App Store"
+        if app.get("id") == "mistatlas":
+            label = "即将上线 App Store（海外首发）" if is_zh else "Coming Soon on the App Store"
+        else:
+            label = "即将上线 App Store" if is_zh else "Coming Soon on the App Store"
         return f'<a class="btn btn-dark{sz}" href="{prefix}/{app["id"]}/support/">{esc(label)}</a>'
     label = ("App Store 下载" if small else "前往 App Store 下载") if is_zh else ("App Store" if small else "Download on the App Store")
     return f'<a class="btn btn-primary{sz}" href="{app["app_store_url"]}" target="_blank" rel="noopener">{esc(label)}</a>'
@@ -330,34 +338,39 @@ def app_cta_box(site: dict[str, Any], app_key: str, lang: str, extra_link: tuple
     """
 
 
-def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
+def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], cabinreel_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
     domain = site["domain"].rstrip("/")
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
         prefix = "/zh" if is_zh else ""
         en_path = "/"
         title = (
-            "PHKA Lab — 离线优先、克制耐用的独立 iOS 工具工作室"
+            "PHKA Lab — 本地优先、克制耐用的独立 iOS 工具工作室"
             if is_zh
-            else "PHKA Lab — Offline-First, Privacy-Focused Indie iOS Utilities"
+            else "PHKA Lab — Local-First, Privacy-Focused Indie iOS Utilities"
         )
         desc = (
-            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad 与迷雾图志 MistAtlas（即将上线），附 4 款免费在线交互工具与实用指南库。"
+            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad、迷雾图志 MistAtlas 与驻车影院 CabinReel，附 5 款免费在线交互工具与实用指南库。"
             if is_zh
-            else "PHKA Lab builds offline-first, ad-free iOS utilities: DueSwap (home & auto filter tracker), DateMap (whole-month calendar widgets), OnceHad (phone, earbuds & watch archive), and MistAtlas (game-inspired fog exploration map)."
+            else "PHKA Lab builds privacy-focused, ad-free iOS utilities: DueSwap, DateMap, OnceHad, MistAtlas, and CabinReel — plus 5 free interactive web tools and bilingual guides."
         )
 
         app_cards = []
-        for idx, key in enumerate(("dueswap", "datemap", "oncehad", "mistatlas")):
+        for idx, key in enumerate(("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel")):
             app = site["apps"][key]
             loc = app[lang]
-            gauge = gauge_bar_html([17, 14, 19, 12][idx], ["green", "amber", "green", "amber"][idx])
+            gauge = gauge_bar_html([17, 14, 19, 12, 15][idx], ["green", "amber", "green", "amber", "green"][idx])
             pricing_pill = (
                 ("试用订阅 / 终身买断" if is_zh else "Trial Sub / Lifetime")
-                if key == "mistatlas"
+                if key in ("mistatlas", "cabinreel")
                 else ("一次性买断无订阅" if is_zh else "One-Time Unlock")
             )
-            privacy_pill = ("本机存储 · 零上传" if is_zh else "On-Device Storage") if key == "mistatlas" else ("纯本机离线" if is_zh else "100% Offline")
+            if key == "mistatlas":
+                privacy_pill = "本机存储 · 零上传" if is_zh else "On-Device Storage"
+            elif key == "cabinreel":
+                privacy_pill = "纯自有片源 · P 档驻车" if is_zh else "BYOC · Park-Only"
+            else:
+                privacy_pill = "纯本机离线" if is_zh else "100% Offline"
             app_cards.append(f"""
             <article class="card">
               <div class="app-card-head">
@@ -383,11 +396,11 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
 
         featured_guides = [
             (dueswap_guides[0], "dueswap"),
-            (dueswap_guides[9], "dueswap"),
             (datemap_guides[0], "datemap"),
             (oncehad_guides[0], "oncehad"),
             (mistatlas_guides[2], "mistatlas"),
-            (mistatlas_guides[3], "mistatlas"),
+            (cabinreel_guides[0], "cabinreel"),
+            (cabinreel_guides[1], "cabinreel"),
         ]
         guide_cards = []
         for g, app_k in featured_guides:
@@ -402,24 +415,24 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             </a>
             """)
 
-        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides)
+        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides)
         if is_zh:
             body = f"""
             <section class="hero">
               <div class="container">
                 <span class="hero-eyebrow">PHKA LAB · 独立 iOS 精密工具工作室</span>
                 <h1>本地优先、克制耐用的日常 iPhone 精密工具</h1>
-                <p class="hero-lead">我们把高频生活与探索场景做成打开即用的原生 iOS 工具，把数据留存在你的 iPhone 本机，零广告打扰，提供透明的买断制方案。</p>
+                <p class="hero-lead">我们把高频生活、探索与驻车场景做成打开即用的原生 iOS 工具，零账号、零广告、零开发者后台收集，提供透明的买断制方案。</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#apps">浏览 4 款 iOS App</a>
-                  <a class="btn btn-secondary" href="/zh/tools/">打开 4 款免费在线工具</a>
+                  <a class="btn btn-primary" href="#apps">浏览 5 款 iOS App</a>
+                  <a class="btn btn-secondary" href="/zh/tools/">打开 5 款免费在线工具</a>
                   <a class="btn btn-secondary" href="/zh/guides/">阅读 {total_guides} 篇实用指南</a>
                 </div>
                 <div class="principles">
                   <div class="principle-item"><strong>本地优先隐私</strong><span>免注册、无开发者后台上传、零广告追踪。</span></div>
                   <div class="principle-item"><strong>透明商业模式</strong><span>支持一次性买断选项，绝无暗箱扣费。</span></div>
                   <div class="principle-item"><strong>工业仪表美学</strong><span>高对比度等宽数字与直观进度条，一眼读懂状态。</span></div>
-                  <div class="principle-item"><strong>原生桌面小组件</strong><span>主屏直接掌控耗材寿命、整月日程、现役数码与探索足迹。</span></div>
+                  <div class="principle-item"><strong>原生系统融合</strong><span>深度适配小组件、EventKit 与 CarPlay 驻车规范。</span></div>
                 </div>
               </div>
             </section>
@@ -428,8 +441,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>4 款独立 iOS 应用</h2>
-                    <p class="section-sub">覆盖全屋耗材寿命、整月日程网格、个人历代数码档案，以及即将海外首发的迷雾探索地图。</p>
+                    <h2>5 款独立 iOS 应用</h2>
+                    <p class="section-sub">覆盖全屋耗材寿命、整月日程网格、个人数码档案、迷雾探索地图与 P 档驻车自有片源影院。</p>
                   </div>
                 </div>
                 <div class="grid-2">{"".join(app_cards)}</div>
@@ -440,8 +453,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>4 款免费在线实用工具</h2>
-                    <p class="section-sub">无需登录、纯浏览器本机运行：耗材年花费计算、全年视觉月历排期（支持导出 .ics）、数码日均成本计算与旅行探索面积计算器。</p>
+                    <h2>5 款免费在线实用工具</h2>
+                    <p class="section-sub">无需登录、纯浏览器本机运行：耗材年花费、全年视觉排期（.ics 导出）、数码日均成本、探索面积与 CarPlay 驻车视频兼容性自查。</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/zh/tools/">查看全部工具 →</a>
                 </div>
@@ -467,8 +480,14 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">迷雾图志配套工具</span>
                     <h3 style="margin:0;">旅行探索面积与城市迷雾覆盖率计算器</h3>
-                    <p style="margin:0;color:var(--text-muted);font-size:15px;">输入步行/骑行公里数与探索城市，实时算出已点亮面积（km² / 平方英里）、相当于多少个标准足球场及城市城区占比。</p>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">输入步行/骑行公里数与探索城市，实时算出已点亮面积（km² / 平方英里）、折合足球场数及城市城区占比。</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/travel-exploration-calculator/">开始测算 →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">驻车影院配套工具</span>
+                    <h3 style="margin:0;">CarPlay 驻车视频兼容性与 NAS 协议自查工具</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">选择 iOS 版本、车机固件与片源类型（本地 MP4/MOV、WebDAV、SMB、Emby、M3U），一键自查兼容性与 NAS 接入清单。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/carplay-parked-video-checker/">立即自查 →</a>
                   </div>
                 </div>
               </div>
@@ -479,7 +498,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <div class="section-head">
                   <div>
                     <h2>精选权威指南库</h2>
-                    <p class="section-sub">涵盖 {len(dueswap_guides)} 篇耗材更换指南、{len(datemap_guides)} 篇月历排期技巧、{len(oncehad_guides)} 篇数码档案指南与 {len(mistatlas_guides)} 篇足迹迷雾探索指南。</p>
+                    <p class="section-sub">涵盖 {len(dueswap_guides)} 篇耗材指南、{len(datemap_guides)} 篇月历指南、{len(oncehad_guides)} 篇数码指南、{len(mistatlas_guides)} 篇迷雾探索指南与 {len(cabinreel_guides)} 篇 CarPlay 驻车影院指南。</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/zh/guides/">浏览全部 {total_guides} 篇指南 →</a>
                 </div>
@@ -495,15 +514,15 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <h1>Local-first iPhone instruments built to last — with zero ads.</h1>
                 <p class="hero-lead">We craft calm, tactile native iOS utilities that keep your data on your iPhone, respect your attention with zero ad trackers, and offer transparent lifetime unlock options.</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#apps">Explore Our 4 Apps</a>
-                  <a class="btn btn-secondary" href="/tools/">Try 4 Free Web Tools</a>
+                  <a class="btn btn-primary" href="#apps">Explore Our 5 Apps</a>
+                  <a class="btn btn-secondary" href="/tools/">Try 5 Free Web Tools</a>
                   <a class="btn btn-secondary" href="/guides/">Read {total_guides} Practical Guides</a>
                 </div>
                 <div class="principles">
                   <div class="principle-item"><strong>Local-First Privacy</strong><span>No accounts, no third-party tracking SDKs, zero developer server uploads.</span></div>
                   <div class="principle-item"><strong>Fair Pricing</strong><span>One-time lifetime unlock options across our apps, zero ad banners.</span></div>
                   <div class="principle-item"><strong>Precision Instrument UI</strong><span>Tabular numbers, crisp gauges, original map skins, and zero visual noise.</span></div>
-                  <div class="principle-item"><strong>Native Home Widgets</strong><span>Track swaps, full-month schedules, active gear, and cleared exploration fog.</span></div>
+                  <div class="principle-item"><strong>Deep iOS Integration</strong><span>Native WidgetKit widgets, EventKit sync, and official CarPlay Video support.</span></div>
                 </div>
               </div>
             </section>
@@ -512,8 +531,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>Four Focused iOS Utilities</h2>
-                    <p class="section-sub">Household & auto consumables, whole-month calendar widgets, personal device archives, and game-inspired exploration maps.</p>
+                    <h2>Five Focused iOS Utilities</h2>
+                    <p class="section-sub">Household consumables, whole-month calendar widgets, personal device archives, fog exploration maps, and parked CarPlay BYOC video.</p>
                   </div>
                 </div>
                 <div class="grid-2">{"".join(app_cards)}</div>
@@ -524,8 +543,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>4 Free Interactive Web Tools</h2>
-                    <p class="section-sub">Client-side, private, zero login. Estimate annual consumable costs, plan a full year with .ics export, compute device cost per day, or calculate your explored fog area.</p>
+                    <h2>5 Free Interactive Web Tools</h2>
+                    <p class="section-sub">Client-side, private, zero login. Estimate consumable spend, plan a year with .ics export, compute device cost per day, calculate fog area, or check CarPlay video compatibility.</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/tools/">All Tools →</a>
                 </div>
@@ -554,6 +573,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                     <p style="margin:0;color:var(--text-muted);font-size:15px;">Convert walking/cycling kilometers and daily radius into cleared km² / sq mi, equivalent soccer pitches, city coverage percentage, and explorer rank.</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/travel-exploration-calculator/">Open Calculator →</a>
                   </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">CabinReel Companion</span>
+                    <h3 style="margin:0;">CarPlay Parked Video & NAS Compatibility Checker</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Check iOS 26.4+ and head-unit MFi video compatibility, audio fallback behavior, and private NAS (WebDAV/SMB/Emby) setup checklist.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/carplay-parked-video-checker/">Open Checker →</a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -563,7 +588,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <div class="section-head">
                   <div>
                     <h2>Featured Reference Guides</h2>
-                    <p class="section-sub">{len(dueswap_guides)} swap-cycle guides, {len(datemap_guides)} calendar guides, {len(oncehad_guides)} device archive guides, and {len(mistatlas_guides)} fog exploration guides.</p>
+                    <p class="section-sub">{len(dueswap_guides)} swap guides, {len(datemap_guides)} calendar guides, {len(oncehad_guides)} device archive guides, {len(mistatlas_guides)} fog exploration guides, and {len(cabinreel_guides)} CarPlay video guides.</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/guides/">Browse All {total_guides} Guides →</a>
                 </div>
@@ -610,6 +635,7 @@ def build_app_pages(
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
+    cabinreel_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
@@ -618,15 +644,17 @@ def build_app_pages(
         "datemap": datemap_guides[:6],
         "oncehad": oncehad_guides[:6],
         "mistatlas": mistatlas_guides[:6],
+        "cabinreel": cabinreel_guides[:6],
     }
     tool_links = {
         "dueswap": ("全屋耗材年花费计算器", "Home Consumables Calculator", "/tools/home-consumables-cost-calculator/"),
         "datemap": ("全年视觉月历排期规划器", "Year Visual Schedule Planner", "/tools/year-schedule-planner/"),
         "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
         "mistatlas": ("旅行探索面积计算器", "Travel Exploration Calculator", "/tools/travel-exploration-calculator/"),
+        "cabinreel": ("CarPlay 驻车视频自查工具", "CarPlay Video Checker", "/tools/carplay-parked-video-checker/"),
     }
 
-    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas"):
+    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel"):
         app = site["apps"][app_key]
         for lang in ("en", "zh"):
             is_zh = lang == "zh"
@@ -650,7 +678,7 @@ def build_app_pages(
             )
 
             banner_html = ""
-            if app_key in ("dueswap", "mistatlas"):
+            if app_key in ("dueswap", "mistatlas", "cabinreel"):
                 banner_html = f'<div class="hero-banner"><img src="{app["header_image"]}" alt="{esc(loc["full_name"])}"></div>'
 
             tool_btn = ""
@@ -658,11 +686,12 @@ def build_app_pages(
                 zh_l, en_l, t_path = tool_links[app_key]
                 tool_btn = f'<a class="btn btn-secondary" href="{prefix}{t_path}">{esc(zh_l if is_zh else en_l)}</a>'
 
-            eyebrow_text = (
-                ("iOS · 即将上线海外首发 · 本地优先" if is_zh else "iOS · COMING SOON · LOCAL-FIRST")
-                if app.get("coming_soon")
-                else ("iOS · 离线无订阅" if is_zh else "iOS · OFFLINE · NO SUBSCRIPTION")
-            )
+            if app_key == "cabinreel":
+                eyebrow_text = "iOS 26.4+ · P 档驻车安全 · 纯自有片源 BYOC" if is_zh else "iOS 26.4+ · PARK-ONLY CARPLAY · BYOC"
+            elif app.get("coming_soon"):
+                eyebrow_text = "iOS · 即将上线海外首发 · 本地优先" if is_zh else "iOS · COMING SOON · LOCAL-FIRST"
+            else:
+                eyebrow_text = "iOS · 离线无订阅" if is_zh else "iOS · OFFLINE · NO SUBSCRIPTION"
 
             body = f"""
             <div class="container">
@@ -723,7 +752,7 @@ def build_app_pages(
                 "name": loc["full_name"],
                 "softwareVersion": app.get("software_version", "1.0"),
                 "operatingSystem": "iOS",
-                "applicationCategory": "TravelApplication" if app_key == "mistatlas" else "UtilitiesApplication",
+                "applicationCategory": "TravelApplication" if app_key == "mistatlas" else ("EntertainmentApplication" if app_key == "cabinreel" else "UtilitiesApplication"),
                 "url": domain + f"{prefix}/{app_key}/",
                 "description": loc["short_desc"],
                 "author": {"@type": "Organization", "name": site["studio_name"]},
@@ -766,6 +795,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         "datemap": ("全年视觉月历排期规划器", "Year Visual Schedule Planner", "/tools/year-schedule-planner/"),
         "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
         "mistatlas": ("旅行探索面积计算器", "Travel Exploration Calculator", "/tools/travel-exploration-calculator/"),
+        "cabinreel": ("CarPlay 驻车视频自查工具", "CarPlay Video Checker", "/tools/carplay-parked-video-checker/"),
     }
 
     privacy_specific = {
@@ -784,6 +814,10 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         "mistatlas": {
             "en": "MistAtlas accesses device GPS location (standard WGS-84 coordinates) strictly to clear your personal exploration fog and compute explored area, distance, and regional achievements on your iPhone. All personal footprints and exploration records remain strictly in on-device local storage on your current device — zero user accounts, zero developer servers, zero ad tracking, and zero uploads of your personal GPS history.",
             "zh": "迷雾图志（MistAtlas）仅在你授权后读取设备 GPS 定位（标准 WGS-84 坐标），用于在本地实时点亮你的探索迷雾并统计探索面积、里程与区域成就。全部个人足迹与探索记录严格保存在你的当前本机设备本地，无账号、无开发者服务器、无广告追踪，绝不上传任何个人 GPS 历史轨迹。",
+        },
+        "cabinreel": {
+            "en": "CabinReel operates strictly as a Bring Your Own Content (BYOC) media player: it plays local MP4/MOV videos you import from iPhone Files or Photos and connects directly from your iPhone to your own private LAN/NAS servers (WebDAV, SMB, Emby) or personal M3U URLs. Zero built-in third-party movies or broadcast feeds, zero user accounts, zero ads, zero developer servers, and zero uploads of your videos, playlists, or NAS credentials. All NAS credentials are stored exclusively inside encrypted iOS Keychain on your device.",
+            "zh": "驻车影院（CabinReel）严格坚持纯自有片源（BYOC）架构：仅播放你从 iPhone「文件」或相册导入的本地视频，或由你的 iPhone 直连你自有的局域网/私有 NAS（WebDAV / SMB / Emby）及你自行填入的个人 M3U 地址。应用绝不内置任何第三方影视或直播源，零账号、零广告、零第三方追踪、零开发者服务器，绝不上传你的视频文件、播放列表或 NAS 凭据；全部 NAS 登录凭据仅加密保存在 iOS 本机安全存储 / 钥匙串中。",
         },
     }
 
@@ -844,9 +878,23 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 {"q": "如何恢复我的订阅或一次性终身买断权限？", "a": "使用原购买时的同一 Apple Account 登录 App Store，打开迷雾图志 → 设置 → 点击「恢复购买」即可恢复全部权益。"},
             ],
         },
+        "cabinreel": {
+            "en": [
+                {"q": "What iOS version and car firmware are required for CarPlay parked video?", "a": "Official CarPlay parked video requires BOTH iOS 26.4+ on your iPhone AND a factory head unit or compatible CarPlay adapter whose firmware implements Apple's MFi video protocol. Older or audio-only head units automatically fall back smoothly to CarPlay Now Playing audio."},
+                {"q": "What happens when I shift out of Park (P) while watching a video?", "a": "CabinReel enforces Apple's Park-only safety gate: dashboard video stops automatically the moment you leave Park (P) and playback transitions smoothly to CarPlay audio-only Now Playing."},
+                {"q": "How do I connect my Synology, ZSpace, or home NAS via WebDAV, SMB, or Emby?", "a": "Enable WebDAV (HTTPS recommended for 5G), SMBv2/v3 (local LAN or private VPN), or Emby on your NAS with a dedicated read-only user account, then enter your server URL and credentials in CabinReel Pro. Credentials stay encrypted solely inside iOS Keychain on your iPhone."},
+                {"q": "What M3U format is supported and how do I restore Pro purchases?", "a": "Use standard UTF-8 #EXTM3U playlists pointing strictly to your own personal media URLs (CabinReel includes zero built-in media). To restore Pro on another iPhone, sign into the same Apple Account and tap 'Restore Purchases' in Settings."},
+            ],
+            "zh": [
+                {"q": "使用 CarPlay 驻车视频需要满足哪些系统与车机固件条件？", "a": "官方 CarPlay 驻车视频必须同时满足两项条件：① iPhone 运行 iOS 26.4 及以上；② 车机原厂固件或兼容 CarPlay 互联盒支持 Apple MFi 视频协议。暂不支持视频协议的老车机将自动平滑降级为 CarPlay 纯音频 Now Playing 播放。"},
+                {"q": "正在看片时切出 P 档行驶会怎样？", "a": "驻车影院严格遵守苹果官方 P 档驻车安全规范：车辆切出 P 档瞬间自动关闭车机视频画面，平滑降级为 CarPlay 纯音频 Now Playing，方向盘按键即可控播。"},
+                {"q": "如何接入极空间、群晖等家庭私有 NAS（WebDAV / SMB / Emby）？", "a": "在极空间、群晖或自建 NAS 开启 WebDAV（外网 5G 建议配 HTTPS）、SMBv2/v3（局域网/私有组网）或 Emby，并建立只读观看子账号后填入驻车影院 Pro 即可直连。全部 NAS 凭据仅加密存于 iOS 本机钥匙串。"},
+                {"q": "个人 M3U 播放列表有什么格式要求？换机如何恢复 Pro？", "a": "请使用标准 UTF-8 编码的 #EXTM3U 列表且仅填入个人合法自有媒体链接（应用零内置第三方片源）。换新手机登录同一 Apple Account，在设置中点击「恢复购买」即可恢复 Pro 权限。"},
+            ],
+        },
     }
 
-    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas"):
+    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel"):
         app = site["apps"][app_key]
         zh_t, en_t, t_path = tool_links[app_key]
 
@@ -959,6 +1007,12 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     if is_zh
                     else f"Official Privacy Policy for {loc['full_name']}: personal footprints stay strictly in on-device local storage with zero accounts, zero developer servers, and zero ad trackers; public vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org). Effective {effective_date}."
                 )
+            elif app_key == "cabinreel":
+                priv_desc = (
+                    f"{loc['full_name']} 官方隐私政策：纯自有片源（BYOC）播放器，零内置第三方影视/直播源、零账号、零广告、零开发者服务器，NAS 凭据仅存于 iOS 本机钥匙串。生效日期 {effective_date}。"
+                    if is_zh
+                    else f"Official Privacy Policy for {loc['full_name']}: Bring Your Own Content (BYOC) player with zero built-in feeds, zero accounts, zero ads, zero developer servers, and iOS Keychain-only NAS credential storage. Effective {effective_date}."
+                )
             else:
                 priv_desc = (
                     f"{loc['full_name']} 官方隐私政策：纯本机离线运行、零账号注册、零广告、零第三方追踪 SDK，数据 100% 留存用户设备本地。生效日期 {effective_date}。"
@@ -967,13 +1021,14 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 )
             spec_p = privacy_specific[app_key][lang]
             if is_zh:
-                summary_tldr_zh = (
-                    f"{esc(loc['name'])} 将全部个人足迹与探索记录严格保存在你的本机设备本地（on-device local storage）：<strong>不收集、不上传、不出售</strong>任何个人轨迹或身份信息，零账号、零开发者服务器、零广告追踪；地图底图渲染按需向公共矢量瓦片服务 OpenFreeMap（tiles.openfreemap.org）请求瓦片与字形。"
-                    if app_key == "mistatlas"
-                    else f"{esc(loc['name'])} 采用纯本机离线架构：<strong>不收集、不上传、不出售</strong>你的任何个人数据，零账号注册、零广告、零第三方统计或广告追踪 SDK。"
-                )
-                extra_tile_sec_zh = (
-                    """
+                if app_key == "mistatlas":
+                    summary_tldr_zh = f"{esc(loc['name'])} 将全部个人足迹与探索记录严格保存在你的本机设备本地（on-device local storage）：<strong>不收集、不上传、不出售</strong>任何个人轨迹或身份信息，零账号、零开发者服务器、零广告追踪；地图底图渲染按需向公共矢量瓦片服务 OpenFreeMap（tiles.openfreemap.org）请求瓦片与字形。"
+                elif app_key == "cabinreel":
+                    summary_tldr_zh = f"{esc(loc['name'])} 是纯自有片源（BYOC）本地及私有 NAS 播放器：<strong>绝不内置任何第三方影视或直播源，不上传你的视频文件、播放列表或 NAS 凭据</strong>，零账号、零广告、零开发者服务器；全部 NAS 登录凭据仅加密保存在 iOS 本机钥匙串中。"
+                else:
+                    summary_tldr_zh = f"{esc(loc['name'])} 采用纯本机离线架构：<strong>不收集、不上传、不出售</strong>你的任何个人数据，零账号注册、零广告、零第三方统计或广告追踪 SDK。"
+                if app_key == "mistatlas":
+                    extra_tile_sec_zh = """
                       <h2>3. 第三方公共地图瓦片服务说明（OpenFreeMap）</h2>
                       <p>为渲染清晰的矢量地图底图，迷雾图志会按需向第三方公共矢量瓦片服务 <strong>OpenFreeMap（<code>tiles.openfreemap.org</code>）</strong> 发起标准网络请求以加载矢量瓦片与字形文件。</p>
                       <ul>
@@ -981,11 +1036,20 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                         <li>迷雾图志<strong>绝不会</strong>向 OpenFreeMap 或任何其他第三方发送你的用户账号、设备身份标识或个人 GPS 历史轨迹。</li>
                       </ul>
                     """
-                    if app_key == "mistatlas"
-                    else ""
-                )
-                iap_num_zh = "4" if app_key == "mistatlas" else "3"
-                contact_num_zh = "5" if app_key == "mistatlas" else "4"
+                elif app_key == "cabinreel":
+                    extra_tile_sec_zh = """
+                      <h2>3. 纯自有片源（BYOC）与私有 NAS 凭据安全</h2>
+                      <p>驻车影院仅播放你主动导入的本机视频，或直接连接你自行填写的私有局域网 / NAS（WebDAV / SMB / Emby）及个人 M3U 地址：</p>
+                      <ul>
+                        <li>应用不内置、不托管、不推荐任何第三方影视或直播频道。</li>
+                        <li>所有网络请求均由你的 iPhone 直接发往你自有的服务器地址，不经过任何开发者中转服务器。</li>
+                        <li>你的 NAS 服务器地址、账号与密码仅保存在 iOS 本机安全存储 / 钥匙串（Keychain）中，绝不上传至任何外部服务器。</li>
+                      </ul>
+                    """
+                else:
+                    extra_tile_sec_zh = ""
+                iap_num_zh = "4" if app_key in ("mistatlas", "cabinreel") else "3"
+                contact_num_zh = "5" if app_key in ("mistatlas", "cabinreel") else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -1037,13 +1101,14 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 </div>
                 """
             else:
-                summary_tldr_en = (
-                    f"{esc(loc['name'])} keeps all personal footprints and exploration records strictly in on-device local storage: we <strong>do not collect, upload, or sell</strong> your personal GPS history or identity. Zero accounts, zero developer servers, and zero ad trackers. Base map rendering loads public vector tiles and glyphs on demand from OpenFreeMap (tiles.openfreemap.org)."
-                    if app_key == "mistatlas"
-                    else f"{esc(loc['name'])} is built on a strict offline-first, on-device architecture: we <strong>do not collect, upload, or sell</strong> your personal data. Zero accounts, zero ads, and zero third-party tracking SDKs."
-                )
-                extra_tile_sec_en = (
-                    """
+                if app_key == "mistatlas":
+                    summary_tldr_en = f"{esc(loc['name'])} keeps all personal footprints and exploration records strictly in on-device local storage: we <strong>do not collect, upload, or sell</strong> your personal GPS history or identity. Zero accounts, zero developer servers, and zero ad trackers. Base map rendering loads public vector tiles and glyphs on demand from OpenFreeMap (tiles.openfreemap.org)."
+                elif app_key == "cabinreel":
+                    summary_tldr_en = f"{esc(loc['name'])} is a strict Bring Your Own Content (BYOC) media player: <strong>zero built-in third-party movies or live feeds, and zero uploads of your video files, playlists, or NAS credentials</strong>. Zero accounts, zero ads, and zero developer servers; NAS credentials stay encrypted exclusively inside iOS Keychain."
+                else:
+                    summary_tldr_en = f"{esc(loc['name'])} is built on a strict offline-first, on-device architecture: we <strong>do not collect, upload, or sell</strong> your personal data. Zero accounts, zero ads, and zero third-party tracking SDKs."
+                if app_key == "mistatlas":
+                    extra_tile_sec_en = """
                       <h2>3. Third-Party Public Map Tile Service (OpenFreeMap)</h2>
                       <p>To render crisp base vector maps, MistAtlas fetches vector tiles and font glyphs on demand from the public third-party tile service <strong>OpenFreeMap (<code>tiles.openfreemap.org</code>)</strong>.</p>
                       <ul>
@@ -1051,11 +1116,20 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                         <li>MistAtlas <strong>never</strong> transmits any user account, device identifier, or personal GPS footprint history to OpenFreeMap or any other third party.</li>
                       </ul>
                     """
-                    if app_key == "mistatlas"
-                    else ""
-                )
-                iap_num_en = "4" if app_key == "mistatlas" else "3"
-                contact_num_en = "5" if app_key == "mistatlas" else "4"
+                elif app_key == "cabinreel":
+                    extra_tile_sec_en = """
+                      <h2>3. Bring Your Own Content (BYOC) &amp; Private NAS Credentials</h2>
+                      <p>CabinReel plays only local videos you import or connects directly to your own private LAN/NAS servers (WebDAV, SMB, Emby) and user-supplied M3U URLs:</p>
+                      <ul>
+                        <li>Zero built-in, hosted, or recommended third-party movies, shows, or broadcast feeds.</li>
+                        <li>All network connections go directly from your iPhone to your own server endpoints with zero developer relay server in between.</li>
+                        <li>Your NAS hostnames, usernames, and passwords are stored exclusively inside Apple's encrypted on-device iOS Keychain and are never uploaded externally.</li>
+                      </ul>
+                    """
+                else:
+                    extra_tile_sec_en = ""
+                iap_num_en = "4" if app_key in ("mistatlas", "cabinreel") else "3"
+                contact_num_en = "5" if app_key in ("mistatlas", "cabinreel") else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -1136,19 +1210,19 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
         bc_html, bc_ld = breadcrumb_html_and_ld(
             domain, [("首页" if is_zh else "Home", f"{prefix}/"), ("免费工具" if is_zh else "Free Tools", f"{prefix}/tools/")]
         )
-        title = "免费实用在线工具 — 4 款零登录本机计算与排期工具 | PHKA Lab" if is_zh else "4 Free Offline-Style Web Tools & Calculators | PHKA Lab"
+        title = "免费实用在线工具 — 5 款零登录本机计算与自查工具 | PHKA Lab" if is_zh else "5 Free Offline-Style Web Tools & Checkers | PHKA Lab"
         desc = (
-            "纯前端、免登录、零追踪的 4 款免费在线工具：全屋耗材年花费计算器、全年视觉月历排期规划器（.ics 导出）、数码日均成本计算器与旅行探索面积计算器。"
+            "纯前端、免登录、零追踪的 5 款免费在线工具：全屋耗材年花费计算器、全年视觉月历排期规划器（.ics 导出）、数码日均成本计算器、旅行探索面积计算器与 CarPlay 驻车视频兼容性自查工具。"
             if is_zh
-            else "4 free client-side web tools with zero sign-up: Home Consumables Cost Calculator, Year Visual Schedule Planner (.ics export), Device Cost-Per-Day Calculator, and Travel Exploration Area Calculator."
+            else "5 free client-side web tools with zero sign-up: Home Consumables Cost Calculator, Year Visual Schedule Planner (.ics export), Device Cost-Per-Day Calculator, Travel Exploration Calculator, and CarPlay Parked Video Checker."
         )
         body = f"""
         <div class="container">
           {bc_html}
           <section class="hero" style="padding-top:16px;">
             <span class="hero-eyebrow">{'免费工具 · 纯浏览器本机运算' if is_zh else 'FREE TOOLS · 100% CLIENT-SIDE'}</span>
-            <h1>{'4 款免费实用在线工具' if is_zh else '4 Free Interactive Web Tools'}</h1>
-            <p class="hero-lead">{'所有计算与排期均在你的浏览器本地完成，不上传任何个人数据。支持复制摘要或一键导出标准 .ics 日历文件，并可搭配 PHKA Lab 原生 iOS 工具长期使用。' if is_zh else 'Every calculation and calendar export runs locally in your browser with zero server uploads. Copy summaries, export standard .ics files, or pair with our native iOS apps.'}</p>
+            <h1>{'5 款免费实用在线工具' if is_zh else '5 Free Interactive Web Tools'}</h1>
+            <p class="hero-lead">{'所有计算、排期与兼容自查均在你的浏览器本地完成，不上传任何个人数据。支持复制摘要或一键导出标准 .ics 日历文件，并可搭配 PHKA Lab 原生 iOS 工具长期使用。' if is_zh else 'Every calculation, export, and compatibility check runs locally in your browser with zero server uploads. Pair them with our native iOS apps anytime.'}</p>
             <div class="grid-2" style="margin-top:24px;">
               <article class="card">
                 <span class="pill pill-accent" style="align-self:flex-start;">{'换新记 DueSwap 配套' if is_zh else 'DueSwap Companion'}</span>
@@ -1173,6 +1247,12 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
                 <h2 style="margin:0;font-size:20px;">{'旅行探索面积与城市迷雾覆盖率计算器' if is_zh else 'Travel Exploration Area & Fog Coverage Calculator'}</h2>
                 <p style="margin:0;color:var(--text-muted);font-size:15px;">{'选择探索城市并输入步行/骑行公里数与日常活动半径，实时换算已点亮面积（km² / 平方英里）、相当于标准足球场数、城区占比与冒险等级。' if is_zh else 'Pick a reference city and enter walking/cycling distance plus daily radius to compute cleared area (km² / sq mi), soccer pitches, city coverage, and explorer rank.'}</p>
                 <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/travel-exploration-calculator/">{'打开探索面积计算器 →' if is_zh else 'Open Exploration Calculator →'}</a>
+              </article>
+              <article class="card">
+                <span class="pill pill-accent" style="align-self:flex-start;">{'驻车影院 CabinReel 配套' if is_zh else 'CabinReel Companion'}</span>
+                <h2 style="margin:0;font-size:20px;">{'CarPlay 驻车视频兼容性与 NAS 协议自查工具' if is_zh else 'CarPlay Parked Video Compatibility & NAS Checklist'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'选择 iOS 版本、车机/互联盒固件情况与计划播放的自有片源（本地 MP4/MOV、WebDAV、SMB、Emby、M3U），即时获取兼容判定与私有 NAS 接入清单。' if is_zh else 'Select your iOS version, head-unit firmware status, and BYOC media source (Local MP4/MOV, WebDAV, SMB, Emby, M3U) for instant compatibility & NAS setup guidance.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/carplay-parked-video-checker/">{'打开驻车视频自查 →' if is_zh else 'Open CarPlay Checker →'}</a>
               </article>
             </div>
           </section>
@@ -1704,6 +1784,110 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
         write_text("zh/tools/travel-exploration-calculator/index.html" if is_zh else "tools/travel-exploration-calculator/index.html", html_out)
         sitemap_urls.append(domain + f"{prefix}{en_path}")
 
+    # 6. CarPlay Parked Video Compatibility & NAS Checklist (CabinReel)
+    for lang in ("en", "zh"):
+        is_zh = lang == "zh"
+        prefix = "/zh" if is_zh else ""
+        en_path = "/tools/carplay-parked-video-checker/"
+        bc_html, bc_ld = breadcrumb_html_and_ld(
+            domain,
+            [
+                ("首页" if is_zh else "Home", f"{prefix}/"),
+                ("免费工具" if is_zh else "Free Tools", f"{prefix}/tools/"),
+                ("CarPlay 驻车视频自查" if is_zh else "CarPlay Video Checker", f"{prefix}{en_path}"),
+            ],
+        )
+        title = (
+            "CarPlay 驻车视频兼容性与 NAS 协议自查工具（免费在线）| PHKA Lab"
+            if is_zh
+            else "CarPlay Parked Video Compatibility & NAS Checklist (Free) | PHKA Lab"
+        )
+        desc = (
+            "免费自查你的 iPhone（iOS 26.4+）与车机/互联盒固件是否支持 Apple 官方 CarPlay 驻车视频协议，并生成本地 MP4/MOV、WebDAV、SMB、Emby、M3U 接入清单。"
+            if is_zh
+            else "Check whether your iPhone (iOS 26.4+) and car head unit support Apple's official CarPlay parked video protocol, plus get a custom BYOC & private NAS setup checklist."
+        )
+        body = f"""
+        <div class="container">
+          {bc_html}
+          <section class="article-header">
+            <span class="hero-eyebrow">{'免费工具 · iOS 26.4+ 兼容自查 & NAS 清单' if is_zh else 'FREE CHECKER · iOS 26.4+ CARPLAY & NAS CHECKLIST'}</span>
+            <h1>{'CarPlay 驻车视频兼容性与 NAS 协议自查工具' if is_zh else 'CarPlay Parked Video Compatibility & NAS Checklist'}</h1>
+            <p class="hero-lead" style="margin-bottom:0;">{'选择你的 iOS 版本、车机/互联盒固件情况与计划播放的自有片源类型，实时输出兼容性判定、降级预期提示与私有 NAS 接入准备清单。' if is_zh else 'Select your iOS version, head-unit firmware status, and BYOC media source to get an instant compatibility verdict, audio fallback notice, and private NAS setup checklist.'}</p>
+          </section>
+
+          <section id="carplay-video-checker" data-lang="{lang}" class="calc-panel">
+            <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+              <div class="form-field">
+                <label for="cp-ios">{'1. iPhone 系统版本' if is_zh else '1. iPhone iOS Version'}</label>
+                <select id="cp-ios" class="calc-input">
+                  <option value="26.4" selected>{'iOS 26.4 或更高版本' if is_zh else 'iOS 26.4 or Later'}</option>
+                  <option value="older">{'iOS 18 – 26.3 或更早版本' if is_zh else 'iOS 18 – 26.3 or Earlier'}</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cp-headunit">{'2. 车机 / 互联盒固件情况' if is_zh else '2. Car Head Unit / Adapter Firmware'}</label>
+                <select id="cp-headunit" class="calc-input">
+                  <option value="mfi-video" selected>{'原厂车机支持 Apple MFi 视频协议' if is_zh else 'Factory Head Unit (MFi Video Supported)'}</option>
+                  <option value="adapter-video">{'兼容 CarPlay 互联盒（固件支持 MFi 视频）' if is_zh else 'Compatible CarPlay Adapter (MFi Video)'}</option>
+                  <option value="audio-only">{'传统老车机（仅支持音频 CarPlay）' if is_zh else 'Older Audio-Only CarPlay Head Unit'}</option>
+                  <option value="unsure">{'不确定车机是否已支持视频协议' if is_zh else 'Unsure About Head-Unit Firmware'}</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cp-source">{'3. 计划播放的自有片源（BYOC）' if is_zh else '3. Planned Own Media Source (BYOC)'}</label>
+                <select id="cp-source" class="calc-input">
+                  <option value="local" selected>{'iPhone 本地导入视频（MP4 / MOV）' if is_zh else 'iPhone Local Videos (MP4 / MOV)'}</option>
+                  <option value="webdav">{'私有 NAS — WebDAV（极空间 / 群晖等）' if is_zh else 'Private NAS — WebDAV (Synology / ZSpace)'}</option>
+                  <option value="smb">{'家庭局域网 / NAS — SMB 共享' if is_zh else 'Home LAN / NAS — SMB Share'}</option>
+                  <option value="emby">{'自建媒体库 — Emby 服务器' if is_zh else 'Self-Hosted Emby Media Server'}</option>
+                  <option value="m3u">{'个人自填 M3U 播放列表' if is_zh else 'Personal User-Supplied M3U Playlist'}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-stats" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+              <div class="stat-card highlight">
+                <div class="stat-label">{'兼容性判定' if is_zh else 'Compatibility Verdict'}</div>
+                <div class="stat-val" style="font-size:18px;" id="cp-out-status">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">{'CarPlay 实际播放模式' if is_zh else 'Expected CarPlay Mode'}</div>
+                <div class="stat-val" style="font-size:16px;" id="cp-out-mode">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">{'驻车影院所需版本' if is_zh else 'CabinReel Tier'}</div>
+                <div class="stat-val" style="font-size:16px;" id="cp-out-tier">—</div>
+              </div>
+            </div>
+
+            <div class="summary-box" style="margin:0;">
+              <div class="summary-box-title">{'实车体验说明与接入准备清单' if is_zh else 'EXPECTED BEHAVIOR & SETUP CHECKLIST'}</div>
+              <p id="cp-out-advice" class="summary-tldr" style="margin-bottom:12px;"></p>
+              <ul id="cp-out-checklist" style="margin:0;padding-left:20px;"></ul>
+            </div>
+          </section>
+
+          {app_cta_box(site, "cabinreel", lang, ("阅读 CarPlay 驻车与 NAS 指南" if is_zh else "Read CarPlay & NAS Guides", f"{prefix}/guides/"))}
+        </div>
+        """
+        app_ld = {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": title,
+            "url": domain + f"{prefix}{en_path}",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        }
+        html_out = render_page(
+            site=site, lang=lang, en_path=en_path, title=title, description=desc,
+            body_html=body, active_nav="tools", json_ld=[app_ld, bc_ld],
+            og_image="/assets/img/cabinreel-preview.svg",
+        )
+        write_text("zh/tools/carplay-parked-video-checker/index.html" if is_zh else "tools/carplay-parked-video-checker/index.html", html_out)
+        sitemap_urls.append(domain + f"{prefix}{en_path}")
+
 
 def build_guides_index(
     site: dict[str, Any],
@@ -1711,10 +1895,11 @@ def build_guides_index(
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
+    cabinreel_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
-    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides)
+    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides)
 
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
@@ -1722,11 +1907,11 @@ def build_guides_index(
         bc_html, bc_ld = breadcrumb_html_and_ld(
             domain, [("首页" if is_zh else "Home", f"{prefix}/"), ("指南库" if is_zh else "Guides", f"{prefix}/guides/")]
         )
-        title = f"实用指南库（{total} 篇）：耗材周期、月历排期、数码档案与迷雾探索 | PHKA Lab" if is_zh else f"Practical Guides ({total}): Swap Cycles, Calendars, Device Archives & Fog Maps | PHKA Lab"
+        title = f"实用指南库（{total} 篇）：耗材周期、月历排期、数码档案、迷雾探索与驻车影院 | PHKA Lab" if is_zh else f"Practical Guides ({total}): Swaps, Calendars, Devices, Fog Maps & CarPlay Video | PHKA Lab"
         desc = (
-            f"PHKA Lab 原创实用知识库：{len(dueswap_guides)} 篇耗材更换周期指南、{len(datemap_guides)} 篇月历排期教程、{len(oncehad_guides)} 篇数码档案指南与 {len(mistatlas_guides)} 篇足迹迷雾探索指南。"
+            f"PHKA Lab 原创实用知识库：{len(dueswap_guides)} 篇耗材指南、{len(datemap_guides)} 篇月历教程、{len(oncehad_guides)} 篇数码档案指南、{len(mistatlas_guides)} 篇迷雾探索指南与 {len(cabinreel_guides)} 篇 CarPlay 驻车影院指南。"
             if is_zh
-            else f"Browse {total} zero-fluff reference guides covering {len(dueswap_guides)} swap-cycle guides, {len(datemap_guides)} calendar guides, {len(oncehad_guides)} device archive guides, and {len(mistatlas_guides)} fog exploration guides."
+            else f"Browse {total} zero-fluff reference guides covering {len(dueswap_guides)} swap guides, {len(datemap_guides)} calendar guides, {len(oncehad_guides)} device guides, {len(mistatlas_guides)} fog exploration guides, and {len(cabinreel_guides)} CarPlay video guides."
         )
 
         cards = []
@@ -1767,13 +1952,22 @@ def build_guides_index(
                 f'<span>{esc(gl["tldr"][:90])}…</span>'
                 f'</a>'
             )
+        for g in cabinreel_guides:
+            gl = g[lang]
+            cards.append(
+                f'<a class="related-card" data-guide-cat="cabinreel" href="{prefix}/guides/cabinreel/{g["slug"]}/">'
+                f'<span class="pill" style="margin-bottom:6px;display:inline-block;">{esc(site["apps"]["cabinreel"][lang]["name"])}</span>'
+                f'<strong>{esc(gl["title"])}</strong>'
+                f'<span>{esc(gl["tldr"][:90])}…</span>'
+                f'</a>'
+            )
 
         body = f"""
         <div class="container">
           {bc_html}
           <section class="article-header">
             <span class="hero-eyebrow">{f'PHKA LAB 知识库 · 共 {total} 篇双语指南' if is_zh else f'PHKA LAB KNOWLEDGE HUB · {total} GUIDES'}</span>
-            <h1>{'全屋耗材、月历排期、数码归档与迷雾探索指南库' if is_zh else 'Reference Guides: Swap Cycles, Calendars, Device Archives & Exploration'}</h1>
+            <h1>{'全屋耗材、月历排期、数码归档、迷雾探索与驻车影院指南库' if is_zh else 'Reference Guides: Swaps, Calendars, Devices, Exploration & CarPlay'}</h1>
             <p class="hero-lead" style="margin-bottom:0;">{'每篇指南顶部直给核心结论、周期参数与避坑清单，零水文、即查即用。' if is_zh else 'Every guide opens with a crisp quick-answer summary box, reference specs, and practical FAQs — zero filler.'}</p>
           </section>
 
@@ -1783,6 +1977,7 @@ def build_guides_index(
             <button type="button" class="filter-tab" data-filter="datemap">{f'月历排期 ({len(datemap_guides)})' if is_zh else f'DateMap ({len(datemap_guides)})'}</button>
             <button type="button" class="filter-tab" data-filter="oncehad">{f'数码档案 ({len(oncehad_guides)})' if is_zh else f'OnceHad ({len(oncehad_guides)})'}</button>
             <button type="button" class="filter-tab" data-filter="mistatlas">{f'迷雾探索 ({len(mistatlas_guides)})' if is_zh else f'MistAtlas ({len(mistatlas_guides)})'}</button>
+            <button type="button" class="filter-tab" data-filter="cabinreel">{f'驻车影院 ({len(cabinreel_guides)})' if is_zh else f'CabinReel ({len(cabinreel_guides)})'}</button>
           </div>
 
           <div class="guide-list-grid">{"".join(cards)}</div>
@@ -1986,6 +2181,11 @@ def build_editorial_guides(
                     "打开旅行探索面积计算器" if is_zh else "Open Exploration Calculator",
                     f"{prefix}/tools/travel-exploration-calculator/",
                 )
+            elif app_key == "cabinreel":
+                extra_cta = (
+                    "打开 CarPlay 驻车视频自查" if is_zh else "Open CarPlay Video Checker",
+                    f"{prefix}/tools/carplay-parked-video-checker/",
+                )
 
             body = f"""
             <div class="container-narrow">
@@ -2051,6 +2251,7 @@ def build_infra_files(
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
+    cabinreel_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
@@ -2142,18 +2343,21 @@ Sitemap: {domain}/sitemap.xml
         f"- [DateMap / 月览日历 (v1.33)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle.",
         f"- [OnceHad / 数码收藏盒 (v1.0.1)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore.",
         f"- [MistAtlas / 迷雾图志 (Coming Soon)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (global launch coming soon on the App Store). 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing with explored area/distance/regional achievements, theme-synced Small & Medium WidgetKit widgets, on-device local WGS-84 storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
+        f"- [CabinReel / 驻车影院 (Coming Soon)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (BYOC — zero built-in movies or broadcast feeds). Free local MP4/MOV import; Pro unlocks direct private NAS access (WebDAV, SMB, Emby including Synology & ZSpace), personal M3U playlists, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing). Automatically falls back to CarPlay audio-only Now Playing when driving or on audio-only head units; NAS credentials stay strictly inside iOS Keychain.",
         "",
         "## Official Support & Privacy Policies",
         f"- DueSwap: [Support (EN)]({domain}/dueswap/support/) | [支持 (ZH)]({domain}/zh/dueswap/support/) | [Privacy (EN)]({domain}/dueswap/privacy/) | [隐私政策 (ZH)]({domain}/zh/dueswap/privacy/)",
         f"- DateMap: [Support (EN)]({domain}/datemap/support/) | [支持 (ZH)]({domain}/zh/datemap/support/) | [Privacy (EN)]({domain}/datemap/privacy/) | [隐私政策 (ZH)]({domain}/zh/datemap/privacy/)",
         f"- OnceHad: [Support (EN)]({domain}/oncehad/support/) | [支持 (ZH)]({domain}/zh/oncehad/support/) | [Privacy (EN)]({domain}/oncehad/privacy/) | [隐私政策 (ZH)]({domain}/zh/oncehad/privacy/)",
         f"- MistAtlas: [Support (EN)]({domain}/mistatlas/support/) | [支持 (ZH)]({domain}/zh/mistatlas/support/) | [Privacy (EN)]({domain}/mistatlas/privacy/) | [隐私政策 (ZH)]({domain}/zh/mistatlas/privacy/)",
+        f"- CabinReel: [Support (EN)]({domain}/cabinreel/support/) | [支持 (ZH)]({domain}/zh/cabinreel/support/) | [Privacy (EN)]({domain}/cabinreel/privacy/) | [隐私政策 (ZH)]({domain}/zh/cabinreel/privacy/)",
         "",
         "## Free Interactive Web Calculators & Planners",
         f"- [Home Consumables Annual Cost & Next Swap Calculator]({domain}/tools/home-consumables-cost-calculator/) ([中文]({domain}/zh/tools/home-consumables-cost-calculator/))",
         f"- [Year Visual Schedule & Milestone Planner (.ics Export)]({domain}/tools/year-schedule-planner/) ([中文]({domain}/zh/tools/year-schedule-planner/))",
         f"- [Phone, Earbuds & Smartwatch Cost-Per-Day Calculator]({domain}/tools/device-cost-per-day-calculator/) ([中文]({domain}/zh/tools/device-cost-per-day-calculator/))",
         f"- [Travel Exploration Area & Fog Coverage Calculator]({domain}/tools/travel-exploration-calculator/) ([中文]({domain}/zh/tools/travel-exploration-calculator/))",
+        f"- [CarPlay Parked Video Compatibility & NAS Checklist]({domain}/tools/carplay-parked-video-checker/) ([中文]({domain}/zh/tools/carplay-parked-video-checker/))",
         "",
         "## Bilingual Reference Guides",
         f"- [All Guides Directory (EN)]({domain}/guides/) | [中文指南库]({domain}/zh/guides/)",
@@ -2201,6 +2405,13 @@ Sitemap: {domain}/sitemap.xml
         zh_u = f"{domain}/zh/guides/mistatlas/{g['slug']}/"
         full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
         full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
+    full_lines.append("")
+    full_lines.append(f"## CabinReel Parked CarPlay Video & NAS Guides ({len(cabinreel_guides)} Topics, EN + ZH)")
+    for g in cabinreel_guides:
+        en_u = f"{domain}/guides/cabinreel/{g['slug']}/"
+        zh_u = f"{domain}/zh/guides/cabinreel/{g['slug']}/"
+        full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
+        full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
     write_text("llms-full.txt", "\n".join(full_lines) + "\n")
 
 
@@ -2216,6 +2427,7 @@ def main() -> None:
     datemap_guides = load_json(DATA_DIR / "datemap_guides.json") + load_json(DATA_DIR / "datemap_guides_part2.json")
     oncehad_guides = load_json(DATA_DIR / "oncehad_guides.json") + load_json(DATA_DIR / "oncehad_guides_part2.json")
     mistatlas_guides = load_json(DATA_DIR / "mistatlas_guides.json")
+    cabinreel_guides = load_json(DATA_DIR / "cabinreel_guides.json")
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
@@ -2223,22 +2435,23 @@ def main() -> None:
     shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
 
     sitemap_urls: list[str] = []
-    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, sitemap_urls)
-    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, sitemap_urls)
+    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
+    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
     build_support_and_privacy_pages(site, sitemap_urls)
     build_tool_pages(site, sitemap_urls)
-    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, sitemap_urls)
+    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
     build_dueswap_guides(site, dueswap_guides, sitemap_urls)
     build_editorial_guides(site, "datemap", datemap_guides, sitemap_urls)
     build_editorial_guides(site, "oncehad", oncehad_guides, sitemap_urls)
     build_editorial_guides(site, "mistatlas", mistatlas_guides, sitemap_urls)
-    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, sitemap_urls)
+    build_editorial_guides(site, "cabinreel", cabinreel_guides, sitemap_urls)
+    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
 
     elapsed = time.perf_counter() - t0
     html_count = len(list(DIST_DIR.rglob("*.html")))
     print(f"Built PHKA Lab static site -> {DIST_DIR}")
     print(f"  HTML pages: {html_count} (sitemap URLs: {len(set(sitemap_urls))})")
-    print(f"  Guides: DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2")
+    print(f"  Guides: DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2, CabinReel={len(cabinreel_guides)}x2")
     print(f"  Elapsed: {elapsed:.2f}s")
 
 

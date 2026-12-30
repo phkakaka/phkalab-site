@@ -1,0 +1,644 @@
+[
+  {
+    "slug": "ev-charging-wait-parked-carplay-video-guide",
+    "category": "scenarios",
+    "en": {
+      "title": "EV Fast-Charging Breaks: Safe Parked CarPlay Video With Your Own Library",
+      "description": "Turn 25-minute EV DC fast-charging stops into comfortable parked cinema breaks using Apple's official iOS 26.4+ CarPlay Video framework and your own videos.",
+      "tldr": "While your EV is safely in Park (P) at a fast charger, CabinReel plays your own local iPhone MP4/MOV files or private NAS library through Apple's official iOS 26.4+ CarPlay Video framework — and automatically shifts to audio-only Now Playing the moment you leave Park.",
+      "kpis": [
+        {"label": "System Requirement", "value": "iOS 26.4+ & MFi Video"},
+        {"label": "Safety Gate", "value": "Park (P) Only"},
+        {"label": "Content Model", "value": "100% BYOC (Your Own Files)"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Parked Charging Stops Are Built for Local & NAS Video",
+          "bullets": [
+            "DC fast charging usually lasts 20 to 35 minutes — ideal for one episode from your own home NAS or pre-loaded iPhone Files.",
+            "Pre-loading MP4/MOV videos on iPhone avoids weak underground garage cell signal completely.",
+            "When charging finishes and you shift out of Park, CabinReel transitions smoothly to CarPlay audio-only Now Playing without distracting video."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does CabinReel include built-in streaming channels or movies?", "a": "No. CabinReel is strictly Bring Your Own Content (BYOC) — it plays only local iPhone videos you import or your own private WebDAV, SMB, Emby, or personal M3U sources."},
+        {"q": "What if my EV head unit does not yet support Apple's CarPlay Video protocol?", "a": "CabinReel detects head-unit capability automatically and falls back smoothly to CarPlay Now Playing audio so you can still listen to your media."}
+      ]
+    },
+    "zh": {
+      "title": "新能源电车充电等待如何安全使用 CarPlay 驻车观影？",
+      "description": "快充 25–40 分钟干等太无聊？了解如何基于苹果官方 iOS 26.4+ CarPlay 驻车视频框架，在 P 档安全播放你自己的本地视频或家庭 NAS 影音。",
+      "tldr": "新能源车挂入 P 档快充等待时，驻车影院（CabinReel）通过 Apple 官方 iOS 26.4+ CarPlay Video 框架安全放映你的本机 MP4/MOV 或私有 NAS 片源；拔枪切出 P 档行驶瞬间自动平滑降级为纯音频 Now Playing。",
+      "kpis": [
+        {"label": "系统要求", "value": "iOS 26.4+ 且车机支持"},
+        {"label": "安全机制", "value": "严格仅限 P 档驻车"},
+        {"label": "片源模式", "value": "纯自有片源（BYOC）"}
+      ],
+      "sections": [
+        {
+          "h2": "地下车库快充站的 3 个顺滑观影建议",
+          "bullets": [
+            "提前把一两集自有 MP4/MOV 存进 iPhone「文件」或相册，地库没信号也能零缓冲播放（免费版即可体验）。",
+            "在室外有 5G 信号时，Pro 版可直连家里极空间、群晖的 WebDAV / Emby 私有库并自动记忆续播进度。",
+            "充完电切出 P 档起步，车机自动退回纯音频播放，专注驾驶更安心。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "驻车影院里自带电影或直播频道吗？", "a": "不内置任何第三方影视或直播源。驻车影院采用纯自有片源（BYOC）模式，仅播放你自己导入的本地视频或你自建的私有 NAS / 个人 M3U 链接。"},
+        {"q": "如果我的电车老车机还没推送支持苹果视频协议的固件怎么办？", "a": "不支持视频协议的车机会自动平滑降级为 CarPlay 纯音频 Now Playing 模式，播放不中断。"}
+      ]
+    }
+  },
+  {
+    "slug": "ios-26-4-carplay-video-firmware-requirements",
+    "category": "compatibility",
+    "en": {
+      "title": "iOS 26.4+ Official CarPlay Parked Video: Head-Unit & MFi Firmware Requirements",
+      "description": "Before expecting parked video on your dashboard, check both halves of Apple's official requirement: iOS 26.4+ on iPhone AND MFi video support on your car's head unit.",
+      "tldr": "Official CarPlay parked video requires two things simultaneously: an iPhone running iOS 26.4 or later, AND a factory head unit or compatible CarPlay adapter whose firmware implements Apple's MFi video protocol. Older audio-only units automatically fall back to Now Playing audio.",
+      "kpis": [
+        {"label": "iPhone OS", "value": "iOS 26.4 or Later"},
+        {"label": "Head Unit", "value": "Apple MFi Video Firmware"},
+        {"label": "Fallback", "value": "Automatic Audio-Only"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Both iPhone and Car Firmware Must Support Video",
+          "p": "Apple's CarPlay Video framework is a hardware-and-software handshake. Even with iOS 26.4+ installed, a car head unit must report both MFi video capability and a verified Park (P) gear state before iOS renders video frames to the dashboard."
+        },
+        {
+          "h2": "Check Your Setup in 15 Seconds",
+          "p": "Use our free CarPlay Parked Video Compatibility & NAS Checklist tool to verify your iOS version, head-unit status, and media source protocol before your next trip."
+        }
+      ],
+      "faqs": [
+        {"q": "Will a future automaker OTA update enable CarPlay Video on my existing car?", "a": "Some newer connected vehicles may receive automaker firmware updates adding Apple MFi video support; check your automaker's official release notes."},
+        {"q": "Can CabinReel still be used on an iPhone screen or audio-only CarPlay?", "a": "Yes — you can browse and play your local/NAS library on iPhone while parked, and audio-only CarPlay head units automatically receive clean Now Playing audio."}
+      ]
+    },
+    "zh": {
+      "title": "iOS 26.4 官方 CarPlay 驻车视频权限与车机 MFi 固件要求详解",
+      "description": "升级到 iOS 26.4 就能在所有车上放驻车视频吗？详解手机系统与车机原厂 MFi 视频协议的双重前提，以及老车机降级表现。",
+      "tldr": "官方 CarPlay 驻车视频必须同时满足两项条件：① iPhone 升级至 iOS 26.4 及以上；② 原厂车机固件或兼容 CarPlay 互联盒支持 Apple MFi 视频协议并正确上报 P 档状态。暂不支持的老车机会自动降级为纯音频播放。",
+      "kpis": [
+        {"label": "手机系统", "value": "iOS 26.4 及以上"},
+        {"label": "车机要求", "value": "支持 Apple MFi 视频协议"},
+        {"label": "不兼容兜底", "value": "自动平滑降级纯音频"}
+      ],
+      "sections": [
+        {
+          "h2": "为什么升级了 iOS 26.4 有些车依然只出声不出画面？",
+          "p": "CarPlay 驻车视频属于苹果官方严格管控的硬件握手协议：车机端必须向 iPhone 声明支持 MFi 视频流并实时回报车辆处于驻车（P 档）状态。如果原厂车机尚未通过 OTA 支持该协议，系统只会开放标准音频通道。"
+        },
+        {
+          "h2": "15 秒自查你的车机与片源方案",
+          "p": "打开本站免费的「CarPlay 驻车视频兼容性与 NAS 协议自查工具」，选择你的系统、车机类型与片源即可立刻获取清晰判定与接入清单。"
+        }
+      ],
+      "faqs": [
+        {"q": "老车机能通过安装 App 强行开启 CarPlay 视频吗？", "a": "不能。驻车影院严格遵守 Apple 官方框架与安全规范，仅在支持 MFi 视频协议的车机且处于 P 档时输出画面，老车机自动降级纯音频。"},
+        {"q": "兼容 CarPlay 互联盒需要看什么参数？", "a": "选购或更新互联盒固件时，请向厂商核实其固件是否已正式支持 iOS 26.4+ Apple MFi 驻车视频协议。"}
+      ]
+    }
+  },
+  {
+    "slug": "carplay-park-shift-auto-audio-fallback-safety",
+    "category": "safety",
+    "en": {
+      "title": "How CarPlay Automatic Audio Fallback Works When Shifting Out of Park",
+      "description": "Learn how CabinReel enforces Park-only video playback and transitions seamlessly to CarPlay Now Playing audio as soon as the vehicle moves.",
+      "tldr": "CabinReel is built strictly around Apple's official Park-only safety gate. The moment your vehicle shifts out of Park (P), dashboard video stops automatically and playback transitions smoothly to CarPlay Now Playing audio so your eyes stay on the road.",
+      "kpis": [
+        {"label": "Parked State", "value": "Full Video + Audio"},
+        {"label": "Driving State", "value": "Auto Audio-Only Fallback"},
+        {"label": "Resume Memory", "value": "Saves Exact Timestamp"}
+      ],
+      "sections": [
+        {
+          "h2": "Safety Without Losing Your Place",
+          "bullets": [
+            "Zero manual fiddling: shifting from P to D/R automatically blanks dashboard video while keeping audio controls accessible via steering-wheel buttons.",
+            "With Pro resume memory, you can pause an episode when leaving a charging stop and pick up at the exact second at your next parked break."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I keep listening to a lecture or documentary audio after I start driving?", "a": "Yes! Audio continues cleanly through standard CarPlay Now Playing with play/pause and skip controls."},
+        {"q": "Does CabinReel ever offer a toggle to disable the Park safety check?", "a": "Never. Park-only video is a hard safety and platform requirement."}
+      ]
+    },
+    "zh": {
+      "title": "切出 P 档自动切换纯音频：CarPlay 驻车安全机制解析",
+      "description": "看一半电影准备出发怎么办？解析驻车影院如何在挂出 P 档时自动关闭车机画面、平滑接力为 CarPlay 纯音频 Now Playing 并记录续播进度。",
+      "tldr": "驻车影院（CabinReel）严格遵循苹果官方驻车安全规范：车辆一经切出 P 档，车机屏幕自动退出视频画面并无缝降级为 CarPlay 纯音频 Now Playing，方向盘按键即可控制暂停，下次驻车精准续播。",
+      "kpis": [
+        {"label": "驻车 P 档", "value": "清晰影音播放"},
+        {"label": "切出 P 档", "value": "自动降级纯音频"},
+        {"label": "Pro 续播", "value": "精准记忆断点秒数"}
+      ],
+      "sections": [
+        {
+          "h2": "安全驾驶与不断片两不误",
+          "bullets": [
+            "挂入 D 档或 R 档无需手忙脚乱点屏幕，画面自动安全退场，听讲座、纪录片或播客类视频可无缝继续听音频。",
+            "Pro 版自动记录每一部私有片源的断点进度，下次午休或充电停稳挂 P 档一秒接着看。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "切出 P 档后方向盘切歌/暂停键还能控制吗？", "a": "可以，降级为标准 CarPlay Now Playing 音频模式后原生响应方向盘媒体按键。"},
+        {"q": "驻车影院是否允许在设置里关闭 P 档限制？", "a": "绝不提供也绝不支持关闭 P 档安全限制，行车安全永远是第一底线。"}
+      ]
+    }
+  },
+  {
+    "slug": "iphone-local-mp4-mov-encoding-best-practices",
+    "category": "local",
+    "en": {
+      "title": "Best Local MP4 & MOV Video Formats for Smooth Parked Playback on iPhone",
+      "description": "Optimize your own local MP4 and MOV videos for hardware-accelerated iOS decoding, tiny file sizes, and zero battery heat inside CabinReel's free tier.",
+      "tldr": "CabinReel's free tier plays local MP4 and MOV videos imported from iPhone Files or Photos. Using H.264 or HEVC (H.265) 1080p MP4 with AAC stereo audio ensures smooth Apple hardware decoding and minimal battery warmth.",
+      "kpis": [
+        {"label": "Free Tier", "value": "Local MP4 / MOV"},
+        {"label": "Recommended Codec", "value": "H.264 / HEVC + AAC"},
+        {"label": "Ideal Resolution", "value": "720p – 1080p (Dashboard)"}
+      ],
+      "sections": [
+        {
+          "h2": "Practical Encoding Specs for Car Dashboards",
+          "table": {
+            "headers": ["Parameter", "Recommended Setting", "Why It Matters"],
+            "rows": [
+              ["Container", "MP4 or MOV", "Native iOS AVFoundation compatibility"],
+              ["Video Codec", "H.264 or HEVC (8-bit/10-bit)", "Hardware-decoded with minimal iPhone heat"],
+              ["Resolution", "720p or 1080p", "Matches dashboard PPI without wasting storage"],
+              ["Audio Track", "AAC Stereo (48 kHz)", "Crisp cabin speaker clarity"]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {"q": "Is local MP4/MOV playback included in the free version of CabinReel?", "a": "Yes! Importing and playing your own local MP4/MOV files from iPhone Files or Photos is included in the free version."},
+        {"q": "Do local videos stay strictly on my iPhone?", "a": "Yes — CabinReel never uploads your local files to any server."}
+      ]
+    },
+    "zh": {
+      "title": "iPhone 本地 MP4/MOV 驻车视频编码与导入最佳实践（免费版即开即放）",
+      "description": "车机屏幕多大分辨率最合适？详解 H.264 / HEVC 硬件解码参数、AAC 音频规格与从「文件」或相册导入本地视频的省电技巧。",
+      "tldr": "驻车影院免费版即支持从 iPhone「文件」App 或相册导入播放本地 MP4/MOV 视频。推荐采用 1080p H.264 或 HEVC 编码搭配 AAC 双声道音频，走苹果原生硬件解码，发热量极低、画面极其顺滑。",
+      "kpis": [
+        {"label": "免费版支持", "value": "本地 MP4 / MOV 导入"},
+        {"label": "推荐编码", "value": "H.264 / HEVC + AAC"},
+        {"label": "推荐分辨率", "value": "720p – 1080p"}
+      ],
+      "sections": [
+        {
+          "h2": "车机大屏推荐视频封装与编码参数",
+          "table": {
+            "headers": ["参数项", "推荐规格", "核心优势"],
+            "rows": [
+              ["封装格式", "MP4 / MOV", "iOS 原生支持，秒开不卡顿"],
+              ["视频编码", "H.264 或 HEVC (H.265)", "全硬件解码，手机不发烫且省电"],
+              ["分辨率", "720p 或 1080p", "匹配绝大多数车机屏幕清晰度且省手机空间"],
+              ["音频轨", "AAC 立体声", "车载音响声道还原准确"]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {"q": "导入本地视频会占用双倍手机空间吗？", "a": "你可以通过 iOS「文件」App 直接选取本地影片播放，用完随时清理释放空间。"},
+        {"q": "免费版播放本地 MP4/MOV 有广告吗？", "a": "零广告、零账号登录，打开即用。"}
+      ]
+    }
+  },
+  {
+    "slug": "webdav-private-nas-carplay-video-setup",
+    "category": "nas",
+    "en": {
+      "title": "Connecting a Private WebDAV NAS to CarPlay Parked Video (CabinReel Pro Guide)",
+      "description": "Stream your own home NAS library safely while parked over HTTPS WebDAV with iOS Keychain credential protection.",
+      "tldr": "CabinReel Pro connects directly to your private WebDAV server over HTTPS without any intermediary cloud relay. Your server URL and credentials are stored exclusively in iOS Keychain on your device and never leave your iPhone except to authenticate directly with your own NAS.",
+      "kpis": [
+        {"label": "Protocol", "value": "HTTPS WebDAV"},
+        {"label": "Credential Storage", "value": "iOS Keychain Only"},
+        {"label": "Middleman Server", "value": "None (Direct Connection)"}
+      ],
+      "sections": [
+        {
+          "h2": "4-Step WebDAV Setup Checklist",
+          "bullets": [
+            "Enable WebDAV (preferably HTTPS over TLS) on your home NAS and create a dedicated read-only user account for media playback.",
+            "Verify your remote access address (DDNS + valid TLS certificate, or private WireGuard/Tailscale tunnel) works on cellular.",
+            "Enter the server URL, port, and read-only credentials in CabinReel Pro — credentials save directly into iOS Keychain.",
+            "Browse folders cleanly and enjoy automatic resume memory across parked breaks."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does PHKA Lab ever see my WebDAV password or server IP?", "a": "Never. CabinReel connects directly from your iPhone to your own NAS with zero developer server in between."},
+        {"q": "Should I use HTTP or HTTPS for remote WebDAV over 5G?", "a": "Always use HTTPS (or a private VPN tunnel) when accessing your home NAS outside your home Wi-Fi."}
+      ]
+    },
+    "zh": {
+      "title": "WebDAV 私有 NAS 连接驻车影院指南：直连家庭影音库与安全配置",
+      "description": "如何用 WebDAV 把家里的私有云电影库安全接入 CarPlay 驻车播放？详解只读账号、HTTPS 加密与 iOS 钥匙串本地凭据保护。",
+      "tldr": "驻车影院 Pro 支持直连你自己的 WebDAV 私有 NAS，无任何第三方中转服务器；你的服务器地址与账密严格保存在 iOS 本机钥匙串中，推荐为影音目录单独建立只读权限账号并开启 HTTPS。",
+      "kpis": [
+        {"label": "接入协议", "value": "WebDAV / HTTPS"},
+        {"label": "凭据保护", "value": "仅存 iOS 本机钥匙串"},
+        {"label": "中转服务", "value": "零开发者中转直连"}
+      ],
+      "sections": [
+        {
+          "h2": "家庭 NAS 开启 WebDAV 的 4 个稳妥步骤",
+          "bullets": [
+            "在 NAS 后台开启 WebDAV 服务，并新建一个「仅对影音文件夹有只读权限」的独立子账号。",
+            "外网通过 5G 驻车访问时，务必使用 HTTPS 证书或配合个人私有组网隧道，切勿明文暴露公网 HTTP。",
+            "在驻车影院 Pro 中填入地址、端口与只读账密，凭据自动存入 iOS 系统钥匙串加密保管。",
+            "连接成功后自动记录每一集的观看断点，下次驻车秒续播。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "驻车影院会上传我的 NAS 地址或密码吗？", "a": "绝不上传。应用无开发者服务器，所有连接均由你的 iPhone 直接发往你自己的 NAS。"},
+        {"q": "为什么连上 WebDAV 后能看到目录却播放卡顿？", "a": "检查家庭宽带上行带宽是否足够支撑原盘高码率（常见家庭宽带上行 30–50Mbps，建议选择 8–15Mbps 的 1080p 片源）。"}
+      ]
+    }
+  },
+  {
+    "slug": "smb-home-nas-local-video-streaming-tips",
+    "category": "nas",
+    "en": {
+      "title": "SMB Home NAS & In-Garage Wi-Fi Video Playback Guide for CarPlay",
+      "description": "Use fast SMBv2/v3 shares when parked in your home driveway, garage Wi-Fi, or over a private mobile VPN tunnel.",
+      "tldr": "SMBv2/v3 delivers zero-transcode direct file playback from Windows/macOS shares, Synology, or home NAS boxes when connected to garage Wi-Fi or a private VPN tunnel — with credentials locked inside iOS Keychain.",
+      "kpis": [
+        {"label": "Protocol", "value": "SMB v2 / v3"},
+        {"label": "Best Network", "value": "Home Wi-Fi / Private VPN"},
+        {"label": "Security", "value": "Never Expose SMB Port 445 Publicly"}
+      ],
+      "sections": [
+        {
+          "h2": "SMB Security & Reliability Tips",
+          "bullets": [
+            "Keep SMB strictly on your local LAN or inside a private encrypted VPN — never port-forward SMB 445 to the public internet.",
+            "Disable legacy SMBv1 on your NAS and use SMBv2/v3 for faster directory browsing and better security.",
+            "Grant read-only share permissions to the account saved in CabinReel Pro."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "When should I pick SMB vs WebDAV or Emby?", "a": "SMB excels on home Wi-Fi or private VPN tunnels; WebDAV and Emby over HTTPS are easier to reach over public 5G away from home."},
+        {"q": "Are SMB passwords stored safely on iPhone?", "a": "Yes — strictly inside Apple's encrypted iOS Keychain on your device."}
+      ]
+    },
+    "zh": {
+      "title": "SMB 局域网与家庭 NAS 驻车视频接入要点（安全与流畅指南）",
+      "description": "在自家车库 Wi-Fi 或私有内网穿透下用 SMB 直连家庭共享盘？详解 SMBv2/v3 提速要点、只读共享与严禁公网暴露 445 端口红线。",
+      "tldr": "在家庭车库 Wi-Fi 或个人私有组网环境下，SMB（v2/v3）是最省心的直读局域网共享协议。建议关闭老旧 SMBv1、使用只读子账号，且切勿将 445 端口直接映射至公网。",
+      "kpis": [
+        {"label": "协议版本", "value": "SMB v2 / v3"},
+        {"label": "适用网络", "value": "局域网 / 私有加密组网"},
+        {"label": "安全红线", "value": "绝不公网直开 445 端口"}
+      ],
+      "sections": [
+        {
+          "h2": "SMB 驻车连接 3 条实用建议",
+          "bullets": [
+            "在 NAS 的 SMB 高级设置中将最低协议设为 SMB2、最高设为 SMB3，提升目录加载速度。",
+            "如需在外网 5G 驻车使用 SMB，请走个人加密内网穿透隧道；否则外网更推荐使用 HTTPS WebDAV 或 Emby。",
+            "账密存入驻车影院 Pro 后仅保留在 iOS 钥匙串本地，绝不外传。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "SMB、WebDAV 和 Emby 三种方式怎么选？", "a": "家里局域网/组网选 SMB 最快；外网直连选 WebDAV 轻量免折腾；想看完整海报墙与服务端续播选 Emby。"},
+        {"q": "SMB 支持直接连电脑共享文件夹吗？", "a": "支持，只要在同一局域网内并开启标准 SMB 文件共享即可直连。"}
+      ]
+    }
+  },
+  {
+    "slug": "zspace-synology-home-nas-carplay-guide",
+    "category": "nas",
+    "en": {
+      "title": "Connecting Synology, ZSpace & Home Private Cloud NAS to CabinReel Pro",
+      "description": "Quick-connect setup tips for popular home NAS ecosystems (Synology DSM, ZSpace, and custom Linux boxes) via WebDAV, SMB, or Emby.",
+      "tldr": "CabinReel Pro streamlines connecting mainstream home NAS devices like Synology and ZSpace through standard WebDAV, SMB, and Emby protocols — keeping your media library private, ad-free, and directly accessible during parked breaks.",
+      "kpis": [
+        {"label": "Supported Protocols", "value": "WebDAV / SMB / Emby"},
+        {"label": "Ecosystems", "value": "Synology / ZSpace / Custom"},
+        {"label": "Privacy", "value": "Direct NAS Connection"}
+      ],
+      "sections": [
+        {
+          "h2": "Recommended Protocol by NAS Brand",
+          "bullets": [
+            "Synology DSM: install WebDAV Server (HTTPS) or run Emby in Container Manager for smooth remote playback.",
+            "ZSpace (极空间): enable WebDAV or SMB in system settings, or point CabinReel directly to your local/tunneled endpoint.",
+            "Always match video bitrate to your home broadband upload speed (typically 5–15 Mbps for reliable 5G playback)."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does CabinReel require installing a special plugin on my Synology or ZSpace?", "a": "No — CabinReel uses standard WebDAV, SMB, and Emby APIs that your NAS already supports natively."},
+        {"q": "Do I need a PHKA Lab cloud account to link my home NAS?", "a": "Never. Zero accounts and zero developer servers."}
+      ]
+    },
+    "zh": {
+      "title": "极空间与群晖家庭私有云快捷接入驻车影院指南",
+      "description": "家里已经在用极空间或群晖 NAS？无需装复杂插件，教你用 WebDAV、SMB 或 Emby 一分钟把家庭私有片库接进驻车影院 Pro。",
+      "tldr": "驻车影院 Pro 原生兼容极空间、群晖（Synology）等主流家庭私有云的标准 WebDAV、SMB 与 Emby 协议，零中转直连你的家庭影视库，所有连接凭据仅保存在 iOS 本机钥匙串中。",
+      "kpis": [
+        {"label": "原生兼容", "value": "极空间 / 群晖 / 自建 NAS"},
+        {"label": "支持协议", "value": "WebDAV / SMB / Emby"},
+        {"label": "额外插件", "value": "无需 NAS 端安装专有插件"}
+      ],
+      "sections": [
+        {
+          "h2": "两类主流家庭私有云推荐接入方式",
+          "bullets": [
+            "群晖（Synology DSM）：在套件中心启用 WebDAV Server（HTTPS），或在 Docker 中部署 Emby 服务端，外网 5G 驻车也能流畅点播。",
+            "极空间（ZSpace）：在系统设置中开启 WebDAV 或 SMB 服务，搭配局域网或个人私有组网即可在驻车影院快捷接入。",
+            "注意核对家庭宽带上传带宽（一般 30–50Mbps），单路 1080p 影片控制在 8–15Mbps 码率体验最丝滑。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "在车上用手机 5G 连家里极空间或群晖耗流量大吗？", "a": "取决于影片码率：一部 45 分钟、约 1.2GB 的 1080p 剧集约消耗 1.2GB 流量；若流量紧张可提前用免费版导入本地 MP4。"},
+        {"q": "换车或重装后连接凭据会被上传到云端吗？", "a": "不会，NAS 凭据严格仅保存在本机 iOS 钥匙串，绝不上传至任何开发者服务器。"}
+      ]
+    }
+  },
+  {
+    "slug": "emby-personal-media-library-carplay-guide",
+    "category": "nas",
+    "en": {
+      "title": "Streaming Your Self-Hosted Emby Library While Parked in CarPlay",
+      "description": "Pair your personal Emby media server with CabinReel Pro for clean library browsing, poster metadata, and resume memory during parked breaks.",
+      "tldr": "CabinReel Pro connects directly to your self-hosted Emby server using your server URL and user credentials stored in iOS Keychain, giving you structured movies/TV browsing and resume playback while parked in P gear.",
+      "kpis": [
+        {"label": "Integration", "value": "Direct Emby Server API"},
+        {"label": "Best Feature", "value": "Organized Library + Resume"},
+        {"label": "Privacy", "value": "Zero Third-Party Relay"}
+      ],
+      "sections": [
+        {
+          "h2": "Tips for Smooth Emby Parked Playback",
+          "bullets": [
+            "Use HTTPS with a valid certificate when accessing your Emby server over mobile 5G.",
+            "Keep a dedicated non-admin Emby user profile for your car so accidental taps never edit server settings.",
+            "Pre-encode or keep 1080p H.264/HEVC copies so your home server streams directly without heavy CPU transcoding."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does CabinReel send my Emby watch history to PHKA Lab?", "a": "Never — CabinReel talks directly to your own Emby server with zero developer backend."},
+        {"q": "What happens to Emby playback if I shift out of Park?", "a": "Video stops automatically and playback transitions smoothly to CarPlay audio-only Now Playing."}
+      ]
+    },
+    "zh": {
+      "title": "Emby 自建媒体库直连驻车影院要点：海报整理与外网流畅播放",
+      "description": "用 Emby 管理了整套家庭私有影音库？教你用非管理员子账号与 HTTPS 直连驻车影院 Pro，驻车即享清晰分类与续播记忆。",
+      "tldr": "驻车影院 Pro 支持直连你自建的 Emby 个人媒体服务器，所有请求仅在你的 iPhone 与你的 Emby 主机之间直达，搭配 1080p 直出片源与非管理员只读子账号，外网驻车点播稳又省心。",
+      "kpis": [
+        {"label": "对接方式", "value": "直连自建 Emby 服务"},
+        {"label": "核心体验", "value": "清晰分类 + 断点续播"},
+        {"label": "账号建议", "value": "独立非管理员观看子账号"}
+      ],
+      "sections": [
+        {
+          "h2": "Emby 直连驻车播放的 3 个优化技巧",
+          "bullets": [
+            "在 Emby 后台新建一个仅具备观看权限的普通子账号专供车内登录，不开放删片与管理权限。",
+            "外网通过 5G 访问时配置好 HTTPS 反向代理与有效证书，连接更稳定。",
+            "尽量准备 iOS 原生硬解友好的 H.264 / HEVC 1080p 影片，减轻家里 NAS 实时转码压力。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Emby 连接信息会传到驻车影院开发者那里吗？", "a": "绝不会，无任何开发者中转服务器，凭据仅存于 iOS 本机钥匙串。"},
+        {"q": "支持 Emby 续播进度吗？", "a": "支持续播记忆，驻车看到一半离开，下次停稳挂 P 档立刻接着看。"}
+      ]
+    }
+  },
+  {
+    "slug": "personal-m3u-playlist-format-guide",
+    "category": "m3u",
+    "en": {
+      "title": "Organizing Personal M3U Playlists for CabinReel Pro (Format & Tips)",
+      "description": "Create clean, standard #EXTM3U playlists pointing to your own legally owned network streams or personal NAS video links.",
+      "tldr": "CabinReel Pro supports user-supplied standard #EXTM3U playlists strictly under a Bring Your Own Content (BYOC) model. Keep UTF-8 encoding, clean #EXTINF titles, and HTTPS URLs pointing to your own personal media.",
+      "kpis": [
+        {"label": "Format", "value": "Standard #EXTM3U (UTF-8)"},
+        {"label": "Built-In Feeds", "value": "None (100% User-Supplied)"},
+        {"label": "Privacy", "value": "Saved Locally Only"}
+      ],
+      "sections": [
+        {
+          "h2": "Clean M3U Structure Checklist",
+          "bullets": [
+            "Begin the file with #EXTM3U on line 1 and save strictly in UTF-8 encoding so international titles display cleanly.",
+            "Include clear #EXTINF:-1,Title lines above each of your own stream or NAS file URLs.",
+            "Verify every URL is reachable from your iPhone on cellular or home Wi-Fi before heading out."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does CabinReel provide or recommend public M3U playlist links?", "a": "No. CabinReel never bundles, hosts, or recommends third-party video or broadcast playlists — users supply only their own personal URLs."},
+        {"q": "Are my custom M3U lists uploaded anywhere?", "a": "Never. Playlists stay strictly on your iPhone."}
+      ]
+    },
+    "zh": {
+      "title": "个人自填 M3U 播放列表整理规范与常见加载排查",
+      "description": "想用标准 #EXTM3U 整理自己的个人私有媒体链接？一文掌握 UTF-8 编码规范、清晰标题写法与常见无法加载排查。",
+      "tldr": "驻车影院 Pro 严格遵循纯自有片源（BYOC）原则，不内置任何第三方影视或直播源；仅支持用户自行填入标准 UTF-8 编码的个人 #EXTM3U 列表，所有列表仅保存在用户 iPhone 本地。",
+      "kpis": [
+        {"label": "标准格式", "value": "#EXTM3U（UTF-8 编码）"},
+        {"label": "内置源情况", "value": "零内置第三方源"},
+        {"label": "列表隐私", "value": "严格仅存本机本地"}
+      ],
+      "sections": [
+        {
+          "h2": "整理清爽个人 M3U 列表的 3 个要点",
+          "bullets": [
+            "首行保留标准 #EXTM3U 标识，文件统一使用 UTF-8 编码保存，避免中文标题乱码。",
+            "每条自有视频地址上方写好简洁的 #EXTINF:-1,标题，在车机大屏上更易扫读。",
+            "确保每一条地址在手机当前网络（局域网或外网 HTTPS）下可正常直连访问。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "驻车影院会提供或推荐公开直播源链接吗？", "a": "绝不提供也不内置任何第三方影视或直播源，仅作为播放用户自有媒体链接的纯净工具。"},
+        {"q": "自填的 M3U 列表会同步到开发者服务器吗？", "a": "不会，全部列表仅保存在你的本机设备中。"}
+      ]
+    }
+  },
+  {
+    "slug": "troubleshoot-carplay-no-video-or-audio-only",
+    "category": "compatibility",
+    "en": {
+      "title": "Troubleshooting CarPlay Parked Video: Why Only Audio Plays on Some Head Units",
+      "description": "Connected to CarPlay while parked but hearing audio without video? Walk through this 4-step diagnostic checklist covering iOS 26.4+, Park signal, and MFi firmware.",
+      "tldr": "If CabinReel plays audio through CarPlay without showing dashboard video, 95% of the time one of three requirements is missing: iPhone is below iOS 26.4, the car is not reporting Park (P), or the head unit's firmware does not yet support Apple's MFi video protocol.",
+      "kpis": [
+        {"label": "Check 1", "value": "iPhone on iOS 26.4+"},
+        {"label": "Check 2", "value": "Vehicle Firmly in Park (P)"},
+        {"label": "Check 3", "value": "Head Unit MFi Video Support"}
+      ],
+      "sections": [
+        {
+          "h2": "4-Step Quick Diagnostic Checklist",
+          "bullets": [
+            "Confirm iPhone Settings → General → About shows iOS 26.4 or newer.",
+            "Ensure the vehicle is fully stationary with the gear selector firmly in Park (P) and parking brake engaged if required by your car.",
+            "Check your automaker or CarPlay adapter changelog to verify official Apple MFi CarPlay Video support.",
+            "Try a known-good local H.264 MP4 clip first to rule out network or NAS codec issues."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Is audio-only fallback a bug when my older car lacks MFi video support?", "a": "No — automatic fallback to CarPlay Now Playing audio is intentional so your media remains usable on older head units."},
+        {"q": "How can I check compatibility before buying Pro?", "a": "Try our free CarPlay Parked Video Compatibility Checker right here, and test local MP4 playback in CabinReel's free tier first."}
+      ]
+    },
+    "zh": {
+      "title": "CarPlay 驻车播放黑屏或仅出声怎么排查？4 步定位原因",
+      "description": "挂着 P 档连上 CarPlay 却只有声音没有画面？按 iOS 版本、P 档状态、车机 MFi 视频固件与片源编码四步快速定位。",
+      "tldr": "在 CarPlay 驻车时仅出声不出画面，绝大多数情况是以下三者之一未满足：手机系统低于 iOS 26.4、车辆未稳定上报 P 档信号，或原厂车机固件暂不支持 Apple MFi 视频协议（此时自动降级纯音频属正常设计）。",
+      "kpis": [
+        {"label": "排查 1", "value": "手机是否已升 iOS 26.4+"},
+        {"label": "排查 2", "value": "是否稳稳挂入 P 档"},
+        {"label": "排查 3", "value": "车机是否支持 MFi 视频"}
+      ],
+      "sections": [
+        {
+          "h2": "4 步自查定位清单",
+          "bullets": [
+            "打开 iPhone「设置 → 通用 → 关于本机」，确认系统版本为 iOS 26.4 或更高。",
+            "确认车辆完全停稳并挂入 P 档（部分车型需同步拉起电子手刹）。",
+            "核查车机原厂系统更新日志或兼容互联盒说明，确认已支持苹果官方 MFi 视频协议。",
+            "先用免费版导入一段标准 H.264 1080p 本地 MP4 试播，排除 NAS 网络或特殊编码问题。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "老车机自动切到纯音频 Now Playing 是软件出问题了吗？", "a": "不是故障，这是驻车影院针对暂不支持视频协议的老车机专门设计的平滑降级体验。"},
+        {"q": "买 Pro 之前能先测测我的车支不支持吗？", "a": "强烈建议先用免费版导入一段本地 MP4 实车测试，同时也可以先用本站免费的兼容性自查工具评估。"}
+      ]
+    }
+  },
+  {
+    "slug": "lunch-break-school-pickup-in-car-privacy-checklist",
+    "category": "scenarios",
+    "en": {
+      "title": "Lunch Breaks & School Pickup Waits: Private, Ad-Free Parked Viewing Checklist",
+      "description": "Enjoy quiet 30-minute parked breaks with zero account logins, zero ads, and zero cloud tracking using CabinReel.",
+      "tldr": "Whether resting during an office lunch break or waiting 20 minutes in the school pickup line, CabinReel turns your parked cabin into a private, ad-free theater using strictly your own files — with zero logins and automatic audio fallback when it is time to roll.",
+      "kpis": [
+        {"label": "Typical Break", "value": "15 – 45 Mins Parked"},
+        {"label": "Account / Ads", "value": "Zero Login · Zero Ads"},
+        {"label": "Data Privacy", "value": "100% Local & Direct NAS"}
+      ],
+      "sections": [
+        {
+          "h2": "Why Privacy Matters Inside Your Own Car",
+          "bullets": [
+            "Zero mandatory cloud sign-in means no watch history profiles follow you across ad networks.",
+            "NAS credentials stay encrypted inside iOS Keychain on your iPhone — never uploaded to any third-party server.",
+            "Pre-download 2–3 favorite clips into iPhone Files so you never drain mobile data during daily lunch breaks."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does CabinReel show ads before playing my own video files?", "a": "Never — zero ads in both the free tier and Pro."},
+        {"q": "Can I switch between iPhone local videos and my home NAS easily?", "a": "Yes, local files and private NAS sources sit cleanly inside one calm interface."}
+      ]
+    },
+    "zh": {
+      "title": "车内午休与接娃等待驻车观影：零广告与隐私保护实用清单",
+      "description": "中午在车里午休半小时，或者放学提前到校门口等娃？用纯净无广告的纯自有片源驻车放映，安静放松又不泄露观影记录。",
+      "tldr": "车内午休、等接送或充电间隙通常只有 20–45 分钟。驻车影院（CabinReel）免登录、零广告、零观影画像上传，只放你自己的本地或家庭 NAS 片源，到点挂挡出发自动切回纯音频。",
+      "kpis": [
+        {"label": "高频场景", "value": "午休 / 接娃 / 快充等待"},
+        {"label": "纯净体验", "value": "零登录 · 零开屏广告"},
+        {"label": "隐私安全", "value": "不上传观影记录与账密"}
+      ],
+      "sections": [
+        {
+          "h2": "打造安静私密车内小影院的 3 个习惯",
+          "bullets": [
+            "周末把几集喜欢的纪录片或课程提前放进 iPhone「文件」，工作日午休秒开不费流量。",
+            "使用纯自有片源 + 本机钥匙串存储 NAS 凭据，观影习惯完全私密，不被商业平台推荐算法打扰。",
+            "停车等待时留意电车或燃油车蓄电池电量与通风安全。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "免费版放自己的本地视频会插播广告吗？", "a": "绝无任何广告，免费版与 Pro 均保持纯净克制。"},
+        {"q": "支持记录上次午休看到第几分钟吗？", "a": "Pro 版内置续播记忆，第二天午休上车挂 P 档直接无缝续播。"}
+      ]
+    }
+  },
+  {
+    "slug": "official-carplay-parked-video-vs-dongle-boxes",
+    "category": "comparison",
+    "en": {
+      "title": "Official iOS 26.4+ CarPlay Parked Video Apps vs Aftermarket Android Car Boxes",
+      "description": "Compare Apple's native iOS 26.4+ CarPlay Video architecture against external aftermarket Android boxes across safety, stability, cost, and privacy.",
+      "tldr": "Aftermarket Android boxes add extra hardware clutter, separate SIM/hotspot setup, and security risks. An official iOS 26.4+ CarPlay Video app like CabinReel runs natively from your iPhone, respects Park-only safety automatically, and keeps all private NAS credentials inside iOS Keychain.",
+      "kpis": [
+        {"label": "Extra Hardware", "value": "None (Native iPhone)"},
+        {"label": "Safety Enforcement", "value": "Official Park (P) Gate"},
+        {"label": "Privacy", "value": "iOS Sandbox & Keychain"}
+      ],
+      "sections": [
+        {
+          "h2": "Native Official CarPlay App vs Aftermarket Boxes",
+          "table": {
+            "headers": ["Dimension", "Aftermarket Android Box", "Official iOS 26.4+ App (CabinReel)"],
+            "rows": [
+              ["Extra dashboard hardware", "Requires USB box + heat/boot wait", "Zero extra box on compatible head units"],
+              ["Park-only driving safety", "Often inconsistent", "Native iOS Park (P) enforcement + auto audio fallback"],
+              ["NAS credential security", "Unverified third-party firmware", "Encrypted Apple iOS Keychain, zero developer server"],
+              ["Media library sync", "Must copy files onto another device", "Plays directly from your iPhone Files & private NAS"]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {"q": "What if my older car needs a compatible CarPlay adapter to support MFi video?", "a": "Choose only a reputable adapter whose firmware explicitly supports Apple's official MFi CarPlay Video protocol — CabinReel works cleanly with compliant setups."},
+        {"q": "What is CabinReel's pricing model?", "a": "Free local MP4/MOV playback; Pro offers flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "title": "官方 CarPlay 驻车视频应用与传统外接安卓盒子有什么区别？",
+      "description": "不必在中控台多挂一个发热卡顿的杂牌盒子。从安全性、稳定性、NAS 凭据隐私与片源管理四个维度对比官方 iOS 26.4+ 驻车视频方案。",
+      "tldr": "传统外接安卓盒子不仅多占接口、需要单独连热点和更新系统，在隐私与行车安全上也隐患重重。基于苹果官方 iOS 26.4+ CarPlay Video 框架的驻车影院（CabinReel）原生运行在你的 iPhone 上，严格 P 档驻车播放、NAS 凭据仅存 iOS 钥匙串。",
+      "kpis": [
+        {"label": "系统原生", "value": "基于 Apple 官方框架"},
+        {"label": "安全底线", "value": "切出 P 档自动降级音频"},
+        {"label": "隐私等级", "value": "iOS 沙盒与钥匙串保护"}
+      ],
+      "sections": [
+        {
+          "h2": "两种方案核心差异对比",
+          "table": {
+            "headers": ["对比维度", "传统外接安卓盒子", "官方 iOS 26.4+ 应用（驻车影院）"],
+            "rows": [
+              ["中控整洁度", "需外挂盒子、易发热与反复冷启动", "兼容原厂车机免额外硬件，连上即用"],
+              ["驻车安全规范", "参差不齐", "严格 P 档驻车放映，行驶自动降级纯音频"],
+              ["NAS 账密安全", "运行在不明固件环境中", "严格存于苹果 iOS 钥匙串，零开发者服务器"],
+              ["片源管理", "需折腾 U 盘或反复传输", "直接读 iPhone 本地文件或直连家庭私有 NAS"]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {"q": "如果我的原厂车机本身不支持 MFi 视频协议，用兼容互联盒可以吗？", "a": "可以搭配明确声明固件支持 Apple 官方 MFi 视频协议的兼容互联盒；若暂不支持，驻车影院也会自动降级纯音频播放。"},
+        {"q": "驻车影院如何收费？", "a": "本地 MP4/MOV 导入播放免费；Pro 解锁全部私有 NAS（WebDAV/SMB/Emby）、个人 M3U 与续播记忆，支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）。"}
+      ]
+    }
+  }
+]

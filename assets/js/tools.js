@@ -890,4 +890,100 @@
 
     recalcExplore();
   }
+
+  // =========================================================================
+  // Calculator 5: CarPlay Parked Video Compatibility & NAS Checklist (CabinReel)
+  // =========================================================================
+  const cpChecker = document.getElementById("carplay-video-checker");
+  if (cpChecker) {
+    const lang = cpChecker.getAttribute("data-lang") || "en";
+    const isZh = lang === "zh";
+    const elIos = document.getElementById("cp-ios");
+    const elHead = document.getElementById("cp-headunit");
+    const elSource = document.getElementById("cp-source");
+    const outStatus = document.getElementById("cp-out-status");
+    const outMode = document.getElementById("cp-out-mode");
+    const outTier = document.getElementById("cp-out-tier");
+    const outAdvice = document.getElementById("cp-out-advice");
+    const outList = document.getElementById("cp-out-checklist");
+
+    function updateChecker() {
+      const ios = elIos ? elIos.value : "26.4";
+      const head = elHead ? elHead.value : "mfi-video";
+      const src = elSource ? elSource.value : "local";
+
+      let statusTxt = "";
+      let modeTxt = "";
+      let adviceTxt = "";
+
+      if (ios !== "26.4") {
+        statusTxt = isZh ? "需先升级至 iOS 26.4+" : "iOS 26.4+ Required";
+        modeTxt = isZh ? "当前仅音频 / 手机端播放" : "Audio-Only / iPhone Only";
+        adviceTxt = isZh
+          ? "Apple 官方 CarPlay 驻车视频框架要求 iPhone 系统为 iOS 26.4 及以上。升级系统前，CarPlay 连接将自动降级为纯音频 Now Playing。"
+          : "Apple's official CarPlay Video framework requires iOS 26.4 or later. On earlier iOS versions, CarPlay playback falls back automatically to audio-only Now Playing.";
+      } else if (head === "mfi-video" || head === "adapter-video") {
+        statusTxt = isZh ? "支持 P 档驻车视频 ✓" : "Parked Video Ready ✓";
+        modeTxt = isZh ? "P 档视频 · 行驶自动降级音频" : "Park (P) Video + Auto Audio Fallback";
+        adviceTxt = isZh
+          ? "满足官方双重前提！驻车挂入 P 档即可安全观看你的自有片源；切出 P 档行驶时将自动平滑降级为 CarPlay 纯音频 Now Playing。"
+          : "Both official requirements are met! Enjoy parked (P) video playback of your own media, with seamless automatic fallback to CarPlay audio-only Now Playing as soon as you leave Park.";
+      } else if (head === "audio-only") {
+        statusTxt = isZh ? "自动降级纯音频" : "Audio-Only Fallback";
+        modeTxt = isZh ? "CarPlay 纯音频 Now Playing" : "CarPlay Now Playing Audio";
+        adviceTxt = isZh
+          ? "你的车机固件暂不支持 Apple MFi 视频协议。驻车影院会自动平滑降级为 CarPlay 纯音频 Now Playing，同时你仍可在驻车时用 iPhone 本机屏幕播放自有片源。"
+          : "Your head-unit firmware does not support Apple's MFi video protocol yet. CabinReel automatically falls back to CarPlay Now Playing audio while still playing video on your iPhone screen when parked.";
+      } else {
+        statusTxt = isZh ? "建议免费版实车自测" : "Test With Free Tier";
+        modeTxt = isZh ? "支持则放视频 / 否则降级音频" : "Video if MFi / Audio Fallback";
+        adviceTxt = isZh
+          ? "不确定原厂车机是否已推送 MFi 视频固件时，建议先用驻车影院免费版导入一段本地 MP4 在 P 档实车测试；暂不支持时会自动降级纯音频。"
+          : "If you are unsure whether your factory head unit has MFi video firmware, test a local MP4 clip in Park using CabinReel's free tier first — unsupported units fall back cleanly to audio.";
+      }
+
+      const isFreeSrc = src === "local";
+      const tierTxt = isFreeSrc
+        ? (isZh ? "免费版直接可用" : "Included in Free Tier")
+        : (isZh ? "CabinReel Pro（含免费试用）" : "CabinReel Pro (Free Trial Available)");
+
+      const checklist = [];
+      if (src === "local") {
+        checklist.push(isZh ? "将自有 MP4 或 MOV 影片放入 iPhone「文件」App 或相册。" : "Save your own MP4 or MOV video files in iPhone Files or Photos.");
+        checklist.push(isZh ? "推荐使用 720p–1080p H.264 / HEVC + AAC 立体声编码，硬解省电不发烫。" : "Use 720p–1080p H.264 or HEVC with AAC stereo audio for cool hardware decoding.");
+        checklist.push(isZh ? "地下车库快充无网环境亦可零缓冲流畅播放。" : "Plays smoothly with zero cell signal in underground EV charging garages.");
+      } else if (src === "webdav") {
+        checklist.push(isZh ? "在极空间、群晖或自建 NAS 开启 WebDAV（外网 5G 务必开启 HTTPS）。" : "Enable WebDAV (with HTTPS for cellular 5G access) on Synology, ZSpace, or your home NAS.");
+        checklist.push(isZh ? "创建仅对影音目录有「只读权限」的独立子账号，安全防误删。" : "Create a dedicated read-only user account scoped strictly to your media folder.");
+        checklist.push(isZh ? "凭据仅加密保存在 iOS 本机钥匙串中，绝不上传至任何开发者服务器。" : "Credentials stay encrypted exclusively inside iOS Keychain — zero developer servers.");
+      } else if (src === "smb") {
+        checklist.push(isZh ? "在 NAS 开启 SMBv2/v3（关闭老旧 SMBv1），并为车内连接分配只读共享账号。" : "Enable SMBv2/v3 (disable SMBv1) on your NAS with a read-only share account.");
+        checklist.push(isZh ? "SMB 仅建议用于家庭车库 Wi-Fi 或个人加密私有组网，切勿公网直开 445 端口。" : "Use SMB only on local garage Wi-Fi or a private encrypted VPN — never expose port 445 publicly.");
+        checklist.push(isZh ? "搭配驻车影院 Pro 续播记忆，每次驻车无缝接着看。" : "Pair with CabinReel Pro resume memory for instant continuation at your next stop.");
+      } else if (src === "emby") {
+        checklist.push(isZh ? "准备自建 Emby 服务器 HTTPS 地址及专用非管理员观看子账号。" : "Prepare your self-hosted Emby HTTPS server URL and a non-admin viewer account.");
+        checklist.push(isZh ? "优先存放 1080p H.264 / HEVC 片源，减少家里 NAS 实时转码负载。" : "Keep 1080p H.264/HEVC copies to minimize home NAS transcoding CPU load.");
+        checklist.push(isZh ? "请求直达你的私有 Emby 服务器，无第三方中转与广告。" : "Connects directly to your own Emby host with zero third-party relay or ads.");
+      } else {
+        checklist.push(isZh ? "整理个人合法自有链接为标准 #EXTM3U 文本文件（UTF-8 编码防乱码）。" : "Format your own personal media URLs in a standard UTF-8 #EXTM3U playlist.");
+        checklist.push(isZh ? "驻车影院严格遵守纯自有片源（BYOC），绝不内置任何第三方影视或直播源。" : "CabinReel is strictly BYOC — zero built-in third-party movies or broadcast channels.");
+        checklist.push(isZh ? "播放列表仅保存在你的 iPhone 本地，支持断点续播。" : "Playlists stay strictly on your iPhone with resume memory.");
+      }
+
+      if (outStatus) outStatus.textContent = statusTxt;
+      if (outMode) outMode.textContent = modeTxt;
+      if (outTier) outTier.textContent = tierTxt;
+      if (outAdvice) outAdvice.textContent = adviceTxt;
+      if (outList) {
+        outList.innerHTML = checklist.map(function (item) {
+          return "<li>" + item + "</li>";
+        }).join("");
+      }
+    }
+
+    [elIos, elHead, elSource].forEach(function (el) {
+      if (el) el.addEventListener("change", updateChecker);
+    });
+    updateChecker();
+  }
 })();

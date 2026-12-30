@@ -442,7 +442,7 @@
         "Also vacuum the rear or bottom condenser coils once every 12 months to keep compressor energy use low."
       ],
       "faqs": [
-        {"q": "If I already have an under-sink RO system feeding my fridge, do I still need a fridge filter?", "a": "Check your fridge manual — many models provide a bypass plug when fed by an external RO system so you do not double-filter and lose water pressure."},
+        {"q": "If I already have an under-sink RO system feeding my fridge, do I still need a fridge filter?", "a": "Check your fridge manual — many models provide a filter-pass plug when fed by an external RO system so you do not double-filter and lose water pressure."},
         {"q": "Why does my fridge dispenser sputter after a filter swap?", "a": "Trapped air in the new cartridge. Run water in 15-second bursts for 2–3 minutes until the stream is smooth."}
       ]
     },

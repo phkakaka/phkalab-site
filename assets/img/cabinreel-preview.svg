@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="CabinReel Parked CarPlay Video and Audio Fallback Architecture">
+  <rect width="960" height="400" rx="20" fill="#FAF7F1"/>
+  <!-- Left Card: Parked Mode -->
+  <g transform="translate(24,24)">
+    <rect width="444" height="352" rx="16" fill="#1A1C20"/>
+    <rect x="24" y="24" width="110" height="28" rx="14" fill="#1E7E4F"/>
+    <text x="42" y="43" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="13" font-weight="700">PARK (P)</text>
+    <rect x="24" y="70" width="396" height="196" rx="12" fill="#101216" stroke="#39404D" stroke-width="2"/>
+    <polygon points="204,132 204,202 260,167" fill="#D64A1C"/>
+    <text x="24" y="300" fill="#FAF7F1" font-family="-apple-system,sans-serif" font-size="17" font-weight="700">Official iOS 26.4+ CarPlay Parked Video</text>
+    <text x="24" y="326" fill="#9CA3AF" font-family="-apple-system,sans-serif" font-size="13">BYOC: Local MP4/MOV · WebDAV · SMB · Emby · M3U</text>
+  </g>
+  <!-- Right Card: Drive Fallback -->
+  <g transform="translate(492,24)">
+    <rect width="444" height="352" rx="16" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="2"/>
+    <rect x="24" y="24" width="166" height="28" rx="14" fill="#D64A1C"/>
+    <text x="40" y="43" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="13" font-weight="700">DRIVE · AUDIO ONLY</text>
+    <g transform="translate(24,84)">
+      <rect width="396" height="168" rx="12" fill="#FAF7F1" stroke="#E5E0D5" stroke-width="2"/>
+      <rect x="24" y="36" width="84" height="84" rx="14" fill="#1A1C20"/>
+      <circle cx="66" cy="78" r="18" fill="#D64A1C"/>
+      <text x="128" y="68" fill="#1A1C20" font-family="-apple-system,sans-serif" font-size="17" font-weight="700">CarPlay Now Playing Audio</text>
+      <text x="128" y="94" fill="#565B66" font-family="-apple-system,sans-serif" font-size="13">Seamless audio fallback when shifting out of Park</text>
+      <text x="128" y="116" fill="#565B66" font-family="-apple-system,sans-serif" font-size="13">or on audio-only head units</text>
+    </g>
+    <text x="24" y="298" fill="#1A1C20" font-family="-apple-system,sans-serif" font-size="17" font-weight="700">Safety-First Automatic Fallback</text>
+    <text x="24" y="324" fill="#565B66" font-family="-apple-system,sans-serif" font-size="13">Zero built-in content · NAS credentials stored in iOS Keychain</text>
+  </g>
+</svg>

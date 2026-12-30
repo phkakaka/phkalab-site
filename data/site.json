@@ -347,6 +347,89 @@
           }
         ]
       }
+    },
+    "cabinreel": {
+      "id": "cabinreel",
+      "software_version": "1.0",
+      "coming_soon": true,
+      "app_store_id": "",
+      "app_store_url": "",
+      "icon": "/assets/img/icon-cabinreel.svg",
+      "header_image": "/assets/img/cabinreel-preview.svg",
+      "en": {
+        "name": "CabinReel",
+        "full_name": "CabinReel — Parked CarPlay Video & Private NAS Player",
+        "tagline": "Official iOS 26.4+ CarPlay parked video player for your own files & NAS (Coming Soon)",
+        "short_desc": "Safe, Park-only (P) CarPlay video playback built on Apple's official iOS 26.4+ CarPlay Video framework. Strictly BYOC (no built-in media): free local MP4/MOV import, plus Pro direct connections to private WebDAV, SMB, Emby (Synology/ZSpace), personal M3U playlists, resume memory, and automatic audio-only fallback when driving.",
+        "hero_desc": "Built on Apple's official iOS 26.4+ CarPlay Video framework for charging stops, lunch breaks, and school pickup waits. CabinReel plays strictly your own media (BYOC) while parked in P gear — automatically falling back to CarPlay audio-only Now Playing the moment you shift out of Park or connect to an audio-only head unit. Important compatibility note: official CarPlay parked video requires both iOS 26.4+ on iPhone AND factory head-unit or compatible adapter firmware supporting Apple's MFi video protocol.",
+        "pricing_note": "Free local MP4/MOV playback; Pro unlocks private NAS (WebDAV/SMB/Emby), M3U playlists & resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
+        "highlights": [
+          "Official iOS 26.4+ CarPlay Video framework — strictly Park-only (P) playback with seamless audio-only Now Playing fallback when driving or on unsupported head units",
+          "100% Bring Your Own Content (BYOC): zero built-in movies, shows, or third-party broadcast feeds",
+          "Free tier: import and play your own local MP4 and MOV videos directly from iPhone Files or Photos",
+          "Pro unlock: direct private NAS access via WebDAV, SMB, and Emby (including quick setup for Synology & ZSpace), user-supplied M3U playlists, and playback resume memory",
+          "Privacy-first architecture: zero accounts, zero ads, zero developer servers — NAS credentials stay encrypted strictly inside iOS Keychain",
+          "Compatibility notice: requires iOS 26.4+ AND a head unit or CarPlay adapter whose firmware supports Apple MFi video (older units automatically fall back to Now Playing audio)"
+        ],
+        "screenshots": [
+          {"src": "/assets/img/cabinreel-preview.svg", "caption": "Park-only (P) CarPlay video with automatic audio-only Now Playing fallback and BYOC local/NAS sources"}
+        ],
+        "faqs": [
+          {
+            "q": "What iPhone and car firmware are required for CarPlay parked video?",
+            "a": "Official CarPlay parked video requires BOTH iOS 26.4+ on your iPhone AND a factory head unit or compatible CarPlay adapter whose firmware supports Apple's MFi video protocol. Older or unsupported head units automatically fall back smoothly to CarPlay audio-only Now Playing."
+          },
+          {
+            "q": "Does CabinReel include any built-in movies or live channels?",
+            "a": "No. CabinReel is strictly Bring Your Own Content (BYOC). You play only your own local MP4/MOV files or your own private WebDAV, SMB, Emby, or user-supplied M3U sources."
+          },
+          {
+            "q": "What is included for free vs CabinReel Pro?",
+            "a": "The free tier supports importing and playing local MP4/MOV videos from iPhone Files or Photos. CabinReel Pro unlocks private NAS protocols (WebDAV, SMB, Emby), personal M3U playlists, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing)."
+          },
+          {
+            "q": "Are my NAS passwords or video lists ever uploaded to a server?",
+            "a": "Never. CabinReel has zero developer servers and zero accounts. Your NAS credentials stay encrypted exclusively inside iOS Keychain on your iPhone."
+          }
+        ]
+      },
+      "zh": {
+        "name": "驻车影院",
+        "full_name": "驻车影院（CabinReel）— CarPlay 驻车视频与私有 NAS 播放器",
+        "tagline": "基于 Apple 官方 iOS 26.4+ 框架的 P 档驻车自有片源播放器（即将上线）",
+        "short_desc": "严格仅限 P 档驻车安全放映，切出 P 档行驶或遇老车机自动平滑降级纯音频 Now Playing。纯自有片源（BYOC）：免费支持本地 MP4/MOV 导入，Pro 解锁 WebDAV / SMB / Emby 私有 NAS（极空间、群晖快捷接入）、自填 M3U 与续播记忆。",
+        "hero_desc": "专为电车快充、车内午休与接娃等待打造。驻车影院（CabinReel）基于 Apple 官方 iOS 26.4+ CarPlay Video 框架，严格仅限驻车（P 档）安全播放你的自有片源（BYOC）；切出 P 档行驶或连接暂不支持视频协议的车机时，自动平滑降级为 CarPlay 纯音频 Now Playing。实车兼容性提示：官方 CarPlay 驻车视频需同时满足 iOS 26.4+ 且车机原厂固件或兼容互联盒支持 Apple MFi 视频协议。",
+        "pricing_note": "免费版支持本地 MP4/MOV 播放；Pro 解锁全部私有 NAS（WebDAV/SMB/Emby）、自填 M3U 与续播记忆，支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）。",
+        "highlights": [
+          "基于 Apple 官方 iOS 26.4+ CarPlay Video 框架：严格仅限 P 档驻车播放，切出 P 档或老车机自动平滑降级为纯音频 Now Playing",
+          "纯自有片源（BYOC）：绝不内置任何第三方影视资源或直播频道",
+          "免费版：支持从 iPhone「文件」或相册直接导入播放本地 MP4 / MOV 视频",
+          "Pro 版：解锁全部私有 NAS 直连（WebDAV / SMB / Emby，含极空间与群晖等家庭私有云快捷接入）、用户自填 M3U 播放列表与断点续播记忆",
+          "严格隐私安全：零账号、零广告、零第三方追踪、零开发者服务器，NAS 凭据仅存于 iOS 本机安全存储 / 钥匙串",
+          "实车兼容说明：需同时满足 iOS 26.4+ 且车机原厂固件或兼容 CarPlay 互联盒支持 Apple MFi 视频协议，暂不支持的老车机自动降级纯音频"
+        ],
+        "screenshots": [
+          {"src": "/assets/img/cabinreel-preview.svg", "caption": "P 档驻车安全放映 + 行驶自动降级纯音频 + 本地与私有 NAS 纯自有片源架构"}
+        ],
+        "faqs": [
+          {
+            "q": "使用 CarPlay 驻车视频需要什么手机和车机条件？",
+            "a": "必须同时满足两项条件：iPhone 运行 iOS 26.4 及以上，且车机原厂固件或兼容 CarPlay 互联盒支持 Apple MFi 视频协议。暂不支持视频协议的老车机将自动平滑降级为 CarPlay 纯音频 Now Playing 播放。"
+          },
+          {
+            "q": "驻车影院内置电影或电视直播源吗？",
+            "a": "绝不内置。驻车影院是纯自有片源（BYOC）工具，仅播放你自己导入的本地 MP4/MOV 视频，或你自己连接的私有 NAS 与个人自填 M3U 地址。"
+          },
+          {
+            "q": "免费版和 Pro 版有什么区别？",
+            "a": "免费版支持导入播放 iPhone 本地 MP4/MOV 视频；Pro 版解锁 WebDAV / SMB / Emby 私有 NAS 直连、个人 M3U 列表与续播记忆，支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）。"
+          },
+          {
+            "q": "我的 NAS 账号密码或播放列表会被上传吗？",
+            "a": "绝不上传。驻车影院零账号、零开发者服务器，所有 NAS 凭据仅加密保存在你的 iOS 本机钥匙串中。"
+          }
+        ]
+      }
     }
   }
 }

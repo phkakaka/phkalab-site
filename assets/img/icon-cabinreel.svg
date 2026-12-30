@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="CabinReel App Icon">
+  <defs>
+    <linearGradient id="crBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1C20"/>
+      <stop offset="100%" stop-color="#2A2F38"/>
+    </linearGradient>
+    <linearGradient id="crAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D64A1C"/>
+      <stop offset="100%" stop-color="#EA6B35"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#crBg)"/>
+  <rect x="34" y="54" width="188" height="118" rx="18" fill="#101216" stroke="#474E5C" stroke-width="4"/>
+  <polygon points="112,86 112,140 158,113" fill="url(#crAccent)"/>
+  <rect x="50" y="188" width="156" height="28" rx="14" fill="#232730" stroke="#3B414E" stroke-width="2"/>
+  <circle cx="72" cy="202" r="8" fill="#1E7E4F"/>
+  <text x="90" y="207" fill="#FAF7F1" font-family="ui-monospace,SF Mono,monospace" font-size="14" font-weight="700">PARK · P</text>
+</svg>
