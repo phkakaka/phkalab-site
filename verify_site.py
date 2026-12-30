@@ -54,6 +54,7 @@ FORBIDDEN_TERMS = [
     "turn-by-turn navigation",
     # CabinReel trademark / streaming / prohibited redlines
     "parkcinema",
+    "park cinema",
     "car cinema",
     "car tv",
     "cartube",
@@ -64,6 +65,7 @@ FORBIDDEN_TERMS = [
     "爱奇艺",
     "腾讯视频",
     "优酷",
+    "爱优腾",
     "行车观看",
     "开车看剧",
     "解除限速",
@@ -155,7 +157,9 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         "mistatlas" in rel_path.lower()
         or "travel-exploration-calculator" in rel_path.lower()
         or "travel-fog-calculator" in rel_path.lower()
+        or "best-fog-of-war-exploration-map-apps-ios" in rel_path.lower()
     )
+    is_cabinreel_pillar = "best-ios-26-4-carplay-video-apps-parked-nas" in rel_path.lower()
     if not is_mistatlas_page and rel_path not in ("llms.txt", "llms-full.txt", "index.html", "zh/index.html"):
         for term in NON_MISTATLAS_PRICE_FORBIDDEN:
             if term.lower() in low:
@@ -171,6 +175,10 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         main_m = re.search(r"<main>(.*?)</main>", text, re.DOTALL | re.IGNORECASE)
         if main_m and "carplay" in main_m.group(1).lower():
             hits.append(f"{rel_path}: MistAtlas <main> body contains forbidden term 'carplay'")
+    if is_cabinreel_pillar:
+        for term in ("offline-first", "离线优先", "zero subscriptions", "零订阅"):
+            if term in low:
+                hits.append(f"{rel_path}: CabinReel pillar forbidden term '{term}'")
     return hits
 
 
@@ -201,13 +209,30 @@ def main() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     content_html = [p for p in html_files if p.name != "404.html"]
 
-    if len(content_html) < 310:
-        errors.append(f"Expected >= 310 content HTML pages, found {len(content_html)}")
+    if len(content_html) < 318:
+        errors.append(f"Expected >= 318 content HTML pages, found {len(content_html)}")
 
     # Check required infra files
     for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
         if not (DIST / req).exists():
             errors.append(f"Missing required file: {req}")
+
+    # Check IndexNow key verification file
+    indexnow_key_file = ROOT / "indexnow_key.txt"
+    indexnow_key = ""
+    if not indexnow_key_file.exists():
+        errors.append("Missing root indexnow_key.txt")
+    else:
+        raw_key = indexnow_key_file.read_text(encoding="utf-8")
+        indexnow_key = raw_key.strip()
+        if not re.fullmatch(r"[0-9a-f]{32}", indexnow_key):
+            errors.append(f"indexnow_key.txt must be 32 lowercase hex chars, got '{indexnow_key}'")
+        else:
+            dist_key_file = DIST / f"{indexnow_key}.txt"
+            if not dist_key_file.exists():
+                errors.append(f"Missing dist/{indexnow_key}.txt for IndexNow verification")
+            elif dist_key_file.read_text(encoding="utf-8").strip() != indexnow_key:
+                errors.append(f"dist/{indexnow_key}.txt content mismatch with indexnow_key.txt")
 
     # Scan all text files in dist/ for forbidden words
     text_exts = {".html", ".txt", ".xml", ".js", ".css"}
@@ -368,6 +393,12 @@ def main() -> int:
         "/zh/tools/carplay-parked-video-checker/",
         "/guides/",
         "/zh/guides/",
+        "/guides/best-ios-26-4-carplay-video-apps-parked-nas/",
+        "/zh/guides/best-ios-26-4-carplay-video-apps-parked-nas/",
+        "/guides/best-fog-of-war-exploration-map-apps-ios/",
+        "/zh/guides/best-fog-of-war-exploration-map-apps-ios/",
+        "/guides/home-consumables-replacement-schedule-tracker-guide/",
+        "/zh/guides/home-consumables-replacement-schedule-tracker-guide/",
         "/guides/mistatlas/four-original-game-inspired-map-themes/",
         "/zh/guides/mistatlas/citywalk-route-planning-and-fog-clearing/",
         "/guides/cabinreel/ev-charging-wait-parked-carplay-video-guide/",
@@ -385,6 +416,8 @@ def main() -> int:
         "/sitemap.xml",
         "/robots.txt",
     ]
+    if indexnow_key:
+        smoke_paths.append(f"/{indexnow_key}.txt")
     try:
         for sp in smoke_paths:
             url = f"http://127.0.0.1:{port}{sp}"
@@ -393,7 +426,8 @@ def main() -> int:
                     if resp.status != 200:
                         errors.append(f"HTTP {resp.status} for {sp}")
                     body = resp.read()
-                    if len(body) < 100:
+                    min_bytes = 32 if (indexnow_key and sp == f"/{indexnow_key}.txt") else 100
+                    if len(body) < min_bytes:
                         errors.append(f"Suspiciously small response ({len(body)} bytes) for {sp}")
             except Exception as exc:
                 errors.append(f"HTTP error for {sp}: {exc}")

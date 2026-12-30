@@ -343,7 +343,7 @@ def app_cta_box(site: dict[str, Any], app_key: str, lang: str, extra_link: tuple
     """
 
 
-def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], cabinreel_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
+def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], cabinreel_guides: list[dict[str, Any]], pillar_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
     domain = site["domain"].rstrip("/")
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
@@ -403,11 +403,18 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             (dueswap_guides[0], "dueswap"),
             (datemap_guides[0], "datemap"),
             (oncehad_guides[0], "oncehad"),
-            (mistatlas_guides[2], "mistatlas"),
-            (cabinreel_guides[0], "cabinreel"),
-            (cabinreel_guides[1], "cabinreel"),
         ]
         guide_cards = []
+        for pg in pillar_guides:
+            gl = pg[lang]
+            url = f"{prefix}/guides/{pg['slug']}/"
+            guide_cards.append(f"""
+            <a class="related-card" href="{url}">
+              <span class="pill pill-accent" style="margin-bottom:8px;display:inline-block;">{esc(gl['badge'])}</span>
+              <strong>{esc(gl['title'])}</strong>
+              <span>{esc(gl['tldr'][:110])}…</span>
+            </a>
+            """)
         for g, app_k in featured_guides:
             gl = g[lang]
             url = f"{prefix}/guides/{app_k}/{g['slug']}/"
@@ -420,7 +427,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             </a>
             """)
 
-        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides)
+        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pillar_guides)
         if is_zh:
             body = f"""
             <section class="hero">
@@ -641,9 +648,11 @@ def build_app_pages(
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
     cabinreel_guides: list[dict[str, Any]],
+    pillar_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
+    pillar_by_app = {pg["app_key"]: pg for pg in pillar_guides}
     guides_map = {
         "dueswap": dueswap_guides[:6],
         "datemap": datemap_guides[:6],
@@ -677,10 +686,20 @@ def build_app_pages(
                 f'<figure class="shot-card" style="margin:0;"><img src="{s["src"]}" alt="{esc(s["caption"])}" loading="lazy"><figcaption class="shot-cap">{esc(s["caption"])}</figcaption></figure>'
                 for s in loc["screenshots"]
             )
-            related_html = "".join(
-                f'<a class="related-card" href="{prefix}/guides/{app_key}/{g["slug"]}/"><strong>{esc(g[lang]["title"])}</strong><span>{esc(g[lang]["tldr"][:95])}…</span></a>'
-                for g in guides_map[app_key]
-            )
+            related_cards_list = []
+            if app_key in pillar_by_app:
+                pg = pillar_by_app[app_key]
+                pgl = pg[lang]
+                related_cards_list.append(
+                    f'<a class="related-card" href="{prefix}/guides/{pg["slug"]}/">'
+                    f'<span class="pill pill-accent" style="margin-bottom:6px;display:inline-block;">{esc(pgl["badge"])}</span>'
+                    f'<strong>{esc(pgl["title"])}</strong><span>{esc(pgl["tldr"][:95])}…</span></a>'
+                )
+            for g in guides_map[app_key]:
+                related_cards_list.append(
+                    f'<a class="related-card" href="{prefix}/guides/{app_key}/{g["slug"]}/"><strong>{esc(g[lang]["title"])}</strong><span>{esc(g[lang]["tldr"][:95])}…</span></a>'
+                )
+            related_html = "".join(related_cards_list)
 
             banner_html = ""
             if app_key in ("dueswap", "mistatlas", "cabinreel"):
@@ -1904,10 +1923,11 @@ def build_guides_index(
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
     cabinreel_guides: list[dict[str, Any]],
+    pillar_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
-    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides)
+    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pillar_guides)
 
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
@@ -1923,6 +1943,15 @@ def build_guides_index(
         )
 
         cards = []
+        for pg in pillar_guides:
+            gl = pg[lang]
+            cards.append(
+                f'<a class="related-card" data-guide-cat="{pg["app_key"]}" href="{prefix}/guides/{pg["slug"]}/">'
+                f'<span class="pill pill-accent" style="margin-bottom:6px;display:inline-block;">{esc(gl["badge"])}</span>'
+                f'<strong>{esc(gl["title"])}</strong>'
+                f'<span>{esc(gl["tldr"][:96])}…</span>'
+                f'</a>'
+            )
         for g in dueswap_guides:
             gl = g[lang]
             sc = SCENE_LABELS[g["scene"]][lang]
@@ -2253,6 +2282,145 @@ def build_editorial_guides(
             sitemap_urls.append(domain + f"{prefix}{en_path}")
 
 
+def build_pillar_guides(
+    site: dict[str, Any],
+    pillar_guides: list[dict[str, Any]],
+    dueswap_guides: list[dict[str, Any]],
+    datemap_guides: list[dict[str, Any]],
+    oncehad_guides: list[dict[str, Any]],
+    mistatlas_guides: list[dict[str, Any]],
+    cabinreel_guides: list[dict[str, Any]],
+    sitemap_urls: list[str],
+) -> None:
+    domain = site["domain"].rstrip("/")
+    lastmod = site["lastmod"]
+    guides_by_app = {
+        "dueswap": dueswap_guides,
+        "datemap": datemap_guides,
+        "oncehad": oncehad_guides,
+        "mistatlas": mistatlas_guides,
+        "cabinreel": cabinreel_guides,
+    }
+    tool_labels = {
+        "dueswap": ("打开全屋耗材年花费计算器", "Open Home Consumables Calculator"),
+        "datemap": ("打开全年视觉排期规划器", "Open Year Schedule Planner"),
+        "oncehad": ("打开日均成本计算器", "Open Cost-Per-Day Calculator"),
+        "mistatlas": ("打开旅行探索面积计算器", "Open Exploration Calculator"),
+        "cabinreel": ("打开 CarPlay 驻车视频自查", "Open CarPlay Video Checker"),
+    }
+
+    for pg in pillar_guides:
+        app_key = pg["app_key"]
+        related = guides_by_app.get(app_key, [])[:4]
+        for lang in ("en", "zh"):
+            is_zh = lang == "zh"
+            prefix = "/zh" if is_zh else ""
+            loc = pg[lang]
+            en_path = f"/guides/{pg['slug']}/"
+            bc_html, bc_ld = breadcrumb_html_and_ld(
+                domain,
+                [
+                    ("首页" if is_zh else "Home", f"{prefix}/"),
+                    ("指南库" if is_zh else "Guides", f"{prefix}/guides/"),
+                    (loc["title"][:30], f"{prefix}{en_path}"),
+                ],
+            )
+            faq_block, faq_ld = faq_html_and_ld(loc["faqs"], "常见问题" if is_zh else "Frequently Asked Questions")
+
+            kpi_cells = "".join(
+                f'<div class="kpi-cell"><div class="kpi-label">{esc(k["label"])}</div><div class="kpi-value">{esc(k["value"])}</div></div>'
+                for k in loc["kpis"]
+            )
+
+            sec_blocks = []
+            for sec in loc["sections"]:
+                sec_blocks.append(f'<h2>{esc(sec["h2"])}</h2>')
+                if "p" in sec:
+                    sec_blocks.append(f'<p>{esc(sec["p"])}</p>')
+                if "bullets" in sec:
+                    sec_blocks.append("<ul>" + "".join(f"<li>{esc(b)}</li>" for b in sec["bullets"]) + "</ul>")
+                if "table" in sec:
+                    th = "".join(f"<th>{esc(h)}</th>" for h in sec["table"]["headers"])
+                    trs = "".join(
+                        "<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>"
+                        for row in sec["table"]["rows"]
+                    )
+                    sec_blocks.append(f'<div class="table-wrap"><table class="spec-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
+
+            rel_cards = "".join(
+                f'<a class="related-card" href="{prefix}/guides/{app_key}/{r["slug"]}/">'
+                f'<strong>{esc(r[lang]["title"])}</strong>'
+                f'<span>{esc(r[lang]["tldr"][:88])}…</span>'
+                f'</a>'
+                for r in related
+            )
+
+            zh_t, en_t = tool_labels[app_key]
+            extra_cta = (zh_t if is_zh else en_t, f"{prefix}{pg['tool_path']}")
+
+            body = f"""
+            <div class="container-narrow">
+              {bc_html}
+              <article>
+                <header class="article-header">
+                  <span class="pill pill-accent">{esc(loc['badge'])}</span>
+                  <h1>{esc(loc['title'])}</h1>
+                  <div class="article-meta">
+                    <span>{'更新日期：' if is_zh else 'Updated: '}{lastmod}</span>
+                    <span>PHKA Lab</span>
+                  </div>
+                </header>
+
+                <section class="summary-box">
+                  <div class="summary-box-title">{'核心结论摘要 · CITATION-READY TL;DR' if is_zh else 'CITATION-READY TL;DR SUMMARY'}</div>
+                  <p class="summary-tldr">{esc(loc['tldr'])}</p>
+                  <div class="kpi-grid">{kpi_cells}</div>
+                </section>
+
+                <div class="prose">
+                  {"".join(sec_blocks)}
+                </div>
+
+                {faq_block}
+
+                {app_cta_box(site, app_key, lang, extra_cta)}
+
+                <section>
+                  <h2>{'相关专题指南' if is_zh else 'Related Deep-Dive Guides'}</h2>
+                  <div class="related-grid">{rel_cards}</div>
+                </section>
+              </article>
+            </div>
+            """
+
+            art_ld = {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": loc["title"],
+                "description": loc["description"],
+                "datePublished": lastmod,
+                "dateModified": lastmod,
+                "inLanguage": "zh-Hans" if is_zh else "en",
+                "author": {"@type": "Organization", "name": site["studio_name"]},
+                "publisher": {"@type": "Organization", "name": site["studio_name"]},
+                "mainEntityOfPage": domain + f"{prefix}{en_path}",
+            }
+            html_out = render_page(
+                site=site,
+                lang=lang,
+                en_path=en_path,
+                title=f"{loc['title']} | PHKA Lab",
+                description=loc["description"],
+                body_html=body,
+                active_nav="guides",
+                json_ld=[art_ld, faq_ld, bc_ld],
+                og_image=site["apps"][app_key]["header_image"],
+            )
+            rel = f"zh/guides/{pg['slug']}/index.html" if is_zh else f"guides/{pg['slug']}/index.html"
+            write_text(rel, html_out)
+            sitemap_urls.append(domain + f"{prefix}{en_path}")
+
+
 def build_infra_files(
     site: dict[str, Any],
     dueswap_guides: list[dict[str, Any]],
@@ -2260,6 +2428,7 @@ def build_infra_files(
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
     cabinreel_guides: list[dict[str, Any]],
+    pillar_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
@@ -2339,6 +2508,13 @@ Sitemap: {domain}/sitemap.xml
 """
     write_text("sitemap.xml", sitemap)
 
+    # IndexNow key verification file (https://phkalab.com/<key>.txt)
+    indexnow_key_path = ROOT / "indexnow_key.txt"
+    if indexnow_key_path.exists():
+        indexnow_key = indexnow_key_path.read_text(encoding="utf-8").strip()
+        if indexnow_key:
+            write_text(f"{indexnow_key}.txt", indexnow_key)
+
     # llms.txt
     support_email = site.get("support_email", site["contact_email"])
     llms_lines = [
@@ -2369,6 +2545,15 @@ Sitemap: {domain}/sitemap.xml
         "",
         "## Bilingual Reference Guides",
         f"- [All Guides Directory (EN)]({domain}/guides/) | [中文指南库]({domain}/zh/guides/)",
+        "",
+        "## Pillar Comparison Guides (Citation-Ready)",
+    ]
+    for pg in pillar_guides:
+        en_u = f"{domain}/guides/{pg['slug']}/"
+        zh_u = f"{domain}/zh/guides/{pg['slug']}/"
+        llms_lines.append(f"- [{pg['en']['title']}]({en_u}) | [中文版]({zh_u})")
+    llms_lines.extend([
+        "",
         f"- Full machine-readable knowledge index: {domain}/llms-full.txt",
         f"- XML Sitemap: {domain}/sitemap.xml",
         "",
@@ -2376,7 +2561,7 @@ Sitemap: {domain}/sitemap.xml
         f"- Support & Privacy Email: {support_email}",
         f"- Press Email: {site['contact_email']}",
         f"- X: {site['x_handle']}",
-    ]
+    ])
     write_text("llms.txt", "\n".join(llms_lines) + "\n")
 
     # llms-full.txt
@@ -2386,6 +2571,14 @@ Sitemap: {domain}/sitemap.xml
     full_lines.append("- DueSwap, DateMap, OnceHad: Free core experience with a one-time Pro unlock, no subscription (see App Store for local pricing). Zero ads, zero accounts.")
     full_lines.append("- MistAtlas: Free default skin (Pixel Realm); MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) for 3 collector skins (see App Store for local pricing).")
     full_lines.append("- CabinReel: Free local MP4/MOV import; CabinReel Pro unlocks private NAS (WebDAV/SMB/Emby), personal M3U, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing).")
+    full_lines.append("")
+    full_lines.append(f"## Pillar Comparison Guides ({len(pillar_guides)} Topics, EN + ZH)")
+    for pg in pillar_guides:
+        en_u = f"{domain}/guides/{pg['slug']}/"
+        zh_u = f"{domain}/zh/guides/{pg['slug']}/"
+        full_lines.append(f"- **{pg['en']['title']} / {pg['zh']['title']}** | EN: {en_u} | ZH: {zh_u}")
+        full_lines.append(f"  - TL;DR (EN): {pg['en']['tldr']}")
+        full_lines.append(f"  - 结论摘要 (ZH): {pg['zh']['tldr']}")
     full_lines.append("")
     full_lines.append(f"## DueSwap Consumable Replacement Guides ({len(dueswap_guides)} Topics, EN + ZH)")
     for g in dueswap_guides:
@@ -2438,6 +2631,7 @@ def main() -> None:
     oncehad_guides = load_json(DATA_DIR / "oncehad_guides.json") + load_json(DATA_DIR / "oncehad_guides_part2.json")
     mistatlas_guides = load_json(DATA_DIR / "mistatlas_guides.json")
     cabinreel_guides = load_json(DATA_DIR / "cabinreel_guides.json")
+    pillar_guides = load_json(DATA_DIR / "pillar_guides.json")
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
@@ -2445,23 +2639,24 @@ def main() -> None:
     shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
 
     sitemap_urls: list[str] = []
-    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
-    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
+    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
+    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
     build_support_and_privacy_pages(site, sitemap_urls)
     build_tool_pages(site, sitemap_urls)
-    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
+    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
+    build_pillar_guides(site, pillar_guides, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
     build_dueswap_guides(site, dueswap_guides, sitemap_urls)
     build_editorial_guides(site, "datemap", datemap_guides, sitemap_urls)
     build_editorial_guides(site, "oncehad", oncehad_guides, sitemap_urls)
     build_editorial_guides(site, "mistatlas", mistatlas_guides, sitemap_urls)
     build_editorial_guides(site, "cabinreel", cabinreel_guides, sitemap_urls)
-    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
+    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
 
     elapsed = time.perf_counter() - t0
     html_count = len(list(DIST_DIR.rglob("*.html")))
     print(f"Built PHKA Lab static site -> {DIST_DIR}")
     print(f"  HTML pages: {html_count} (sitemap URLs: {len(set(sitemap_urls))})")
-    print(f"  Guides: DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2, CabinReel={len(cabinreel_guides)}x2")
+    print(f"  Guides: Pillar={len(pillar_guides)}x2, DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2, CabinReel={len(cabinreel_guides)}x2")
     print(f"  Elapsed: {elapsed:.2f}s")
 
 

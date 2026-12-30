@@ -1,0 +1,377 @@
+[
+  {
+    "slug": "best-ios-26-4-carplay-video-apps-parked-nas",
+    "app_key": "cabinreel",
+    "tool_path": "/tools/carplay-parked-video-checker/",
+    "en": {
+      "badge": "Pillar Comparison · iOS 26.4 CarPlay Video",
+      "title": "Best iOS 26.4 CarPlay Video Apps for Parked EV Charging & Private NAS (2027 Guide)",
+      "description": "Objective 2027 comparison of official iOS 26.4 CarPlay parked video apps, iPhone-only NAS players, and aftermarket hardware boxes — covering Park (P) safety, audio fallback, WebDAV, SMB, Emby, and privacy.",
+      "tldr": "Starting with iOS 26.4, Apple introduced an official CarPlay Video framework strictly for parked (P gear) viewing. Compared with phone-only NAS players or aftermarket hardware boxes, a native Bring Your Own Content (BYOC) app like CabinReel delivers dashboard playback of local MP4/MOV files and private NAS libraries (WebDAV, SMB, Emby, personal M3U) with automatic CarPlay audio-only fallback when driving and zero developer servers.",
+      "kpis": [
+        {"label": "Official Requirement", "value": "iOS 26.4+ & MFi Video"},
+        {"label": "Safety Enforcement", "value": "Park (P) Only + Audio Fallback"},
+        {"label": "Supported Protocols", "value": "Local / WebDAV / SMB / Emby / M3U"}
+      ],
+      "sections": [
+        {
+          "h2": "Three Parked In-Car Video Approaches Compared (2027)",
+          "p": "Drivers waiting 25–40 minutes at EV DC fast chargers, during office lunch breaks, or in school pickup lines generally weigh three distinct technical routes. Below is an objective side-by-side breakdown by approach type.",
+          "table": {
+            "headers": ["Dimension", "1. Official iOS 26.4 CarPlay Video App (e.g., CabinReel)", "2. Traditional iPhone-Only NAS Player", "3. Aftermarket Android Hardware Box"],
+            "rows": [
+              ["Dashboard Display", "Native CarPlay video on MFi video head units while in Park (P)", "iPhone screen only; CarPlay shows audio metadata only", "External USB dongle mimicking CarPlay display"],
+              ["Driving Safety Gate", "Strict iOS Park (P) gate; automatic CarPlay Now Playing audio fallback when shifting out of Park", "No dashboard video; audio continues via CarPlay", "Varies by box firmware; often lacks native iOS gear integration"],
+              ["Extra Hardware & Cost", "Zero extra box on compatible vehicles", "None (mount needed for iPhone)", "Requires $100–$250 dongle, extra heat, and separate boot wait"],
+              ["Private NAS Protocols", "Direct WebDAV, SMB, Emby & personal M3U (BYOC)", "Strong protocol support on iPhone screen", "Requires installing Android apps and sharing a phone hotspot"],
+              ["Credential Privacy", "Encrypted inside Apple iOS Keychain; zero developer servers", "App-dependent sandbox", "Credentials stored on unverified third-party dongle OS"]
+            ]
+          }
+        },
+        {
+          "h2": "How Apple's iOS 26.4 Park-Only Safety & Audio Fallback Works",
+          "p": "Apple designed CarPlay Video strictly for stationary waiting moments. Two hardware-and-software conditions must be met simultaneously before video renders on the dashboard:",
+          "bullets": [
+            "Your iPhone must run iOS 26.4 or later.",
+            "Your vehicle's factory head unit (or compatible CarPlay adapter) must run firmware implementing Apple's MFi video protocol and accurately report Park (P) gear state.",
+            "The moment you shift from Park (P) into Drive or Reverse — or if you connect to an older audio-only head unit — CabinReel automatically stops dashboard video and transitions smoothly into standard CarPlay Now Playing audio so steering-wheel buttons continue working safely."
+          ]
+        },
+        {
+          "h2": "Private NAS & Remote Access Setup: WebDAV, SMB, Emby, Synology & ZSpace",
+          "p": "CabinReel follows a strict Bring Your Own Content (BYOC) model with zero built-in movies or broadcast feeds. Here is how to pick the cleanest protocol for your personal library:",
+          "bullets": [
+            "Local MP4 / MOV (Free Tier): Import H.264 or HEVC 1080p MP4/MOV clips from iPhone Files or Photos. Ideal for underground EV charging garages with weak cellular reception.",
+            "WebDAV over HTTPS (Pro): The lightest remote option for Synology DSM, ZSpace, or custom Linux NAS over 5G. Create a dedicated read-only user account scoped strictly to your media folder.",
+            "SMB v2/v3 (Pro): Best for home driveway Wi-Fi or over a private encrypted Tailscale / WireGuard mesh tunnel. Never expose SMB port 445 directly to the public internet.",
+            "Emby & Personal M3U (Pro): Connect directly to your self-hosted Emby server for organized libraries and resume memory, or import your own UTF-8 #EXTM3U playlists pointing strictly to personal media URLs."
+          ]
+        },
+        {
+          "h2": "Privacy Boundaries, Pricing Model & Who Should Choose Each Route",
+          "bullets": [
+            "Privacy boundary: CabinReel runs with zero user accounts, zero ads, and zero developer relay servers. Every NAS request goes directly from your iPhone to your own home server, and NAS credentials stay encrypted exclusively inside Apple's iOS Keychain.",
+            "Pricing transparency: Local MP4/MOV import is free; CabinReel Pro unlocks WebDAV, SMB, Emby, personal M3U playlists, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
+            "Who fits best: EV drivers and commuters with iOS 26.4+ who already own local videos or a home NAS (Synology, ZSpace, Emby) and want clean, compliant parked playback without dashboard hardware clutter."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Do all CarPlay vehicles automatically show parked video once I update to iOS 26.4?", "a": "No. Both iOS 26.4+ on iPhone AND head-unit (or compatible adapter) firmware supporting Apple's MFi video protocol are required. Older audio-only units automatically receive smooth CarPlay Now Playing audio fallback."},
+        {"q": "Does CabinReel include built-in movies, shows, or live TV channels?", "a": "No. CabinReel is strictly Bring Your Own Content (BYOC) and plays only your own local MP4/MOV files or your private NAS (WebDAV, SMB, Emby) and user-supplied personal M3U links."},
+        {"q": "What happens if I shift out of Park while watching an episode?", "a": "Dashboard video stops immediately per Apple's safety gate, and playback continues smoothly as CarPlay Now Playing audio while Pro remembers your exact resume timestamp."},
+        {"q": "Can I reach my home Synology or ZSpace NAS over 5G while charging away from home?", "a": "Yes. Use HTTPS WebDAV or Emby with a valid TLS certificate, or route SMB/WebDAV securely through a private Tailscale or WireGuard tunnel directly from your iPhone."},
+        {"q": "Does PHKA Lab store my NAS password or watch history?", "a": "Never. CabinReel has zero developer servers and zero accounts; all NAS credentials stay encrypted inside iOS Keychain on your iPhone."},
+        {"q": "How can I check compatibility before setting up my NAS?", "a": "Use our free CarPlay Parked Video Compatibility & NAS Checklist tool to verify your iOS version, head-unit firmware status, and recommended protocol in 15 seconds."}
+      ]
+    },
+    "zh": {
+      "badge": "王牌深度对比 · iOS 26.4 CarPlay 驻车视频",
+      "title": "2027 iOS 26.4 CarPlay 驻车视频播放器实测对比：本机视频与私有 NAS（极空间/群晖/Emby/SMB/WebDAV）完全指南",
+      "description": "客观对比 Apple 官方 iOS 26.4 原生 CarPlay 驻车视频方案（驻车影院 CabinReel）、仅手机端 NAS 播放器与第三方安卓互联盒，详拆 P 档安全降级、极空间/群晖接入与隐私边界。",
+      "tldr": "iOS 26.4 起 Apple 正式开放官方 CarPlay Video 驻车视频框架（严格仅限 P 档）。相比只能看手机小屏的传统播放器或需外挂发热的第三方安卓盒子，基于官方框架的纯自有片源（BYOC）应用驻车影院（CabinReel）兼顾了车机大屏安全放映、切出 P 档自动降级纯音频、免费本机 MP4/MOV 与 Pro 私有 NAS（WebDAV/SMB/Emby/M3U）直连，且零开发者中转服务器。",
+      "kpis": [
+        {"label": "官方双重前提", "value": "iOS 26.4+ 且车机支持 MFi 视频"},
+        {"label": "安全底线", "value": "仅 P 档放画面 · 行驶自动纯音频"},
+        {"label": "私有云支持", "value": "本地 / WebDAV / SMB / Emby / M3U"}
+      ],
+      "sections": [
+        {
+          "h2": "三类车内驻车观影路线客观对比（2027）",
+          "p": "新能源快充 25–40 分钟、公司午休或校门口接娃等待时，车主通常在三种技术路线间权衡。下表按方案类型给出中立对比：",
+          "table": {
+            "headers": ["对比维度", "1. Apple 官方 iOS 26.4 驻车视频方案（如驻车影院 CabinReel）", "2. 传统仅限 iPhone 屏幕的 NAS 播放器", "3. 第三方安卓 CarPlay AI 盒子硬件"],
+            "rows": [
+              ["车机大屏呈现", "兼容 MFi 视频协议车机 P 档原生大屏放映", "仅手机屏幕播放，车机仅显示音频信息", "外接 USB 盒子模拟 CarPlay 投射画面"],
+              ["行车安全机制", "严格遵循官方 P 档门禁，挂 D/R 档自动平滑降级 CarPlay 纯音频", "车机无画面，音频持续通过 CarPlay 输出", "依赖盒子各自固件，稳定性与合规性参差不齐"],
+              ["额外硬件与成本", "兼容车机零额外硬件负担", "无硬件（需自配手机支架）", "需另购数百至千元盒子，存在冷启动慢与发热问题"],
+              ["私有 NAS 接入", "直连 WebDAV / SMB / Emby 与个人 M3U（纯自有片源 BYOC）", "手机端协议丰富但无法上车机原生大屏", "需在盒子单独装安卓端并开手机热点共享流量"],
+              ["NAS 凭据隐私", "仅加密存于苹果 iOS 本机钥匙串，零开发者服务器", "取决于各 App 本地沙盒实现", "账密保存在第三方杂牌盒子系统中风险较高"]
+            ]
+          }
+        },
+        {
+          "h2": "iOS 26.4 官方驻车安全机制与车机固件双重要求",
+          "p": "想在车机大屏流畅启用官方 CarPlay 驻车视频，必须同时满足手机与车机两端的硬件握手条件：",
+          "bullets": [
+            "手机端：iPhone 升级至 iOS 26.4 或更高版本。",
+            "车机端：原厂车机固件（或明确通过认证的兼容 CarPlay 互联盒固件）支持 Apple MFi 视频协议并准确上报 P 档驻车状态。",
+            "平滑降级兜底：一旦挂出 P 档准备起步，或连接暂不支持视频协议的老车机时，驻车影院会自动退出视频画面、无缝切换为标准 CarPlay 纯音频 Now Playing，方向盘切歌与暂停键照常可用。"
+          ]
+        },
+        {
+          "h2": "极空间 / 群晖 / Emby / SMB / WebDAV 与远程组网接入要点",
+          "p": "驻车影院严格坚持纯自有片源（BYOC），绝不内置任何第三方影视或直播源。根据你家里的网络与 NAS 设备，推荐如下接入策略：",
+          "bullets": [
+            "iPhone 本地 MP4 / MOV（免费版即享）：从系统「文件」或相册直接导入 1080p H.264 / HEVC 视频。在地下车库快充没信号时零缓冲、最省流量。",
+            "WebDAV + HTTPS（Pro）：极空间、群晖 DSM 外网 5G 驻车观影最轻量的直连方式。强烈建议在 NAS 后台为影音目录建一个「只读子账号」并配有效 HTTPS 证书。",
+            "SMB v2/v3 + 局域网 / Tailscale（Pro）：在家车库 Wi-Fi 或通过 Tailscale / WireGuard 个人私有组网加密打通时，SMB 直读速度极快（切勿把 445 端口裸露到公网）。",
+            "Emby 自建媒体库与个人 M3U（Pro）：直连自建 Emby 服务器享清晰剧集分类与断点续播；或导入标准 UTF-8 编码的个人 #EXTM3U 列表。"
+          ]
+        },
+        {
+          "h2": "隐私边界、定价模式与适用人群",
+          "bullets": [
+            "隐私边界：零账号注册、零广告、零开发者中转服务器。所有 NAS 与 M3U 请求由你的 iPhone 直接发往你自己的服务器，NAS 登录凭据严格加密保存在 iOS 本机钥匙串中。",
+            "定价透明：本地 MP4/MOV 导入播放免费；Pro 版解锁 WebDAV / SMB / Emby 私有 NAS、个人 M3U 播放列表与续播记忆，支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）。",
+            "最适合谁：拥有 iOS 26.4+ iPhone、常有电车快充/午休/接娃等待场景，且家里已有极空间、群晖、Emby 或本地片库的车主。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "升级 iOS 26.4 后，是不是所有支持 CarPlay 的车都能立刻看驻车视频？", "a": "不是。官方驻车视频需同时满足 iOS 26.4+ 且车机原厂固件或兼容互联盒支持 Apple MFi 视频协议；暂不支持的老车机会自动平滑降级为 CarPlay 纯音频 Now Playing。"},
+        {"q": "驻车影院里面自带电影资源或电视直播源吗？", "a": "绝不内置。驻车影院采用纯自有片源（BYOC）模式，仅播放你自己导入的本地 MP4/MOV 或你自己连接的私有 NAS 与个人 M3U 地址。"},
+        {"q": "正在看片时挂 D 档起步会发生什么？", "a": "切出 P 档瞬间车机屏幕会自动停止视频渲染，无缝降级为纯音频 Now Playing，同时 Pro 版会精准记住断点秒数方便下次驻车续播。"},
+        {"q": "在外充电用 5G 怎么连家里的极空间或群晖？", "a": "推荐配置 HTTPS WebDAV、HTTPS Emby，或使用 Tailscale 等个人加密组网工具安全打通 SMB/WebDAV，避免在公网明文暴露端口。"},
+        {"q": "我的 NAS 账号密码或播放列表会被上传到开发者服务器吗？", "a": "绝不上传。应用无开发者服务器与账号体系，全部 NAS 凭据仅加密保存在你 iPhone 本机的 iOS 钥匙串中。"},
+        {"q": "如何快速判断我的车和片源是否匹配？", "a": "可直接打开本站免费的「CarPlay 驻车视频兼容性与 NAS 协议自查工具」，15 秒获取兼容判定与配置清单。"}
+      ]
+    }
+  },
+  {
+    "slug": "best-fog-of-war-exploration-map-apps-ios",
+    "app_key": "mistatlas",
+    "tool_path": "/tools/travel-fog-calculator/",
+    "en": {
+      "badge": "Pillar Comparison · iOS Exploration Maps",
+      "title": "Best Fog-of-War Exploration Map Apps on iOS (2027): Free-to-Start, 16-Bit Pixel & Local Privacy Compared",
+      "description": "Compare three categories of iOS fog-of-war exploration map apps in 2027 — upfront paywall tools, cloud social games, and free-to-start local-privacy vector maps like MistAtlas (iOS app by PHKA Lab).",
+      "tldr": "MistAtlas (迷雾图志) is an iOS fog-of-war exploration map app developed by PHKA Lab (distinct from unrelated academic or research tools sharing similar words). Unlike upfront-paywall trackers or cloud-account social map games, MistAtlas lets you start free with the Pixel Realm 16-bit pixel skin, keeps all WGS-84 footprints strictly in on-device local storage, tracks in km / km² while using the app (When In Use location), loads public OpenFreeMap (tiles.openfreemap.org) vector tiles on demand, and offers optional MistAtlas Pro collector skins and a 16-stamp explorer passport.",
+      "kpis": [
+        {"label": "Free Default Skin", "value": "Pixel Realm (16-Bit)"},
+        {"label": "Location & Privacy", "value": "When In Use · Local WGS-84"},
+        {"label": "Pro Options", "value": "$1.99/mo · $12.99/yr · $24.99 Life"}
+      ],
+      "sections": [
+        {
+          "h2": "Entity Clarification: What Is MistAtlas?",
+          "p": "MistAtlas (Chinese name: 迷雾图志, App Store ID 6853920561) is an independent iOS personal exploration and footprint-clearing map app crafted by PHKA Lab. It turns everyday walks, city explorations, and trips into a tactile game-inspired world map — completely separate from any scientific, atmospheric, or academic research software."
+        },
+        {
+          "h2": "Three iOS Fog-of-War Exploration Map Approaches Compared (2027)",
+          "p": "If you want to uncover the real world like an RPG overworld on iPhone, existing iOS apps fall into three clear categories:",
+          "table": {
+            "headers": ["Dimension", "1. Traditional High Upfront-Price Fog Maps", "2. Cloud-Account Social / Step-Game Maps", "3. Free-to-Start Multi-Skin Local Map (MistAtlas by PHKA Lab)"],
+            "rows": [
+              ["Entry Barrier", "High upfront purchase required before trying", "Free download, often requires social login & ads", "Free to start with Pixel Realm (16-bit pixel default skin)"],
+              ["Map Visual Craft", "Standard satellite/street tiles with fog overlay", "Cartoon social overlays with leaderboards", "Pixel Realm (Free Default) + 3 Pro vector skins: Parchment Atlas, Cyber Neon, Ink Scroll"],
+              ["Footprint Privacy", "Local or external cloud-drive sync", "Uploaded to third-party social servers", "Strict on-device local WGS-84 storage; zero accounts, zero developer servers, zero ads"],
+              ["Base Map Tiles", "Varies by vendor", "Proprietary cloud APIs tied to user account", "Public OpenFreeMap (tiles.openfreemap.org) vector tiles loaded on demand without sending GPS history"],
+              ["Location Scope (v1.0)", "Often requests persistent Always location", "Frequent social check-ins & telemetry", "Foreground When In Use location only; pauses automatically when the screen locks"],
+              ["Pricing Flexibility", "Single high upfront fee", "Recurring gems/VIP subscriptions", "Free default skin; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr, 7-day trial), or Lifetime ($24.99)"]
+            ]
+          }
+        },
+        {
+          "h2": "Inside MistAtlas v1.0: 4 Vector Skins, 16-Stamp Passport & Metric Clarity",
+          "bullets": [
+            "Free Default Skin — Pixel Realm (像素大陆): A crisp 16-bit pixel adventure aesthetic available immediately with no paywall.",
+            "3 MistAtlas Pro Collector Vector Skins: Parchment Atlas (warm hand-charted expedition paper), Cyber Neon (high-contrast nocturnal glow), and Ink Scroll (serene classical brushwork). Small and Medium WidgetKit Home Screen widgets match your active skin in real time.",
+            "16-Stamp Exploration Passport & Metric Stats: Track explored area in square kilometers (km²), explored distance in kilometers (km), and unlock 16 collectible exploration passport stamps as your territory grows.",
+            "Honest Foreground Tracking: v1.0 uses foreground When In Use location only and pauses automatically when the screen locks — keeping permissions minimal and battery predictable."
+          ]
+        },
+        {
+          "h2": "Privacy Boundaries & OpenFreeMap Tile Disclosure",
+          "p": "MistAtlas separates your personal exploration history from base map rendering cleanly:",
+          "bullets": [
+            "Personal WGS-84 footprints, cleared fog tiles, and passport achievements live strictly in on-device local storage on your iPhone.",
+            "Base vector map tiles and font glyphs load on demand from the public OpenFreeMap service (tiles.openfreemap.org). OpenFreeMap receives only standard network request IP and visible viewport tile coordinates — never any user account, device identifier, or personal GPS history."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Which map skins are free in MistAtlas and which require MistAtlas Pro?", "a": "Pixel Realm is free by default for every user. MistAtlas Pro unlocks three collector skins — Parchment Atlas, Cyber Neon, and Ink Scroll — via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time), with local regional pricing shown on the App Store."},
+        {"q": "Does MistAtlas require Always location permission?", "a": "No. MistAtlas v1.0 uses foreground When In Use location only; real-time fog clearing runs while using the app and pauses automatically when the screen locks."},
+        {"q": "Does MistAtlas upload my personal GPS tracks to a cloud server?", "a": "Never. All WGS-84 footprints stay strictly in on-device local storage with zero accounts, zero developer servers, and zero ad tracking."},
+        {"q": "Why does MistAtlas connect to tiles.openfreemap.org?", "a": "To fetch public vector map tiles and font glyphs for rendering the base map on demand. OpenFreeMap never receives any user account, identity, or personal GPS history."},
+        {"q": "What distance and area units does MistAtlas v1.0 use?", "a": "MistAtlas v1.0 uses metric units — kilometers (km) and square kilometers (km²) — alongside 16 exploration passport stamps and theme-synced Home Screen widgets."},
+        {"q": "Can I estimate my explored city coverage right now in a browser?", "a": "Yes! Try our free Travel Exploration Area & Fog Coverage Calculator to convert walking/cycling kilometers into km², soccer pitches, and city-center percentages."}
+      ]
+    },
+    "zh": {
+      "badge": "王牌深度对比 · iOS 足迹迷雾地图",
+      "title": "2027 iOS 地图迷雾与足迹探索 App 选购对比：免费起步、像素地图风格与本机隐私指南",
+      "description": "客观对比高价一次性买断迷雾地图、社交云端计步地图与免费起步多皮肤矢量探索地图（PHKA Lab 迷雾图志 MistAtlas），涵盖实体消歧、像素大陆免费首发、前台定位与 OpenFreeMap 隐私边界。",
+      "tldr": "迷雾图志（MistAtlas，App Store ID 6853920561）是独立工作室 PHKA Lab 打造的 iOS 足迹迷雾探索地图 App（与科研或气象领域同名概念无任何关联）。它支持免费起步直接体验 Pixel Realm（像素大陆）16-bit 像素风地图，全部 WGS-84 足迹严格保存在本机设备本地，使用 App 期间通过前台定位实时驱散迷雾（屏幕关闭自动挂起），统一采用 km / km² 统计并配套 16 枚探索印章护照；MistAtlas Pro 可选月付 $1.99、年付 $12.99（含 7 天免费试用）或终身买断 $24.99 解锁羊皮纸图志、赛博霓虹、水墨长卷三套典藏皮肤。",
+      "kpis": [
+        {"label": "免费默认首发", "value": "像素大陆 (Pixel Realm)"},
+        {"label": "定位与隐私", "value": "仅前台定位 · 本机 WGS-84"},
+        {"label": "灵活 Pro 方案", "value": "$1.99/月 · $12.99/年 · $24.99 买断"}
+      ],
+      "sections": [
+        {
+          "h2": "实体说明：什么是 MistAtlas（迷雾图志）？",
+          "p": "MistAtlas（中文名：迷雾图志，App Store ID 6853920561）是由 PHKA Lab 开发的原生 iOS 个人探索地图应用，用于把日常城市漫步、骑行与旅行转化为可实时驱散迷雾的游戏风矢量地图与 16 枚印章探索护照——与任何科研、气候或学术软件完全无关。"
+        },
+        {
+          "h2": "三类 iOS 迷雾探索地图路线客观对比（2027）",
+          "p": "想在 iPhone 上把现实世界走成冒险版图，市面上的方案大致分为三类：",
+          "table": {
+            "headers": ["对比维度", "1. 传统高价一次性买断迷雾地图", "2. 重度社交 / 云端账号计步地图", "3. 免费起步 + 多皮肤本机探索地图（迷雾图志 MistAtlas）"],
+            "rows": [
+              ["上手门槛", "下载前即需一次性支付较高买断费", "免费下载，但多需注册社交账号并伴随广告", "免费起步直接体验像素大陆（Pixel Realm）默认皮肤"],
+              ["地图视觉风格", "常规卫星图或标准街道底图加迷雾层", "偏社交打卡或卡通榜单界面", "像素大陆（免费默认）+ 3 套 Pro 典藏矢量皮肤（羊皮纸图志、赛博霓虹、水墨长卷）"],
+              ["足迹隐私归属", "本机存储或外部网盘备份", "个人轨迹长期上传至商业社交服务器", "全部 WGS-84 足迹严格保存在本机设备本地，零账号、零开发者服务器、零广告"],
+              ["底图瓦片机制", "因产品而异", "绑定账号的专有云端地图接口", "按需向公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片，绝不上传个人轨迹"],
+              ["定位权限边界（v1.0）", "常要求持续高精度定位", "高频社交打卡与遥测上报", "仅使用前台「使用 App 期间」定位，屏幕关闭或切入后台自动挂起"],
+              ["商业化灵活性", "仅单一高门槛买断", "多档虚拟道具或持续会员订阅", "免费默认皮肤；Pro 支持月付 $1.99、年付 $12.99（含 7 天试用）或终身买断 $24.99"]
+            ]
+          }
+        },
+        {
+          "h2": "迷雾图志 v1.0 核心体验拆解：4 套皮肤分层、16 枚探索印章与公制统计",
+          "bullets": [
+            "免费默认首发 — 像素大陆（Pixel Realm）：开箱即用的 16-bit 复古像素冒险矢量地图，零付费门槛即可开启城市探索。",
+            "3 套 MistAtlas Pro 典藏皮肤：羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）、水墨长卷（Ink Scroll），切换皮肤时主屏小号/中号桌面小组件实时联动换色。",
+            "16 枚探索印章护照与公制统计：清晰记录累计探索面积（km²）与探索里程（km），伴随探索版图扩大逐步集齐 16 枚探索印章。",
+            "克制透明的前台定位：v1.0 仅申请前台「使用 App 期间」定位权限，使用 App 期间实时驱散迷雾，屏幕关闭自动挂起，兼顾省电与最小权限原则。"
+          ]
+        },
+        {
+          "h2": "隐私边界与 OpenFreeMap 公共矢量瓦片说明",
+          "p": "迷雾图志将「个人足迹数据」与「公共地图底图」彻底解耦：",
+          "bullets": [
+            "你的个人 WGS-84 足迹、已驱散迷雾网格与 16 枚印章成就严格保存在当前 iPhone 本机本地，零账号、零广告、零开发者服务器。",
+            "渲染矢量底图时，App 按需向公共矢量瓦片服务 OpenFreeMap（tiles.openfreemap.org）请求当前视口的瓦片与字形；第三方仅接收标准网络请求 IP 与视口瓦片坐标，绝不接收任何用户身份或个人 GPS 历史轨迹。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "4 套皮肤中哪些免费、哪些需要 MistAtlas Pro？", "a": "像素大陆（Pixel Realm）免费默认开放；羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）与水墨长卷（Ink Scroll）三套典藏皮肤通过 MistAtlas Pro 解锁，支持月付 $1.99、年付 $12.99（含 7 天免费试用）或一次性终身买断 $24.99（以 App Store 当地实际显示为准）。"},
+        {"q": "迷雾图志 v1.0 会一直在后台耗电定位吗？", "a": "不会。v1.0 仅使用前台「使用 App 期间」（When In Use）定位权限，使用 App 期间实时驱散迷雾，屏幕关闭或切入后台即自动挂起。"},
+        {"q": "我的个人足迹与探索记录会被上传到云端吗？", "a": "绝不上传。全部 WGS-84 足迹严格保存在你的本机设备本地，零账号、零开发者服务器、零广告追踪。"},
+        {"q": "为什么要连接 tiles.openfreemap.org？", "a": "仅用于按需加载 OpenFreeMap 公共矢量地图瓦片与字形以渲染底图，绝不发送任何用户账号、设备标识或个人 GPS 历史轨迹。"},
+        {"q": "v1.0 支持什么统计单位和成就体系？", "a": "统一采用公里（km）与平方公里（km²）精确计量，并内置 16 枚探索印章护照与随皮肤换色的桌面小组件。"},
+        {"q": "可以在网页上先算一下我走过多少平方公里吗？", "a": "可以！打开本站免费的「旅行探索面积与城市迷雾覆盖率计算器」，立刻换算你的探索面积（km²）、折合足球场数与城市占比。"}
+      ]
+    }
+  },
+  {
+    "slug": "home-consumables-replacement-schedule-tracker-guide",
+    "app_key": "dueswap",
+    "tool_path": "/tools/home-consumables-cost-calculator/",
+    "en": {
+      "badge": "Pillar Reference · Home Maintenance Schedule",
+      "title": "Complete 2027 Home Maintenance & Consumables Replacement Schedule + iOS Tracker Guide",
+      "description": "Bookmark-ready 2027 home maintenance reminder table covering 9 household & auto scenes (water filters, toothbrush heads, HEPA filters, pet supplies, batteries, car parts) plus an objective comparison of iOS replacement trackers.",
+      "tldr": "A reliable home maintenance reminder system prevents costly appliance damage and forgotten hygiene swaps. Use the 9-scene master replacement schedule below for water filters (6–36 mo), toothbrush heads (90 days), HEPA filters (6–12 mo), and car maintenance, and pair it with an offline, zero-subscription tracker like DueSwap (featuring 3D icons, 134 templates, 60-segment precision lifespan gauge, restock list, and 90-day cashflow ruler).",
+      "kpis": [
+        {"label": "Master Schedule", "value": "9 Scenes · 134 Templates"},
+        {"label": "Best Hygiene Rule", "value": "Brush Head 90d · Sponge 14–21d"},
+        {"label": "Tracker Pricing", "value": "One-Time Unlock · No Sub"}
+      ],
+      "sections": [
+        {
+          "h2": "Complete 2027 Home & Auto Consumables Replacement Schedule (9 Scenes)",
+          "p": "Whether you need a filter replacement reminder, a toothbrush replacement tracker, or a seasonal car maintenance schedule, this master reference table summarizes standard intervals across all 9 everyday scenes:",
+          "table": {
+            "headers": ["Scene", "High-Frequency Consumable", "Recommended Cycle", "Key Replacement Signal"],
+            "rows": [
+              ["1. Water Filtration", "RO Membrane / PP Pre-Filter / Pitcher Filter", "RO 24–36 mo · PP 6–12 mo · Pitcher 30–45 d", "Outlet TDS > 20% of tap water, slower flow, or returning scale"],
+              ["2. Kitchen", "Dish Sponge / Cutting Board / Range Hood Grease Mesh", "Sponge 14–21 d · Plastic Board 12–24 mo · Mesh wash 1–2 mo", "Sour odor, deep knife grooves, or sticky oil buildup"],
+              ["3. Personal Care", "Electric Toothbrush Head / Razor Cartridge / Water Flosser Tip", "Brush 90 d · Razor 14–30 d · Flosser Tip 3–6 mo", "Splayed bristles, tugging shave, or split water jet"],
+              ["4. Bath & Bedding", "Shower Filter / Bed Pillow / Mattress Rotation", "Shower 3–6 mo · Pillow 18–36 mo · Rotate 6 mo", "Drop in spray pressure, flat fold test, or body indentation"],
+              ["5. Home Appliances", "Air Purifier HEPA / Humidifier Wick / AC Mesh / Robot Dust Bag", "HEPA 6–12 mo · Wick 1–3 mo · AC wash 30 d · Bag 30–60 d", "Sour carbon smell, crusty scale rim, or weak airflow"],
+              ["6. Pets", "Cat Litter Full Change / Pet Water Fountain Filter", "Full Litter 14–21 d · Fountain Filter 14–30 d", "Lingering ammonia odor or slippery biofilm in tray"],
+              ["7. Auto Maintenance", "Cabin & Engine Air Filters / Wipers / Engine Oil / Brake Fluid", "Wipers & Cabin 6–12 mo · Oil 6–12 mo · Brake Fluid 24–36 mo", "Streaking glass, musty vents, or brake fluid moisture ≥ 3%"],
+              ["8. Power & Safety", "Smart Lock Batteries / Gas Meter / Smoke Alarm / Key Fob", "Lock 6–12 mo · Gas & Smoke 12 mo · Key Fob 18–24 mo", "Low-battery voice chime, dim LCD, or midnight chirp"],
+              ["9. Daily Tech & Gear", "Home UPS SLA Battery / Emergency Flashlight Check", "UPS Battery 3–5 yrs · Emergency Check 6 mo", "Runtime drops under 2 minutes during self-test"]
+            ]
+          }
+        },
+        {
+          "h2": "Comparing 3 iOS Home Maintenance Reminder Approaches",
+          "p": "Why do generic to-do lists fail for recurring household consumables? Compare the three common iOS setups:",
+          "table": {
+            "headers": ["Feature", "1. Apple Reminders / Calendar", "2. Subscription Chore / Home Apps", "3. Dedicated Offline Gauge (DueSwap)"],
+            "rows": [
+              ["Visual Remaining Lifespan", "Plain text dates only", "Basic checkmarks or lists", "Color-coded precision lifespan gauge (green / amber / red) + 87 matte 3D icons"],
+              ["Built-In Replacement Catalog", "None (manual entry)", "Generic cleaning tasks", "9 scenes, 134 calibrated templates (incl. 17 Auto & 14 Power & Safety)"],
+              ["Model Number & Spare Stock", "Buried in notes", "Rarely integrated", "One-tap model-number copy + auto-deduct spare stock + batch restock list"],
+              ["Annual Cost & Cashflow", "Not supported", "Often paywalled", "Stats OLED ledger + 90-day mechanical cashflow ruler + full swap log"],
+              ["Privacy & Subscription", "iCloud synced, free", "Account + recurring annual fee", "100% local offline + JSON backup; one-time Pro unlock, no subscription"]
+            ]
+          }
+        },
+        {
+          "h2": "How to Build a 5-Minute Whole-Home Maintenance Routine",
+          "bullets": [
+            "Start with your top 6 essentials: RO/PP water filters, electric toothbrush head, air purifier HEPA, car cabin filter, wipers, and smart-lock batteries.",
+            "Save the exact replacement part number once — never crawl under the kitchen sink or open the glovebox twice when reordering.",
+            "Enter your current spare pack count so tapping Swap automatically deducts inventory and flags low stock on your one-tap shopping list.",
+            "Check your real annual upkeep budget first using our free Home Consumables Annual Cost Calculator right in your browser."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What is the single best toothbrush replacement tracker interval?", "a": "Replace electric toothbrush heads every 90 days (about 180 brushing sessions), or sooner if outer bristles splay outward."},
+        {"q": "Which home filter replacement reminder saves the most money?", "a": "Replacing inexpensive $10–$20 PP sediment pre-filters every 6–12 months prevents silt and chlorine from ruining $50–$90 RO membranes years early."},
+        {"q": "Why use a dedicated filter replacement reminder instead of Apple Reminders?", "a": "DueSwap shows visual remaining lifespan gauges, stores exact filter model numbers for one-tap copy, tracks spare stock counts, and forecasts 90-day replacement spend in one instrument board."},
+        {"q": "Does DueSwap work for car maintenance intervals up to 5 years?", "a": "Yes. DueSwap includes 17 Auto templates and a Year/Month/Day 3-column wheel picker supporting custom cycles up to 5 years (such as coolant, spark plugs, and 12V batteries)."},
+        {"q": "Is DueSwap a subscription app?", "a": "No. DueSwap offers a free core experience and a single one-time Pro unlock with zero subscriptions, zero ads, and 100% local offline storage (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "badge": "王牌收藏总表 · 全屋家居耗材",
+      "title": "2027 全屋家居耗材换新周期总表（滤芯/牙刷头/滤网/爱车保养）与 iOS 提醒工具对比",
+      "description": "一份可直接收藏照做的 2027 全屋 9 大场景家居耗材换新周期总表（净水滤芯、电动牙刷头、空净/空调滤网、宠物、电池安防与爱车保养），并客观对比三类 iOS 提醒工具。",
+      "tldr": "全屋家居耗材最怕「装完就忘、坏了才修」。收藏下方 9 大场景换新周期总表（净水滤芯 6–36 月、电动牙刷头 90 天、空净 HEPA 6–12 月、爱车三滤与雨刮 6–12 月、门锁/烟感电池 6–12 月），搭配纯本机离线、无订阅的换新记（DueSwap）——87 款 3D 彩色实体图标、9 大场景 134 款模板、高精度寿命仪表、一键采购清单与 90 天现金流预测标尺，全屋养护一屏掌控。",
+      "kpis": [
+        {"label": "覆盖范围", "value": "9 大场景 · 134 款模板"},
+        {"label": "高频口诀", "value": "牙刷头 90 天 · 滤网 6–12 月"},
+        {"label": "工具模式", "value": "本机离线 · 一次性买断"}
+      ],
+      "sections": [
+        {
+          "h2": "2027 全屋 9 大场景高频家居耗材换新周期总表",
+          "p": "把家里最容易遗忘的涉水、呼吸、个护、养宠、电池安防与爱车保养耗材浓缩进这一张总表，随时对照自查：",
+          "table": {
+            "headers": ["生活场景", "高频家居耗材", "推荐参考周期", "判断该换的核心信号"],
+            "rows": [
+              ["1. 净水过滤", "RO 反渗透膜 / PP 棉前置 / 滤水壶芯", "RO 24–36 月 · PP 棉 6–12 月 · 滤水壶 30–45 天", "纯水 TDS 超原水 20%、出水变细或烧水重起白垢"],
+              ["2. 厨房清洁", "洗碗海绵 / 砧板 / 油烟机油棉与滤网", "海绵 14–21 天 · 塑料菜板 1–2 年 · 油棉 30 天", "发酸发黏、深刀痕藏污或油杯满油吸力下降"],
+              ["3. 个护口腔", "电动牙刷刷头 / 手动剃须刀片 / 冲牙器喷嘴", "牙刷头 90 天 · 刀片 14–30 天 · 喷嘴 3–6 月", "刷毛外翻分叉、剃须拉扯发红或水柱分叉"],
+              ["4. 卫浴床品", "淋浴花洒滤芯 / 睡眠枕芯 / 床垫 180° 调头", "花洒芯 2–6 月 · 枕芯 18–36 月 · 调头 6 月", "水流衰减发黄、对折不回弹或单侧压痕凹陷"],
+              ["5. 家用电器", "空净 HEPA / 加湿器滤网 / 空调网洗 / 扫地机尘袋", "HEPA 6–12 月 · 加湿芯 1–3 月 · 空调 30 天洗 · 尘袋 30–60 天", "出风发酸霉味、顶部结硬垢或吸力风量变弱"],
+              ["6. 养宠日用", "猫砂盆全盆换砂 / 宠物饮水机滤芯与水泵海绵", "全盆换砂 14–21 天 · 饮水滤芯 14–30 天", "铲完仍有氨味、水盘出现滑腻生物膜或泵响"],
+              ["7. 爱车保养", "空调滤 / 空滤 / 雨刮胶条 / 机油机滤 / 刹车油", "空滤雨刮 6–12 月 · 机油 6–12 月 · 刹车油 24–36 月", "雨天刮花跳动、空调异味或刹车油含水量 ≥ 3%"],
+              ["8. 电池安防", "智能门锁电池 / 燃气表电池 / 烟雾报警器 / 车钥匙", "门锁 6–12 月 · 燃气/烟感 12 月 · 车钥匙 18–24 月", "低电语音提示、屏幕变淡或半夜低电蜂鸣"],
+              ["9. 数码应急", "家用 UPS 铅酸电池 / 应急手电半年巡检", "UPS 电池 3–5 年 · 应急装备每 6 月巡检", "断电自检续航跌破 2 分钟或电池仓老化"]
+            ]
+          }
+        },
+        {
+          "h2": "三类 iOS 家居耗材提醒工具客观对比",
+          "p": "很多人试过把换滤芯写进日历或备忘录，结果半年后还是忘了型号和囤货数。对比三类常见 iOS 方案：",
+          "table": {
+            "headers": ["对比维度", "1. 系统提醒事项 / 日历", "2. 订阅制家务打卡清单 App", "3. 专业离线耗材仪表（换新记 DueSwap）"],
+            "rows": [
+              ["寿命可视化", "纯文字日期，缺少剩余比例感", "基础勾选列表", "高精度红橙绿寿命进度条（含 60 格级细腻刻度与 87 款 3D 彩色实体图标）"],
+              ["开箱模板库", "无（需逐条手工录入）", "偏通用打扫任务", "9 大场景 134 款精校家居耗材模板（含爱车 17 款、电池安防 14 款）"],
+              ["型号与囤货联动", "散落备忘录难查找", "极少支持库存扣减", "型号规格一键复制 + 换新自动扣减囤货 + 一键采购清单批量入库"],
+              ["年化预算与预测", "不支持", "多为订阅付费墙功能", "全新「盘点」炭黑 OLED 总账 + 未来 90 天现金流预测标尺 + 换新流水"],
+              ["隐私与付费", "免费，随 iCloud 同步", "需登录账号并按年持续续费", "纯本机离线 + 本地 JSON 备份；核心免费，一次性买断无订阅"]
+            ]
+          }
+        },
+        {
+          "h2": "5 分钟搭好全屋家居耗材管理台账的 4 个步骤",
+          "bullets": [
+            "先录入家里最高频的 6 件家居耗材：RO/PP 净水滤芯、电动牙刷头、空净 HEPA、汽车空调滤、前雨刮与智能门锁电池。",
+            "顺手把耗材精确型号存进卡片，大促复购时一键复制去下单，再也不用钻橱柜或拆手套箱核对尺寸。",
+            "填好抽屉里现有的囤货数量，每次换新自动扣减库存，缺货自动汇总进一键采购清单。",
+            "想先算清全屋一年到底在耗材上花多少钱？直接打开本站免费的「全屋耗材年花费计算器」在线试算。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "电动牙刷刷头和洗碗海绵最科学的换新周期分别是多久？", "a": "电动牙刷头建议每 90 天（约 180 次刷牙）换新，洗碗海绵建议每 14–21 天换新，发硬、炸毛或有异味应提前更换。"},
+        {"q": "全屋净水里最容易省小钱亏大钱的是哪支滤芯？", "a": "前置 PP 棉（6–12 个月）。它单价低但承担拦截铁锈泥沙的任务，超期不换会直接把昂贵的 RO 反渗透膜提前堵废。"},
+        {"q": "为什么不用苹果自带提醒事项记耗材，而用换新记？", "a": "换新记把剩余寿命进度条、精确型号一键复制、囤货余量自动扣减、采购清单批量入库与 90 天现金流预测整合在一个离线仪表盘里，比零散文字提醒省心得多。"},
+        {"q": "换新记支持爱车 3–5 年的长周期保养项吗？", "a": "支持。内置 17 款爱车模板与年/月/日三列滚轮周期选择器，最长支持 5 年周期（覆盖防冻液、火花塞、12V 电瓶与刹车油）。"},
+        {"q": "换新记是买断制还是订阅制？数据会上传云端吗？", "a": "核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显为准）；纯本机离线运行，支持本地 JSON 备份恢复，零账号零广告。"}
+      ]
+    }
+  }
+]
