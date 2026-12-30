@@ -4,54 +4,54 @@
     "category": "battery",
     "en": {
       "title": "How to Track Walks & Travel Footprints on iPhone Without Draining Your Battery",
-      "description": "Learn 5 practical iOS location settings and GPS sampling habits to clear exploration fog all day while preserving your iPhone battery.",
-      "tldr": "Continuous screen-on map rendering drains far more power than background GPS itself. Pairing adaptive distance-filtered WGS-84 sampling with Low Power awareness lets MistAtlas record a full day of city exploration using only a small fraction of battery.",
+      "description": "Learn 5 practical iOS foreground location habits to clear exploration fog smoothly during walks while preserving your iPhone battery.",
+      "tldr": "MistAtlas v1.0 uses foreground When In Use location only and pauses automatically when the screen locks. Adjusting display brightness, keeping Wi-Fi on for faster urban GPS lock, and checking Home Screen widgets between walks keeps battery usage light.",
       "kpis": [
-        {"label": "Primary Drain", "value": "Screen Brightness > GPS"},
-        {"label": "Best Mode", "value": "Distance-Filtered Tracking"},
-        {"label": "Privacy", "value": "100% On-Device Storage"}
+        {"label": "Location Mode", "value": "Foreground (When In Use)"},
+        {"label": "Screen Lock", "value": "Pauses Automatically"},
+        {"label": "Privacy", "value": "On-Device Local Storage"}
       ],
       "sections": [
         {
-          "h2": "5 Battery-Saving Habits for All-Day Footprint Tracking",
+          "h2": "5 Battery-Friendly Habits for Foreground Footprint Exploration",
           "bullets": [
-            "Lock your screen while walking — background CoreLocation distance filtering uses minimal power compared to keeping the OLED display lit.",
-            "Keep Wi-Fi enabled even outdoors (without joining networks) so iOS can assist GPS lock faster in dense downtown canyons.",
-            "Pause tracking indoors or on stationary flights where GPS signals bounce and waste radio retries.",
-            "Use MistAtlas Home Screen widgets (Small or Medium) to glance at cleared area stats without launching the full map canvas repeatedly.",
-            "Avoid running multiple redundant GPS tracker apps simultaneously."
+            "Lower screen brightness slightly during sunny walks while MistAtlas is open in the foreground clearing fog.",
+            "Keep Wi-Fi enabled even outdoors (without joining networks) so iOS converges GPS accuracy faster in dense downtown streets.",
+            "Lock your screen whenever you pause at a cafe or ride indoors — MistAtlas pauses tracking automatically so zero radio power is wasted.",
+            "Use MistAtlas Home Screen widgets (Small or Medium) to glance at cleared area (km²) and distance (km) stats between walks.",
+            "Close redundant heavy camera or game apps running alongside your walk."
           ]
         }
       ],
       "faqs": [
-        {"q": "Does MistAtlas need Always location permission?", "a": "You can start with While Using for active walks, or enable Always if you want seamless pocket tracking while your screen is locked."},
-        {"q": "Will background tracking upload my coordinates to save battery?", "a": "Never. All WGS-84 GPS coordinates are processed and stored strictly in on-device local storage on your iPhone."}
+        {"q": "Which iOS location permission does MistAtlas v1.0 use?", "a": "MistAtlas v1.0 uses foreground 'While Using the App' (When In Use) location only. Real-time fog clearing runs while using the app and pauses automatically when the screen locks."},
+        {"q": "Will location tracking upload my coordinates to any developer server?", "a": "Never. All WGS-84 GPS coordinates are processed and stored strictly in on-device local storage on your iPhone."}
       ]
     },
     "zh": {
-      "title": "iPhone 如何低耗电记录徒步与旅行足迹？5 个省电定位技巧",
-      "description": "出门暴走一整天想持续点亮城市迷雾，又怕手机下午就没电？掌握 5 个 iOS 定位与省电习惯，轻松全天记录足迹。",
-      "tldr": "真正耗电的往往是长时间亮屏渲染地图，而不是后台 GPS 采样本身。配合距离滤波采样、熄屏放口袋记录以及合理使用桌面小组件，迷雾图志（MistAtlas）可以低功耗伴随一整天城市漫步。",
+      "title": "iPhone 如何省电记录徒步与旅行足迹？5 个前台定位实用技巧",
+      "description": "出门 Citywalk 或轻徒步想实时驱散探索迷雾，又希望手机续航稳妥？掌握 5 个 iOS 前台定位与省电习惯，轻松记录足迹。",
+      "tldr": "迷雾图志（MistAtlas）v1.0 仅使用「使用 App 期间」前台定位，屏幕关闭或切入后台即自动挂起。行走时适度调低屏幕亮度、保持 Wi-Fi 辅助收敛定位并在休息时随时锁屏，即可在省电与实时点亮之间取得平衡。",
       "kpis": [
-        {"label": "最大耗电项", "value": "屏幕常亮 > 后台定位"},
-        {"label": "推荐习惯", "value": "熄屏口袋后台采样"},
+        {"label": "定位模式", "value": "仅前台（使用 App 期间）"},
+        {"label": "锁屏行为", "value": "自动挂起更省电"},
         {"label": "隐私架构", "value": "WGS-84 仅存本机"}
       ],
       "sections": [
         {
-          "h2": "全天记录足迹不焦虑的 5 个实操习惯",
+          "h2": "前台实时点亮迷雾的 5 个省电习惯",
           "bullets": [
-            "走路或骑行时安心锁屏放进口袋，不必一直亮屏盯着地图。",
-            "室外保留 Wi-Fi 开关开启（无需连接热点），能辅助 iOS 在高楼林立的商圈更快收敛定位。",
-            "长时间待在商场室内或地铁地下时，可暂停记录以减少无效搜星重试。",
-            "通过迷雾图志的小号/中号桌面小组件一眼查看已探索面积与里程，减少频繁切回全屏地图。",
-            "避免同时开启多个重复的后台运动或足迹定位 App。"
+            "白天户外步行打开迷雾图志实时驱散迷雾时，适度调低屏幕亮度即可显著降低 OLED 功耗。",
+            "室外保留 Wi-Fi 开关开启（无需连接热点），能辅助 iOS 在高楼林立的商圈更快收敛定位精度。",
+            "进咖啡馆歇脚或乘坐室内交通时随手锁屏，App 会自动挂起定位，绝不白耗电量。",
+            "散步间隙通过小号/中号桌面小组件一眼查看已探索面积（km²）与里程（km）。",
+            "避免同时运行多个重复的定位或大型渲染 App。"
           ]
         }
       ],
       "faqs": [
-        {"q": "迷雾图志必须开启「始终允许」定位吗？", "a": "你可以按需选择「使用期间」配合前台记录，若希望锁屏放口袋持续点亮迷雾，可在系统设置中开启「始终」。"},
-        {"q": "后台记录足迹会把我的位置上传到开发者服务器吗？", "a": "绝不上传。全部 WGS-84 定位坐标严格保存在你的本机设备本地，绝不上传至任何开发者服务器。"}
+        {"q": "迷雾图志 v1.0 需要开启哪一档定位权限？", "a": "仅需「使用 App 期间」前台定位权限。使用 App 期间实时驱散迷雾与记录个人探索轨迹，屏幕关闭自动挂起。"},
+        {"q": "记录足迹会把我的位置上传到开发者服务器吗？", "a": "绝不上传。全部 WGS-84 定位坐标严格保存在你的本机设备本地，绝不上传至任何开发者服务器。"}
       ]
     }
   },
@@ -74,7 +74,7 @@
         },
         {
           "h2": "Try Estimating Your Own Cleared Area",
-          "p": "Use our free Travel Exploration Area & Fog Coverage Calculator right in your browser to convert walking or cycling kilometers into km², sq mi, football pitches, and city-center percentages."
+          "p": "Use our free Travel Exploration Area & Fog Coverage Calculator right in your browser to convert walking or cycling kilometers into km², football pitches, and city-center percentages."
         }
       ],
       "faqs": [
@@ -112,58 +112,58 @@
     "category": "themes",
     "en": {
       "title": "Inside MistAtlas's 4 Original Game-Inspired Vector Map Skins",
-      "description": "Explore the design craft behind Cyber Neon, Pixel Quest, Parchment Atlas, and Ink Scroll — four original vector map skins that sync directly to your Home Screen widgets.",
-      "tldr": "MistAtlas ships with four completely original game-inspired vector map skins: Cyber Neon (high-contrast nocturnal glow), Pixel Quest (crisp retro RPG palette), Parchment Atlas (warm hand-charted expedition paper), and Ink Scroll (serene classical brushwork) — all synced live with Small and Medium iOS widgets.",
+      "description": "Explore Pixel Realm (Free Default) plus 3 MistAtlas Pro collector vector skins — Parchment Atlas, Cyber Neon, and Ink Scroll — synced live with Home Screen widgets.",
+      "tldr": "MistAtlas launches free with Pixel Realm as its default vector map skin, while MistAtlas Pro unlocks three collector skins: Parchment Atlas (warm expedition vellum), Cyber Neon (high-contrast nocturnal glow), and Ink Scroll (serene classical brushwork) — all synced live with Small and Medium iOS widgets.",
       "kpis": [
-        {"label": "Original Skins", "value": "4 Vector Themes"},
-        {"label": "Widget Sync", "value": "Live Theme Matching"},
-        {"label": "Rendering", "value": "Crisp Native Vector"}
+        {"label": "Free Default", "value": "Pixel Realm"},
+        {"label": "Pro Collector Skins", "value": "3 Vector Themes"},
+        {"label": "Widget Sync", "value": "Live Theme Matching"}
       ],
       "sections": [
         {
           "h2": "Matching Each Map Skin to Your Trip Mood",
           "table": {
-            "headers": ["Skin Name", "Visual Palette", "Best Exploration Vibe"],
+            "headers": ["Skin Name", "Tier", "Visual Palette & Best Vibe"],
             "rows": [
-              ["Cyber Neon", "Deep midnight navy with electric cyan & warm neon trails", "Night city walks, metropolitan skylines, neon districts"],
-              ["Pixel Quest", "Tactile retro forest greens, sunlit paths & crisp tiles", "Neighborhood side-quests, parks, weekend cycling"],
-              ["Parchment Atlas", "Warm aged vellum, sepia topography & vermilion pins", "Historic old towns, road trips, European or heritage walks"],
-              ["Ink Scroll", "Minimal rice-paper tones, charcoal ink & crimson seal accents", "Mountain trails, lakeside strolls, tranquil architecture"]
+              ["Pixel Realm", "Free Default", "Tactile retro forest greens & sunlit paths for neighborhood quests and weekend parks"],
+              ["Parchment Atlas", "MistAtlas Pro", "Warm aged vellum, sepia topography & vermilion pins for historic old towns and road trips"],
+              ["Cyber Neon", "MistAtlas Pro", "Deep midnight navy with electric cyan trails for night city walks and metropolitan skylines"],
+              ["Ink Scroll", "MistAtlas Pro", "Minimal rice-paper tones, charcoal ink & crimson seal accents for mountain trails and lakeside strolls"]
             ]
           }
         }
       ],
       "faqs": [
-        {"q": "Do Home Screen widgets change color automatically when I switch map skins?", "a": "Yes! Both Small and Medium WidgetKit widgets adapt immediately to whichever of the 4 skins is active in MistAtlas."},
-        {"q": "Are these vector skins crisp when zooming in and out?", "a": "Yes — vector styling keeps street labels, coastlines, and cleared fog edges sharp at every zoom level."}
+        {"q": "Which skin is free and how do I unlock the 3 collector skins?", "a": "Pixel Realm is free by default. MistAtlas Pro unlocks Parchment Atlas, Cyber Neon, and Ink Scroll via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) — see App Store for local pricing."},
+        {"q": "Do Home Screen widgets change color automatically when I switch map skins?", "a": "Yes! Both Small and Medium WidgetKit widgets adapt immediately to whichever map skin is active in MistAtlas."}
       ]
     },
     "zh": {
-      "title": "迷雾图志 4 套原创游戏风矢量地图皮肤解析：把现实世界走成冒险版图",
-      "description": "深度赏析赛博霓虹、像素 RPG、羊皮纸冒险与古风水墨 4 套原创矢量地图视觉风格，以及桌面小组件实时联动换色体验。",
-      "tldr": "迷雾图志（MistAtlas）内置 4 套全原创游戏风矢量地图皮肤——赛博霓虹（Cyber Neon）、像素 RPG（Pixel Quest）、羊皮纸冒险（Parchment Atlas）与古风水墨（Ink Scroll），切换皮肤时主屏小号与中号小组件同步换色。",
+      "title": "迷雾图志 4 套原创游戏风矢量地图皮肤解析：像素大陆免费首发 + 3 套 Pro 典藏",
+      "description": "深度赏析像素大陆（免费默认首发）以及羊皮纸图志、赛博霓虹、水墨长卷三套 MistAtlas Pro 典藏矢量皮肤，与桌面小组件实时联动换色。",
+      "tldr": "迷雾图志（MistAtlas）免费默认开放像素大陆（Pixel Realm）皮肤，升级 MistAtlas Pro 即可解锁羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）与水墨长卷（Ink Scroll）三套典藏皮肤，切换时主屏小组件同步换色。",
       "kpis": [
-        {"label": "原创皮肤", "value": "4 套矢量主题"},
-        {"label": "小组件联动", "value": "随皮肤实时换色"},
-        {"label": "画面素质", "value": "矢量渲染无锯齿"}
+        {"label": "免费默认首发", "value": "像素大陆 (Pixel Realm)"},
+        {"label": "Pro 典藏皮肤", "value": "羊皮纸 / 赛博 / 水墨"},
+        {"label": "小组件联动", "value": "随皮肤实时换色"}
       ],
       "sections": [
         {
-          "h2": "4 套原创皮肤与出行氛围搭配",
+          "h2": "4 套原创皮肤分层与出行氛围搭配",
           "table": {
-            "headers": ["皮肤名称", "视觉气质", "最搭的探索场景"],
+            "headers": ["皮肤名称", "开放层级", "视觉气质与推荐场景"],
             "rows": [
-              ["赛博霓虹 (Cyber Neon)", "深邃夜蓝底色搭配高对比霓虹亮迹", "夜间 Citywalk、都市夜景与高架穿行"],
-              ["像素 RPG (Pixel Quest)", "明快复古像素色块与冒险路径", "周末公园漫步、街区支线探索与骑行"],
-              ["羊皮纸冒险 (Parchment Atlas)", "温润复古航海羊皮纸与朱砂标注", "古镇老城、长途自驾与人文历史街区"],
-              ["古风水墨 (Ink Scroll)", "宣纸留白、水墨山川与朱印点缀", "登山步道、湖畔慢行与园林古建"]
+              ["像素大陆 (Pixel Realm)", "免费默认首发", "明快复古像素色块与冒险路径，适合周末公园漫步与街区探索"],
+              ["羊皮纸图志 (Parchment Atlas)", "MistAtlas Pro", "温润复古航海羊皮纸与朱砂标注，适合古镇老城与长途旅行"],
+              ["赛博霓虹 (Cyber Neon)", "MistAtlas Pro", "深邃夜蓝底色搭配高对比霓虹亮迹，适合夜间 Citywalk 与都市夜景"],
+              ["水墨长卷 (Ink Scroll)", "MistAtlas Pro", "宣纸留白、水墨山川与朱印点缀，适合登山步道、湖畔慢行与园林古建"]
             ]
           }
         }
       ],
       "faqs": [
-        {"q": "切换地图皮肤后，iPhone 桌面小组件会跟着变色吗？", "a": "会的，小号与中号桌面小组件均会随当前所选地图皮肤实时同步配色。"},
-        {"q": "地图放大或缩小后线条会模糊吗？", "a": "不会，采用矢量地图样式渲染，从街区尺度缩放到整座城市都清晰锐利。"}
+        {"q": "4 套皮肤如何解锁？", "a": "像素大陆（Pixel Realm）免费默认开放；羊皮纸图志、赛博霓虹与水墨长卷三套典藏皮肤通过 MistAtlas Pro 解锁（月付 $1.99、年付 $12.99 含 7 天免费试用，或终身买断 $24.99，以 App Store 当地实际显示为准）。"},
+        {"q": "切换地图皮肤后，iPhone 桌面小组件会跟着变色吗？", "a": "会的，小号与中号桌面小组件均会随当前所选地图皮肤实时同步配色。"}
       ]
     }
   },
@@ -277,7 +277,7 @@
     "en": {
       "title": "Styling iPhone Home Screen Widgets with MistAtlas: Small & Medium Theme Sync",
       "description": "See how MistAtlas's Small and Medium WidgetKit widgets mirror your active map skin in real time and pair neatly with DateMap and DueSwap.",
-      "tldr": "MistAtlas provides Small (2×2) and Medium (4×2) native WidgetKit widgets that display your cleared exploration area, distance, and achievements — automatically adopting the palette of Cyber Neon, Pixel Quest, Parchment Atlas, or Ink Scroll.",
+      "tldr": "MistAtlas provides Small (2×2) and Medium (4×2) native WidgetKit widgets that display your cleared exploration area (km²), distance (km), and achievements — automatically adopting the palette of Pixel Realm (Free Default) or Pro collector skins (Parchment Atlas, Cyber Neon, Ink Scroll).",
       "kpis": [
         {"label": "Widget Sizes", "value": "Small (2×2) & Medium (4×2)"},
         {"label": "Theme Sync", "value": "Matches Active Map Skin"},
@@ -301,7 +301,7 @@
     "zh": {
       "title": "iPhone 桌面旅行足迹小组件搭配指南：随 4 套皮肤实时换色",
       "description": "把你的累计探索面积、里程与冒险进度搬上 iPhone 主屏。看看小号与中号迷雾图志小组件如何随皮肤实时换色并与壁纸和谐搭配。",
-      "tldr": "迷雾图志（MistAtlas）提供小号（2×2）与中号（4×2）原生 WidgetKit 桌面小组件，实时展示已点亮面积、里程与探索进度，并会随你切换赛博霓虹、像素 RPG、羊皮纸冒险或古风水墨皮肤自动换色。",
+      "tldr": "迷雾图志（MistAtlas）提供小号（2×2）与中号（4×2）原生 WidgetKit 桌面小组件，实时展示已点亮面积（km²）、里程（km）与探索进度，并会随你切换像素大陆（免费默认）或羊皮纸图志、赛博霓虹、水墨长卷三套 Pro 典藏皮肤自动换色。",
       "kpis": [
         {"label": "组件尺寸", "value": "小号 (2×2) / 中号 (4×2)"},
         {"label": "配色联动", "value": "随当前地图皮肤自动变色"},
@@ -313,7 +313,7 @@
           "bullets": [
             "轻旅行首屏：上方放一个中号迷雾图志小组件展示探索面积，下方留白配常用出行 App。",
             "工具智能叠放：将同尺寸的迷雾图志、月览日历与换新记叠成 iOS 智能叠放，上下轻滑切换日程、耗材与足迹。",
-            "壁纸呼应法：浅色壁纸配「古风水墨」或「羊皮纸冒险」，深色壁纸配「赛博霓虹」或「像素 RPG」。"
+            "壁纸呼应法：浅色壁纸配「水墨长卷」或「羊皮纸图志」，深色壁纸配「赛博霓虹」或「像素大陆」。"
           ]
         }
       ],
@@ -383,7 +383,7 @@
         {
           "h2": "4 Fun Benchmarks for Your Year-End Exploration Recap",
           "bullets": [
-            "Total cleared area in km² and sq mi (convert easily into standard football pitches).",
+            "Total cleared area in km² (convert easily into standard football pitches).",
             "Home-city district coverage percentage — how much more of your own city did you uncover?",
             "Total explored distance across walks, rides, and trips.",
             "New regions and achievements unlocked across the 12 months."
@@ -417,7 +417,7 @@
       ],
       "faqs": [
         {"q": "现在可以先在网页上算算我大概探索了多大面积吗？", "a": "可以，点开本站免费的「旅行探索面积与城市迷雾覆盖率计算器」即可立刻换算。"},
-        {"q": "迷雾图志支持公制（km²）和英制（sq mi）切换吗？", "a": "支持，方便海内外不同习惯的用户直观阅读。"}
+        {"q": "迷雾图志 v1.0 采用什么面积与里程单位？", "a": "v1.0 统一采用国际公制单位：平方公里（km²）与公里（km），直观清晰。"}
       ]
     }
   },
@@ -431,7 +431,7 @@
       "kpis": [
         {"label": "Daily Effort", "value": "Just 10–15 Min Detour"},
         {"label": "Annual Payoff", "value": "150+ New Streets / Year"},
-        {"label": "Best Skin", "value": "Pixel Quest / Cyber Neon"}
+        {"label": "Best Skin", "value": "Pixel Realm / Cyber Neon"}
       ],
       "sections": [
         {
@@ -439,13 +439,13 @@
           "bullets": [
             "Get off one bus or metro stop early twice a week and walk the final kilometer through a fresh block.",
             "Try a different lunch street every Wednesday — you will find better local food while clearing your office district.",
-            "Switch to Pixel Quest or Cyber Neon mode after dusk to make evening walks feel like an adventure."
+            "Explore with Pixel Realm (Free Default) or switch to Cyber Neon (Pro) after dusk to make evening walks feel like an adventure."
           ]
         }
       ],
       "faqs": [
         {"q": "Is MistAtlas only for long-distance travelers?", "a": "Not at all — everyday walkers, dog owners, runners, and commuters clear some of the most detailed local maps."},
-        {"q": "How does MistAtlas pricing work?", "a": "Flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing)."}
+        {"q": "How does MistAtlas pricing work?", "a": "Free default skin (Pixel Realm); MistAtlas Pro unlocks 3 collector skins via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) — see App Store for local pricing."}
       ]
     },
     "zh": {
@@ -455,7 +455,7 @@
       "kpis": [
         {"label": "时间投入", "value": "每天多花 10–15 分钟"},
         {"label": "全年收获", "value": "150+ 条全新街道"},
-        {"label": "推荐皮肤", "value": "像素 RPG / 赛博霓虹"}
+        {"label": "推荐皮肤", "value": "像素大陆 / 赛博霓虹"}
       ],
       "sections": [
         {
@@ -463,13 +463,13 @@
           "bullets": [
             "每周挑两天提前一站下公交或地铁，沿着没走过的支路步行回家。",
             "每周三午休换一条新街找一家没吃过的小馆子，顺手清掉公司周边迷雾。",
-            "傍晚遛弯切到「赛博霓虹」或「像素 RPG」皮肤，把熟悉街区走成夜间副本。"
+            "傍晚遛弯用免费默认的「像素大陆」，或用 Pro 典藏「赛博霓虹」皮肤把熟悉街区走成夜间副本。"
           ]
         }
       ],
       "faqs": [
         {"q": "平时很少出远门旅游，装迷雾图志有意思吗？", "a": "非常有意思！很多人正是靠日常遛狗、夜跑和下班散步，把自家方圆 5 公里的每一条小巷都点亮成了超高完成度版图。"},
-        {"q": "迷雾图志怎么收费？", "a": "支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）。"}
+        {"q": "迷雾图志怎么收费？", "a": "免费版默认开放像素大陆；MistAtlas Pro 支持月付 $1.99、年付 $12.99（含 7 天免费试用）或一次性终身买断 $24.99，解锁羊皮纸图志、赛博霓虹与水墨长卷三套典藏皮肤（以 App Store 当地实际显示为准）。"}
       ]
     }
   },
@@ -490,7 +490,7 @@
           "h2": "Turning Training Miles Into Visual Territory",
           "bullets": [
             "Plan weekend long runs around unfogged riverfronts, greenways, and neighboring suburbs.",
-            "Keep MistAtlas running quietly in the background alongside your watch workout without interfering with Apple Health.",
+            "Mount your phone on a handlebar holder or keep MistAtlas open in the foreground during exploration rides (v1.0 uses foreground When In Use location and pauses automatically when the screen locks).",
             "Celebrate clearing an entire neighborhood boundary on your Home Screen widget."
           ]
         }
@@ -514,7 +514,7 @@
           "h2": "用探索迷雾治好「刷圈厌跑症」",
           "bullets": [
             "把周末 LSD 慢跑或骑行路线规划成「向未点亮行政区延伸的大环线」。",
-            "手机放腰包或车包熄屏记录，不影响手表同步记录心率与配速训练。",
+            "骑行时将手机固定在车把支架上保持迷雾图志前台运行（v1.0 仅用前台定位，屏幕关闭自动挂起），不影响手表同步记录心率与配速训练。",
             "每次骑完回到主屏，看看桌面小组件里刷新出来的累计探索面积与成就进度。"
           ]
         }
@@ -567,7 +567,7 @@
           "bullets": [
             "在酒店连 Wi-Fi 时先缩放浏览一遍目的地核心城区，提前缓存矢量底图。",
             "白天逛城或轻徒步时即使不开漫游流量，只要保持系统定位开启，足迹迷雾依然实时点亮。",
-            "逛欧洲老城切换「羊皮纸冒险」，游日韩园林与江南古镇切换「古风水墨」，旅行截图格外有仪式感。"
+            "逛欧洲老城切换 Pro 典藏「羊皮纸图志」，游日韩园林与江南古镇切换「水墨长卷」，旅行截图格外有仪式感。"
           ]
         }
       ],
@@ -602,7 +602,7 @@
         }
       ],
       "faqs": [
-        {"q": "When is MistAtlas launching on the App Store?", "a": "MistAtlas is coming soon to the App Store for its global launch. Bookmark phkalab.com/mistatlas/ for launch updates."},
+        {"q": "How can I download MistAtlas on iPhone?", "a": "View MistAtlas (iOS 1.0) on the App Store (ID 6853920561) to explore free with Pixel Realm or unlock 3 collector skins with MistAtlas Pro."},
         {"q": "Does MistAtlas include ads or social feeds?", "a": "Never — MistAtlas is a calm, ad-free personal exploration instrument."}
       ]
     },
@@ -628,7 +628,7 @@
         }
       ],
       "faqs": [
-        {"q": "迷雾图志什么时候上线 App Store？", "a": "一期海外首发即将上线 App Store，欢迎收藏本页或关注 PHKA Lab 官网动态。"},
+        {"q": "如何获取迷雾图志 iPhone 版？", "a": "前往 App Store 搜索迷雾图志（MistAtlas，iOS 1.0，App Store ID 6853920561），免费体验像素大陆默认皮肤，按需解锁 Pro 三套典藏皮肤。"},
         {"q": "迷雾图志的核心定位是什么？", "a": "迷雾图志专注足迹迷雾实时点亮、4 套原创游戏风矢量地图视觉、桌面小组件与探索成就统计，带来轻快纯粹的探索体验。"}
       ]
     }

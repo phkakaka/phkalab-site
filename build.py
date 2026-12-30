@@ -111,12 +111,12 @@ def render_page(
         ]
         lang_btn_label = "EN"
         lang_btn_title = "Switch to English"
-        footer_tagline = "独立 iOS 工具工作室。离线优先、买断制无订阅、零广告，打造耐用多年的日常精密小工具。"
+        footer_tagline = "PHKA Lab · 隐私优先独立 iOS 工作室。打造本地优先、克制耐用的原生 iPhone 工具，零广告追踪。"
         footer_apps = "产品矩阵"
         footer_tools = "免费工具与指南"
         footer_links = "资源与索引"
         menu_label = "菜单"
-        copyright_line = f"© 2026 {site['studio_name']} · 离线优先 · 一次性买断无订阅 · 联系：{site['contact_email']}"
+        copyright_line = f"© 2026 {site['studio_name']} · 隐私优先独立 iOS 工作室 · 联系：{site['contact_email']}"
     else:
         nav_items = [
             ("home", "/", "Home"),
@@ -130,12 +130,12 @@ def render_page(
         ]
         lang_btn_label = "中文"
         lang_btn_title = "切换到简体中文"
-        footer_tagline = "Independent iOS utility studio crafting offline-first, one-time purchase tools with zero subscriptions and zero ads."
+        footer_tagline = "PHKA Lab · Privacy-First Independent iOS Studio crafting calm, local-first iPhone utilities with zero ad tracking."
         footer_apps = "Apps"
         footer_tools = "Tools & Guides"
         footer_links = "Resources"
         menu_label = "Menu"
-        copyright_line = f"© 2026 {site['studio_name']} · Offline-First · Zero Subscriptions · Contact: {site['contact_email']}"
+        copyright_line = f"© 2026 {site['studio_name']} · Privacy-First Independent iOS Studio · Contact: {site['contact_email']}"
 
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active_nav else ""}">{esc(label)}</a>'
@@ -302,16 +302,16 @@ def app_store_action_btn(app: dict[str, Any], lang: str, prefix: str, small: boo
     is_zh = lang == "zh"
     sz = " btn-sm" if small else ""
     if app.get("coming_soon"):
-        if app.get("id") == "mistatlas":
-            label = "即将上线 App Store（海外首发）" if is_zh else "Coming Soon on the App Store"
-        else:
-            label = "即将上线 App Store" if is_zh else "Coming Soon on the App Store"
+        label = "即将上线 App Store" if is_zh else "Coming Soon on the App Store"
         if app.get("app_store_url"):
             return f'<a class="btn btn-dark{sz}" href="{app["app_store_url"]}" target="_blank" rel="noopener">{esc(label)}</a>'
         return f'<a class="btn btn-dark{sz}" href="{prefix}/{app["id"]}/support/">{esc(label)}</a>'
     if not app.get("app_store_url"):
         label = "即将上线 App Store" if is_zh else "Coming Soon on the App Store"
         return f'<a class="btn btn-dark{sz}" href="{prefix}/{app["id"]}/support/">{esc(label)}</a>'
+    if app.get("id") == "mistatlas":
+        label = ("App Store (iOS 1.0)" if small else "前往 App Store（iOS 1.0）") if is_zh else ("App Store (iOS 1.0)" if small else "View on App Store (iOS 1.0)")
+        return f'<a class="btn btn-primary{sz}" href="{app["app_store_url"]}" target="_blank" rel="noopener">{esc(label)}</a>'
     label = ("App Store 下载" if small else "前往 App Store 下载") if is_zh else ("App Store" if small else "Download on the App Store")
     return f'<a class="btn btn-primary{sz}" href="{app["app_store_url"]}" target="_blank" rel="noopener">{esc(label)}</a>'
 
@@ -485,7 +485,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">迷雾图志配套工具</span>
                     <h3 style="margin:0;">旅行探索面积与城市迷雾覆盖率计算器</h3>
-                    <p style="margin:0;color:var(--text-muted);font-size:15px;">输入步行/骑行公里数与探索城市，实时算出已点亮面积（km² / 平方英里）、折合足球场数及城市城区占比。</p>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">输入步行/骑行公里数与探索城市，实时算出已点亮面积（km²）、折合足球场数及城市城区占比。</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/travel-exploration-calculator/">开始测算 →</a>
                   </div>
                   <div class="card">
@@ -575,7 +575,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">MistAtlas Companion</span>
                     <h3 style="margin:0;">Travel Exploration Area & Fog Coverage Calculator</h3>
-                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Convert walking/cycling kilometers and daily radius into cleared km² / sq mi, equivalent soccer pitches, city coverage percentage, and explorer rank.</p>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Convert walking/cycling kilometers and daily radius into cleared km², equivalent soccer pitches, city coverage percentage, and explorer rank.</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/travel-exploration-calculator/">Open Calculator →</a>
                   </div>
                   <div class="card">
@@ -693,8 +693,10 @@ def build_app_pages(
 
             if app_key == "cabinreel":
                 eyebrow_text = "iOS 26.4+ · P 档驻车安全 · 纯自有片源 BYOC" if is_zh else "iOS 26.4+ · PARK-ONLY CARPLAY · BYOC"
+            elif app_key == "mistatlas":
+                eyebrow_text = "iOS 1.0 · 本机足迹存储 · 灵活 Pro（订阅或终身买断）" if is_zh else "iOS 1.0 · ON-DEVICE FOOTPRINTS · FLEXIBLE PRO (SUBSCRIPTION OR LIFETIME)"
             elif app.get("coming_soon"):
-                eyebrow_text = "iOS · 即将上线海外首发 · 本地优先" if is_zh else "iOS · COMING SOON · LOCAL-FIRST"
+                eyebrow_text = "iOS · 即将上线 · 本地优先" if is_zh else "iOS · COMING SOON · LOCAL-FIRST"
             else:
                 eyebrow_text = "iOS · 离线无订阅" if is_zh else "iOS · OFFLINE · NO SUBSCRIPTION"
 
@@ -871,16 +873,16 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         },
         "mistatlas": {
             "en": [
-                {"q": "Which iOS Location permission should I choose for MistAtlas?", "a": "Choose 'While Using the App' for foreground walks, or switch to 'Always' with Precise Location enabled in iPhone Settings → Privacy & Security → Location Services → MistAtlas if you want pocket background fog clearing while your screen is locked."},
-                {"q": "How do I optimize battery life during full-day hikes or city walks?", "a": "Lock your iPhone screen while walking so adaptive background GPS distance filtering runs without OLED display drain, keep Wi-Fi enabled outdoors for faster urban GPS lock, and pause recording when stationary indoors."},
-                {"q": "Where are my exploration footprints stored in MistAtlas v1.0?", "a": "All personal footprints, cleared fog areas, and regional achievements in v1.0 are stored strictly in on-device local storage on your current iPhone — with no user account and no developer server. Base vector map tiles and glyphs load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting your GPS history."},
-                {"q": "How do I restore my subscription or lifetime unlock on another iPhone?", "a": "Sign into the App Store with the same Apple Account used for your subscription or one-time lifetime unlock, then open MistAtlas → Settings → tap 'Restore Purchases'."},
+                {"q": "Which iOS Location permission does MistAtlas v1.0 use?", "a": "MistAtlas v1.0 uses foreground 'While Using the App' (When In Use) location only. Real-time fog clearing and personal exploration tracking work while using the app and pause automatically when the screen locks."},
+                {"q": "How do I optimize battery life during walks or hikes?", "a": "Lower screen brightness slightly while keeping MistAtlas open in the foreground, keep Wi-Fi enabled outdoors for faster urban GPS convergence, and lock your screen during indoor breaks so tracking pauses automatically."},
+                {"q": "Where are my exploration footprints stored in MistAtlas v1.0?", "a": "All personal footprints, cleared fog areas (km²), distance (km), and regional achievements in v1.0 are stored strictly in on-device local storage on your current iPhone — with no user account and no developer server. Base vector map tiles and glyphs load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting your GPS history."},
+                {"q": "Which skins are free and how do I restore MistAtlas Pro?", "a": "Pixel Realm is free by default; MistAtlas Pro unlocks Parchment Atlas, Cyber Neon, and Ink Scroll via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) purchase. To restore Pro, sign into the same Apple Account and tap 'Restore Purchases' in Settings."},
             ],
             "zh": [
-                {"q": "迷雾图志应该开启哪一档 iOS 定位权限？", "a": "前台散步使用可选择「使用 App 期间」；若希望锁屏放口袋持续点亮探索迷雾，请前往 iPhone「设置 → 隐私与安全性 → 定位服务 → 迷雾图志」开启「始终」并打开「精确位置」。"},
-                {"q": "全天徒步或城市漫步如何更省电？", "a": "行走时放心锁屏放进口袋，依靠后台距离滤波采样可大幅降低屏幕耗电；室外保留 Wi-Fi 开关可加速高楼区定位收敛，长时间停留室内时暂停记录即可。"},
-                {"q": "迷雾图志 v1.0 的足迹与探索记录保存在哪里？", "a": "v1.0 的全部个人足迹、点亮面积与区域成就严格保存在你当前 iPhone 设备本地，无账号、无开发者服务器上传；地图底图渲染按需向公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片与字形，绝不上传个人轨迹。"},
-                {"q": "如何恢复我的订阅或一次性终身买断权限？", "a": "使用原购买时的同一 Apple Account 登录 App Store，打开迷雾图志 → 设置 → 点击「恢复购买」即可恢复全部权益。"},
+                {"q": "迷雾图志 v1.0 使用哪一档 iOS 定位权限？", "a": "迷雾图志 v1.0 仅使用前台「使用 App 期间」（When In Use）定位权限。使用 App 期间实时驱散迷雾与记录个人探索轨迹，屏幕关闭或切入后台自动挂起。"},
+                {"q": "徒步或城市漫步时如何兼顾省电与流畅记录？", "a": "前台打开迷雾图志行走时适度调低屏幕亮度，室外保持 Wi-Fi 开关以加速高楼区定位收敛；进入室内休息时锁屏，定位即自动挂起省电。"},
+                {"q": "迷雾图志 v1.0 的足迹与探索记录保存在哪里？", "a": "v1.0 的全部个人足迹、点亮面积（km²）、里程（km）与区域成就严格保存在你当前 iPhone 设备本地，无账号、无开发者服务器上传；地图底图渲染按需向公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片与字形，绝不上传个人轨迹。"},
+                {"q": "4 套皮肤如何分层？如何恢复 MistAtlas Pro 权限？", "a": "免费版默认开放像素大陆（Pixel Realm）；MistAtlas Pro 解锁羊皮纸图志、赛博霓虹、水墨长卷三套典藏皮肤（月付 $1.99、年付 $12.99 含 7 天免费试用或一次性终身买断 $24.99，以 App Store 当地实际显示为准）。使用原 Apple Account 在设置中点击「恢复购买」即可恢复。"},
             ],
         },
         "cabinreel": {
@@ -1250,7 +1252,7 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
               <article class="card">
                 <span class="pill pill-accent" style="align-self:flex-start;">{'迷雾图志 MistAtlas 配套' if is_zh else 'MistAtlas Companion'}</span>
                 <h2 style="margin:0;font-size:20px;">{'旅行探索面积与城市迷雾覆盖率计算器' if is_zh else 'Travel Exploration Area & Fog Coverage Calculator'}</h2>
-                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'选择探索城市并输入步行/骑行公里数与日常活动半径，实时换算已点亮面积（km² / 平方英里）、相当于标准足球场数、城区占比与冒险等级。' if is_zh else 'Pick a reference city and enter walking/cycling distance plus daily radius to compute cleared area (km² / sq mi), soccer pitches, city coverage, and explorer rank.'}</p>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'选择探索城市并输入步行/骑行公里数与日常活动半径，实时换算已点亮面积（km²）、相当于标准足球场数、城区占比与冒险等级。' if is_zh else 'Pick a reference city and enter walking/cycling distance plus daily radius to compute cleared area (km²), soccer pitches, city coverage, and explorer rank.'}</p>
                 <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/travel-exploration-calculator/">{'打开探索面积计算器 →' if is_zh else 'Open Exploration Calculator →'}</a>
               </article>
               <article class="card">
@@ -1672,9 +1674,9 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
             else "Travel Exploration Area & Fog Coverage Calculator (Free) | PHKA Lab"
         )
         desc = (
-            "免费在线换算步行、骑行与日常活动半径点亮的地图探索面积（km² / 平方英里）、折合标准足球场数、典型城市城区占比与冒险等级。"
+            "免费在线换算步行、骑行与日常活动半径点亮的地图探索面积（km²）、折合标准足球场数、典型城市城区占比与冒险等级。"
             if is_zh
-            else "Free interactive calculator to convert walking/cycling kilometers and daily radius into cleared map area (km² / sq mi), equivalent soccer pitches, city coverage percentage, and explorer rank."
+            else "Free interactive calculator to convert walking/cycling kilometers and daily radius into cleared map area (km²), equivalent soccer pitches, city coverage percentage, and explorer rank."
         )
         city_options = (
             """
@@ -1787,6 +1789,7 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
             og_image="/assets/img/mistatlas-preview.svg",
         )
         write_text("zh/tools/travel-exploration-calculator/index.html" if is_zh else "tools/travel-exploration-calculator/index.html", html_out)
+        write_text("zh/tools/travel-fog-calculator/index.html" if is_zh else "tools/travel-fog-calculator/index.html", html_out)
         sitemap_urls.append(domain + f"{prefix}{en_path}")
 
     # 6. CarPlay Parked Video Compatibility & NAS Checklist (CabinReel)
@@ -2341,13 +2344,13 @@ Sitemap: {domain}/sitemap.xml
     llms_lines = [
         "# PHKA Lab",
         "",
-        "> Independent iOS utility studio founded by Samuel Wang. We build offline-first, ad-free iPhone apps with a free core experience and a one-time purchase (no subscription — see App Store for local pricing).",
+        "> Privacy-first independent iOS studio founded by Samuel Wang. We build calm, local-first, ad-free iPhone utilities across DueSwap, DateMap, OnceHad, MistAtlas, and CabinReel.",
         "",
         "## Official Apps",
-        f"- [DueSwap / 换新记 (v1.2.1)]({domain}/dueswap/): Offline home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), new Stats tab (charcoal dot-matrix OLED ledger + 90-day clustered mechanical cashflow ruler + full-home swap log), 3-segment floating icon dock, 3-second swap confirmation guard, Year/Month/Day 3-column wheel cycles up to 5 years, one-tap model-number copy, spare stock tracking & batch restock intake, Home & Lock Screen widgets, local offline JSON backup & restore.",
-        f"- [DateMap / 月览日历 (v1.33)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle.",
-        f"- [OnceHad / 数码收藏盒 (v1.0.1)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore.",
-        f"- [MistAtlas / 迷雾图志 (v1.0 launching soon)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561 — v1.0 launching soon). 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing with explored area/distance/regional achievements, theme-synced Small & Medium WidgetKit widgets, on-device local WGS-84 storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
+        f"- [DueSwap / 换新记 (v1.2.1)]({domain}/dueswap/): Offline home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), new Stats tab (charcoal dot-matrix OLED ledger + 90-day clustered mechanical cashflow ruler + full-home swap log), 3-segment floating icon dock, 3-second swap confirmation guard, Year/Month/Day 3-column wheel cycles up to 5 years, one-tap model-number copy, spare stock tracking & batch restock intake, Home & Lock Screen widgets, local offline JSON backup & restore. One-time Pro unlock, no subscription.",
+        f"- [DateMap / 月览日历 (v1.33)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle. One-time Pro unlock, no subscription.",
+        f"- [OnceHad / 数码收藏盒 (v1.0.1)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore. One-time Pro unlock, no subscription.",
+        f"- [MistAtlas / 迷雾图志 (iOS 1.0)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561). Free default skin: Pixel Realm (像素大陆); MistAtlas Pro unlocks 3 collector vector skins: Parchment Atlas (羊皮纸图志), Cyber Neon (赛博霓虹), and Ink Scroll (水墨长卷). Real-time fog clearing and personal exploration tracking while using the app (foreground When In Use location only; pauses automatically when the screen locks), explored area (km²), distance (km), regional achievements, and theme-synced Small & Medium WidgetKit widgets. All WGS-84 footprints stay strictly in on-device local storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: Free with Pixel Realm; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing.",
         f"- [CabinReel / 驻车影院 (v1.0 launching soon)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (App Store ID: 6853921913, https://apps.apple.com/app/id6853921913 — v1.0 launching soon; BYOC — zero built-in movies or broadcast feeds). Free local MP4/MOV import; Pro unlocks direct private NAS access (WebDAV, SMB, Emby including Synology & ZSpace), personal M3U playlists, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing). Automatically falls back to CarPlay audio-only Now Playing when driving or on audio-only head units; NAS credentials stay strictly inside iOS Keychain.",
         "",
         "## Official Support & Privacy Policies",
@@ -2379,8 +2382,10 @@ Sitemap: {domain}/sitemap.xml
     # llms-full.txt
     full_lines = list(llms_lines)
     full_lines.append("")
-    full_lines.append("## Pricing Policy (All 3 Apps)")
-    full_lines.append("- Free core experience — one-time purchase, no subscription (see App Store for local pricing). Zero ads, zero accounts.")
+    full_lines.append("## Pricing Overview")
+    full_lines.append("- DueSwap, DateMap, OnceHad: Free core experience with a one-time Pro unlock, no subscription (see App Store for local pricing). Zero ads, zero accounts.")
+    full_lines.append("- MistAtlas: Free default skin (Pixel Realm); MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) for 3 collector skins (see App Store for local pricing).")
+    full_lines.append("- CabinReel: Free local MP4/MOV import; CabinReel Pro unlocks private NAS (WebDAV/SMB/Emby), personal M3U, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing).")
     full_lines.append("")
     full_lines.append(f"## DueSwap Consumable Replacement Guides ({len(dueswap_guides)} Topics, EN + ZH)")
     for g in dueswap_guides:

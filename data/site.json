@@ -268,7 +268,7 @@
     "mistatlas": {
       "id": "mistatlas",
       "software_version": "1.0",
-      "coming_soon": true,
+      "coming_soon": false,
       "app_store_id": "6853920561",
       "app_store_url": "https://apps.apple.com/app/id6853920561",
       "icon": "/assets/img/icon-mistatlas.svg",
@@ -276,74 +276,76 @@
       "en": {
         "name": "MistAtlas",
         "full_name": "MistAtlas — Game-Inspired Fog Exploration Map",
-        "tagline": "Clear real-world map fog across 4 original game-inspired vector skins (Coming Soon)",
-        "short_desc": "Turn every walk, bike ride, and trip into a living adventure map: 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing, explored area & regional achievements, theme-synced Home Screen widgets, and on-device local WGS-84 storage.",
-        "hero_desc": "Clear the fog of the real world one street at a time. MistAtlas brings 4 completely original game-inspired vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, and Ink Scroll), real-time footprint fog clearing with explored area, distance, and regional achievement tracking, and Small & Medium WidgetKit Home Screen widgets that match your active map skin. All personal footprints and exploration records stay strictly in on-device local storage with zero accounts, zero developer servers, and zero ad tracking, while map tiles and glyphs load on demand from the public OpenFreeMap (tiles.openfreemap.org) service.",
-        "pricing_note": "Flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
+        "tagline": "Clear real-world map fog with Pixel Realm (Free Default) and 3 Pro collector skins",
+        "short_desc": "Turn every walk, bike ride, and trip into a living adventure map: Pixel Realm (Free Default) plus 3 MistAtlas Pro collector skins (Parchment Atlas, Cyber Neon, Ink Scroll), real-time fog clearing while using the app (When In Use location), explored area (km²) & regional achievements, theme-synced Home Screen widgets, and on-device WGS-84 footprint storage.",
+        "hero_desc": "Clear the fog of the real world one street at a time. MistAtlas launches free with the Pixel Realm default skin, while MistAtlas Pro unlocks three original collector vector skins (Parchment Atlas, Cyber Neon, and Ink Scroll). Real-time fog clearing and personal exploration tracking work while using the app (foreground When In Use location only; pauses automatically when the screen locks), with km / km² stats, Small & Medium WidgetKit widgets, on-device WGS-84 footprint storage, and on-demand public vector tiles from OpenFreeMap (tiles.openfreemap.org).",
+        "pricing_note": "Free default skin: Pixel Realm. MistAtlas Pro offers Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) to unlock Parchment Atlas, Cyber Neon, and Ink Scroll collector skins (see App Store for local pricing).",
         "highlights": [
-          "4 original game-inspired vector map skins: Cyber Neon, Pixel Quest, Parchment Atlas, and Ink Scroll",
-          "Real-time footprint fog clearing with explored area (km² / sq mi), total distance, and regional achievement milestones",
+          "Pixel Realm (Free Default) + 3 MistAtlas Pro collector vector skins: Parchment Atlas, Cyber Neon, and Ink Scroll",
+          "Real-time fog clearing and personal exploration tracking while using the app (foreground When In Use location only; pauses automatically when the screen locks)",
+          "Explored area (km²), total distance (km), and regional achievement milestones",
           "Native Small & Medium WidgetKit Home Screen widgets that dynamically switch colors with your active map skin",
           "On-device local privacy architecture: standard WGS-84 GPS footprints stay strictly on your iPhone with zero accounts, zero developer servers, and zero ad tracking",
           "Base vector map tiles and glyphs load on demand from public OpenFreeMap (tiles.openfreemap.org) without sending any user identity or GPS history",
-          "Flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing)"
+          "Flexible Pro options: Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing"
         ],
         "screenshots": [
-          {"src": "/assets/img/mistatlas-preview.svg", "caption": "Four original game-inspired vector skins: Cyber Neon, Pixel Quest, Parchment Atlas & Ink Scroll"}
+          {"src": "/assets/img/mistatlas-preview.svg", "caption": "Pixel Realm (Free Default) plus 3 MistAtlas Pro collector skins: Parchment Atlas, Cyber Neon & Ink Scroll"}
         ],
         "faqs": [
           {
-            "q": "When will MistAtlas be available on the App Store?",
-            "a": "MistAtlas is preparing for its global launch on the App Store (Coming Soon). Bookmark this page or reach out to phkakaka7@gmail.com for launch updates."
+            "q": "Which map skins are free and which require MistAtlas Pro?",
+            "a": "Pixel Realm is included free as the default launch skin. MistAtlas Pro unlocks the three collector vector map skins — Parchment Atlas, Cyber Neon, and Ink Scroll — via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime ($24.99) purchase (see App Store for local pricing)."
+          },
+          {
+            "q": "How does location tracking work in MistAtlas v1.0?",
+            "a": "Real-time fog clearing and personal exploration tracking work while using the app (foreground When In Use location only; tracking pauses automatically when the screen locks)."
           },
           {
             "q": "Where are my GPS coordinates and travel footprints stored?",
             "a": "Strictly in on-device local storage on your iPhone using standard WGS-84 coordinates. Zero accounts, zero ads, and zero uploads to any developer server. Public vector map tiles and glyphs are fetched on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history."
           },
           {
-            "q": "Which map skins and widgets are included at launch?",
-            "a": "Launch includes 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, and Ink Scroll) plus Small and Medium WidgetKit Home Screen widgets that update colors in real time with your chosen skin."
-          },
-          {
-            "q": "What is the pricing model for MistAtlas?",
-            "a": "Flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing)."
+            "q": "Which area and distance units are supported in v1.0?",
+            "a": "MistAtlas v1.0 tracks explored distance in kilometers (km) and explored area in square kilometers (km²), alongside regional achievement milestones and Small/Medium Home Screen widgets."
           }
         ]
       },
       "zh": {
         "name": "迷雾图志",
         "full_name": "迷雾图志（MistAtlas）— 游戏风足迹迷雾探索地图",
-        "tagline": "4 套原创游戏风矢量皮肤 + 实时足迹迷雾点亮（即将上线海外首发）",
-        "short_desc": "把每一次散步、骑行与旅行走成真实冒险地图：4 套原创矢量地图皮肤（赛博霓虹、像素 RPG、羊皮纸冒险、古风水墨）、足迹迷雾实时点亮与面积/里程/区域成就统计、随皮肤换色的桌面小组件，全部 WGS-84 足迹严格存于本机设备本地。",
-        "hero_desc": "一步步点亮现实世界的未知迷雾。迷雾图志（MistAtlas）内置 4 套全原创游戏风矢量地图皮肤（赛博霓虹、像素 RPG、羊皮纸冒险、古风水墨），支持足迹迷雾实时点亮、探索面积/里程/区域成就统计，以及随皮肤实时换色的 WidgetKit 桌面小组件（小号/中号）。全部个人足迹与探索记录严格保存在你的本机设备本地，零账号、零开发者服务器、零广告追踪；地图底图渲染按需向第三方公共矢量瓦片服务 OpenFreeMap（tiles.openfreemap.org）请求矢量瓦片与字形，绝不上传任何用户身份或个人 GPS 历史轨迹。",
-        "pricing_note": "支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）。",
+        "tagline": "像素大陆免费默认首发 + 3 套 Pro 典藏矢量皮肤，使用期间实时驱散迷雾",
+        "short_desc": "把每一次散步、骑行与旅行走成真实冒险地图：默认免费开放 Pixel Realm（像素大陆），MistAtlas Pro 解锁羊皮纸图志、赛博霓虹、水墨长卷三套典藏皮肤；使用 App 期间实时驱散迷雾与统计面积（km²）/ 里程（km），全部 WGS-84 足迹严格存于本机设备本地。",
+        "hero_desc": "一步步点亮现实世界的未知迷雾。迷雾图志（MistAtlas）免费版默认开放像素大陆（Pixel Realm）皮肤，升级 MistAtlas Pro 即可解锁羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）、水墨长卷（Ink Scroll）三套典藏矢量皮肤。使用 App 期间实时驱散迷雾与记录个人探索轨迹（仅用前台定位，屏幕关闭自动挂起），支持 km / km² 统计、随皮肤换色的桌面小组件，全部足迹仅存本机本地，底图按需向 OpenFreeMap（tiles.openfreemap.org）加载公共矢量瓦片。",
+        "pricing_note": "免费版默认开放 Pixel Realm（像素大陆）；MistAtlas Pro 支持按月（$1.99/月）、按年（$12.99/年，含 7 天免费试用）订阅或一次性终身买断（$24.99），解锁羊皮纸图志、赛博霓虹、水墨长卷三套典藏皮肤（以 App Store 当地实际显示为准）。",
         "highlights": [
-          "4 套全原创游戏风矢量地图皮肤：赛博霓虹（Cyber Neon）、像素 RPG（Pixel Quest）、羊皮纸冒险（Parchment Atlas）、古风水墨（Ink Scroll）",
-          "足迹迷雾实时点亮，精准统计已探索面积、累计里程与区域解锁成就",
+          "像素大陆（Pixel Realm，免费默认首发）+ MistAtlas Pro 三套典藏矢量皮肤：羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）、水墨长卷（Ink Scroll）",
+          "使用 App 期间实时驱散迷雾与记录个人探索轨迹（仅用前台定位，屏幕关闭自动挂起）",
+          "精准统计已探索面积（km²）、累计里程（km）与区域解锁成就",
           "原生 WidgetKit 桌面小组件（小号 / 中号），随当前地图皮肤实时联动换色",
           "本机本地隐私存储：全部标准 WGS-84 定位足迹仅存于你的设备本地，零账号、零开发者服务器、零广告追踪",
           "地图底图按需向第三方公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片与字形，绝不发送用户身份或历史轨迹",
-          "支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）"
+          "灵活 Pro 方案：月付 $1.99、年付 $12.99（含 7 天免费试用）或一次性终身买断 $24.99（以 App Store 当地实际显示为准）"
         ],
         "screenshots": [
-          {"src": "/assets/img/mistatlas-preview.svg", "caption": "4 套原创游戏风矢量地图皮肤：赛博霓虹、像素 RPG、羊皮纸冒险、古风水墨"}
+          {"src": "/assets/img/mistatlas-preview.svg", "caption": "像素大陆（免费默认首发）+ 3 套 Pro 典藏矢量皮肤：羊皮纸图志、赛博霓虹、水墨长卷"}
         ],
         "faqs": [
           {
-            "q": "迷雾图志什么时候可以在 App Store 下载？",
-            "a": "迷雾图志一期正在筹备海外首发，即将上线 App Store。你可以收藏本页或发邮件至 phkakaka7@gmail.com 咨询首发动态。"
+            "q": "4 套皮肤哪些免费、哪些属于 MistAtlas Pro？",
+            "a": "免费版默认开放像素大陆（Pixel Realm）；升级 MistAtlas Pro 即可解锁羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）、水墨长卷（Ink Scroll）三套典藏皮肤，支持月付 $1.99、年付 $12.99（含 7 天免费试用）或一次性终身买断 $24.99（以 App Store 当地实际显示为准）。"
+          },
+          {
+            "q": "迷雾图志 v1.0 的定位记录是如何工作的？",
+            "a": "v1.0 仅使用前台「使用 App 期间」定位权限，使用 App 期间实时驱散迷雾与记录个人探索轨迹，屏幕关闭或切入后台时自动挂起。"
           },
           {
             "q": "我的旅行定位和历史轨迹会上传到开发者服务器吗？",
             "a": "绝不上传。全部 WGS-84 个人足迹与探索记录严格保存在你的本机设备本地，无账号、无开发者服务器、无广告追踪；底图渲染仅按需向公共服务 OpenFreeMap（tiles.openfreemap.org）请求当前视图的矢量瓦片与字形，绝不上传任何个人轨迹。"
           },
           {
-            "q": "一期支持哪些地图皮肤和桌面小组件？",
-            "a": "首发即包含赛博霓虹、像素 RPG、羊皮纸冒险、古风水墨 4 套原创矢量地图皮肤，以及随皮肤实时换色的小号/中号桌面小组件。"
-          },
-          {
-            "q": "迷雾图志的收费方式是什么？",
-            "a": "支持含免费试用的订阅或一次性终身买断（以 App Store 当地页面实显为准）。"
+            "q": "v1.0 支持哪些面积与里程单位？",
+            "a": "v1.0 统一以公里（km）与平方公里（km²）精确记录你的探索里程与已点亮面积，并配套小号/中号桌面小组件与区域成就统计。"
           }
         ]
       }

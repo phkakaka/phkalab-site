@@ -89,11 +89,14 @@ FORBIDDEN_TERMS = [
     "微信",
     "持物",
     "有数",
-    # Fixed promotional price redlines
-    "$1.99",
+    # Fixed promotional price redlines (non-MistAtlas apps)
     "$2.99",
     "0元",
     "$0 免费送",
+]
+
+NON_MISTATLAS_PRICE_FORBIDDEN = [
+    "$1.99",
 ]
 
 FORBIDDEN_REGEX = [
@@ -114,6 +117,28 @@ MISTATLAS_COMPLIANCE_FORBIDDEN = [
     "100% offline",
     "100% 离线",
     "完全离线",
+    "pixel quest",
+    "像素 rpg",
+    "像素rpg",
+    "熄屏",
+    "锁屏记录",
+    "后台 gps",
+    "后台gps",
+    "后台定位",
+    "background gps",
+    "background location",
+    "screen off",
+    "in your pocket",
+    "sq mi",
+    "square miles",
+    "平方英里",
+    "coming soon",
+    "即将上架",
+    "即将上线",
+    "zero subscriptions",
+    "零订阅",
+    "offline-first",
+    "离线优先",
 ]
 
 
@@ -126,11 +151,20 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
     for pattern, label in FORBIDDEN_REGEX:
         if re.search(pattern, text):
             hits.append(f"{rel_path}: forbidden price token '{label}'")
+    is_mistatlas_page = (
+        "mistatlas" in rel_path.lower()
+        or "travel-exploration-calculator" in rel_path.lower()
+        or "travel-fog-calculator" in rel_path.lower()
+    )
+    if not is_mistatlas_page and rel_path not in ("llms.txt", "llms-full.txt", "index.html", "zh/index.html"):
+        for term in NON_MISTATLAS_PRICE_FORBIDDEN:
+            if term.lower() in low:
+                hits.append(f"{rel_path}: forbidden promo price '{term}'")
     if "oncehad" in rel_path.lower() or "device-cost-per-day" in rel_path.lower():
         for term in ONCEHAD_SCOPE_FORBIDDEN:
             if term.lower() in low:
                 hits.append(f"{rel_path}: OnceHad scope forbidden term '{term}'")
-    if "mistatlas" in rel_path.lower() or "travel-exploration-calculator" in rel_path.lower():
+    if is_mistatlas_page:
         for term in MISTATLAS_COMPLIANCE_FORBIDDEN:
             if term.lower() in low:
                 hits.append(f"{rel_path}: MistAtlas compliance forbidden term '{term}'")
@@ -183,14 +217,19 @@ def main() -> int:
             txt = p.read_text(encoding="utf-8", errors="replace")
             errors.extend(check_forbidden(txt, rel))
 
-    # MistAtlas privacy disclosure & llms.txt section assertions
-    for priv_rel in ("mistatlas/privacy/index.html", "zh/mistatlas/privacy/index.html"):
-        priv_path = DIST / priv_rel
-        if priv_path.exists():
-            ptxt = priv_path.read_text(encoding="utf-8")
-            for required_token in ("OpenFreeMap", "tiles.openfreemap.org"):
+    # MistAtlas landing & privacy required assertions
+    for req_rel, req_tokens in (
+        ("mistatlas/index.html", ("Pixel Realm", "tiles.openfreemap.org")),
+        ("zh/mistatlas/index.html", ("像素大陆", "tiles.openfreemap.org")),
+        ("mistatlas/privacy/index.html", ("OpenFreeMap", "tiles.openfreemap.org")),
+        ("zh/mistatlas/privacy/index.html", ("OpenFreeMap", "tiles.openfreemap.org")),
+    ):
+        req_path = DIST / req_rel
+        if req_path.exists():
+            ptxt = req_path.read_text(encoding="utf-8")
+            for required_token in req_tokens:
                 if required_token not in ptxt:
-                    errors.append(f"{priv_rel}: missing required tile disclosure '{required_token}'")
+                    errors.append(f"{req_rel}: missing required MistAtlas token '{required_token}'")
     # CabinReel privacy disclosure assertions (BYOC & Keychain / no NAS credential upload)
     for priv_rel, reqs in (
         ("cabinreel/privacy/index.html", ("BYOC", "Keychain")),
@@ -323,6 +362,8 @@ def main() -> int:
         "/zh/tools/device-cost-per-day-calculator/",
         "/tools/travel-exploration-calculator/",
         "/zh/tools/travel-exploration-calculator/",
+        "/tools/travel-fog-calculator/",
+        "/zh/tools/travel-fog-calculator/",
         "/tools/carplay-parked-video-checker/",
         "/zh/tools/carplay-parked-video-checker/",
         "/guides/",

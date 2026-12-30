@@ -816,7 +816,6 @@
       const routeKm2 = (walkKm * 0.78 + bikeKm * 0.65) * (widthM / 1000);
       const homeAreaKm2 = Math.PI * radiusKm * radiusKm * 0.14;
       const totalKm2 = routeKm2 + homeAreaKm2;
-      const totalSqMi = totalKm2 * 0.386102;
       const pitches = Math.round(totalKm2 / 0.00714);
       const coveragePct = Math.min(100, (totalKm2 / cityArea) * 100);
       const rank = getRank(totalKm2);
@@ -850,12 +849,12 @@
 
       if (outNote) {
         if (isZh) {
-          outNote.textContent = "累计探索约 " + totalKm2.toFixed(2) + " km²（" + totalSqMi.toFixed(2) +
-            " 平方英里），约等于 " + pitches.toLocaleString() + " 个标准足球场，占「" + cityName +
+          outNote.textContent = "累计探索约 " + totalKm2.toFixed(2) + " km²，约等于 " +
+            pitches.toLocaleString() + " 个标准足球场，占「" + cityName +
             "」（" + cityArea + " km²）面积的 " + coveragePct.toFixed(2) + "%，当前冒险等级：" + rank + "。";
         } else {
-          outNote.textContent = "Estimated cleared area: " + totalKm2.toFixed(2) + " km² (" + totalSqMi.toFixed(2) +
-            " sq mi) — roughly " + pitches.toLocaleString() + " standard soccer pitches, or " +
+          outNote.textContent = "Estimated cleared area: " + totalKm2.toFixed(2) + " km² — roughly " +
+            pitches.toLocaleString() + " standard soccer pitches, or " +
             coveragePct.toFixed(2) + "% of " + cityName + " (" + cityArea + " km²). Current rank: " + rank + ".";
         }
       }
