@@ -242,6 +242,12 @@ def main() -> int:
                     same_as = parsed.get("sameAs", [])
                     if "https://apps.apple.com/app/id6850239857" not in same_as or "https://phkalab.com/dueswap/" not in same_as:
                         errors.append(f"{rel}: SoftwareApplication sameAs missing required URLs")
+                if rel in ("mistatlas/index.html", "zh/mistatlas/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("downloadUrl") != "https://apps.apple.com/app/id6853920561":
+                        errors.append(f"{rel}: expected MistAtlas downloadUrl id6853920561")
+                    same_as = parsed.get("sameAs", [])
+                    if "https://apps.apple.com/app/id6853920561" not in same_as or "https://phkalab.com/mistatlas/" not in same_as:
+                        errors.append(f"{rel}: MistAtlas SoftwareApplication sameAs missing required URLs")
             except json.JSONDecodeError as e:
                 errors.append(f"Invalid JSON-LD in {rel}: {e}")
 

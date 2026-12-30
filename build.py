@@ -301,11 +301,16 @@ def faq_html_and_ld(faqs: list[dict[str, str]], heading: str) -> tuple[str, dict
 def app_store_action_btn(app: dict[str, Any], lang: str, prefix: str, small: bool = False) -> str:
     is_zh = lang == "zh"
     sz = " btn-sm" if small else ""
-    if app.get("coming_soon") or not app.get("app_store_url"):
+    if app.get("coming_soon"):
         if app.get("id") == "mistatlas":
             label = "即将上线 App Store（海外首发）" if is_zh else "Coming Soon on the App Store"
         else:
             label = "即将上线 App Store" if is_zh else "Coming Soon on the App Store"
+        if app.get("app_store_url"):
+            return f'<a class="btn btn-dark{sz}" href="{app["app_store_url"]}" target="_blank" rel="noopener">{esc(label)}</a>'
+        return f'<a class="btn btn-dark{sz}" href="{prefix}/{app["id"]}/support/">{esc(label)}</a>'
+    if not app.get("app_store_url"):
+        label = "即将上线 App Store" if is_zh else "Coming Soon on the App Store"
         return f'<a class="btn btn-dark{sz}" href="{prefix}/{app["id"]}/support/">{esc(label)}</a>'
     label = ("App Store 下载" if small else "前往 App Store 下载") if is_zh else ("App Store" if small else "Download on the App Store")
     return f'<a class="btn btn-primary{sz}" href="{app["app_store_url"]}" target="_blank" rel="noopener">{esc(label)}</a>'
@@ -948,7 +953,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     </div>
                     <div class="kpi-cell">
                       <div class="kpi-label">{'App Store 状态' if is_zh else 'App Store'}</div>
-                      <div class="kpi-value">{(f'<a href="{app["app_store_url"]}" target="_blank" rel="noopener">ID {esc(app["app_store_id"])}</a>') if app.get('app_store_url') else ('即将上线海外首发' if is_zh else 'Coming Soon')}</div>
+                      <div class="kpi-value">{(f'<a href="{app["app_store_url"]}" target="_blank" rel="noopener">ID {esc(app["app_store_id"])}</a>' + (' · 即将上线' if (app.get('coming_soon') and is_zh) else (' · Coming Soon' if app.get('coming_soon') else ''))) if app.get('app_store_url') else ('即将上线' if is_zh else 'Coming Soon')}</div>
                     </div>
                     <div class="kpi-cell">
                       <div class="kpi-label">{'隐私政策' if is_zh else 'Privacy Policy'}</div>
@@ -2342,7 +2347,7 @@ Sitemap: {domain}/sitemap.xml
         f"- [DueSwap / 换新记 (v1.2.1)]({domain}/dueswap/): Offline home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), new Stats tab (charcoal dot-matrix OLED ledger + 90-day clustered mechanical cashflow ruler + full-home swap log), 3-segment floating icon dock, 3-second swap confirmation guard, Year/Month/Day 3-column wheel cycles up to 5 years, one-tap model-number copy, spare stock tracking & batch restock intake, Home & Lock Screen widgets, local offline JSON backup & restore.",
         f"- [DateMap / 月览日历 (v1.33)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle.",
         f"- [OnceHad / 数码收藏盒 (v1.0.1)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore.",
-        f"- [MistAtlas / 迷雾图志 (Coming Soon)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (global launch coming soon on the App Store). 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing with explored area/distance/regional achievements, theme-synced Small & Medium WidgetKit widgets, on-device local WGS-84 storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
+        f"- [MistAtlas / 迷雾图志 (v1.0 launching soon)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561 — v1.0 launching soon). 4 original vector map skins (Cyber Neon, Pixel Quest, Parchment Atlas, Ink Scroll), real-time fog clearing with explored area/distance/regional achievements, theme-synced Small & Medium WidgetKit widgets, on-device local WGS-84 storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: flexible subscription with free trial or one-time lifetime unlock (see App Store for local pricing).",
         f"- [CabinReel / 驻车影院 (Coming Soon)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (BYOC — zero built-in movies or broadcast feeds). Free local MP4/MOV import; Pro unlocks direct private NAS access (WebDAV, SMB, Emby including Synology & ZSpace), personal M3U playlists, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing). Automatically falls back to CarPlay audio-only Now Playing when driving or on audio-only head units; NAS credentials stay strictly inside iOS Keychain.",
         "",
         "## Official Support & Privacy Policies",
