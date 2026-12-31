@@ -12,7 +12,7 @@
       "software_version": "1.2.1",
       "app_store_id": "6850239857",
       "app_store_url": "https://apps.apple.com/app/id6850239857",
-      "icon": "/assets/img/icon-dueswap.png",
+      "icon": "/assets/img/icon-dueswap.png?v=20261231",
       "header_image": "/assets/img/dueswap-header.jpg",
       "en": {
         "name": "DueSwap",
@@ -104,7 +104,7 @@
       "software_version": "1.33",
       "app_store_id": "6815423476",
       "app_store_url": "https://apps.apple.com/app/id6815423476",
-      "icon": "/assets/img/icon-datemap.png",
+      "icon": "/assets/img/icon-datemap.png?v=20261231",
       "header_image": "/assets/img/datemap-01-month.jpg",
       "en": {
         "name": "DateMap",
@@ -182,7 +182,7 @@
       "software_version": "1.0.1",
       "app_store_id": "6832196270",
       "app_store_url": "https://apps.apple.com/app/id6832196270",
-      "icon": "/assets/img/icon-oncehad.png",
+      "icon": "/assets/img/icon-oncehad.png?v=20261231",
       "header_image": "/assets/img/oncehad-01-home.jpg",
       "en": {
         "name": "OnceHad",
@@ -271,7 +271,7 @@
       "coming_soon": false,
       "app_store_id": "6853920561",
       "app_store_url": "https://apps.apple.com/app/id6853920561",
-      "icon": "/assets/img/icon-mistatlas.png",
+      "icon": "/assets/img/icon-mistatlas.png?v=20261231",
       "header_image": "/assets/img/mistatlas-preview.svg",
       "en": {
         "name": "MistAtlas",
@@ -356,7 +356,7 @@
       "coming_soon": true,
       "app_store_id": "6853921913",
       "app_store_url": "https://apps.apple.com/app/id6853921913",
-      "icon": "/assets/img/icon-cabinreel.png",
+      "icon": "/assets/img/icon-cabinreel.png?v=20261231",
       "header_image": "/assets/img/cabinreel-preview.svg",
       "en": {
         "name": "CabinReel",

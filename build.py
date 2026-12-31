@@ -175,8 +175,8 @@ def render_page(
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
   <meta name="twitter:image" content="{esc(og_img_url)}">
-  <link rel="icon" type="image/png" href="/assets/img/icon-dueswap.png">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/img/icon-dueswap.png?v=20261231">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261231">
   {json_ld_script(json_ld)}
 </head>
 <body>
@@ -2492,7 +2492,7 @@ Sitemap: {domain}/sitemap.xml
   Referrer-Policy: strict-origin-when-cross-origin
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 """
     write_text("_headers", headers)
 
