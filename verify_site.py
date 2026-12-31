@@ -266,6 +266,18 @@ def main() -> int:
             txt = p.read_text(encoding="utf-8", errors="replace")
             errors.extend(check_forbidden(txt, rel))
 
+    # DueSwap 1.3.0 required entity & feature assertions
+    for req_rel, req_tokens in (
+        ("dueswap/index.html", ("1.3.0", "Seasonal Pause", "Siri", "Anodized Warm Silver")),
+        ("zh/dueswap/index.html", ("1.3.0", "季节性暂停", "Siri", "阳极暖银")),
+    ):
+        req_path = DIST / req_rel
+        if req_path.exists():
+            ptxt = req_path.read_text(encoding="utf-8")
+            for required_token in req_tokens:
+                if required_token not in ptxt:
+                    errors.append(f"{req_rel}: missing required DueSwap 1.3.0 token '{required_token}'")
+
     # MistAtlas landing & privacy required assertions
     for req_rel, req_tokens in (
         ("mistatlas/index.html", ("Pixel Realm", "tiles.openfreemap.org")),
@@ -325,8 +337,8 @@ def main() -> int:
             try:
                 parsed = json.loads(m.group(1))
                 if rel in ("dueswap/index.html", "zh/dueswap/index.html") and parsed.get("@type") == "SoftwareApplication":
-                    if parsed.get("softwareVersion") != "1.2.1":
-                        errors.append(f"{rel}: expected softwareVersion 1.2.1, got {parsed.get('softwareVersion')}")
+                    if parsed.get("softwareVersion") != "1.3.0":
+                        errors.append(f"{rel}: expected softwareVersion 1.3.0, got {parsed.get('softwareVersion')}")
                     same_as = parsed.get("sameAs", [])
                     if "https://apps.apple.com/app/id6850239857" not in same_as or "https://phkalab.com/dueswap/" not in same_as:
                         errors.append(f"{rel}: SoftwareApplication sameAs missing required URLs")

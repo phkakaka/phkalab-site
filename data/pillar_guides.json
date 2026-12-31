@@ -288,9 +288,10 @@
             "rows": [
               ["Visual Remaining Lifespan", "Plain text dates only", "Basic checkmarks or lists", "Color-coded precision lifespan gauge (green / amber / red) + 87 matte 3D icons"],
               ["Built-In Replacement Catalog", "None (manual entry)", "Generic cleaning tasks", "9 scenes, 134 calibrated templates (incl. 17 Auto & 14 Power & Safety)"],
-              ["Model Number & Spare Stock", "Buried in notes", "Rarely integrated", "One-tap model-number copy + auto-deduct spare stock + batch restock list"],
-              ["Annual Cost & Cashflow", "Not supported", "Often paywalled", "Stats OLED ledger + 90-day mechanical cashflow ruler + full swap log"],
-              ["Privacy & Subscription", "iCloud synced, free", "Account + recurring annual fee", "100% local offline + JSON backup; one-time Pro unlock, no subscription"]
+              ["Model Number & Spare Stock", "Buried in notes", "Rarely integrated", "1–2 local part photos + direct refill URL + one-tap model copy + spare stock & batch restock"],
+              ["Grouping, Pause & Voice", "Manual lists only", "Rarely supports pause or voice", "Room/Member tags + multi-filter device grouping, Seasonal Pause switch, adaptive 3-swap cycle hints & Siri/Shortcuts"],
+              ["Annual Cost & Cashflow", "Not supported", "Often paywalled", "12-month Stats OLED ledger (actual paid price & notes) + 90-day mechanical cashflow ruler"],
+              ["Themes, Widgets & Privacy", "iCloud synced, free", "Account + recurring annual fee", "4 industrial finishes, interactive Medium/Large widgets, 100% local JSON backup; one-time Pro unlock, no subscription"]
             ]
           }
         },
@@ -349,9 +350,10 @@
             "rows": [
               ["寿命可视化", "纯文字日期，缺少剩余比例感", "基础勾选列表", "高精度红橙绿寿命进度条（含 60 格级细腻刻度与 87 款 3D 彩色实体图标）"],
               ["开箱模板库", "无（需逐条手工录入）", "偏通用打扫任务", "9 大场景 134 款精校家居耗材模板（含爱车 17 款、电池安防 14 款）"],
-              ["型号与囤货联动", "散落备忘录难查找", "极少支持库存扣减", "型号规格一键复制 + 换新自动扣减囤货 + 一键采购清单批量入库"],
-              ["年化预算与预测", "不支持", "多为订阅付费墙功能", "全新「盘点」炭黑 OLED 总账 + 未来 90 天现金流预测标尺 + 换新流水"],
-              ["隐私与付费", "免费，随 iCloud 同步", "需登录账号并按年持续续费", "纯本机离线 + 本地 JSON 备份；核心免费，一次性买断无订阅"]
+              ["型号与囤货联动", "散落备忘录难查找", "极少支持库存扣减", "1–2 张纯本地实物配件照 + 复购直达链接 + 型号一键复制 + 囤货自动扣减与批量入库"],
+              ["分组、休眠与语音", "仅支持扁平清单", "极少支持换季休眠与语音", "空间/成员标签与一机多芯分组 + 季节性暂停开关 + 近 3 次自适应周期建议 + Siri/快捷指令"],
+              ["年化预算与预测", "不支持", "多为订阅付费墙功能", "12 个月盘点流水（含实付价与备注）+ 炭黑 OLED 总账 + 未来 90 天机械标尺预测"],
+              ["涂装、小组件与隐私", "免费，随 iCloud 同步", "需登录账号并按年持续续费", "4 套精密工业涂装 + 中/大号交互式桌面小组件 + 本地 JSON 备份；核心免费，一次性买断无订阅"]
             ]
           }
         },
