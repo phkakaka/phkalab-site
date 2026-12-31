@@ -378,7 +378,9 @@ a:hover {
 .app-icon {
   width: 58px;
   height: 58px;
-  border-radius: 14px;
+  border-radius: 22%;
+  object-fit: cover;
+  overflow: hidden;
   border: 1px solid var(--border);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   flex-shrink: 0;
@@ -387,7 +389,7 @@ a:hover {
 .app-icon-lg {
   width: 76px;
   height: 76px;
-  border-radius: 18px;
+  border-radius: 22%;
 }
 
 .app-name {

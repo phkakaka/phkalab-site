@@ -271,7 +271,7 @@
       "coming_soon": false,
       "app_store_id": "6853920561",
       "app_store_url": "https://apps.apple.com/app/id6853920561",
-      "icon": "/assets/img/icon-mistatlas.svg",
+      "icon": "/assets/img/icon-mistatlas.png",
       "header_image": "/assets/img/mistatlas-preview.svg",
       "en": {
         "name": "MistAtlas",
@@ -356,7 +356,7 @@
       "coming_soon": true,
       "app_store_id": "6853921913",
       "app_store_url": "https://apps.apple.com/app/id6853921913",
-      "icon": "/assets/img/icon-cabinreel.svg",
+      "icon": "/assets/img/icon-cabinreel.png",
       "header_image": "/assets/img/cabinreel-preview.svg",
       "en": {
         "name": "CabinReel",

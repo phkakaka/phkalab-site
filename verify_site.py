@@ -91,6 +91,9 @@ FORBIDDEN_TERMS = [
     "微信",
     "持物",
     "有数",
+    # Placeholder SVG icons must never remain
+    "icon-mistatlas.svg",
+    "icon-cabinreel.svg",
     # Fixed promotional price redlines (non-MistAtlas apps)
     "$2.99",
     "0元",
@@ -216,6 +219,27 @@ def main() -> int:
     for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
         if not (DIST / req).exists():
             errors.append(f"Missing required file: {req}")
+
+    # Check all 5 official App PNG icons exist, are real PNGs > 3KB, and no placeholder SVGs exist
+    for icon_name in (
+        "icon-dueswap.png",
+        "icon-datemap.png",
+        "icon-oncehad.png",
+        "icon-mistatlas.png",
+        "icon-cabinreel.png",
+    ):
+        icon_p = DIST / "assets" / "img" / icon_name
+        if not icon_p.exists():
+            errors.append(f"Missing official app icon: assets/img/{icon_name}")
+        else:
+            raw = icon_p.read_bytes()
+            if len(raw) <= 3000:
+                errors.append(f"App icon assets/img/{icon_name} too small ({len(raw)} bytes <= 3000)")
+            if not raw.startswith(b"\x89PNG\r\n\x1a\n"):
+                errors.append(f"App icon assets/img/{icon_name} is not a valid PNG file")
+    for legacy_svg in ("icon-mistatlas.svg", "icon-cabinreel.svg"):
+        if (DIST / "assets" / "img" / legacy_svg).exists() or (ROOT / "assets" / "img" / legacy_svg).exists():
+            errors.append(f"Legacy placeholder icon still exists: assets/img/{legacy_svg}")
 
     # Check IndexNow key verification file
     indexnow_key_file = ROOT / "indexnow_key.txt"
@@ -415,6 +439,11 @@ def main() -> int:
         "/llms-full.txt",
         "/sitemap.xml",
         "/robots.txt",
+        "/assets/img/icon-dueswap.png",
+        "/assets/img/icon-datemap.png",
+        "/assets/img/icon-oncehad.png",
+        "/assets/img/icon-mistatlas.png",
+        "/assets/img/icon-cabinreel.png",
     ]
     if indexnow_key:
         smoke_paths.append(f"/{indexnow_key}.txt")
