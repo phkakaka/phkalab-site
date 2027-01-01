@@ -374,6 +374,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 privacy_pill = "本机存储 · 零上传" if is_zh else "On-Device Storage"
             elif key == "cabinreel":
                 privacy_pill = "纯自有片源 · P 档驻车" if is_zh else "BYOC · Park-Only"
+            elif key == "dueswap":
+                privacy_pill = "默认纯本机 · 可选 iCloud" if is_zh else "Local-First · Opt-In iCloud"
             else:
                 privacy_pill = "纯本机离线" if is_zh else "100% Offline"
             app_cards.append(f"""
@@ -714,6 +716,8 @@ def build_app_pages(
                 eyebrow_text = "iOS 26.4+ · P 档驻车安全 · 纯自有片源 BYOC" if is_zh else "iOS 26.4+ · PARK-ONLY CARPLAY · BYOC"
             elif app_key == "mistatlas":
                 eyebrow_text = "iOS 1.0 · 本机足迹存储 · 灵活 Pro（订阅或终身买断）" if is_zh else "iOS 1.0 · ON-DEVICE FOOTPRINTS · FLEXIBLE PRO (SUBSCRIPTION OR LIFETIME)"
+            elif app_key == "dueswap":
+                eyebrow_text = "iOS 1.4.0 · 默认纯本机 · 可选 iCloud 私有同步" if is_zh else "iOS 1.4.0 · LOCAL-FIRST · OPT-IN iCLOUD PRIVATE SYNC"
             elif app.get("coming_soon"):
                 eyebrow_text = "iOS · 即将上线 · 本地优先" if is_zh else "iOS · COMING SOON · LOCAL-FIRST"
             else:
@@ -826,8 +830,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
 
     privacy_specific = {
         "dueswap": {
-            "en": "All tracked consumables, custom model numbers, spare stock counts, swap history, and cost ledgers remain 100% on your iPhone. DueSwap supports local offline JSON backup export and restore via iOS Files, and requests only optional local notification permission for evening swap reminders.",
-            "zh": "你的全部耗材记录、精确型号、囤货余量、换新流水与台账数据均 100% 保存在本机 iPhone 中。换新记支持通过系统「文件」App 进行纯本机离线 JSON 备份与恢复；仅在你主动开启提醒时申请本地通知权限。",
+            "en": "By default, all tracked consumables, custom model numbers, spare stock counts, part photos, swap history, and cost ledgers stay strictly on your iPhone with zero accounts and zero network traffic. Apple native iCloud private sync (Pro) is off by default; only when you manually enable it does DueSwap sync via Apple CloudKit Private Database inside your own personal iCloud storage, where the developer can never read, access, or collect your data. Local backup exports a self-contained .dueswap ZIP archive including part photos (100% compatible with legacy plain JSON backups), and local notification permission is requested only if you turn on swap reminders.",
+            "zh": "换新记（DueSwap）默认采用纯本机存储、无需注册账号，Apple iCloud 私有同步默认关闭，关闭状态下零任何网络访问。仅在你手动开启 Pro 权益的「iCloud 私有同步」开关后，耗材清单、换新历史、设置与实物照片才会通过 Apple CloudKit Private Database 加密存储于你个人的 Apple iCloud 私有空间，开发者无法读取、收集、访问、分析或共享任何用户数据（符合 App Store Data Not Collected 口径）。本地打包备份已升级为含实物照片的 .dueswap ZIP 归档文件（同时 100% 兼容历史纯 JSON 备份），完全由你自行保管迁移；仅在你主动开启提醒时申请本地通知权限。",
         },
         "datemap": {
             "en": "DateMap reads and writes Apple Calendar events and Apple Reminders strictly on-device via Apple's native EventKit framework only after you explicitly grant permission. If you optionally grant location permission (e.g., for local calendar context), it is processed locally on-device and is never transmitted to any developer server.",
@@ -851,15 +855,15 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         "dueswap": {
             "en": [
                 {"q": "How do I restore my one-time Pro purchase on a new iPhone?", "a": "Open DueSwap → Settings → tap 'Restore Purchases' while signed into the same Apple Account used for the original one-time purchase. No subscription or re-payment is required."},
-                {"q": "How do I back up and transfer my DueSwap data?", "a": "Go to Settings → Local JSON Backup to export a portable JSON archive to iOS Files or AirDrop it to your new iPhone, then tap Import JSON Backup to restore every item, model code, and swap history log."},
+                {"q": "How do I back up and transfer my DueSwap data (including part photos) or use iCloud private sync?", "a": "Go to Settings → Local Backup to export a .dueswap ZIP archive (with items, history, and part photos; 100% compatible with legacy plain JSON backups) via iOS Files or AirDrop. Pro users can also manually enable optional Apple iCloud private sync (off by default, powered by Apple CloudKit Private Database) and can disable sync or delete the cloud copy anytime while keeping local data."},
                 {"q": "My Home Screen or Lock Screen widget did not update right away — what should I do?", "a": "Tap the widget once to open DueSwap and trigger an immediate WidgetKit timeline refresh. Also make sure Low Power Mode is not pausing background refreshes."},
-                {"q": "Why am I not receiving evening swap reminders?", "a": "Check iPhone Settings → Notifications → DueSwap and enable Allow Notifications, Time-Sensitive / Alerts, and Sounds. Inside DueSwap, verify your preferred reminder hour is turned on."},
+                {"q": "Why am I not receiving evening swap reminders or long-press actions?", "a": "Check iPhone Settings → Notifications → DueSwap and enable Allow Notifications, Time-Sensitive / Alerts, and Sounds. Inside DueSwap, verify your preferred reminder hour, same-day bundling, and optional weekend follow-ups are enabled."},
             ],
             "zh": [
                 {"q": "换新 iPhone 后如何恢复已买断的 Pro 权限？", "a": "使用原先购买过换新记 Pro 的同一个 Apple Account 登录 App Store，打开换新记 → 设置 → 点击「恢复购买」即可免费恢复，无需重复付费或订阅。"},
-                {"q": "如何备份和迁移换新记里的耗材与换新流水数据？", "a": "在换新记「设置」中选择本地 JSON 备份，将导出文件存入系统「文件」App 或隔空投送至新手机，在新设备导入该 JSON 文件即可完整还原全部耗材、型号与流水记录。"},
+                {"q": "如何连同实物照片一起备份迁移数据，或开启可选 iCloud 私有同步？", "a": "在换新记「设置」中选择本地打包备份，即可导出含实物照片的 .dueswap ZIP 归档文件（同时 100% 兼容历史纯 JSON 备份），存入系统「文件」App 或隔空投送至新手机即可无损恢复；Pro 用户也可在设置中手动开启可选 Apple 原生 iCloud 私有同步（默认关闭，随时可关闭或清除云端副本同时保留本地数据）。"},
                 {"q": "桌面小组件或锁屏小组件偶尔没有立刻刷新怎么办？", "a": "轻点小组件进入一次 App 即可触发 iOS WidgetKit 即时刷新；若开启了低电量模式，系统可能会延迟小组件后台更新，关闭低电量模式或重新添加组件即可恢复。"},
-                {"q": "收不到晚间换新提醒通知怎么排查？", "a": "请前往 iPhone「设置 → 通知 → 换新记」，确认已开启「允许通知」、横幅与声音，并检查是否开启了勿扰或专注模式屏蔽了该应用通知。"},
+                {"q": "收不到晚间换新提醒或长按通知操作怎么排查？", "a": "请前往 iPhone「设置 → 通知 → 换新记」，确认已开启「允许通知」、横幅与声音，并在 App 内确认提醒时段、同日合并与周末复提醒开关已开启，同时检查专注模式是否屏蔽了通知。"},
             ],
         },
         "datemap": {
@@ -1039,6 +1043,12 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     if is_zh
                     else f"Official Privacy Policy for {loc['full_name']}: Bring Your Own Content (BYOC) player with zero built-in feeds, zero accounts, zero ads, zero developer servers, and iOS Keychain-only NAS credential storage. Effective {effective_date}."
                 )
+            elif app_key == "dueswap":
+                priv_desc = (
+                    f"{loc['full_name']} 官方隐私政策：默认纯本机、零账号、关闭态零网络访问；可选 Apple 原生 iCloud 私有同步（CloudKit Private Database，默认关闭，开发者无法读取，符合 Data Not Collected）与 .dueswap 含照片本地打包备份。生效日期 {effective_date}。"
+                    if is_zh
+                    else f"Official Privacy Policy for {loc['full_name']}: local-first by default with zero accounts and zero network access when sync is off; optional Apple CloudKit Private Database sync (off by default, Data Not Collected) and .dueswap photo-included local backups. Effective {effective_date}."
+                )
             else:
                 priv_desc = (
                     f"{loc['full_name']} 官方隐私政策：纯本机离线运行、零账号注册、零广告、零第三方追踪 SDK，数据 100% 留存用户设备本地。生效日期 {effective_date}。"
@@ -1051,6 +1061,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     summary_tldr_zh = f"{esc(loc['name'])} 将全部个人足迹与探索记录严格保存在你的本机设备本地（on-device local storage）：<strong>不收集、不上传、不出售</strong>任何个人轨迹或身份信息，零账号、零开发者服务器、零广告追踪；地图底图渲染按需向公共矢量瓦片服务 OpenFreeMap（tiles.openfreemap.org）请求瓦片与字形。"
                 elif app_key == "cabinreel":
                     summary_tldr_zh = f"{esc(loc['name'])} 是纯自有片源（BYOC）本地及私有 NAS 播放器：<strong>绝不内置任何第三方影视或直播源，不上传你的视频文件、播放列表或 NAS 凭据</strong>，零账号、零广告、零开发者服务器；全部 NAS 登录凭据仅加密保存在 iOS 本机钥匙串中。"
+                elif app_key == "dueswap":
+                    summary_tldr_zh = f"{esc(loc['name'])} 默认纯本机存储、零账号注册、零广告、零第三方追踪 SDK（符合 App Store <strong>Data Not Collected</strong> 口径）：Apple 原生 iCloud 私有同步<strong>默认关闭</strong>且关闭状态下零任何网络访问；仅在你手动开启后经 <strong>Apple CloudKit Private Database</strong> 加密存于个人 iCloud 私有空间，<strong>开发者无法读取、收集、访问、分析或共享任何用户数据</strong>。"
                 else:
                     summary_tldr_zh = f"{esc(loc['name'])} 采用纯本机离线架构：<strong>不收集、不上传、不出售</strong>你的任何个人数据，零账号注册、零广告、零第三方统计或广告追踪 SDK。"
                 if app_key == "mistatlas":
@@ -1072,10 +1084,20 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                         <li>你的 NAS 服务器地址、账号与密码仅保存在 iOS 本机安全存储 / 钥匙串（Keychain）中，绝不上传至任何外部服务器。</li>
                       </ul>
                     """
+                elif app_key == "dueswap":
+                    extra_tile_sec_zh = """
+                      <h2>3. 可选 Apple 原生 iCloud 私有同步（默认关闭）与 .dueswap 本地打包备份</h2>
+                      <ul>
+                        <li><strong>默认纯本机、关闭态零网络访问</strong>：换新记默认纯本机存储且无需注册任何账号；Apple iCloud 私有同步<strong>默认关闭</strong>，在关闭状态下应用不发起任何网络访问。</li>
+                        <li><strong>可选 Apple CloudKit Private Database 私有同步（Pro 权益）</strong>：仅当你手动开启开关后，你的耗材清单、换新历史、设置与实物照片才会通过 <strong>Apple CloudKit Private Database</strong> 加密存储于你自己的个人 Apple iCloud 私有空间中。<strong>开发者无法读取、收集、访问、分析或共享你的任何数据</strong>（符合 App Store <code>Data Not Collected</code> 口径）。</li>
+                        <li><strong>随时可控与清除云端副本</strong>：你可以随时在设置中关闭 iCloud 私有同步，也可以一键清除云端副本并完整保留本地设备上的全部数据。</li>
+                        <li><strong>本地打包备份（<code>.dueswap</code>）</strong>：本地备份升级为含实物照片的 <code>.dueswap</code> ZIP 归档文件，同时 100% 兼容历史纯 JSON 备份，完全由你自行通过系统「文件」或隔空投送保管与迁移。</li>
+                      </ul>
+                    """
                 else:
                     extra_tile_sec_zh = ""
-                iap_num_zh = "4" if app_key in ("mistatlas", "cabinreel") else "3"
-                contact_num_zh = "5" if app_key in ("mistatlas", "cabinreel") else "4"
+                iap_num_zh = "4" if app_key in ("mistatlas", "cabinreel", "dueswap") else "3"
+                contact_num_zh = "5" if app_key in ("mistatlas", "cabinreel", "dueswap") else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -1131,6 +1153,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     summary_tldr_en = f"{esc(loc['name'])} keeps all personal footprints and exploration records strictly in on-device local storage: we <strong>do not collect, upload, or sell</strong> your personal GPS history or identity. Zero accounts, zero developer servers, and zero ad trackers. Base map rendering loads public vector tiles and glyphs on demand from OpenFreeMap (tiles.openfreemap.org)."
                 elif app_key == "cabinreel":
                     summary_tldr_en = f"{esc(loc['name'])} is a strict Bring Your Own Content (BYOC) media player: <strong>zero built-in third-party movies or live feeds, and zero uploads of your video files, playlists, or NAS credentials</strong>. Zero accounts, zero ads, and zero developer servers; NAS credentials stay encrypted exclusively inside iOS Keychain."
+                elif app_key == "dueswap":
+                    summary_tldr_en = f"{esc(loc['name'])} is local-first by default with zero accounts, zero ads, and zero third-party tracking SDKs (App Store <strong>Data Not Collected</strong>): optional Apple iCloud private sync is <strong>off by default</strong> with zero network traffic while off; when manually enabled, records sync strictly through your own encrypted <strong>Apple CloudKit Private Database</strong>, where <strong>the developer can never read, collect, access, analyze, or share your data</strong>."
                 else:
                     summary_tldr_en = f"{esc(loc['name'])} is built on a strict offline-first, on-device architecture: we <strong>do not collect, upload, or sell</strong> your personal data. Zero accounts, zero ads, and zero third-party tracking SDKs."
                 if app_key == "mistatlas":
@@ -1152,10 +1176,20 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                         <li>Your NAS hostnames, usernames, and passwords are stored exclusively inside Apple's encrypted on-device iOS Keychain and are never uploaded externally.</li>
                       </ul>
                     """
+                elif app_key == "dueswap":
+                    extra_tile_sec_en = """
+                      <h2>3. Optional Apple Native iCloud Private Sync (Off by Default) &amp; .dueswap Backups</h2>
+                      <ul>
+                        <li><strong>Local-First by Default, Zero Network Access When Off</strong>: DueSwap stores all data locally by default with zero account registration. Apple iCloud private sync is <strong>off by default</strong>, and the app makes zero network requests while sync is disabled.</li>
+                        <li><strong>Opt-In Apple CloudKit Private Database Sync (Pro)</strong>: Only when you manually turn on the sync toggle are your consumable lists, swap history, settings, and part photos encrypted and stored in your own personal iCloud container via <strong>Apple CloudKit Private Database</strong>. <strong>The developer cannot read, collect, access, analyze, or share any user data</strong> (aligned with Apple App Store <code>Data Not Collected</code>).</li>
+                        <li><strong>Full User Control</strong>: You can turn off iCloud sync at any time, and you can delete the cloud copy at any time while keeping all local data intact on your device.</li>
+                        <li><strong>Self-Contained Local Backup (<code>.dueswap</code>)</strong>: Local backup exports a <code>.dueswap</code> ZIP archive containing your records and part photos (while remaining 100% compatible with legacy plain JSON backups), kept and transferred entirely under your control.</li>
+                      </ul>
+                    """
                 else:
                     extra_tile_sec_en = ""
-                iap_num_en = "4" if app_key in ("mistatlas", "cabinreel") else "3"
-                contact_num_en = "5" if app_key in ("mistatlas", "cabinreel") else "4"
+                iap_num_en = "4" if app_key in ("mistatlas", "cabinreel", "dueswap") else "3"
+                contact_num_en = "5" if app_key in ("mistatlas", "cabinreel", "dueswap") else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -3124,7 +3158,7 @@ Sitemap: {domain}/sitemap.xml
         "> Privacy-first independent iOS studio founded by Samuel Wang. We build calm, local-first, ad-free iPhone utilities across DueSwap, DateMap, OnceHad, MistAtlas, and CabinReel.",
         "",
         "## Official Apps",
-        f"- [DueSwap / 换新记 (v1.3.0)]({domain}/dueswap/): Offline home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), Room & Member tags + multi-filter device grouping (e.g., multi-stage RO filters), Seasonal Pause / Hibernation switch, 1–2 on-device part photos + direct refill URLs & swap notes, adaptive cycle hints from your last 3 actual swaps, 12-month Stats ledger (actual paid price & short notes + charcoal dot-matrix OLED total + 90-day clustered mechanical cashflow ruler), Siri & Shortcuts voice logging & due-item queries, 4 industrial finishes (Anodized Warm Silver / Warm Ceramic / Field Olive / Midnight Charcoal), interactive Medium & Large Home Screen widgets & Lock Screen widgets, 3-second swap confirmation guard, Year/Month/Day 3-column wheel cycles up to 5 years, spare stock tracking & batch restock intake, and local offline JSON backup & restore. One-time Pro unlock, no subscription.",
+        f"- [DueSwap / 换新记 (v1.4.0)]({domain}/dueswap/): Local-first home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), optional Apple native iCloud private sync (Pro, off by default via Apple CloudKit Private Database — zero developer access, App Store Data Not Collected) + .dueswap ZIP photo-archive backup (100% compatible with legacy JSON), warm-paper industrial shopping receipt long-image export, usage-count (+1 mapped to 20-segment gauge) & one-time fixed expiry dates, 30-second scene starter packs, instant home search & sorting, undoable one-tap device-group batch swap, 3-step NFC sticker tap-to-swap guide, long-press notification actions with same-day bundling & weekend follow-ups, Room & Member tags, Seasonal Pause / Hibernation switch, 1–2 on-device part photos + direct refill URLs & swap notes, adaptive cycle hints from last 3 swaps, 12-month Stats ledger (actual paid price & notes + OLED total + 90-day mechanical cashflow ruler), Siri & Shortcuts voice logging, 4 industrial finishes, interactive Home & Lock Screen widgets. One-time Pro unlock, no subscription.",
         f"- [DateMap / 月览日历 (v1.34)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle. One-time Pro unlock, no subscription.",
         f"- [OnceHad / 数码收藏盒 (v1.0.3)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore. One-time Pro unlock, no subscription.",
         f"- [MistAtlas / 迷雾图志 (iOS 1.0)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561). Free default skin: Pixel Realm (像素大陆); MistAtlas Pro unlocks 3 collector vector skins: Parchment Atlas (羊皮纸图志), Cyber Neon (赛博霓虹), and Ink Scroll (水墨长卷). Real-time fog clearing and personal exploration tracking while using the app (foreground When In Use location only; pauses automatically when the screen locks), explored area (km²), distance (km), regional achievements, and theme-synced Small & Medium WidgetKit widgets. All WGS-84 footprints stay strictly in on-device local storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: Free with Pixel Realm; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing.",
