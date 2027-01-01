@@ -945,18 +945,18 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         },
         "pacepip": {
             "en": [
-                {"q": "How do I connect Apple Health so my steps and runs sync locally?", "a": "Tap the sync status pill next to the PacePip title, tap Connect Apple Health, and allow read-only access to Step Count (stepCount), running Workouts, and optional Walking + Running Distance (distanceWalkingRunning). All data stays 100% on your iPhone and is never uploaded or written to iCloud."},
-                {"q": "How do I add the interactive Home Screen widget to feed or pat my pet?", "a": "Long-press an empty area on your iPhone Home Screen, tap '+', search for PacePip, and add the Small or Medium widget (iOS 17+). Tap Feed or Pet directly on the widget without opening the app."},
-                {"q": "My widget or step count did not refresh right away — what should I do?", "a": "Open PacePip and tap Sync on the pocket console (or Settings → Refresh Widgets) to trigger an immediate WidgetKit update. If Low Power Mode is enabled, iOS may temporarily throttle background widget refreshes."},
-                {"q": "How does the 600 km running shoe durability card work?", "a": "New running workouts in Apple Health are automatically added to your primary running shoe with duplicate protection. You can set initial mileage for already-worn shoes, add manual mileage top-ups, or optionally include daily walking distance inside the Shoes tab."},
-                {"q": "How do I restore PacePip Lifetime Pro on a new iPhone?", "a": "Sign into the App Store with the same Apple Account used for your original one-time purchase, then open PacePip → Settings and tap Restore Purchases. Zero subscriptions or repeat charges."},
+                {"q": "How do I connect Apple Health so my steps and distance sync automatically?", "a": "Tap the sync status pill next to the PacePip title at the top-left of the home screen, tap Connect Apple Health, and allow read-only access to Steps (stepCount), Workouts, and Walking + Running Distance (distanceWalkingRunning). All health data stays strictly on your iPhone and is never uploaded or written to iCloud."},
+                {"q": "How do I add the interactive Home Screen widget and sync shell themes?", "a": "Long-press an empty area on your iPhone Home Screen, tap '+', search for PacePip, and add the Small or Medium widget (iOS 17+). Tap Feed or Pet directly on the widget without opening the app; switching your retro handheld shell theme in Settings automatically syncs the widget appearance."},
+                {"q": "How do I customize my daily step goal, 8-bit audio, and optional local reminders?", "a": "Open Settings to adjust your daily step goal (3,000–20,000 steps) driving your 7-day pixel streak bar, toggle 8-bit haptics and sound effects (which automatically respect your iPhone mute state), or enable optional on-device evening check-in and shoe durability reminders (off by default)."},
+                {"q": "How do I set starting mileage, include walking distance, or log a manual run for my 600 km shoes?", "a": "Open the Shoes tab and tap Edit on any pair (such as Daily Trainer, Carbon Racer, or Trail Pair) to enter initial mileage already on the shoe, adjust the 600 km mileage limit, or toggle daily walking distance inclusion. You can also log a manual distance entry anytime alongside automatic Apple Health workout capture."},
+                {"q": "How do I restore PacePip Lifetime Pro on a new iPhone?", "a": "Sign into the App Store with the same Apple Account used for the original one-time purchase, then open PacePip → Settings (or the Pro upgrade sheet) and tap Restore Purchases. No subscription or second payment is required."},
             ],
             "zh": [
-                {"q": "如何连接 Apple 健康让步数与跑步训练自动本机同步？", "a": "点击主屏顶部步豆标题旁的同步状态胶囊，点击「连接 Apple 健康」并允许只读「步数（stepCount）」「跑步体能训练（running Workouts）」及可选「步行/跑步距离（distanceWalkingRunning）」即可。所有健康数据 100% 在本机处理，绝不上传云端或写入 iCloud。"},
-                {"q": "如何添加桌面交互小组件直接喂豆和摸头？", "a": "长按 iPhone 主屏幕空白处，轻点左上角「+」，搜索「步豆」或「PacePip」，添加小号或中号桌面小组件（需 iOS 17+）。无需打开 App，在桌面轻点「喂豆」或「摸头」即可互动。"},
-                {"q": "桌面小组件或步数偶尔没有立刻刷新怎么办？", "a": "打开步豆轻点掌机上的「同步」键（或进入「设置 → 刷新小组件」）即可立即触发 WidgetKit 更新。若手机开启了低电量模式，iOS 系统可能会暂时延后后台刷新。"},
-                {"q": "600 km 跑鞋耐久副卡是如何累加里程的？", "a": "当 Apple 健康新增跑步训练时，步豆会自动累加至你的主战跑鞋（内置去重保护）。你还可以在跑鞋页为旧鞋填写初始里程、随时手补里程，或按需勾选计入步行距离。"},
-                {"q": "换新 iPhone 后如何恢复已买断的步豆终身 Pro？", "a": "使用原先购买时的同一个 Apple 账户登录 App Store，打开步豆 → 设置 → 点击「恢复购买」即可免费恢复，无需再次付费，也绝无自动续订。"},
+                {"q": "如何连接 Apple 健康自动同步步数、跑步与步行距离？", "a": "点击主屏左上角「步豆」标题旁的同步状态胶囊，点击「连接 Apple 健康」并允许只读「步数（stepCount）」「体能训练」与「步行+跑步距离（distanceWalkingRunning）」即可。所有健康数据仅在你的 iPhone 本机处理，绝不上传云端或写入 iCloud。"},
+                {"q": "如何把像素小宠放到主屏幕直接喂豆摸头，并同步外壳配色？", "a": "长按 iPhone 主屏幕空白处，轻点左上角「+」，搜索「步豆」或「PacePip」，添加小号或中号桌面小组件（iOS 17+）即可。无需打开 App，在桌面轻点「喂豆」或「摸头」即可即时互动；在设置中更换复古掌机外壳配色后，桌面小组件也会同步换装。"},
+                {"q": "如何自定义每日步数目标、8-bit 音效与本地提醒？", "a": "进入「设置」即可自由调整每日步数目标（3,000–20,000 步）以驱动 7 天像素连击灯带，随时开关 8-bit 复古触感与音效（遵循系统静音键），或按需开启纯本机调度的晚间打卡提醒与跑鞋耐久提醒（默认关闭）。"},
+                {"q": "已有旧跑鞋如何填写初始里程、计入日常步行或手动补录（600 km）？", "a": "在「跑鞋」页点击对应跑鞋（如日常慢跑鞋、竞速训练鞋、越野鞋）的「编辑」，即可录入初始已跑里程、调整 600 km 寿命上限，或开启「计入日常步行里程」；同时支持在页面内随时手动补录距离，与 Apple 健康自动捕获无缝衔接。"},
+                {"q": "换新 iPhone 后如何恢复已买断的终身 Pro？", "a": "使用原先购买时所用的同一个 Apple 账户登录 App Store，打开步豆 → 设置（或 Pro 升级弹窗）点击「恢复购买」即可免费恢复，无需再次付费，也绝无自动续订。"},
             ],
         },
     }
@@ -1137,14 +1137,15 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     """
                 elif app_key == "pacepip":
                     extra_tile_sec_zh = """
-                      <h2>3. Apple 健康（HealthKit）只读承诺与可选本地提醒</h2>
-                      <p>步豆严格遵守 Apple 健康隐私规范（Guideline 5.1.3），仅在你的明确授权下于本机只读以下健康类型：</p>
+                      <h2>3. Apple 健康（HealthKit）只读承诺、可选本地提醒与战报分享卡</h2>
+                      <p>步豆严格遵守 Apple 健康隐私规范（Guideline 5.1.3），仅在你的明确授权下于本机只读以下三项健康类型：</p>
                       <ul>
-                        <li><strong>步数（<code>stepCount</code>）</strong>：本机驱动 16-bit 像素小宠状态与每日步豆产出。</li>
-                        <li><strong>跑步体能训练（running Workouts）</strong>：本机累加 600 km 跑鞋耐久里程。</li>
-                        <li><strong>可选步行/跑步距离（<code>distanceWalkingRunning</code>）</strong>：仅在你手动开启跑鞋页步行计入开关后本机只读。</li>
-                        <li><strong>可选本地提醒通知</strong>：仅在你手动开启每日提醒时向系统请求通知权限，全部提醒均在本机排程，不经过任何云端推送服务器。</li>
-                        <li>步豆绝不申请写入 Apple 健康权限，健康数据仅留存本机 App Group（供主 App 与步豆桌面小组件本机共享），<strong>绝不写入 iCloud / CloudKit，绝不上传开发者服务器，绝不用于广告或数据挖掘</strong>；卸载 App 即彻底清空本机数据。</li>
+                        <li><strong>步数（<code>HKQuantityTypeIdentifierStepCount</code> / <code>stepCount</code>）</strong>：本机驱动 16-bit 像素小宠状态、点亮 7 天像素连击灯带与每日步豆产出。</li>
+                        <li><strong>跑步体能训练（<code>HKWorkoutType</code> / running Workouts）</strong>：本机累加 600 km 跑鞋耐久里程与步豆产出。</li>
+                        <li><strong>可选步行+跑步距离（<code>HKQuantityTypeIdentifierDistanceWalkingRunning</code> / <code>distanceWalkingRunning</code>）</strong>：仅在你手动开启「计入日常步行里程」开关后本机只读。</li>
+                        <li><strong>可选本地通知提醒（默认关闭）</strong>：晚间步数打卡提醒与跑鞋耐久提醒默认关闭；仅当你主动在设置页开启时，才请求系统本地通知权限并通过 <code>UNUserNotificationCenter</code> 纯本机调度，无远程推送服务器，也不收集设备推送令牌。</li>
+                        <li><strong>本机渲染分享卡</strong>：复古掌机像素战报分享卡完全在你的 iPhone 本机渲染生成，仅在你主动调用系统分享菜单时才由你决定保存或分享。</li>
+                        <li>步豆绝不申请写入 Apple 健康权限，健康数据仅留存本机 App Group（供主 App 与步豆桌面/锁屏小组件本机共享），<strong>绝不写入 iCloud / CloudKit，绝不上传开发者服务器，绝不用于广告或数据挖掘</strong>；卸载 App 即彻底清空本机数据。</li>
                       </ul>
                     """
                 else:
@@ -1243,14 +1244,15 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     """
                 elif app_key == "pacepip":
                     extra_tile_sec_en = """
-                      <h2>3. Apple Health (HealthKit) Read-Only Commitment &amp; Optional Local Reminders</h2>
-                      <p>PacePip strictly follows Apple HealthKit privacy guidelines (Guideline 5.1.3) and requests read-only local access only after you explicitly opt in:</p>
+                      <h2>3. Apple Health (HealthKit) Read-Only Commitment, Optional Local Reminders &amp; Share Cards</h2>
+                      <p>PacePip strictly follows Apple HealthKit privacy guidelines (Guideline 5.1.3) and requests read-only local access to three data types only after you explicitly opt in:</p>
                       <ul>
-                        <li><strong>Step Count (<code>stepCount</code>)</strong>: used locally on your iPhone to animate your 16-bit pixel companion and award daily Pip Beans.</li>
-                        <li><strong>Running Workouts</strong>: used locally to tally mileage on your 600 km running shoe durability card.</li>
-                        <li><strong>Optional Walking + Running Distance (<code>distanceWalkingRunning</code>)</strong>: read locally only if you enable the optional walking-distance toggle on the Shoes card.</li>
-                        <li><strong>Optional Local Reminder Notifications</strong>: notification permission is requested only if you manually enable daily reminders; all reminders are scheduled strictly on-device with no remote push server.</li>
-                        <li>PacePip never requests write permission to Apple Health. All readings remain inside your iPhone's local App Group container (shared solely between PacePip and its own widgets), are <strong>never written to iCloud or CloudKit, never uploaded to any developer server, and never used for advertising or data mining</strong>. Uninstalling PacePip permanently deletes all local app data.</li>
+                        <li><strong>Step Count (<code>HKQuantityTypeIdentifierStepCount</code> / <code>stepCount</code>)</strong>: used locally on your iPhone to animate your 16-bit pixel companion, track your 7-day streak, and award daily Pip Beans.</li>
+                        <li><strong>Running Workouts (<code>HKWorkoutType</code>)</strong>: used locally to tally mileage on your 600 km running shoe durability card and award Pip Beans.</li>
+                        <li><strong>Optional Walking + Running Distance (<code>HKQuantityTypeIdentifierDistanceWalkingRunning</code> / <code>distanceWalkingRunning</code>)</strong>: read locally only if you manually enable the daily walking-distance toggle on the Shoes card.</li>
+                        <li><strong>Optional Local Reminder Notifications (Off by Default)</strong>: evening step check-in and shoe durability reminders are off by default; notification permission is requested only if you manually enable them in Settings and scheduled strictly on-device via <code>UNUserNotificationCenter</code> with zero remote push servers and zero push tokens collected.</li>
+                        <li><strong>On-Device Pixel Share Cards</strong>: retro handheld recap share cards are rendered entirely on your iPhone and only saved or shared when you explicitly invoke the iOS share sheet.</li>
+                        <li>PacePip never requests write permission to Apple Health. All readings remain inside your iPhone's local App Group container (shared solely between PacePip and its own Home Screen / Lock Screen widgets), are <strong>never written to iCloud or CloudKit, never uploaded to any developer server, and never used for advertising or data mining</strong>. Uninstalling PacePip permanently deletes all local app data.</li>
                       </ul>
                     """
                 else:

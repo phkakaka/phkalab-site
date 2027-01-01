@@ -353,8 +353,8 @@ def main() -> int:
         ("zh/clackpaw/support/index.html", ("¥12", "允许完全访问", "phkakaka7@gmail.com", "/zh/clackpaw/privacy/")),
         ("pacepip/index.html", ("600 km", "AppIntent", "/pacepip/privacy/", "/pacepip/support/")),
         ("zh/pacepip/index.html", ("600 km", "AppIntent", "/zh/pacepip/privacy/", "/zh/pacepip/support/")),
-        ("pacepip/privacy/index.html", ("Data Not Collected", "stepCount", "distanceWalkingRunning", "2027-01-01", "phkakaka7@gmail.com")),
-        ("zh/pacepip/privacy/index.html", ("Data Not Collected", "stepCount", "distanceWalkingRunning", "2027-01-01", "phkakaka7@gmail.com")),
+        ("pacepip/privacy/index.html", ("Data Not Collected", "HKQuantityTypeIdentifierStepCount", "HKQuantityTypeIdentifierDistanceWalkingRunning", "UNUserNotificationCenter", "2027-01-01", "phkakaka7@gmail.com")),
+        ("zh/pacepip/privacy/index.html", ("Data Not Collected", "HKQuantityTypeIdentifierStepCount", "HKQuantityTypeIdentifierDistanceWalkingRunning", "UNUserNotificationCenter", "2027-01-01", "phkakaka7@gmail.com")),
         ("pacepip/support/index.html", ("stepCount", "600 km", "phkakaka7@gmail.com", "/pacepip/privacy/")),
         ("zh/pacepip/support/index.html", ("stepCount", "600 km", "phkakaka7@gmail.com", "/zh/pacepip/privacy/")),
     ):
