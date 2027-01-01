@@ -1227,7 +1227,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
 
 
 def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
-    """Build bilingual Support and Privacy Policy pages for ClackPaw (咔哒爪)."""
+    """Build bilingual Landing, Support, and Privacy Policy pages for ClackPaw (咔哒爪)."""
     domain = site["domain"].rstrip("/")
     effective_date = site["lastmod"]
     support_email = site.get("support_email", site["contact_email"])
@@ -1263,11 +1263,201 @@ def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) ->
         ],
     }
 
+    clackpaw_highlights = {
+        "en": [
+            "Creamy retro mechanical-style keycap design paired with a lively pixel cat companion that reacts as you type",
+            "3 locally bundled custom sound profiles — Mahjong Red, Crisp Blue, and Cat Purr — plus crisp haptic feedback",
+            "Built-in kaomoji & quick phrase bar alongside fast local dictionary suggestions",
+            "100% offline architecture: zero keystroke logging, zero network requests, zero third-party SDKs (App Store Privacy Label: Data Not Collected)",
+            "Optional Allow Full Access: OFF by default and 100% usable without it; optional toggle is solely for playing locally bundled custom WAV sounds & haptics, still with zero network requests",
+            "Simple $4.99 / ¥12 one-time purchase — no subscriptions, no ads, no accounts; settings stay strictly on-device in UserDefaults",
+        ],
+        "zh": [
+            "奶油复古机械风键帽视觉，搭配随打字节奏实时互动的像素小猫动画",
+            "内置 3 档纯本地打包自定义音效：麻将红轴、机械青轴、猫呼噜，并支持细腻触感反馈",
+            "集成一键颜文字短语条与流畅本地词典联想，日常聊天高效顺手",
+            "100% 纯本机离线架构：零击键记录、无任何网络请求、零第三方 SDK（严格对应 App Store 隐私标签 Data Not Collected）",
+            "透明的可选「允许完全访问」设计：默认关闭且不开也能 100% 正常使用，可选开启仅用于播放本地 WAV 自定义音效与触感，开启后依然绝不联网",
+            "¥12 / $4.99 一次性买断，无订阅、无广告、免账号；全部偏好设置仅存于本机 UserDefaults",
+        ],
+    }
+
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
         prefix = "/zh" if is_zh else ""
         app_name = "咔哒爪（ClackPaw）" if is_zh else "ClackPaw"
         short_name = "咔哒爪" if is_zh else "ClackPaw"
+
+        # --- 0. Product Landing Page (/clackpaw/ & /zh/clackpaw/) ---
+        land_en_path = "/clackpaw/"
+        bc_l_html, bc_l_ld = breadcrumb_html_and_ld(
+            domain,
+            [
+                ("首页" if is_zh else "Home", f"{prefix}/"),
+                (app_name, f"{prefix}{land_en_path}"),
+            ],
+        )
+        land_faq_block, land_faq_ld = faq_html_and_ld(
+            clackpaw_faqs[lang],
+            "常见问题" if is_zh else "Frequently Asked Questions",
+        )
+        highlights_li = "".join(f"<li>{esc(h)}</li>" for h in clackpaw_highlights[lang])
+
+        if is_zh:
+            land_title = "咔哒爪（ClackPaw）— 奶油复古机械风纯离线像素小猫键盘 | PHKA Lab"
+            land_desc = "咔哒爪（ClackPaw）是 PHKA Lab 打造的奶油复古机械风纯离线像素小猫 iOS 键盘：¥12 / $4.99 一次性买断，内置麻将红轴/机械青轴/猫呼噜 3 档本地音效与颜文字短语条，零击键记录、无网络请求（Data Not Collected）。"
+            land_full_name = "咔哒爪（ClackPaw）— 奶油复古机械风像素小猫键盘"
+            land_body = f"""
+            <div class="container">
+              {bc_l_html}
+              <section class="hero" style="padding-top:20px;">
+                <div class="app-card-head" style="margin-bottom:18px;">
+                  <div class="brand-mark" style="width:76px;height:76px;border-radius:18px;font-size:26px;flex-shrink:0;" aria-hidden="true">CP</div>
+                  <div>
+                    <span class="hero-eyebrow" style="margin-bottom:6px;">iOS · 纯离线 · 一次性买断无订阅</span>
+                    <h1 style="margin:0;">{esc(land_full_name)}</h1>
+                  </div>
+                </div>
+                <p class="hero-lead">把温润的奶油复古机械键盘与活泼的像素小猫装进你的 iPhone。咔哒爪（ClackPaw）内置麻将红轴、机械青轴与猫呼噜 3 档本地音效、像素小猫实时互动动画、本地词典联想与颜文字短语条——主 App 与键盘扩展全程纯离线运行，零击键记录、零网络请求、零第三方 SDK。</p>
+                <p style="font-size:14px;color:var(--text-light);margin:-12px 0 24px;">¥12 / $4.99 一次性买断，无订阅、无广告、不收集任何数据（App Store 隐私标签：Data Not Collected）。</p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="/zh/clackpaw/support/">3 步开启指引与支持</a>
+                  <a class="btn btn-secondary" href="/zh/clackpaw/privacy/">阅读隐私政策</a>
+                  <a class="btn btn-secondary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw">联系开发者</a>
+                </div>
+              </section>
+
+              <section class="section">
+                <div class="section-head">
+                  <h2>核心特性</h2>
+                </div>
+                <div class="card prose">
+                  <ul style="margin:0;">{highlights_li}</ul>
+                </div>
+              </section>
+
+              <section class="section">
+                <div class="section-head">
+                  <h2>隐私架构与快速入口</h2>
+                </div>
+                <div class="grid-3">
+                  <div class="card card-compact">
+                    <span class="pill pill-accent" style="width:fit-content;">零击键记录</span>
+                    <h3 style="margin:4px 0 0;font-size:16px;">纯本机离线 · Data Not Collected</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:14px;">不记录、不缓存、不上传任何输入文本或剪贴板内容，无任何第三方统计或广告 SDK。</p>
+                  </div>
+                  <div class="card card-compact">
+                    <span class="pill" style="width:fit-content;">可选完全访问</span>
+                    <h3 style="margin:4px 0 0;font-size:16px;">默认关闭 · 开启也绝不联网</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:14px;">不开即可 100% 打字、看像素小猫与使用系统键音；可选开启仅用于播放本地打包 WAV 自定义音效。</p>
+                  </div>
+                  <div class="card card-compact">
+                    <span class="pill" style="width:fit-content;">官方支持</span>
+                    <h3 style="margin:4px 0 0;font-size:16px;">3 步启用与直连开发者</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:14px;">查看 <a href="/zh/clackpaw/support/">官方支持中心</a> 与 <a href="/zh/clackpaw/privacy/">完整隐私政策</a>，或致信 <a href="mailto:{esc(support_email)}">{esc(support_email)}</a>。</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="section">
+                {land_faq_block}
+              </section>
+            </div>
+            """
+        else:
+            land_title = "ClackPaw — Creamy Retro Mechanical Pixel Cat iOS Keyboard | PHKA Lab"
+            land_desc = "ClackPaw is a creamy retro mechanical-style, 100% offline pixel cat iOS keyboard by PHKA Lab. $4.99 / ¥12 one-time purchase with 3 local sound profiles (Mahjong Red, Crisp Blue, Cat Purr), kaomoji phrase bar, and zero keystroke logging (Data Not Collected)."
+            land_full_name = "ClackPaw — Retro Mechanical Pixel Cat Keyboard"
+            land_body = f"""
+            <div class="container">
+              {bc_l_html}
+              <section class="hero" style="padding-top:20px;">
+                <div class="app-card-head" style="margin-bottom:18px;">
+                  <div class="brand-mark" style="width:76px;height:76px;border-radius:18px;font-size:26px;flex-shrink:0;" aria-hidden="true">CP</div>
+                  <div>
+                    <span class="hero-eyebrow" style="margin-bottom:6px;">iOS · 100% OFFLINE · ONE-TIME PURCHASE</span>
+                    <h1 style="margin:0;">{esc(land_full_name)}</h1>
+                  </div>
+                </div>
+                <p class="hero-lead">Bring a creamy retro mechanical keyboard and a lively pixel cat companion to your iPhone. ClackPaw combines 3 locally bundled sound profiles (Mahjong Red, Crisp Blue, Cat Purr), real-time pixel cat animations, local dictionary suggestions, and a one-tap kaomoji phrase bar — running 100% offline with zero keystroke logging, zero network requests, and zero third-party SDKs.</p>
+                <p style="font-size:14px;color:var(--text-light);margin:-12px 0 24px;">$4.99 / ¥12 one-time purchase — no subscriptions, no ads, zero data collection (App Store Privacy Label: Data Not Collected).</p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="/clackpaw/support/">3-Step Setup &amp; Support</a>
+                  <a class="btn btn-secondary" href="/clackpaw/privacy/">Read Privacy Policy</a>
+                  <a class="btn btn-secondary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw">Contact Developer</a>
+                </div>
+              </section>
+
+              <section class="section">
+                <div class="section-head">
+                  <h2>Key Capabilities</h2>
+                </div>
+                <div class="card prose">
+                  <ul style="margin:0;">{highlights_li}</ul>
+                </div>
+              </section>
+
+              <section class="section">
+                <div class="section-head">
+                  <h2>Privacy Architecture &amp; Quick Links</h2>
+                </div>
+                <div class="grid-3">
+                  <div class="card card-compact">
+                    <span class="pill pill-accent" style="width:fit-content;">ZERO LOGGING</span>
+                    <h3 style="margin:4px 0 0;font-size:16px;">100% Offline · Data Not Collected</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:14px;">Never records, caches, analyzes, or uploads keystrokes or clipboard text. Zero analytics or ad SDKs.</p>
+                  </div>
+                  <div class="card card-compact">
+                    <span class="pill" style="width:fit-content;">OPTIONAL FULL ACCESS</span>
+                    <h3 style="margin:4px 0 0;font-size:16px;">OFF by Default · Zero Network</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:14px;">100% usable without enabling Allow Full Access; optional toggle is solely for playing locally bundled WAV sound effects and haptics.</p>
+                  </div>
+                  <div class="card card-compact">
+                    <span class="pill" style="width:fit-content;">OFFICIAL SUPPORT</span>
+                    <h3 style="margin:4px 0 0;font-size:16px;">Setup Guide &amp; Direct Contact</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:14px;">Visit the <a href="/clackpaw/support/">Support Center</a>, read the <a href="/clackpaw/privacy/">Privacy Policy</a>, or email <a href="mailto:{esc(support_email)}">{esc(support_email)}</a>.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="section">
+                {land_faq_block}
+              </section>
+            </div>
+            """
+
+        land_ld: dict[str, Any] = {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": land_full_name,
+            "softwareVersion": "1.0",
+            "operatingSystem": "iOS",
+            "applicationCategory": "UtilitiesApplication",
+            "url": domain + f"{prefix}{land_en_path}",
+            "description": land_desc,
+            "author": {"@type": "Organization", "name": site["studio_name"]},
+            "sameAs": [f"{domain}/clackpaw/"],
+            "offers": {
+                "@type": "Offer",
+                "price": "4.99",
+                "priceCurrency": "USD",
+                "description": "$4.99 / ¥12 one-time purchase, no subscription.",
+            },
+        }
+        write_text(
+            "zh/clackpaw/index.html" if is_zh else "clackpaw/index.html",
+            render_page(
+                site=site,
+                lang=lang,
+                en_path=land_en_path,
+                title=land_title,
+                description=land_desc,
+                body_html=land_body,
+                active_nav="",
+                json_ld=[land_ld, land_faq_ld, bc_l_ld],
+            ),
+        )
+        sitemap_urls.append(domain + f"{prefix}{land_en_path}")
 
         # --- 1. Support Page ---
         sup_en_path = "/clackpaw/support/"
@@ -1275,7 +1465,8 @@ def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) ->
             domain,
             [
                 ("首页" if is_zh else "Home", f"{prefix}/"),
-                (f"{app_name} 技术支持" if is_zh else "ClackPaw Support", f"{prefix}{sup_en_path}"),
+                (app_name, f"{prefix}{land_en_path}"),
+                ("技术支持" if is_zh else "Support", f"{prefix}{sup_en_path}"),
             ],
         )
         faq_block, faq_ld = faq_html_and_ld(
@@ -1361,7 +1552,7 @@ def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) ->
                   <div class="hero-actions">
                     <a class="btn btn-primary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw%20Support">发送支持邮件</a>
                     <a class="btn btn-secondary btn-sm" href="/zh/clackpaw/privacy/">查看咔哒爪隐私政策</a>
-                    <a class="btn btn-secondary btn-sm" href="/zh/">返回 PHKA Lab 首页</a>
+                    <a class="btn btn-secondary btn-sm" href="/zh/clackpaw/">返回咔哒爪产品页</a>
                   </div>
                 </section>
               </article>
@@ -1435,7 +1626,7 @@ def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) ->
                   <div class="hero-actions">
                     <a class="btn btn-primary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw%20Support">Email Support</a>
                     <a class="btn btn-secondary btn-sm" href="/clackpaw/privacy/">ClackPaw Privacy Policy</a>
-                    <a class="btn btn-secondary btn-sm" href="/">Back to PHKA Lab</a>
+                    <a class="btn btn-secondary btn-sm" href="/clackpaw/">Back to ClackPaw</a>
                   </div>
                 </section>
               </article>
@@ -1471,7 +1662,7 @@ def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) ->
             domain,
             [
                 ("首页" if is_zh else "Home", f"{prefix}/"),
-                (f"{short_name} 支持" if is_zh else "ClackPaw Support", f"{prefix}{sup_en_path}"),
+                (app_name, f"{prefix}{land_en_path}"),
                 ("隐私政策" if is_zh else "Privacy Policy", f"{prefix}{priv_en_path}"),
             ],
         )
@@ -1542,8 +1733,8 @@ def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) ->
 
                 <div class="hero-actions" style="margin-top:28px;">
                   <a class="btn btn-primary btn-sm" href="/zh/clackpaw/support/">前往咔哒爪官方支持中心</a>
+                  <a class="btn btn-secondary btn-sm" href="/zh/clackpaw/">返回咔哒爪产品页</a>
                   <a class="btn btn-secondary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw%20Privacy">邮件联系开发者</a>
-                  <a class="btn btn-secondary btn-sm" href="/zh/">返回 PHKA Lab 首页</a>
                 </div>
               </article>
             </div>
@@ -1604,8 +1795,8 @@ def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) ->
 
                 <div class="hero-actions" style="margin-top:28px;">
                   <a class="btn btn-primary btn-sm" href="/clackpaw/support/">ClackPaw Support Center</a>
+                  <a class="btn btn-secondary btn-sm" href="/clackpaw/">Back to ClackPaw</a>
                   <a class="btn btn-secondary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw%20Privacy">Email Developer</a>
-                  <a class="btn btn-secondary btn-sm" href="/">Back to PHKA Lab</a>
                 </div>
               </article>
             </div>
@@ -2938,6 +3129,7 @@ Sitemap: {domain}/sitemap.xml
         f"- [OnceHad / 数码收藏盒 (v1.0.3)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore. One-time Pro unlock, no subscription.",
         f"- [MistAtlas / 迷雾图志 (iOS 1.0)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561). Free default skin: Pixel Realm (像素大陆); MistAtlas Pro unlocks 3 collector vector skins: Parchment Atlas (羊皮纸图志), Cyber Neon (赛博霓虹), and Ink Scroll (水墨长卷). Real-time fog clearing and personal exploration tracking while using the app (foreground When In Use location only; pauses automatically when the screen locks), explored area (km²), distance (km), regional achievements, and theme-synced Small & Medium WidgetKit widgets. All WGS-84 footprints stay strictly in on-device local storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: Free with Pixel Realm; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing.",
         f"- [CabinReel / 驻车影院 (v1.0 launching soon)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (App Store ID: 6853921913, https://apps.apple.com/app/id6853921913 — v1.0 launching soon; BYOC — zero built-in movies or broadcast feeds). Free local MP4/MOV import; Pro unlocks direct private NAS access (WebDAV, SMB, Emby including Synology & ZSpace), personal M3U playlists, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing). Automatically falls back to CarPlay audio-only Now Playing when driving or on audio-only head units; NAS credentials stay strictly inside iOS Keychain.",
+        f"- [ClackPaw / 咔哒爪 (iOS 1.0)]({domain}/clackpaw/): Creamy retro mechanical-style, 100% offline pixel cat iOS keyboard ($4.99 / ¥12 one-time purchase, no subscriptions, no ads). Features 3 locally bundled sound profiles (Mahjong Red, Crisp Blue, Cat Purr), pixel cat animations, local dictionary suggestions, and a kaomoji phrase bar, with zero keystroke logging, zero network requests, and zero third-party SDKs (Data Not Collected).",
         "",
         "## Official Support & Privacy Policies",
         f"- DueSwap: [Support (EN)]({domain}/dueswap/support/) | [支持 (ZH)]({domain}/zh/dueswap/support/) | [Privacy (EN)]({domain}/dueswap/privacy/) | [隐私政策 (ZH)]({domain}/zh/dueswap/privacy/)",

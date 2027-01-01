@@ -302,6 +302,8 @@ def main() -> int:
     for priv_rel, reqs in (
         ("cabinreel/privacy/index.html", ("BYOC", "Keychain")),
         ("zh/cabinreel/privacy/index.html", ("BYOC", "钥匙串")),
+        ("clackpaw/index.html", ("$4.99", "Data Not Collected", "/clackpaw/privacy/", "/clackpaw/support/")),
+        ("zh/clackpaw/index.html", ("¥12", "Data Not Collected", "/zh/clackpaw/privacy/", "/zh/clackpaw/support/")),
         ("clackpaw/privacy/index.html", ("Data Not Collected", "Allow Full Access", "UserDefaults", "phkakaka7@gmail.com")),
         ("zh/clackpaw/privacy/index.html", ("Data Not Collected", "允许完全访问", "UserDefaults", "phkakaka7@gmail.com")),
         ("clackpaw/support/index.html", ("$4.99", "Allow Full Access", "phkakaka7@gmail.com", "/clackpaw/privacy/")),
@@ -426,6 +428,8 @@ def main() -> int:
         "/zh/cabinreel/support/",
         "/cabinreel/privacy/",
         "/zh/cabinreel/privacy/",
+        "/clackpaw/",
+        "/zh/clackpaw/",
         "/clackpaw/support/",
         "/zh/clackpaw/support/",
         "/clackpaw/privacy/",
