@@ -111,7 +111,7 @@
     },
     "datemap": {
       "id": "datemap",
-      "software_version": "1.33",
+      "software_version": "1.34",
       "app_store_id": "6815423476",
       "app_store_url": "https://apps.apple.com/app/id6815423476",
       "icon": "/assets/img/icon-datemap.png?v=20261231",
@@ -189,7 +189,7 @@
     },
     "oncehad": {
       "id": "oncehad",
-      "software_version": "1.0.1",
+      "software_version": "1.0.3",
       "app_store_id": "6832196270",
       "app_store_url": "https://apps.apple.com/app/id6832196270",
       "icon": "/assets/img/icon-oncehad.png?v=20261231",
