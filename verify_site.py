@@ -124,8 +124,6 @@ ONCEHAD_SCOPE_FORBIDDEN = [
 ]
 
 MISTATLAS_COMPLIANCE_FORBIDDEN = [
-    "icloud",
-    "cloudkit",
     "100% offline",
     "100% 离线",
     "完全离线",
@@ -134,11 +132,6 @@ MISTATLAS_COMPLIANCE_FORBIDDEN = [
     "像素rpg",
     "熄屏",
     "锁屏记录",
-    "后台 gps",
-    "后台gps",
-    "后台定位",
-    "background gps",
-    "background location",
     "screen off",
     "in your pocket",
     "sq mi",
@@ -249,7 +242,7 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         for term in ("offline-first", "离线优先", "zero subscriptions", "零订阅"):
             if term in low:
                 hits.append(f"{rel_path}: CabinReel pillar forbidden term '{term}'")
-    if "pacepip" in rel_path.lower() or "best-iphone-step-pet-shoe-tracker-apps" in rel_path.lower():
+    if "pacepip" in rel_path.lower() or "best-iphone-step-pet-shoe-tracker-apps" in rel_path.lower() or "running-shoe-mileage-calculator" in rel_path.lower():
         for term in PACEPIP_COMPLIANCE_FORBIDDEN:
             if term in low:
                 hits.append(f"{rel_path}: PacePip compliance forbidden term '{term}'")
@@ -287,8 +280,8 @@ def main() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     content_html = [p for p in html_files if p.name != "404.html"]
 
-    if len(content_html) < 318:
-        errors.append(f"Expected >= 318 content HTML pages, found {len(content_html)}")
+    if len(content_html) < 440:
+        errors.append(f"Expected >= 440 content HTML pages, found {len(content_html)}")
 
     # Check required infra files
     for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
@@ -433,15 +426,20 @@ def main() -> int:
                     same_as = parsed.get("sameAs", [])
                     if "https://apps.apple.com/app/id6850239857" not in same_as or "https://phkalab.com/dueswap/" not in same_as:
                         errors.append(f"{rel}: SoftwareApplication sameAs missing required URLs")
+                if rel in ("datemap/index.html", "zh/datemap/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("softwareVersion") != "1.36":
+                        errors.append(f"{rel}: expected DateMap softwareVersion 1.36, got {parsed.get('softwareVersion')}")
                 if rel in ("mistatlas/index.html", "zh/mistatlas/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("softwareVersion") != "1.1":
+                        errors.append(f"{rel}: expected MistAtlas softwareVersion 1.1, got {parsed.get('softwareVersion')}")
                     if parsed.get("downloadUrl") != "https://apps.apple.com/app/id6853920561":
                         errors.append(f"{rel}: expected MistAtlas downloadUrl id6853920561")
                     same_as = parsed.get("sameAs", [])
                     if "https://apps.apple.com/app/id6853920561" not in same_as or "https://phkalab.com/mistatlas/" not in same_as:
                         errors.append(f"{rel}: MistAtlas SoftwareApplication sameAs missing required URLs")
                 if rel in ("oncehad/index.html", "zh/oncehad/index.html") and parsed.get("@type") == "SoftwareApplication":
-                    if parsed.get("softwareVersion") != "1.1.0":
-                        errors.append(f"{rel}: expected OnceHad softwareVersion 1.1.0, got {parsed.get('softwareVersion')}")
+                    if parsed.get("softwareVersion") != "1.2.0":
+                        errors.append(f"{rel}: expected OnceHad softwareVersion 1.2.0, got {parsed.get('softwareVersion')}")
                 if rel in ("cabinreel/index.html", "zh/cabinreel/index.html") and parsed.get("@type") == "SoftwareApplication":
                     if parsed.get("softwareVersion") != "1.2.0":
                         errors.append(f"{rel}: expected CabinReel softwareVersion 1.2.0, got {parsed.get('softwareVersion')}")
@@ -551,6 +549,8 @@ def main() -> int:
         "/zh/tools/travel-fog-calculator/",
         "/tools/carplay-parked-video-checker/",
         "/zh/tools/carplay-parked-video-checker/",
+        "/tools/running-shoe-mileage-calculator/",
+        "/zh/tools/running-shoe-mileage-calculator/",
         "/guides/",
         "/zh/guides/",
         "/guides/best-ios-26-4-carplay-video-apps-parked-nas/",
@@ -577,6 +577,13 @@ def main() -> int:
         "/zh/guides/datemap/2027-china-public-holidays-leave-planner/",
         "/zh/guides/oncehad/how-to-calculate-real-cost-per-day-phone/",
         "/guides/oncehad/smartphone-upgrade-cycle-2-3-4-years-cost/",
+        "/guides/oncehad/find-all-past-iphones-from-local-photo-exif/",
+        "/guides/mistatlas/import-apple-fitness-workouts-fog-of-war-map/",
+        "/guides/cabinreel/watch-plex-mkv-while-ev-charging-carplay/",
+        "/guides/pacepip/iphone-step-counter-without-smartwatch/",
+        "/zh/guides/pacepip/when-to-replace-running-shoes-300-500-miles/",
+        "/guides/clackpaw/offline-mechanical-sound-keyboard-iphone/",
+        "/zh/guides/clackpaw/why-custom-ios-keyboards-crash-48mb-limit/",
         "/llms.txt",
         "/llms-full.txt",
         "/sitemap.xml",

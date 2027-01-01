@@ -7,9 +7,18 @@
       "description": "Learn 5 practical iOS foreground location habits to clear exploration fog smoothly during walks while preserving your iPhone battery.",
       "tldr": "MistAtlas v1.0 uses foreground When In Use location only and pauses automatically when the screen locks. Adjusting display brightness, keeping Wi-Fi on for faster urban GPS lock, and checking Home Screen widgets between walks keeps battery usage light.",
       "kpis": [
-        {"label": "Location Mode", "value": "Foreground (When In Use)"},
-        {"label": "Screen Lock", "value": "Pauses Automatically"},
-        {"label": "Privacy", "value": "On-Device Local Storage"}
+        {
+          "label": "Location Mode",
+          "value": "Foreground (When In Use)"
+        },
+        {
+          "label": "Screen Lock",
+          "value": "Pauses Automatically"
+        },
+        {
+          "label": "Privacy",
+          "value": "On-Device Local Storage"
+        }
       ],
       "sections": [
         {
@@ -24,8 +33,14 @@
         }
       ],
       "faqs": [
-        {"q": "Which iOS location permission does MistAtlas v1.0 use?", "a": "MistAtlas v1.0 uses foreground 'While Using the App' (When In Use) location only. Real-time fog clearing runs while using the app and pauses automatically when the screen locks."},
-        {"q": "Will location tracking upload my coordinates to any developer server?", "a": "Never. All WGS-84 GPS coordinates are processed and stored strictly in on-device local storage on your iPhone."}
+        {
+          "q": "Which iOS location permission does MistAtlas v1.0 use?",
+          "a": "MistAtlas v1.0 uses foreground 'While Using the App' (When In Use) location only. Real-time fog clearing runs while using the app and pauses automatically when the screen locks."
+        },
+        {
+          "q": "Will location tracking upload my coordinates to any developer server?",
+          "a": "Never. All WGS-84 GPS coordinates are processed and stored strictly in on-device local storage on your iPhone."
+        }
       ]
     },
     "zh": {
@@ -33,9 +48,18 @@
       "description": "出门 Citywalk 或轻徒步想实时驱散探索迷雾，又希望手机续航稳妥？掌握 5 个 iOS 前台定位与省电习惯，轻松记录足迹。",
       "tldr": "迷雾图志（MistAtlas）v1.0 仅使用「使用 App 期间」前台定位，屏幕关闭或切入后台即自动挂起。行走时适度调低屏幕亮度、保持 Wi-Fi 辅助收敛定位并在休息时随时锁屏，即可在省电与实时点亮之间取得平衡。",
       "kpis": [
-        {"label": "定位模式", "value": "仅前台（使用 App 期间）"},
-        {"label": "锁屏行为", "value": "自动挂起更省电"},
-        {"label": "隐私架构", "value": "WGS-84 仅存本机"}
+        {
+          "label": "定位模式",
+          "value": "仅前台（使用 App 期间）"
+        },
+        {
+          "label": "锁屏行为",
+          "value": "自动挂起更省电"
+        },
+        {
+          "label": "隐私架构",
+          "value": "WGS-84 仅存本机"
+        }
       ],
       "sections": [
         {
@@ -50,8 +74,14 @@
         }
       ],
       "faqs": [
-        {"q": "迷雾图志 v1.0 需要开启哪一档定位权限？", "a": "仅需「使用 App 期间」前台定位权限。使用 App 期间实时驱散迷雾与记录个人探索轨迹，屏幕关闭自动挂起。"},
-        {"q": "记录足迹会把我的位置上传到开发者服务器吗？", "a": "绝不上传。全部 WGS-84 定位坐标严格保存在你的本机设备本地，绝不上传至任何开发者服务器。"}
+        {
+          "q": "迷雾图志 v1.0 需要开启哪一档定位权限？",
+          "a": "仅需「使用 App 期间」前台定位权限。使用 App 期间实时驱散迷雾与记录个人探索轨迹，屏幕关闭自动挂起。"
+        },
+        {
+          "q": "记录足迹会把我的位置上传到开发者服务器吗？",
+          "a": "绝不上传。全部 WGS-84 定位坐标严格保存在你的本机设备本地，绝不上传至任何开发者服务器。"
+        }
       ]
     }
   },
@@ -63,9 +93,18 @@
       "description": "Understand how GPS paths convert into cleared square kilometers, why corridor width matters, and how to compare your footprint against real cities.",
       "tldr": "A fog-clearing exploration map turns your GPS track into a brushed visibility corridor (typically 40–100 meters wide) and merges overlapping paths so walking the same street twice never double-counts your true explored area.",
       "kpis": [
-        {"label": "Corridor Width", "value": "Typically 50 – 100 m"},
-        {"label": "Overlap Rule", "value": "Union (No Double Counting)"},
-        {"label": "Unit Reference", "value": "1 Soccer Pitch ≈ 0.00714 km²"}
+        {
+          "label": "Corridor Width",
+          "value": "Typically 50 – 100 m"
+        },
+        {
+          "label": "Overlap Rule",
+          "value": "Union (No Double Counting)"
+        },
+        {
+          "label": "Unit Reference",
+          "value": "1 Soccer Pitch ≈ 0.00714 km²"
+        }
       ],
       "sections": [
         {
@@ -78,8 +117,14 @@
         }
       ],
       "faqs": [
-        {"q": "Does walking the same street twice double my explored area?", "a": "No — fog-clearing maps compute geometric unions so only newly visited ground expands your explored area."},
-        {"q": "Can MistAtlas track both explored area and total distance?", "a": "Yes. MistAtlas tracks cleared area, total distance, and regional achievement milestones together."}
+        {
+          "q": "Does walking the same street twice double my explored area?",
+          "a": "No — fog-clearing maps compute geometric unions so only newly visited ground expands your explored area."
+        },
+        {
+          "q": "Can MistAtlas track both explored area and total distance?",
+          "a": "Yes. MistAtlas tracks cleared area, total distance, and regional achievement milestones together."
+        }
       ]
     },
     "zh": {
@@ -87,9 +132,18 @@
       "description": "走了 10 公里到底点亮了多少平方公里？为什么反复走同一条通勤路不会重复增加面积？一文讲清迷雾点亮半径与覆盖率算法。",
       "tldr": "迷雾探索地图会把你的 GPS 轨迹按可视半径（通常 40–100 米带宽）刷开迷雾，并对重叠路径做几何并集去重——因此只有踏入真正未去过的新街区，已探索面积和区域覆盖率才会持续增长。",
       "kpis": [
-        {"label": "点亮带宽", "value": "常见 50 – 100 米"},
-        {"label": "重叠去重", "value": "几何并集不重复计算"},
-        {"label": "直观换算", "value": "1 足球场 ≈ 0.00714 km²"}
+        {
+          "label": "点亮带宽",
+          "value": "常见 50 – 100 米"
+        },
+        {
+          "label": "重叠去重",
+          "value": "几何并集不重复计算"
+        },
+        {
+          "label": "直观换算",
+          "value": "1 足球场 ≈ 0.00714 km²"
+        }
       ],
       "sections": [
         {
@@ -102,8 +156,14 @@
         }
       ],
       "faqs": [
-        {"q": "每天上下班走同一条路，面积会越叠越大吗？", "a": "不会，系统对已点亮区域去重合并，鼓励你偶尔拐进旁边的新街道探索未知角落。"},
-        {"q": "迷雾图志会同时统计探索面积、里程和区域成就吗？", "a": "会的，实时记录已点亮面积、累计探索里程以及解锁的区域成就进度。"}
+        {
+          "q": "每天上下班走同一条路，面积会越叠越大吗？",
+          "a": "不会，系统对已点亮区域去重合并，鼓励你偶尔拐进旁边的新街道探索未知角落。"
+        },
+        {
+          "q": "迷雾图志会同时统计探索面积、里程和区域成就吗？",
+          "a": "会的，实时记录已点亮面积、累计探索里程以及解锁的区域成就进度。"
+        }
       ]
     }
   },
@@ -115,27 +175,62 @@
       "description": "Explore Pixel Realm (Free Default) plus 3 MistAtlas Pro collector vector skins — Parchment Atlas, Cyber Neon, and Ink Scroll — synced live with Home Screen widgets.",
       "tldr": "MistAtlas launches free with Pixel Realm as its default vector map skin, while MistAtlas Pro unlocks three collector skins: Parchment Atlas (warm expedition vellum), Cyber Neon (high-contrast nocturnal glow), and Ink Scroll (serene classical brushwork) — all synced live with Small and Medium iOS widgets.",
       "kpis": [
-        {"label": "Free Default", "value": "Pixel Realm"},
-        {"label": "Pro Collector Skins", "value": "3 Vector Themes"},
-        {"label": "Widget Sync", "value": "Live Theme Matching"}
+        {
+          "label": "Free Default",
+          "value": "Pixel Realm"
+        },
+        {
+          "label": "Pro Collector Skins",
+          "value": "3 Vector Themes"
+        },
+        {
+          "label": "Widget Sync",
+          "value": "Live Theme Matching"
+        }
       ],
       "sections": [
         {
           "h2": "Matching Each Map Skin to Your Trip Mood",
           "table": {
-            "headers": ["Skin Name", "Tier", "Visual Palette & Best Vibe"],
+            "headers": [
+              "Skin Name",
+              "Tier",
+              "Visual Palette & Best Vibe"
+            ],
             "rows": [
-              ["Pixel Realm", "Free Default", "Tactile retro forest greens & sunlit paths for neighborhood quests and weekend parks"],
-              ["Parchment Atlas", "MistAtlas Pro", "Warm aged vellum, sepia topography & vermilion pins for historic old towns and road trips"],
-              ["Cyber Neon", "MistAtlas Pro", "Deep midnight navy with electric cyan trails for night city walks and metropolitan skylines"],
-              ["Ink Scroll", "MistAtlas Pro", "Minimal rice-paper tones, charcoal ink & crimson seal accents for mountain trails and lakeside strolls"]
+              [
+                "Pixel Realm",
+                "Free Default",
+                "Tactile retro forest greens & sunlit paths for neighborhood quests and weekend parks"
+              ],
+              [
+                "Parchment Atlas",
+                "MistAtlas Pro",
+                "Warm aged vellum, sepia topography & vermilion pins for historic old towns and road trips"
+              ],
+              [
+                "Cyber Neon",
+                "MistAtlas Pro",
+                "Deep midnight navy with electric cyan trails for night city walks and metropolitan skylines"
+              ],
+              [
+                "Ink Scroll",
+                "MistAtlas Pro",
+                "Minimal rice-paper tones, charcoal ink & crimson seal accents for mountain trails and lakeside strolls"
+              ]
             ]
           }
         }
       ],
       "faqs": [
-        {"q": "Which skin is free and how do I unlock the 3 collector skins?", "a": "Pixel Realm is free by default. MistAtlas Pro unlocks Parchment Atlas, Cyber Neon, and Ink Scroll via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) — see App Store for local pricing."},
-        {"q": "Do Home Screen widgets change color automatically when I switch map skins?", "a": "Yes! Both Small and Medium WidgetKit widgets adapt immediately to whichever map skin is active in MistAtlas."}
+        {
+          "q": "Which skin is free and how do I unlock the 3 collector skins?",
+          "a": "Pixel Realm is free by default. MistAtlas Pro unlocks Parchment Atlas, Cyber Neon, and Ink Scroll via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) — see App Store for local pricing."
+        },
+        {
+          "q": "Do Home Screen widgets change color automatically when I switch map skins?",
+          "a": "Yes! Both Small and Medium WidgetKit widgets adapt immediately to whichever map skin is active in MistAtlas."
+        }
       ]
     },
     "zh": {
@@ -143,27 +238,62 @@
       "description": "深度赏析像素大陆（免费默认首发）以及羊皮纸图志、赛博霓虹、水墨长卷三套 MistAtlas Pro 典藏矢量皮肤，与桌面小组件实时联动换色。",
       "tldr": "迷雾图志（MistAtlas）免费默认开放像素大陆（Pixel Realm）皮肤，升级 MistAtlas Pro 即可解锁羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）与水墨长卷（Ink Scroll）三套典藏皮肤，切换时主屏小组件同步换色。",
       "kpis": [
-        {"label": "免费默认首发", "value": "像素大陆 (Pixel Realm)"},
-        {"label": "Pro 典藏皮肤", "value": "羊皮纸 / 赛博 / 水墨"},
-        {"label": "小组件联动", "value": "随皮肤实时换色"}
+        {
+          "label": "免费默认首发",
+          "value": "像素大陆 (Pixel Realm)"
+        },
+        {
+          "label": "Pro 典藏皮肤",
+          "value": "羊皮纸 / 赛博 / 水墨"
+        },
+        {
+          "label": "小组件联动",
+          "value": "随皮肤实时换色"
+        }
       ],
       "sections": [
         {
           "h2": "4 套原创皮肤分层与出行氛围搭配",
           "table": {
-            "headers": ["皮肤名称", "开放层级", "视觉气质与推荐场景"],
+            "headers": [
+              "皮肤名称",
+              "开放层级",
+              "视觉气质与推荐场景"
+            ],
             "rows": [
-              ["像素大陆 (Pixel Realm)", "免费默认首发", "明快复古像素色块与冒险路径，适合周末公园漫步与街区探索"],
-              ["羊皮纸图志 (Parchment Atlas)", "MistAtlas Pro", "温润复古航海羊皮纸与朱砂标注，适合古镇老城与长途旅行"],
-              ["赛博霓虹 (Cyber Neon)", "MistAtlas Pro", "深邃夜蓝底色搭配高对比霓虹亮迹，适合夜间 Citywalk 与都市夜景"],
-              ["水墨长卷 (Ink Scroll)", "MistAtlas Pro", "宣纸留白、水墨山川与朱印点缀，适合登山步道、湖畔慢行与园林古建"]
+              [
+                "像素大陆 (Pixel Realm)",
+                "免费默认首发",
+                "明快复古像素色块与冒险路径，适合周末公园漫步与街区探索"
+              ],
+              [
+                "羊皮纸图志 (Parchment Atlas)",
+                "MistAtlas Pro",
+                "温润复古航海羊皮纸与朱砂标注，适合古镇老城与长途旅行"
+              ],
+              [
+                "赛博霓虹 (Cyber Neon)",
+                "MistAtlas Pro",
+                "深邃夜蓝底色搭配高对比霓虹亮迹，适合夜间 Citywalk 与都市夜景"
+              ],
+              [
+                "水墨长卷 (Ink Scroll)",
+                "MistAtlas Pro",
+                "宣纸留白、水墨山川与朱印点缀，适合登山步道、湖畔慢行与园林古建"
+              ]
             ]
           }
         }
       ],
       "faqs": [
-        {"q": "4 套皮肤如何解锁？", "a": "像素大陆（Pixel Realm）免费默认开放；羊皮纸图志、赛博霓虹与水墨长卷三套典藏皮肤通过 MistAtlas Pro 解锁（月付 $1.99、年付 $12.99 含 7 天免费试用，或终身买断 $24.99，以 App Store 当地实际显示为准）。"},
-        {"q": "切换地图皮肤后，iPhone 桌面小组件会跟着变色吗？", "a": "会的，小号与中号桌面小组件均会随当前所选地图皮肤实时同步配色。"}
+        {
+          "q": "4 套皮肤如何解锁？",
+          "a": "像素大陆（Pixel Realm）免费默认开放；羊皮纸图志、赛博霓虹与水墨长卷三套典藏皮肤通过 MistAtlas Pro 解锁（月付 $1.99、年付 $12.99 含 7 天免费试用，或终身买断 $24.99，以 App Store 当地实际显示为准）。"
+        },
+        {
+          "q": "切换地图皮肤后，iPhone 桌面小组件会跟着变色吗？",
+          "a": "会的，小号与中号桌面小组件均会随当前所选地图皮肤实时同步配色。"
+        }
       ]
     }
   },
@@ -175,9 +305,18 @@
       "description": "Use loop-and-grid walking strategies to clear unvisited side streets near home without repeating the same main avenues.",
       "tldr": "Most city dwellers use less than 5% of the streets within 3 km of home. Switching from straight out-and-back walks to parallel 'comb' loops lets you clear entire neighborhood blocks effortlessly while discovering hidden cafes and parks.",
       "kpis": [
-        {"label": "Best Pattern", "value": "Parallel Comb Loops"},
-        {"label": "Ideal Distance", "value": "3 – 6 km / Walk"},
-        {"label": "Reward", "value": "Visible District Coverage"}
+        {
+          "label": "Best Pattern",
+          "value": "Parallel Comb Loops"
+        },
+        {
+          "label": "Ideal Distance",
+          "value": "3 – 6 km / Walk"
+        },
+        {
+          "label": "Reward",
+          "value": "Visible District Coverage"
+        }
       ],
       "sections": [
         {
@@ -190,8 +329,14 @@
         }
       ],
       "faqs": [
-        {"q": "How big is a typical 5 km Citywalk in cleared area?", "a": "Walking 5 km of completely new streets with a 60–80m visibility corridor clears roughly 0.30 to 0.40 km² — about 45 to 55 standard football pitches."},
-        {"q": "Do I need mobile data during a Citywalk to record footprints?", "a": "GPS works without cellular data; MistAtlas records your WGS-84 coordinates locally on-device even offline."}
+        {
+          "q": "How big is a typical 5 km Citywalk in cleared area?",
+          "a": "Walking 5 km of completely new streets with a 60–80m visibility corridor clears roughly 0.30 to 0.40 km² — about 45 to 55 standard football pitches."
+        },
+        {
+          "q": "Do I need mobile data during a Citywalk to record footprints?",
+          "a": "GPS works without cellular data; MistAtlas records your WGS-84 coordinates locally on-device even offline."
+        }
       ]
     },
     "zh": {
@@ -199,9 +344,18 @@
       "description": "告别每天两点一线的重复路线。用「梳子回路法」「坐车走回法」与「补洞寻宝法」，把周末城市散步变成沉浸式点亮挑战。",
       "tldr": "大多数人在自己居住的城市里，真正走过的街道不足 5%。采用「去走主路、回穿小巷」的平行回路走法，单次 5 公里 Citywalk 就能点亮约 0.3–0.4 平方公里（相当于 45–55 个标准足球场）。",
       "kpis": [
-        {"label": "高效走法", "value": "平行小巷回路"},
-        {"label": "推荐单次", "value": "3 – 6 公里"},
-        {"label": "成就感", "value": "肉眼可见迷雾散开"}
+        {
+          "label": "高效走法",
+          "value": "平行小巷回路"
+        },
+        {
+          "label": "推荐单次",
+          "value": "3 – 6 公里"
+        },
+        {
+          "label": "成就感",
+          "value": "肉眼可见迷雾散开"
+        }
       ],
       "sections": [
         {
@@ -214,8 +368,14 @@
         }
       ],
       "faqs": [
-        {"q": "单次 5 公里 Citywalk 大概能点亮多少面积？", "a": "在全走新路的情况下，按 60–80 米可视带宽换算，大约可点亮 0.30–0.40 平方公里。"},
-        {"q": "散步时没有流量或信号差能正常记录吗？", "a": "可以，GPS 卫星定位不依赖蜂窝流量，迷雾图志会将坐标直接保存在本机。"}
+        {
+          "q": "单次 5 公里 Citywalk 大概能点亮多少面积？",
+          "a": "在全走新路的情况下，按 60–80 米可视带宽换算，大约可点亮 0.30–0.40 平方公里。"
+        },
+        {
+          "q": "散步时没有流量或信号差能正常记录吗？",
+          "a": "可以，GPS 卫星定位不依赖蜂窝流量，迷雾图志会将坐标直接保存在本机。"
+        }
       ]
     }
   },
@@ -227,9 +387,18 @@
       "description": "Your lifetime GPS tracks reveal your home, workplace, and daily routines. Learn why on-device local storage plus public vector tiles from OpenFreeMap beats cloud-hosted social map apps.",
       "tldr": "Raw location history is among the most sensitive personal data you own. MistAtlas stores your standard WGS-84 footprints strictly in on-device local storage with zero accounts, zero ads, and zero developer servers, while fetching base vector map tiles on demand from OpenFreeMap (tiles.openfreemap.org).",
       "kpis": [
-        {"label": "Coordinate Standard", "value": "Standard WGS-84"},
-        {"label": "Footprint Storage", "value": "On-Device Local Only"},
-        {"label": "Map Tiles", "value": "OpenFreeMap (Public)"}
+        {
+          "label": "Coordinate Standard",
+          "value": "Standard WGS-84"
+        },
+        {
+          "label": "Footprint Storage",
+          "value": "On-Device Local Only"
+        },
+        {
+          "label": "Map Tiles",
+          "value": "OpenFreeMap (Public)"
+        }
       ],
       "sections": [
         {
@@ -242,8 +411,14 @@
         }
       ],
       "faqs": [
-        {"q": "Does MistAtlas ever see or collect my GPS coordinates?", "a": "Never. Developer servers do not exist in MistAtlas's architecture — all personal footprints stay strictly in on-device local storage."},
-        {"q": "What does OpenFreeMap receive when loading map tiles?", "a": "Only standard network IP and the tile coordinates of the map region currently on screen — never any account, user identifier, or personal GPS history."}
+        {
+          "q": "Does MistAtlas ever see or collect my GPS coordinates?",
+          "a": "Never. Developer servers do not exist in MistAtlas's architecture — all personal footprints stay strictly in on-device local storage."
+        },
+        {
+          "q": "What does OpenFreeMap receive when loading map tiles?",
+          "a": "Only standard network IP and the tile coordinates of the map region currently on screen — never any account, user identifier, or personal GPS history."
+        }
       ]
     },
     "zh": {
@@ -251,9 +426,18 @@
       "description": "长期积累的 GPS 足迹会暴露你的住址、通勤路线与生活轨迹。了解纯本机存储与 OpenFreeMap 公共矢量瓦片分离架构如何守护位置隐私。",
       "tldr": "位置轨迹属于高度敏感的个人隐私数据。迷雾图志（MistAtlas）将全部标准 WGS-84 足迹严格保存在本机设备本地，零账号、零广告、零开发者服务器；底图渲染按需向公共服务 OpenFreeMap（tiles.openfreemap.org）请求矢量瓦片与字形，绝不上传个人轨迹。",
       "kpis": [
-        {"label": "坐标标准", "value": "国际标准 WGS-84"},
-        {"label": "足迹存储", "value": "严格仅存本机本地"},
-        {"label": "底图瓦片", "value": "OpenFreeMap 按需加载"}
+        {
+          "label": "坐标标准",
+          "value": "国际标准 WGS-84"
+        },
+        {
+          "label": "足迹存储",
+          "value": "严格仅存本机本地"
+        },
+        {
+          "label": "底图瓦片",
+          "value": "OpenFreeMap 按需加载"
+        }
       ],
       "sections": [
         {
@@ -266,8 +450,14 @@
         }
       ],
       "faqs": [
-        {"q": "迷雾图志的开发者能看到我去过哪些地方吗？", "a": "完全看不到。我们不设任何收集用户定位的后台服务器，全部足迹严格保存在你的本机设备本地。"},
-        {"q": "加载地图底图时 OpenFreeMap 会拿到我的轨迹吗？", "a": "不会。OpenFreeMap（tiles.openfreemap.org）仅接收标准网络请求 IP 与当前浏览区域的瓦片坐标，绝不接收任何账号、身份标识或历史 GPS 轨迹。"}
+        {
+          "q": "迷雾图志的开发者能看到我去过哪些地方吗？",
+          "a": "完全看不到。我们不设任何收集用户定位的后台服务器，全部足迹严格保存在你的本机设备本地。"
+        },
+        {
+          "q": "加载地图底图时 OpenFreeMap 会拿到我的轨迹吗？",
+          "a": "不会。OpenFreeMap（tiles.openfreemap.org）仅接收标准网络请求 IP 与当前浏览区域的瓦片坐标，绝不接收任何账号、身份标识或历史 GPS 轨迹。"
+        }
       ]
     }
   },
@@ -279,9 +469,18 @@
       "description": "See how MistAtlas's Small and Medium WidgetKit widgets mirror your active map skin in real time and pair neatly with DateMap and DueSwap.",
       "tldr": "MistAtlas provides Small (2×2) and Medium (4×2) native WidgetKit widgets that display your cleared exploration area (km²), distance (km), and achievements — automatically adopting the palette of Pixel Realm (Free Default) or Pro collector skins (Parchment Atlas, Cyber Neon, Ink Scroll).",
       "kpis": [
-        {"label": "Widget Sizes", "value": "Small (2×2) & Medium (4×2)"},
-        {"label": "Theme Sync", "value": "Matches Active Map Skin"},
-        {"label": "Glance Stats", "value": "Area / Distance / Rank"}
+        {
+          "label": "Widget Sizes",
+          "value": "Small (2×2) & Medium (4×2)"
+        },
+        {
+          "label": "Theme Sync",
+          "value": "Matches Active Map Skin"
+        },
+        {
+          "label": "Glance Stats",
+          "value": "Area / Distance / Rank"
+        }
       ],
       "sections": [
         {
@@ -294,8 +493,14 @@
         }
       ],
       "faqs": [
-        {"q": "Do widgets drain extra battery by running GPS?", "a": "No — WidgetKit widgets simply display your latest saved exploration summary without activating GPS radios."},
-        {"q": "Will the widget update its theme right after I switch skins?", "a": "Yes, switching among the 4 skins refreshes your Home Screen widget styling automatically."}
+        {
+          "q": "Do widgets drain extra battery by running GPS?",
+          "a": "No — WidgetKit widgets simply display your latest saved exploration summary without activating GPS radios."
+        },
+        {
+          "q": "Will the widget update its theme right after I switch skins?",
+          "a": "Yes, switching among the 4 skins refreshes your Home Screen widget styling automatically."
+        }
       ]
     },
     "zh": {
@@ -303,9 +508,18 @@
       "description": "把你的累计探索面积、里程与冒险进度搬上 iPhone 主屏。看看小号与中号迷雾图志小组件如何随皮肤实时换色并与壁纸和谐搭配。",
       "tldr": "迷雾图志（MistAtlas）提供小号（2×2）与中号（4×2）原生 WidgetKit 桌面小组件，实时展示已点亮面积（km²）、里程（km）与探索进度，并会随你切换像素大陆（免费默认）或羊皮纸图志、赛博霓虹、水墨长卷三套 Pro 典藏皮肤自动换色。",
       "kpis": [
-        {"label": "组件尺寸", "value": "小号 (2×2) / 中号 (4×2)"},
-        {"label": "配色联动", "value": "随当前地图皮肤自动变色"},
-        {"label": "功耗影响", "value": "仅展示统计不额外开 GPS"}
+        {
+          "label": "组件尺寸",
+          "value": "小号 (2×2) / 中号 (4×2)"
+        },
+        {
+          "label": "配色联动",
+          "value": "随当前地图皮肤自动变色"
+        },
+        {
+          "label": "功耗影响",
+          "value": "仅展示统计不额外开 GPS"
+        }
       ],
       "sections": [
         {
@@ -318,8 +532,14 @@
         }
       ],
       "faqs": [
-        {"q": "桌面小组件会一直后台开着定位耗电吗？", "a": "不会，小组件只按需读取本地已保存的统计摘要展示，本身不触发 GPS 定位。"},
-        {"q": "切换地图皮肤后小组件多久会跟着换色？", "a": "在 App 内切换皮肤后会立即触发 WidgetKit 刷新，返回桌面即可看到新配色。"}
+        {
+          "q": "桌面小组件会一直后台开着定位耗电吗？",
+          "a": "不会，小组件只按需读取本地已保存的统计摘要展示，本身不触发 GPS 定位。"
+        },
+        {
+          "q": "切换地图皮肤后小组件多久会跟着换色？",
+          "a": "在 App 内切换皮肤后会立即触发 WidgetKit 刷新，返回桌面即可看到新配色。"
+        }
       ]
     }
   },
@@ -331,9 +551,18 @@
       "description": "Your travel map should belong to you, not vanish when a startup shuts down its servers. Learn how on-device local storage keeps your footprints private and independent.",
       "tldr": "When a travel-tracking service stores your tracks on proprietary cloud servers, shutting down erases years of memories. Storing your exploration grid directly in on-device local storage on your iPhone eliminates account lock-in and third-party server risk.",
       "kpis": [
-        {"label": "Longevity", "value": "No Developer Server Risk"},
-        {"label": "Footprint Data", "value": "On-Device Local Storage"},
-        {"label": "Account Friction", "value": "Zero Login"}
+        {
+          "label": "Longevity",
+          "value": "No Developer Server Risk"
+        },
+        {
+          "label": "Footprint Data",
+          "value": "On-Device Local Storage"
+        },
+        {
+          "label": "Account Friction",
+          "value": "Zero Login"
+        }
       ],
       "sections": [
         {
@@ -342,8 +571,14 @@
         }
       ],
       "faqs": [
-        {"q": "What happens if I lose cellular signal on a mountain hike?", "a": "iPhone GPS still records your WGS-84 footprints locally on-device, and base map tiles refresh automatically from OpenFreeMap once you are back online."},
-        {"q": "Can I share my exploration progress without exposing my exact home street?", "a": "Yes — focus screenshots on zoomed-out city/regional views or summary stats rather than your home block."}
+        {
+          "q": "What happens if I lose cellular signal on a mountain hike?",
+          "a": "iPhone GPS still records your WGS-84 footprints locally on-device, and base map tiles refresh automatically from OpenFreeMap once you are back online."
+        },
+        {
+          "q": "Can I share my exploration progress without exposing my exact home street?",
+          "a": "Yes — focus screenshots on zoomed-out city/regional views or summary stats rather than your home block."
+        }
       ]
     },
     "zh": {
@@ -351,9 +586,18 @@
       "description": "个人旅行足迹不该绑在随时可能关停的商业服务器上。了解本机设备本地存储如何彻底规避云端停服与隐私外泄风险。",
       "tldr": "把个人足迹上传到第三方商业服务器，既存在隐私泄露风险，也面临服务停服丢失记录的隐患。迷雾图志（MistAtlas）v1.0 将全部个人足迹与探索成就严格保存在当前本机设备本地，零账号、零开发者后台。",
       "kpis": [
-        {"label": "数据主权", "value": "不依赖开发者服务器"},
-        {"label": "存储位置", "value": "当前设备本机存储"},
-        {"label": "使用门槛", "value": "零账号零密码"}
+        {
+          "label": "数据主权",
+          "value": "不依赖开发者服务器"
+        },
+        {
+          "label": "存储位置",
+          "value": "当前设备本机存储"
+        },
+        {
+          "label": "使用门槛",
+          "value": "零账号零密码"
+        }
       ],
       "sections": [
         {
@@ -362,8 +606,14 @@
         }
       ],
       "faqs": [
-        {"q": "户外徒步暂时没有网络信号时能记录足迹吗？", "a": "可以，GPS 卫星定位仍会将足迹坐标记录在设备本地，恢复网络后底图矢量瓦片即可自动加载刷新。"},
-        {"q": "需要注册账号登录才能保存探索进度吗？", "a": "不需要，打开即用，零账号、零广告。"}
+        {
+          "q": "户外徒步暂时没有网络信号时能记录足迹吗？",
+          "a": "可以，GPS 卫星定位仍会将足迹坐标记录在设备本地，恢复网络后底图矢量瓦片即可自动加载刷新。"
+        },
+        {
+          "q": "需要注册账号登录才能保存探索进度吗？",
+          "a": "不需要，打开即用，零账号、零广告。"
+        }
       ]
     }
   },
@@ -375,9 +625,18 @@
       "description": "Go beyond raw step counts at year-end. Measure how many unique square kilometers, neighborhoods, and cities you actually uncovered this year.",
       "tldr": "Step counters treat 10,000 treadmill steps the same as exploring a new coastal town. Reviewing your cleared km², newly unlocked districts, and mileage in MistAtlas turns annual reflections into a visual map of real places you lived through.",
       "kpis": [
-        {"label": "Core Metrics", "value": "km² / Distance / Regions"},
-        {"label": "Fun Benchmark", "value": "Equivalent Football Pitches"},
-        {"label": "Free Web Tool", "value": "Exploration Calculator"}
+        {
+          "label": "Core Metrics",
+          "value": "km² / Distance / Regions"
+        },
+        {
+          "label": "Fun Benchmark",
+          "value": "Equivalent Football Pitches"
+        },
+        {
+          "label": "Free Web Tool",
+          "value": "Exploration Calculator"
+        }
       ],
       "sections": [
         {
@@ -391,8 +650,14 @@
         }
       ],
       "faqs": [
-        {"q": "How can I estimate my past year's explored area right now?", "a": "Try our free Travel Exploration Area & Fog Coverage Calculator to enter your estimated new walking/cycling distance and compare against major city centers."},
-        {"q": "Does MistAtlas show achievement milestones as my explored area grows?", "a": "Yes — MistAtlas tracks regional progress and exploration achievement milestones automatically."}
+        {
+          "q": "How can I estimate my past year's explored area right now?",
+          "a": "Try our free Travel Exploration Area & Fog Coverage Calculator to enter your estimated new walking/cycling distance and compare against major city centers."
+        },
+        {
+          "q": "Does MistAtlas show achievement milestones as my explored area grows?",
+          "a": "Yes — MistAtlas tracks regional progress and exploration achievement milestones automatically."
+        }
       ]
     },
     "zh": {
@@ -400,9 +665,18 @@
       "description": "年底只看手机步数或跑步公里数太单调？用「已点亮面积、新解锁城区与区域成就」做一份真正有画面感的年度探索复盘。",
       "tldr": "计步器无法区分在跑步机上走一万步，还是在一座陌生古镇穿街走巷一万步。通过迷雾图志（MistAtlas）记录的探索面积（km²）、里程与区域成就，年末一眼就能回望这一年真正走过的新世界。",
       "kpis": [
-        {"label": "核心指标", "value": "面积 / 里程 / 区域成就"},
-        {"label": "趣味换算", "value": "折合标准足球场数"},
-        {"label": "在线试算", "value": "免费探索面积计算器"}
+        {
+          "label": "核心指标",
+          "value": "面积 / 里程 / 区域成就"
+        },
+        {
+          "label": "趣味换算",
+          "value": "折合标准足球场数"
+        },
+        {
+          "label": "在线试算",
+          "value": "免费探索面积计算器"
+        }
       ],
       "sections": [
         {
@@ -416,8 +690,14 @@
         }
       ],
       "faqs": [
-        {"q": "现在可以先在网页上算算我大概探索了多大面积吗？", "a": "可以，点开本站免费的「旅行探索面积与城市迷雾覆盖率计算器」即可立刻换算。"},
-        {"q": "迷雾图志 v1.0 采用什么面积与里程单位？", "a": "v1.0 统一采用国际公制单位：平方公里（km²）与公里（km），直观清晰。"}
+        {
+          "q": "现在可以先在网页上算算我大概探索了多大面积吗？",
+          "a": "可以，点开本站免费的「旅行探索面积与城市迷雾覆盖率计算器」即可立刻换算。"
+        },
+        {
+          "q": "迷雾图志 v1.0 采用什么面积与里程单位？",
+          "a": "v1.0 统一采用国际公制单位：平方公里（km²）与公里（km），直观清晰。"
+        }
       ]
     }
   },
@@ -429,9 +709,18 @@
       "description": "You do not need an international flight to clear new map fog. Discover how 15-minute detours on daily commutes steadily light up your city.",
       "tldr": "Taking just one unfamiliar parallel street on your 15-minute walk to the subway or lunch spot adds 150+ new street segments a year. Watching tiny foggy blocks vanish in MistAtlas makes ordinary weekdays quietly rewarding.",
       "kpis": [
-        {"label": "Daily Effort", "value": "Just 10–15 Min Detour"},
-        {"label": "Annual Payoff", "value": "150+ New Streets / Year"},
-        {"label": "Best Skin", "value": "Pixel Realm / Cyber Neon"}
+        {
+          "label": "Daily Effort",
+          "value": "Just 10–15 Min Detour"
+        },
+        {
+          "label": "Annual Payoff",
+          "value": "150+ New Streets / Year"
+        },
+        {
+          "label": "Best Skin",
+          "value": "Pixel Realm / Cyber Neon"
+        }
       ],
       "sections": [
         {
@@ -444,8 +733,14 @@
         }
       ],
       "faqs": [
-        {"q": "Is MistAtlas only for long-distance travelers?", "a": "Not at all — everyday walkers, dog owners, runners, and commuters clear some of the most detailed local maps."},
-        {"q": "How does MistAtlas pricing work?", "a": "Free default skin (Pixel Realm); MistAtlas Pro unlocks 3 collector skins via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) — see App Store for local pricing."}
+        {
+          "q": "Is MistAtlas only for long-distance travelers?",
+          "a": "Not at all — everyday walkers, dog owners, runners, and commuters clear some of the most detailed local maps."
+        },
+        {
+          "q": "How does MistAtlas pricing work?",
+          "a": "Free default skin (Pixel Realm); MistAtlas Pro unlocks 3 collector skins via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) — see App Store for local pricing."
+        }
       ]
     },
     "zh": {
@@ -453,9 +748,18 @@
       "description": "谁说探索地图只能等长假出国？每天下班提前一站下车走一条没走过的小路，一年就能悄悄点亮上百条陌生街道。",
       "tldr": "每天通勤提前一站下地铁、或者午休换一条平行街道买咖啡，只需多花 10 分钟，一年就能点亮超过 150 条全新街道。看着迷雾图志（MistAtlas）里公司与家周边的迷雾一点点散开，平淡工作日也多了小小期待。",
       "kpis": [
-        {"label": "时间投入", "value": "每天多花 10–15 分钟"},
-        {"label": "全年收获", "value": "150+ 条全新街道"},
-        {"label": "推荐皮肤", "value": "像素大陆 / 赛博霓虹"}
+        {
+          "label": "时间投入",
+          "value": "每天多花 10–15 分钟"
+        },
+        {
+          "label": "全年收获",
+          "value": "150+ 条全新街道"
+        },
+        {
+          "label": "推荐皮肤",
+          "value": "像素大陆 / 赛博霓虹"
+        }
       ],
       "sections": [
         {
@@ -468,8 +772,14 @@
         }
       ],
       "faqs": [
-        {"q": "平时很少出远门旅游，装迷雾图志有意思吗？", "a": "非常有意思！很多人正是靠日常遛狗、夜跑和下班散步，把自家方圆 5 公里的每一条小巷都点亮成了超高完成度版图。"},
-        {"q": "迷雾图志怎么收费？", "a": "免费版默认开放像素大陆；MistAtlas Pro 支持月付 $1.99、年付 $12.99（含 7 天免费试用）或一次性终身买断 $24.99，解锁羊皮纸图志、赛博霓虹与水墨长卷三套典藏皮肤（以 App Store 当地实际显示为准）。"}
+        {
+          "q": "平时很少出远门旅游，装迷雾图志有意思吗？",
+          "a": "非常有意思！很多人正是靠日常遛狗、夜跑和下班散步，把自家方圆 5 公里的每一条小巷都点亮成了超高完成度版图。"
+        },
+        {
+          "q": "迷雾图志怎么收费？",
+          "a": "免费版默认开放像素大陆；MistAtlas Pro 支持月付 $1.99、年付 $12.99（含 7 天免费试用）或一次性终身买断 $24.99，解锁羊皮纸图志、赛博霓虹与水墨长卷三套典藏皮肤（以 App Store 当地实际显示为准）。"
+        }
       ]
     }
   },
@@ -481,9 +791,18 @@
       "description": "Bored of running the same 5K loop? Use MistAtlas fog patches to invent fresh running and cycling routes every weekend.",
       "tldr": "Cyclists and runners cover 10 to 40 km per outing — enough to clear 0.8 to 2.5 km² of fresh terrain in a single morning. Using remaining fog zones in MistAtlas as route inspiration keeps training fresh all season.",
       "kpis": [
-        {"label": "10K Run", "value": "~0.5 – 0.8 km² Cleared"},
-        {"label": "30K Ride", "value": "~1.5 – 2.5 km² Cleared"},
-        {"label": "Motivation", "value": "District Achievements"}
+        {
+          "label": "10K Run",
+          "value": "~0.5 – 0.8 km² Cleared"
+        },
+        {
+          "label": "30K Ride",
+          "value": "~1.5 – 2.5 km² Cleared"
+        },
+        {
+          "label": "Motivation",
+          "value": "District Achievements"
+        }
       ],
       "sections": [
         {
@@ -496,8 +815,14 @@
         }
       ],
       "faqs": [
-        {"q": "Can MistAtlas run alongside an Apple Watch running workout?", "a": "Yes — MistAtlas records your exploration fog independently on iPhone with minimal battery overhead."},
-        {"q": "Does cycling too fast miss spots on the fog map?", "a": "Adaptive GPS sampling interpolates smoothly along your track so road cycling clears continuous lines cleanly."}
+        {
+          "q": "Can MistAtlas run alongside an Apple Watch running workout?",
+          "a": "Yes — MistAtlas records your exploration fog independently on iPhone with minimal battery overhead."
+        },
+        {
+          "q": "Does cycling too fast miss spots on the fog map?",
+          "a": "Adaptive GPS sampling interpolates smoothly along your track so road cycling clears continuous lines cleanly."
+        }
       ]
     },
     "zh": {
@@ -505,9 +830,18 @@
       "description": "每次夜跑都绕着同一个公园刷圈太枯燥？把迷雾图志里的未探索区块当成路线灵感，单次 30 公里骑行就能点亮超 1.5 平方公里。",
       "tldr": "跑步和骑行单次覆盖距离远（10–40 公里），是扩大探索版图效率最高的方式。周末长距离训练前看一眼迷雾图志里的空白区块，把枯燥堆跑量变成攻克新街区与新绿道的视觉乐趣。",
       "kpis": [
-        {"label": "10 公里新路跑", "value": "约点亮 0.5 – 0.8 km²"},
-        {"label": "30 公里骑行", "value": "约点亮 1.5 – 2.5 km²"},
-        {"label": "正向激励", "value": "直观可见区域成就"}
+        {
+          "label": "10 公里新路跑",
+          "value": "约点亮 0.5 – 0.8 km²"
+        },
+        {
+          "label": "30 公里骑行",
+          "value": "约点亮 1.5 – 2.5 km²"
+        },
+        {
+          "label": "正向激励",
+          "value": "直观可见区域成就"
+        }
       ],
       "sections": [
         {
@@ -520,8 +854,14 @@
         }
       ],
       "faqs": [
-        {"q": "骑公路车速度较快时，迷雾轨迹会断断续续吗？", "a": "不会，系统会对连续轨迹点做平滑插值连接，骑行路线同样能拉出顺滑连续的点亮路径。"},
-        {"q": "能同时用运动手表记配速、iPhone 跑迷雾图志吗？", "a": "完全可以，两者互不干扰。"}
+        {
+          "q": "骑公路车速度较快时，迷雾轨迹会断断续续吗？",
+          "a": "不会，系统会对连续轨迹点做平滑插值连接，骑行路线同样能拉出顺滑连续的点亮路径。"
+        },
+        {
+          "q": "能同时用运动手表记配速、iPhone 跑迷雾图志吗？",
+          "a": "完全可以，两者互不干扰。"
+        }
       ]
     }
   },
@@ -533,9 +873,18 @@
       "description": "Traveling abroad with limited roaming data? Learn why vector map skins use far less data than raster tiles and how offline GPS logging works anywhere on Earth.",
       "tldr": "GPS satellites work globally without cellular roaming or Wi-Fi. Paired with lightweight vector map rendering, MistAtlas lets you log every alleyway in Kyoto, Lisbon, or Patagonia locally on your iPhone and enjoy crisp Parchment Atlas or Ink Scroll maps with minimal data.",
       "kpis": [
-        {"label": "GPS Requirement", "value": "No Roaming Data Needed"},
-        {"label": "Map Tech", "value": "Lightweight Vector Tiles"},
-        {"label": "Coordinate System", "value": "Global WGS-84"}
+        {
+          "label": "GPS Requirement",
+          "value": "No Roaming Data Needed"
+        },
+        {
+          "label": "Map Tech",
+          "value": "Lightweight Vector Tiles"
+        },
+        {
+          "label": "Coordinate System",
+          "value": "Global WGS-84"
+        }
       ],
       "sections": [
         {
@@ -548,8 +897,14 @@
         }
       ],
       "faqs": [
-        {"q": "Does iPhone GPS work in Airplane Mode without a SIM card?", "a": "Yes! GPS is a passive satellite receiver and works worldwide even with cellular data turned off."},
-        {"q": "Does MistAtlas work outside the United States?", "a": "Yes — MistAtlas uses global WGS-84 coordinates and supports worldwide exploration."}
+        {
+          "q": "Does iPhone GPS work in Airplane Mode without a SIM card?",
+          "a": "Yes! GPS is a passive satellite receiver and works worldwide even with cellular data turned off."
+        },
+        {
+          "q": "Does MistAtlas work outside the United States?",
+          "a": "Yes — MistAtlas uses global WGS-84 coordinates and supports worldwide exploration."
+        }
       ]
     },
     "zh": {
@@ -557,9 +912,18 @@
       "description": "海外漫游流量贵、山野徒步没信号还能点亮迷雾吗？解析 GPS 卫星定位独立于蜂窝网络的原理与矢量地图轻量化优势。",
       "tldr": "GPS 卫星定位是纯被动接收信号，即便关闭蜂窝漫游或处于无信号山谷也能正常记录标准 WGS-84 坐标。搭配轻量矢量地图渲染，迷雾图志（MistAtlas）非常适合海外自由行与轻徒步随行记录。",
       "kpis": [
-        {"label": "离线定位", "value": "无流量亦可精确记轨迹"},
-        {"label": "地图技术", "value": "轻量矢量渲染省流量"},
-        {"label": "全球适用", "value": "全球标准 WGS-84 坐标"}
+        {
+          "label": "离线定位",
+          "value": "无流量亦可精确记轨迹"
+        },
+        {
+          "label": "地图技术",
+          "value": "轻量矢量渲染省流量"
+        },
+        {
+          "label": "全球适用",
+          "value": "全球标准 WGS-84 坐标"
+        }
       ],
       "sections": [
         {
@@ -572,8 +936,14 @@
         }
       ],
       "faqs": [
-        {"q": "在没有手机信号的国家公园徒步能记下足迹吗？", "a": "可以，只要天空视野开阔，iPhone GPS 芯片就能持续接收卫星信号并将轨迹保存在本机。"},
-        {"q": "海外首发版支持中文界面吗？", "a": "支持中英双语体验，无论海外华语用户还是英文用户都能顺畅使用。"}
+        {
+          "q": "在没有手机信号的国家公园徒步能记下足迹吗？",
+          "a": "可以，只要天空视野开阔，iPhone GPS 芯片就能持续接收卫星信号并将轨迹保存在本机。"
+        },
+        {
+          "q": "海外首发版支持中文界面吗？",
+          "a": "支持中英双语体验，无论海外华语用户还是英文用户都能顺畅使用。"
+        }
       ]
     }
   },
@@ -585,9 +955,18 @@
       "description": "A clear 5-point checklist for picking an iOS fog-clearing travel map — covering on-device privacy, visual craft, widgets, battery efficiency, and fair pricing.",
       "tldr": "The ideal iPhone exploration map should never require a cloud account, never upload location history to developer servers, offer crisp vector aesthetics and matching Home Screen widgets, and give you transparent pricing — including a one-time lifetime option. MistAtlas was engineered around these five rules.",
       "kpis": [
-        {"label": "Privacy", "value": "On-Device Local Storage"},
-        {"label": "Visuals", "value": "4 Original Vector Skins"},
-        {"label": "Pricing", "value": "Trial Sub or Lifetime Unlock"}
+        {
+          "label": "Privacy",
+          "value": "On-Device Local Storage"
+        },
+        {
+          "label": "Visuals",
+          "value": "4 Original Vector Skins"
+        },
+        {
+          "label": "Pricing",
+          "value": "Trial Sub or Lifetime Unlock"
+        }
       ],
       "sections": [
         {
@@ -602,8 +981,14 @@
         }
       ],
       "faqs": [
-        {"q": "How can I download MistAtlas on iPhone?", "a": "View MistAtlas (iOS 1.0) on the App Store (ID 6853920561) to explore free with Pixel Realm or unlock 3 collector skins with MistAtlas Pro."},
-        {"q": "Does MistAtlas include ads or social feeds?", "a": "Never — MistAtlas is a calm, ad-free personal exploration instrument."}
+        {
+          "q": "How can I download MistAtlas on iPhone?",
+          "a": "View MistAtlas (iOS 1.0) on the App Store (ID 6853920561) to explore free with Pixel Realm or unlock 3 collector skins with MistAtlas Pro."
+        },
+        {
+          "q": "Does MistAtlas include ads or social feeds?",
+          "a": "Never — MistAtlas is a calm, ad-free personal exploration instrument."
+        }
       ]
     },
     "zh": {
@@ -611,9 +996,18 @@
       "description": "挑选陪伴多年的足迹探索地图别只看表面。从定位隐私、地图美学、桌面小组件、省电与收费透明度 5 个维度给出实用挑选清单。",
       "tldr": "一款值得长期托付个人足迹的 iOS 探索地图应当满足：免注册本机设备存储、原创高颜值矢量皮肤、原生桌面小组件、无广告打扰，以及透明可选的一次性终身买断方案——这正是迷雾图志（MistAtlas）的设计初衷。",
       "kpis": [
-        {"label": "隐私底线", "value": "严格仅存本机设备"},
-        {"label": "地图美学", "value": "4 套原创游戏风皮肤"},
-        {"label": "付费灵活", "value": "免费试用订阅或终身买断"}
+        {
+          "label": "隐私底线",
+          "value": "严格仅存本机设备"
+        },
+        {
+          "label": "地图美学",
+          "value": "4 套原创游戏风皮肤"
+        },
+        {
+          "label": "付费灵活",
+          "value": "免费试用订阅或终身买断"
+        }
       ],
       "sections": [
         {
@@ -628,8 +1022,458 @@
         }
       ],
       "faqs": [
-        {"q": "如何获取迷雾图志 iPhone 版？", "a": "前往 App Store 搜索迷雾图志（MistAtlas，iOS 1.0，App Store ID 6853920561），免费体验像素大陆默认皮肤，按需解锁 Pro 三套典藏皮肤。"},
-        {"q": "迷雾图志的核心定位是什么？", "a": "迷雾图志专注足迹迷雾实时点亮、4 套原创游戏风矢量地图视觉、桌面小组件与探索成就统计，带来轻快纯粹的探索体验。"}
+        {
+          "q": "如何获取迷雾图志 iPhone 版？",
+          "a": "前往 App Store 搜索迷雾图志（MistAtlas，iOS 1.0，App Store ID 6853920561），免费体验像素大陆默认皮肤，按需解锁 Pro 三套典藏皮肤。"
+        },
+        {
+          "q": "迷雾图志的核心定位是什么？",
+          "a": "迷雾图志专注足迹迷雾实时点亮、4 套原创游戏风矢量地图视觉、桌面小组件与探索成就统计，带来轻快纯粹的探索体验。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "import-apple-fitness-workouts-fog-of-war-map",
+    "category": "import",
+    "en": {
+      "title": "How to Import Apple Fitness Workouts Into a Fog-of-War Map (Zero Upload)",
+      "description": "Turn years of outdoor walks, runs, and cycling routes recorded in Apple Fitness into cleared fog on MistAtlas v1.1 strictly on-device.",
+      "tldr": "If you already have years of outdoor walks, runs, and rides stored in Apple Fitness, you do not have to start your exploration map from zero. MistAtlas v1.1 imports Apple Fitness workout routes strictly on-device with zero cloud uploads to illuminate past streets and trails in seconds.",
+      "kpis": [
+        {
+          "label": "Data Source",
+          "value": "Apple Fitness Workouts"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% On-Device Zero Upload"
+        },
+        {
+          "label": "Units",
+          "value": "km & km²"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 Steps to Backfill Apple Fitness Routes",
+          "bullets": [
+            "Open MistAtlas v1.1 → History Backfill and grant read-only access to Apple Health workout routes.",
+            "Preview outdoor walks, runs, and hikes detected locally on your iPhone.",
+            "Import in one tap to clear your historical fog and unlock matching Explorer Passport milestones."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does importing Apple Fitness workouts upload my GPS routes to a server?",
+          "a": "Never. All workout route parsing happens strictly on your iPhone with zero developer servers."
+        }
+      ]
+    },
+    "zh": {
+      "title": "如何把多年的 Apple 健身户外轨迹一键导入迷雾地图？（纯端侧零上传）",
+      "description": "不用从零开始走！教你用迷雾图志 v1.1 纯端侧一键回溯 Apple 健身中的历年户外步行、跑步与骑行轨迹，瞬间点亮城市版图。",
+      "tldr": "如果你的 Apple 健身里已经存了几年户外步行、跑步和骑行路线，迷雾图志 v1.1 支持纯端侧零上传一键扫入历史体能训练轨迹，几秒内就把走过的街道和公园全量点亮。",
+      "kpis": [
+        {
+          "label": "数据来源",
+          "value": "Apple 健身历史轨迹"
+        },
+        {
+          "label": "隐私保障",
+          "value": "100% 端侧零上传"
+        },
+        {
+          "label": "计量单位",
+          "value": "km 与 km²"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 步回溯 Apple 健身历史足迹",
+          "bullets": [
+            "打开迷雾图志 v1.1 → 历史足迹回溯，授权只读 Apple 健康体能训练路线。",
+            "在本地预览识别到的历年户外步行、跑步与徒步轨迹。",
+            "一键导入即可驱散历史迷雾，并同步解锁对应的探索者护照与像素勋章。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "导入 Apple 健身轨迹会把我的路线上传到服务器吗？",
+          "a": "绝不上传，全部解析与破雾计算均在你的 iPhone 本机完成。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "import-photo-gps-exif-locally-travel-map",
+    "category": "import",
+    "en": {
+      "title": "Import Local Photo GPS EXIF to Light Up Past Cities — With Zero Photo Uploads",
+      "description": "Reconstruct years of past trips on your fog exploration map by scanning local photo GPS EXIF coordinates strictly on-device in MistAtlas v1.1.",
+      "tldr": "Every vacation photo taken on iPhone carries local WGS-84 GPS coordinates in its EXIF metadata. MistAtlas v1.1 scans those coordinates strictly on your iPhone (zero photos leave your device) to light up cities, neighborhoods, and countries you explored years ago.",
+      "kpis": [
+        {
+          "label": "Method",
+          "value": "Local Photo GPS EXIF Scan"
+        },
+        {
+          "label": "Photo Uploads",
+          "value": "Zero — Stays On-Device"
+        },
+        {
+          "label": "Output",
+          "value": "Cleared Fog + Pixel Pins"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "How On-Device Photo GPS Backfill Works",
+          "bullets": [
+            "MistAtlas reads only timestamp and WGS-84 GPS metadata from your chosen photo library strictly on-device.",
+            "No image pixels, faces, or coordinates are ever uploaded to a developer server.",
+            "Combine photo GPS backfill with GPX/KML imports and Pixel Memory Pins to build a rich personal travel atlas."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I delete any unwanted photo location points after importing?",
+          "a": "Yes. Use MistAtlas's built-in dirty-track deletion and Fog Eraser to clean any stray points."
+        }
+      ]
+    },
+    "zh": {
+      "title": "纯端侧扫描相册 GPS 照片一键点亮多年旅行版图（零照片上传）",
+      "description": "无需导出相册、绝不上传照片：了解迷雾图志 v1.1 如何纯本地读取照片 EXIF 中的 GPS 坐标，瞬间还原你去过的城市足迹。",
+      "tldr": "手机相册里尘封多年的旅行照片自带 WGS-84 GPS 坐标。迷雾图志 v1.1 仅在你授权后于本机扫描照片元数据（零照片离开设备），一键点亮多年去过的城市与街区，还可生成像素记忆图钉。",
+      "kpis": [
+        {
+          "label": "回溯方式",
+          "value": "本地相册 GPS EXIF"
+        },
+        {
+          "label": "照片上传",
+          "value": "零上传 · 仅存本机"
+        },
+        {
+          "label": "联动玩法",
+          "value": "破雾 + 像素记忆图钉"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "纯端侧相册 GPS 回溯为什么更安心",
+          "bullets": [
+            "仅在本机读取照片拍摄时间与 GPS 坐标，绝不上传任何图片画面或坐标至开发者服务器。",
+            "支持与 Apple 健身、GPX/KML 轨迹叠加，一站式补全过往多年旅行版图。",
+            "遇到误定位照片，随时可用内置「迷雾橡皮擦」精准擦除。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "导入后如果发现个别照片定位飘了能删掉吗？",
+          "a": "可以，内置脏轨迹删除与迷雾橡皮擦随时精准清理。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "clean-gps-drift-spikes-fog-eraser-guide",
+    "category": "tracks",
+    "en": {
+      "title": "How to Clean GPS Drift Spikes & Straight-Line Glitches on Your Exploration Map",
+      "description": "Fix tall-building GPS bounce, subway tunnel jumps, and flight-mode glitches using MistAtlas v1.1's dirty-track deletion and Fog Eraser.",
+      "tldr": "Nothing ruins a carefully explored city map faster than a 5 km straight-line GPS glitch from an underground subway or skyscraper canyon. MistAtlas v1.1 includes dedicated dirty-track deletion and a precision Fog Eraser so you can remove bad segments cleanly without wiping your map.",
+      "kpis": [
+        {
+          "label": "Cleanup Tools",
+          "value": "Dirty-Track Delete + Fog Eraser"
+        },
+        {
+          "label": "Common Glitches",
+          "value": "Subways & Skyscrapers"
+        },
+        {
+          "label": "Safe Editing",
+          "value": "Non-Destructive Cleanup"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 Common GPS Drift Causes & How to Fix Them",
+          "bullets": [
+            "Subway & tunnel exits: remove the single jumped segment using dirty-track deletion.",
+            "Downtown skyscraper reflections: paint over stray off-road spikes with the built-in Fog Eraser.",
+            "Keep Wi-Fi enabled outdoors (even without joining networks) to help iOS converge urban GPS faster."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will erasing a glitched track affect my valid neighboring streets?",
+          "a": "No. Dirty-track deletion removes only the selected bad segment while preserving all your valid cleared roads."
+        }
+      ]
+    },
+    "zh": {
+      "title": "迷雾地图出现地铁飞线、高楼 GPS 漂移怎么办？脏轨迹删除与迷雾橡皮擦指南",
+      "description": "告别一条乱飞的 GPS 定位漂移毁掉整张城市探索图：教你用迷雾图志 v1.1 的脏轨迹删除与迷雾橡皮擦精准净化版图。",
+      "tldr": "坐地铁出站或穿梭高楼峡谷时，手机定位偶发拉出几公里的直线飞线，极易破坏探索地图美感。迷雾图志 v1.1 内置「脏轨迹删除」与「迷雾橡皮擦」，精准删掉异常漂移段，完好保留真实走过的街道。",
+      "kpis": [
+        {
+          "label": "净化工具",
+          "value": "脏轨迹删除 + 迷雾橡皮擦"
+        },
+        {
+          "label": "常见漂移",
+          "value": "地铁隧道 / 高楼反射"
+        },
+        {
+          "label": "安全编辑",
+          "value": "不误伤正常足迹"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 类常见 GPS 漂移与快速净化技巧",
+          "bullets": [
+            "地铁/隧道出站直线飞线：直接选中该异常轨迹执行「脏轨迹删除」。",
+            "高楼区偶发偏出道路的毛刺：用「迷雾橡皮擦」轻扫即可恢复整洁。",
+            "日常户外保持手机 Wi-Fi 开关开启，有助于 iOS 更快收敛城市定位精度。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "删掉漂移轨迹会把旁边正常走过的路也擦掉吗？",
+          "a": "不会，脏轨迹删除仅移除选中的异常片段，周围真实探索记录完好保留。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "offline-travel-scratch-map-without-account",
+    "category": "privacy",
+    "en": {
+      "title": "Offline Travel Scratch Map Without an Account: Offline Map Packs & Private iCloud Sync",
+      "description": "Explore signal-free national parks and international trips with MistAtlas v1.1's downloadable offline map packs and optional private iCloud sync.",
+      "tldr": "Exploring abroad or hiking off-grid shouldn't require a pricey roaming plan or a mandatory social account. MistAtlas v1.1 pairs downloadable offline map packs with zero-account on-device storage and optional private iCloud sync (strictly inside your own Apple iCloud container) while fetching public vector tiles on demand from OpenFreeMap (tiles.openfreemap.org).",
+      "kpis": [
+        {
+          "label": "No Signal Ready",
+          "value": "Downloadable Offline Map Packs"
+        },
+        {
+          "label": "Accounts Needed",
+          "value": "Zero Account Registration"
+        },
+        {
+          "label": "Multi-Device",
+          "value": "Optional Private iCloud Sync"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Preparing Your Map Before an International Trip",
+          "bullets": [
+            "Download the offline map pack for your destination region over hotel or home Wi-Fi.",
+            "Enable optional private iCloud sync if you want your cleared fog backed up safely inside your personal Apple iCloud container (zero developer servers).",
+            "Enjoy all 4 game-inspired skins (Pixel Realm free; Parchment Atlas, Cyber Neon, Ink Scroll in Pro) even when roaming data is off."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does MistAtlas require a user account for private iCloud sync?",
+          "a": "No. Private iCloud sync uses your existing Apple Account's private iCloud container directly with zero developer accounts or servers."
+        }
+      ]
+    },
+    "zh": {
+      "title": "免账号离线旅行刮刮地图：离线地图包与个人 iCloud 私有同步指南",
+      "description": "出国漫游没流量或山野徒步无信号？用迷雾图志 v1.1 离线地图包与可选个人 iCloud 私有同步，零账号畅玩 4 套游戏风地图。",
+      "tldr": "出国旅行或户外徒步时往往没有稳定流量。迷雾图志 v1.1 支持提前下载离线地图包，免注册账号即可在无网区域畅快破雾，并支持可选个人 Apple iCloud 私有同步（零开发者服务器），联网底图按需来自 OpenFreeMap（tiles.openfreemap.org）。",
+      "kpis": [
+        {
+          "label": "无网探索",
+          "value": "可下载离线地图包"
+        },
+        {
+          "label": "账号要求",
+          "value": "零账号免注册"
+        },
+        {
+          "label": "跨机备份",
+          "value": "可选个人 iCloud 私有同步"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "出国或徒步前的 3 步准备",
+          "bullets": [
+            "在酒店或家里连 Wi-Fi 提前下载目的地离线地图包。",
+            "如需自动备份，开启可选个人 iCloud 私有同步（仅存于你个人的 Apple iCloud 容器，开发者无法访问）。",
+            "关闭漫游流量照样在 4 套原创游戏风皮肤上实时驱散迷雾。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "开启 iCloud 私有同步需要注册迷雾图志账号吗？",
+          "a": "不需要，直接复用你 iPhone 登录的个人 Apple iCloud 私有空间，零开发者账号。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "timelapse-mp4-fog-clearing-postcards-and-badges",
+    "category": "features",
+    "en": {
+      "title": "Exporting Timelapse MP4 Fog-Clearing Postcards & Collecting 16 4x4 Pixel Badges",
+      "description": "Turn months of city walks and road trips into animated Timelapse MP4 fog-clearing videos, pixel memory pins, and a 16-badge Explorer Passport.",
+      "tldr": "Static travel maps rarely capture the joy of watching an entire city unlock street by street. MistAtlas v1.1 lets you export HD Timelapse MP4 fog-clearing postcards, drop pixel memory pins at favorite spots, and fill a 16-badge 4x4 pixel stamp wall inside your Explorer Passport.",
+      "kpis": [
+        {
+          "label": "Video Export",
+          "value": "HD Timelapse MP4 Postcards"
+        },
+        {
+          "label": "Achievements",
+          "value": "16 4x4 Pixel Badges"
+        },
+        {
+          "label": "Storytelling",
+          "value": "Pixel Memory Pins"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 Creative Ways to Share Your Exploration Story",
+          "bullets": [
+            "Render a Timelapse MP4 after a weekend city trip to watch your cleared streets animate in chronological order.",
+            "Pin favorite coffee shops, viewpoints, and trailheads with Pixel Memory Pins.",
+            "Track country, city, and district completion rates alongside 16 4x4 pixel achievement stamps."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Are Timelapse MP4 postcards rendered locally on my iPhone?",
+          "a": "Yes. Video rendering happens strictly on-device with zero uploads."
+        }
+      ]
+    },
+    "zh": {
+      "title": "导出 Timelapse MP4 破雾延时明信片与 16 枚 4×4 像素勋章收集攻略",
+      "description": "把一整年的城市漫步与自驾足迹变成动态 Timelapse MP4 破雾延时视频，搭配像素记忆图钉与探索者护照 16 枚像素印章墙。",
+      "tldr": "静态截图很难还原整座城市一条街一条街被点亮的成就感。迷雾图志 v1.1 支持纯本机导出高清 Timelapse MP4 破雾延时明信片、在心动地标插上像素记忆图钉，并点亮探索者护照中的 16 枚 4×4 像素勋章。",
+      "kpis": [
+        {
+          "label": "动态导出",
+          "value": "高清 Timelapse MP4 明信片"
+        },
+        {
+          "label": "成就系统",
+          "value": "16 枚 4×4 像素勋章"
+        },
+        {
+          "label": "地标记忆",
+          "value": "像素记忆图钉"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 种高颜值旅行足迹分享玩法",
+          "bullets": [
+            "周末城市暴走或长途旅行结束后，一键生成 Timelapse MP4 延时视频回放破雾全过程。",
+            "在宝藏咖啡馆、观景台与徒步起点插上像素记忆图钉。",
+            "在探索者护照查看国家/城市/区县探索度，集齐 16 枚 4×4 像素印章。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Timelapse MP4 延时视频是在本机生成的吗？",
+          "a": "是的，全程在你的 iPhone 本地渲染，无需上传任何足迹。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "background-fog-clearing-live-activities-mistatlas",
+    "category": "features",
+    "en": {
+      "title": "Background Fog Clearing, Lock Screen Live Activities & Watch Pixel Radar in MistAtlas v1.1",
+      "description": "Keep clearing fog hands-free with MistAtlas v1.1's optional background tracking, Lock Screen Live Activities, and evolving companion watch pixel radar.",
+      "tldr": "MistAtlas v1.1 introduces optional background fog clearing paired with Lock Screen Live Activities so you can glance at cleared km² and live distance without unlocking your phone — plus ongoing companion watch pixel fog radar evolution for wrist glances.",
+      "kpis": [
+        {
+          "label": "Live Glance",
+          "value": "Lock Screen Live Activities"
+        },
+        {
+          "label": "Tracking Mode",
+          "value": "Optional Background Fog Clearing"
+        },
+        {
+          "label": "Companion",
+          "value": "Watch Pixel Radar Evolution"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Balancing Smooth Background Tracking & Battery Life",
+          "bullets": [
+            "Use Live Activities on your Lock Screen or Dynamic Island to confirm active exploration at a glance and pause immediately when you step indoors.",
+            "Choose between foreground-only or optional background fog clearing anytime in iOS Location Settings.",
+            "All WGS-84 coordinates stay private on-device (or inside your optional private iCloud container) with zero developer servers."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I still use foreground-only tracking if I prefer?",
+          "a": "Yes. Background fog clearing is completely optional and controlled by your iOS Location Settings."
+        }
+      ]
+    },
+    "zh": {
+      "title": "迷雾图志 v1.1 后台破雾、锁屏灵动岛与手表端像素迷雾雷达指南",
+      "description": "了解如何开启迷雾图志 v1.1 可选后台破雾与锁屏灵动岛实时看里程，并兼顾户外探索续航与隐私边界。",
+      "tldr": "迷雾图志 v1.1 全新上线可选后台破雾与锁屏灵动岛，无需反复解锁即可一眼看清已点亮面积（km²）与探索里程，并持续演进手表端像素迷雾雷达体验。",
+      "kpis": [
+        {
+          "label": "实时展示",
+          "value": "锁屏灵动岛 Live Activities"
+        },
+        {
+          "label": "记录模式",
+          "value": "可选后台破雾"
+        },
+        {
+          "label": "生态演进",
+          "value": "手表端像素迷雾雷达"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "兼顾顺畅破雾与省电的 3 个小技巧",
+          "bullets": [
+            "通过灵动岛/锁屏实时活动确认探索状态，进入室内休息时一键暂停更省电。",
+            "可在 iOS 定位设置中随时自由切换前台模式或可选后台破雾模式。",
+            "所有 WGS-84 坐标仅存本机或个人 iCloud 私有空间，零开发者服务器。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "如果不开启后台定位，还能正常使用吗？",
+          "a": "完全可以，后台破雾为完全可选能力，前台使用同样流畅。"
+        }
       ]
     }
   }

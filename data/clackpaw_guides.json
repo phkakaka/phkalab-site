@@ -1,0 +1,1362 @@
+[
+  {
+    "slug": "offline-mechanical-sound-keyboard-iphone",
+    "category": "overview",
+    "en": {
+      "title": "Offline Mechanical Sound Keyboard for iPhone: Tactile Audio Without Cloud Logging",
+      "description": "How to enjoy crisp mechanical thock and clicky WAV typing sounds on iPhone while keeping 100% of your keystrokes offline with zero network requests.",
+      "tldr": "Most sound-effect iPhone keyboards bundle ad trackers or upload typing analytics to remote servers. ClackPaw pairs 10 locally bundled WAV mechanical sound packs, 3 haptic levels, 4 dual-mode retro themes, and 4 60fps pixel pets inside a ~32 MB keyboard that operates 100% Offline · No Network Requests (Data Not Collected).",
+      "kpis": [
+        {
+          "label": "Network Calls",
+          "value": "100% Offline · Zero Requests"
+        },
+        {
+          "label": "Local WAV Packs",
+          "value": "10 Mechanical Sound Profiles"
+        },
+        {
+          "label": "Memory Budget",
+          "value": "~32 MB Anti-Jetsam"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "What to Look For in an Offline Mechanical iPhone Keyboard",
+          "bullets": [
+            "Locally bundled WAV audio files instead of remote sound-pack downloads.",
+            "Transparent Allow Full Access disclosure: core typing, themes, autocorrect, and pixel pets work without it; enabling it is strictly for local WAV playback.",
+            "A lean ~32 MB memory footprint well under iOS's 48 MB keyboard extension ceiling so typing never crashes back to default."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does ClackPaw work without an internet connection?",
+          "a": "Yes. ClackPaw is 100% Offline · No Network Requests — every WAV sound pack, theme, and pixel companion is bundled locally on your iPhone."
+        }
+      ]
+    },
+    "zh": {
+      "title": "iPhone 纯离线机械音效键盘怎么选？零联网、本地 WAV 与防闪退指南",
+      "description": "拆解如何在 iPhone 上体验麻将红轴、机械青轴等解压敲击声，同时确保零联网上传、零击键记录与 32 MB 稳定不闪退。",
+      "tldr": "市面不少音效键盘内置广告 SDK 或云端词库上传。咔哒爪（ClackPaw）内置 10 份纯本地 WAV 机械声包、3 档触感、4 套双主题立体键帽与 4 只 60fps 像素萌宠，内存稳压约 32 MB，坚持纯离线 · 无网络请求（Data Not Collected）。",
+      "kpis": [
+        {
+          "label": "网络请求",
+          "value": "纯离线 · 无网络请求"
+        },
+        {
+          "label": "本地声包",
+          "value": "10 份 WAV 机械声包"
+        },
+        {
+          "label": "内存水位",
+          "value": "约 32 MB 防强杀"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "挑选纯离线机械风 iPhone 键盘的 3 条硬标准",
+          "bullets": [
+            "全部音效文件以本地 WAV 内置在安装包内，无需联网下载音效包。",
+            "透明说明「允许完全访问」用途：核心打字、纠错、主题与像素宠关闭即可用，可选开启仅用于让 iOS 播放本地 WAV。",
+            "键盘扩展内存控制在 32 MB 左右（远低于 48 MB 系统杀进程红线），长文输入不闪退。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "断网或飞行模式下咔哒爪能正常发声和打字吗？",
+          "a": "完全可以。全部 10 份 WAV 声包、4 套主题与 4 只像素萌宠均内置于本机，100% 离线运行。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "what-does-allow-full-access-mean-ios-keyboard",
+    "category": "privacy",
+    "en": {
+      "title": "What Does 'Allow Full Access' Mean on iOS Keyboards? (Technical Breakdown)",
+      "description": "A plain-English technical explanation of Apple's Allow Full Access warning dialog — why offline WAV sound keyboards need it optionally and how to verify real privacy.",
+      "tldr": "iOS shows the exact same generic Allow Full Access alert for every third-party keyboard, whether it is a cloud ad-tracker or a 100% offline sound keyboard. Without Allow Full Access, iOS blocks custom bundled WAV playback inside keyboard extensions — which is why ClackPaw works fully without it and uses optional Allow Full Access solely for local WAV audio while making zero network requests.",
+      "kpis": [
+        {
+          "label": "Without Full Access",
+          "value": "Typing, Pets, Autocorrect, Clicks"
+        },
+        {
+          "label": "With Optional Toggle",
+          "value": "Unlocks 10 Local WAV Packs"
+        },
+        {
+          "label": "Data Collected",
+          "value": "None (Data Not Collected)"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "What Works With Allow Full Access OFF vs. ON in ClackPaw",
+          "table": {
+            "headers": [
+              "Feature",
+              "Allow Full Access OFF",
+              "Allow Full Access ON (Optional)"
+            ],
+            "rows": [
+              [
+                "4 Retro Themes & 4 Pixel Pets (60fps)",
+                "Full Support",
+                "Full Support"
+              ],
+              [
+                "English Autocorrect & Spacebar Cursor",
+                "Full Support",
+                "Full Support"
+              ],
+              [
+                "Custom Phrases & Language-Pure Kaomoji",
+                "Full Support",
+                "Full Support"
+              ],
+              [
+                "Standard iOS System Key Clicks",
+                "Full Support",
+                "Full Support"
+              ],
+              [
+                "10 Locally Bundled WAV Mechanical Sounds",
+                "Blocked by iOS sandbox",
+                "Unlocked (100% local, zero network)"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "If I enable Allow Full Access for ClackPaw's WAV sounds, does it connect to the internet?",
+          "a": "Never. ClackPaw is 100% Offline · No Network Requests (Data Not Collected) whether Allow Full Access is off or on."
+        }
+      ]
+    },
+    "zh": {
+      "title": "iOS 第三方键盘提示「允许完全访问」到底是什么意思？技术边界全拆解",
+      "description": "用通俗语言讲清苹果「允许完全访问」弹窗的真实含义：为什么纯离线本地 WAV 音效键盘也需要可选开启，以及如何分辨真离线与云端收集。",
+      "tldr": "只要第三方键盘申请完全访问，iOS 都会弹出同一段系统通用警告。实际上，未开启完全访问时 iOS 沙盒会禁止键盘扩展播放自带的自定义 WAV 音频——因此在咔哒爪中，核心打字、像素萌宠、纠错与系统键音关闭即可完整使用，可选开启仅用于播放 10 份本地内置 WAV 声包，依然零联网、零上传。",
+      "kpis": [
+        {
+          "label": "关闭完全访问",
+          "value": "打字/萌宠/纠错/系统音全可用"
+        },
+        {
+          "label": "可选开启",
+          "value": "仅解锁 10 份本地 WAV 声包"
+        },
+        {
+          "label": "隐私标签",
+          "value": "Data Not Collected"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "咔哒爪关闭 vs. 开启「允许完全访问」功能对照",
+          "table": {
+            "headers": [
+              "功能项",
+              "关闭完全访问",
+              "可选开启完全访问"
+            ],
+            "rows": [
+              [
+                "4 只 60fps 像素萌宠与 4 套复古键帽",
+                "完整支持",
+                "完整支持"
+              ],
+              [
+                "英文原生纠错与空格滑移光标",
+                "完整支持",
+                "完整支持"
+              ],
+              [
+                "自定义短语与纯语种颜文字条",
+                "完整支持",
+                "完整支持"
+              ],
+              [
+                "系统默认键音",
+                "完整支持",
+                "完整支持"
+              ],
+              [
+                "10 份纯本地 WAV 机械声包",
+                "受 iOS 沙盒限制",
+                "解锁播放（依然零联网零上传）"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "开启完全访问后，咔哒爪会联网或记录我的输入吗？",
+          "a": "绝不会。无论开关状态，咔哒爪均坚持纯离线 · 无网络请求，零击键记录、零服务器上传。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "why-custom-ios-keyboards-crash-48mb-limit",
+    "category": "engineering",
+    "en": {
+      "title": "Why Do Custom iOS Keyboards Crash? The 48 MB Memory Limit Explained",
+      "description": "Learn why bloated third-party iPhone keyboards randomly vanish mid-sentence and how ClackPaw stays around ~32 MB for rock-solid daily typing.",
+      "tldr": "Apple enforces a strict ~48 MB RAM limit (jetsam cap) on every iOS third-party keyboard extension. Keyboards loaded with ad SDKs, remote image caches, or heavy SwiftUI view hierarchies routinely breach 48 MB and get killed mid-sentence — whereas ClackPaw is engineered around ~32 MB for stable, lag-free typing.",
+      "kpis": [
+        {
+          "label": "iOS Hard Ceiling",
+          "value": "~48 MB Jetsam Limit"
+        },
+        {
+          "label": "ClackPaw Footprint",
+          "value": "~32 MB Stable"
+        },
+        {
+          "label": "Stress Test",
+          "value": "300+ Chars Zero Drop"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "What Pushes Third-Party Keyboards Over 48 MB",
+          "bullets": [
+            "Embedded ad networks and analytics SDKs consuming 15–25 MB of idle RAM.",
+            "Uncompressed high-resolution skin bitmaps and GIF stickers decoded simultaneously.",
+            "Cloud prediction engines loading multi-megabyte language models into the extension process."
+          ]
+        },
+        {
+          "h2": "How ClackPaw Stays Lean at ~32 MB",
+          "bullets": [
+            "Compact 60fps pixel sprite sheets for all 4 companions (Orange Tabby, Shiba Inu, Capybara, Tuxedo Cat).",
+            "Lightweight pre-buffered local WAV sound playback with zero ad or analytics SDK overhead.",
+            "Clean native layout architecture verified across long typing sessions without sudden fallback to the system keyboard."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Why does iOS switch back to the default keyboard on password fields?",
+          "a": "That is an intentional Apple security feature: iOS always forces the system keyboard inside password and credit-card inputs."
+        }
+      ]
+    },
+    "zh": {
+      "title": "为什么 iPhone 第三方键盘总闪退回系统键盘？揭秘 48 MB 内存红线",
+      "description": "深入拆解 iOS 键盘扩展的 48 MB 强杀（jetsam）机制，以及咔哒爪如何将 60fps 像素萌宠与 10 份本地 WAV 稳压在约 32 MB。",
+      "tldr": "iOS 对所有第三方键盘扩展施加约 48 MB 的硬性内存红线，一旦超限系统会立刻强杀并弹回原生键盘。咔哒爪剔除一切广告与联网 SDK，采用轻量化精灵帧与紧凑 WAV 缓冲，全链路稳压约 32 MB，连打长文零丢键零闪退。",
+      "kpis": [
+        {
+          "label": "iOS 强杀红线",
+          "value": "约 48 MB"
+        },
+        {
+          "label": "咔哒爪实测水位",
+          "value": "约 32 MB"
+        },
+        {
+          "label": "稳定性表现",
+          "value": "长文连打零闪退"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "导致第三方键盘突破 48 MB 被强杀的 3 大元凶",
+          "bullets": [
+            "集成第三方广告与统计 SDK，空载就吃掉 15–25 MB 内存。",
+            "同时解码多张未压缩大图皮肤或动态贴纸。",
+            "在键盘扩展进程内加载臃肿的云端联想模块。"
+          ]
+        },
+        {
+          "h2": "咔哒爪稳压约 32 MB 的工程做法",
+          "bullets": [
+            "4 只 60fps 像素萌宠采用超轻量级像素精灵帧渲染。",
+            "10 份本地 WAV 声包采用紧凑内存缓冲，零广告/零网络 SDK 负担。",
+            "极简原生绘制管线，连续快速输入 300+ 字稳定不掉帧、不被系统强杀。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "为什么输入密码时会自动切回苹果原生键盘？",
+          "a": "这是 Apple 的系统级安全机制，所有密码框与支付输入框都会强制使用原生键盘，并非第三方键盘崩溃。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "asmr-typing-sound-iphone-without-ads",
+    "category": "sound",
+    "en": {
+      "title": "ASMR Typing Sounds on iPhone Without Ads or Subscriptions (2027 Guide)",
+      "description": "Get calming mechanical thock, crisp clicky, and soft purr typing audio on iPhone with zero banner ads, zero popups, and zero recurring fees.",
+      "tldr": "If you love soothing mechanical ASMR typing audio while journaling, messaging, or taking notes on iPhone, skip ad-stuffed skin apps. ClackPaw bundles 10 local WAV mechanical sound packs and 3 tactile haptic levels in a calm, one-time-purchase offline keyboard.",
+      "kpis": [
+        {
+          "label": "Sound Packs",
+          "value": "10 Local WAV Profiles"
+        },
+        {
+          "label": "Haptic Levels",
+          "value": "3 Tuned Intensities"
+        },
+        {
+          "label": "Interruptions",
+          "value": "Zero Ads · Zero Popups"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Picking the Right ASMR Sound Profile for Your Environment",
+          "table": {
+            "headers": [
+              "Environment",
+              "Recommended ClackPaw Profile",
+              "Why It Fits"
+            ],
+            "rows": [
+              [
+                "Late-Night Journaling",
+                "Soft Purr / Muted Tactile",
+                "Warm low-frequency comfort without harsh treble"
+              ],
+              [
+                "Desk / Cafe Messaging",
+                "Mahjong Thock",
+                "Deep, creamy, satisfying rounded acoustics"
+              ],
+              [
+                "Focus Note-Taking",
+                "Blue Clicky",
+                "Crisp, rhythmic mechanical snap on every key"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does ClackPaw respect my iPhone's silent switch?",
+          "a": "Yes. Switching your iPhone to silent or lowering media volume keeps typing discreet whenever you are in meetings or quiet spaces."
+        }
+      ]
+    },
+    "zh": {
+      "title": "无广告无订阅的 iPhone 解压 ASMR 打字音效指南（2027）",
+      "description": "告别满屏广告与按月收费的皮肤键盘，用 10 份纯本地 WAV 机械声包与 3 档细腻触感在 iPhone 上享受安静解压的敲击体验。",
+      "tldr": "想在 iPhone 记笔记、写日记或聊天时拥有温润解压的机械 ASMR 敲击声？咔哒爪内置 10 份纯本地 WAV 机械声包与 3 档触感反馈，无广告弹窗、无按月订阅、纯离线运行。",
+      "kpis": [
+        {
+          "label": "本地声包",
+          "value": "10 份 WAV 机械声包"
+        },
+        {
+          "label": "触感调节",
+          "value": "3 档细腻触觉"
+        },
+        {
+          "label": "纯净体验",
+          "value": "零广告 · 零弹窗"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "不同场景的解压打字声包搭配建议",
+          "table": {
+            "headers": [
+              "使用场景",
+              "推荐声包风格",
+              "听感特点"
+            ],
+            "rows": [
+              [
+                "深夜写日记 / 刷手机",
+                "猫呼噜（Soft Purr）",
+                "柔和低频、温润不刺耳"
+              ],
+              [
+                "日常聊天 / 咖啡馆",
+                "麻将红轴（Mahjong Thock）",
+                "饱满圆润的麻将闷响，越敲越上头"
+              ],
+              [
+                "高效记录灵感",
+                "机械青轴（Blue Clicky）",
+                "清脆利落，节奏感清晰"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "开会或静音模式下打字会突然出声吗？",
+          "a": "不会，咔哒爪遵循 iPhone 静音状态与音量控制，随时可一键静音或调低音量。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tactile-thock-vs-clicky-sound-profiles",
+    "category": "sound",
+    "en": {
+      "title": "Thock vs. Clicky vs. Soft Purr: Comparing iPhone Mechanical Keyboard Sound Profiles",
+      "description": "Understand the acoustic difference between deep creamy thock, crisp clicky switches, and gentle purr profiles — and how to pair each with iPhone haptics.",
+      "tldr": "Keyboard sound enthusiasts generally split into two camps: deep, low-pitched 'thock' (like Mahjong Thock) and sharp, high-pitched 'clicky' (like Blue Clicky). ClackPaw lets you switch across 10 locally bundled WAV profiles plus 3 haptic intensities right from the keyboard without swapping hardware.",
+      "kpis": [
+        {
+          "label": "Deep & Creamy",
+          "value": "Mahjong Thock"
+        },
+        {
+          "label": "Crisp & Snappy",
+          "value": "Blue Clicky"
+        },
+        {
+          "label": "Cozy & Gentle",
+          "value": "Soft Purr"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Acoustic & Haptic Comparison",
+          "table": {
+            "headers": [
+              "Profile Style",
+              "Frequency Character",
+              "Suggested Haptic Level",
+              "Best Mood"
+            ],
+            "rows": [
+              [
+                "Mahjong Thock",
+                "Warm low-mid resonance",
+                "Medium / Strong",
+                "Cozy Cream Desk daily messaging"
+              ],
+              [
+                "Blue Clicky",
+                "Bright crisp transient",
+                "Strong",
+                "Energetic brainstorming & lists"
+              ],
+              [
+                "Soft Purr",
+                "Soft muted organic hum",
+                "Light",
+                "Quiet evening journaling"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I switch sound packs without leaving Messages or Notes?",
+          "a": "Yes. Tap the quick sound capsule directly on the ClackPaw keyboard to cycle sound profiles instantly."
+        }
+      ]
+    },
+    "zh": {
+      "title": "麻将闷响 vs. 机械青轴 vs. 猫呼噜：iPhone 机械风打字声包与触感搭配指南",
+      "description": "解析麻将红轴闷响、清脆青轴与软萌猫呼噜三种声学特征的差异，以及如何搭配 3 档 iPhone 线性马达触感。",
+      "tldr": "喜欢机械键盘声音的用户通常偏爱深沉圆润的「麻将闷响（Mahjong Thock）」或清脆利落的「机械青轴（Blue Clicky）」。咔哒爪内置 10 份纯本地 WAV 声包与 3 档触感，在键盘上点一下即可随时切换。",
+      "kpis": [
+        {
+          "label": "深沉圆润",
+          "value": "麻将红轴 Thock"
+        },
+        {
+          "label": "清脆利落",
+          "value": "机械青轴 Clicky"
+        },
+        {
+          "label": "温柔治愈",
+          "value": "猫呼噜 Soft Purr"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "三大经典声学风格与触感搭配表",
+          "table": {
+            "headers": [
+              "声包风格",
+              "听感特征",
+              "推荐触感档位",
+              "适合氛围"
+            ],
+            "rows": [
+              [
+                "麻将红轴（Mahjong Thock）",
+                "温润厚实的中低频闷响",
+                "中档 / 强档",
+                "日常高频聊天与奶油桌搭"
+              ],
+              [
+                "机械青轴（Blue Clicky）",
+                "高频清脆、段落感强",
+                "强档",
+                "快速记笔记与列清单"
+              ],
+              [
+                "猫呼噜（Soft Purr）",
+                "柔和低频、轻柔治愈",
+                "轻档",
+                "夜间安静阅读与随笔"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "切换声包需要切回主 App 吗？",
+          "a": "不需要，在任意聊天或笔记软件中直接轻点键盘左上胶囊即可一键切换。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-to-enable-custom-keyboard-on-iphone",
+    "category": "setup",
+    "en": {
+      "title": "How to Add and Enable a Custom Keyboard on iPhone (3-Step iOS Setup)",
+      "description": "Step-by-step guide to installing a third-party keyboard in iOS Settings, switching with the globe key, and configuring optional sound permissions safely.",
+      "tldr": "Adding a custom keyboard on iPhone takes 20 seconds: open Settings → General → Keyboard → Keyboards → Add New Keyboard, select ClackPaw, and tap the globe icon in any text field to switch.",
+      "kpis": [
+        {
+          "label": "Setup Time",
+          "value": "~20 Seconds"
+        },
+        {
+          "label": "Switch Shortcut",
+          "value": "Tap Globe Icon"
+        },
+        {
+          "label": "Optional Toggle",
+          "value": "Allow Full Access for WAV"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3-Step iPhone Setup",
+          "bullets": [
+            "Step 1: Open iPhone Settings → General → Keyboard → Keyboards → Add New Keyboard → choose ClackPaw.",
+            "Step 2 (Optional for 10 Local WAV Sounds): Tap ClackPaw in your keyboard list and toggle Allow Full Access ON if you want custom bundled WAV mechanical audio (ClackPaw remains 100% offline with zero network requests).",
+            "Step 3: Open Notes or Messages and tap the globe icon at the bottom-left to switch to ClackPaw."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I reorder my keyboards so ClackPaw appears first?",
+          "a": "Yes. In Settings → General → Keyboard → Keyboards, tap Edit and drag ClackPaw to the top of the list."
+        }
+      ]
+    },
+    "zh": {
+      "title": "iPhone 怎么添加和开启第三方键盘？3 步完成设置与快捷切换",
+      "description": "图文步骤详解如何在 iOS 系统设置中添加咔哒爪键盘、用地球键一键切换以及调整键盘排序。",
+      "tldr": "在 iPhone 上启用第三方键盘只需 20 秒：进入「设置 → 通用 → 键盘 → 键盘 → 添加新键盘」选择咔哒爪，在任意输入框点左下角地球键即可切换。",
+      "kpis": [
+        {
+          "label": "配置耗时",
+          "value": "约 20 秒"
+        },
+        {
+          "label": "切换方式",
+          "value": "轻点左下角地球键"
+        },
+        {
+          "label": "可选开关",
+          "value": "开启完全访问解锁本地 WAV"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 步快速启用咔哒爪键盘",
+          "bullets": [
+            "第 1 步：打开 iPhone「设置 → 通用 → 键盘 → 键盘 → 添加新键盘」，勾选「咔哒爪 / ClackPaw」。",
+            "第 2 步（可选）：若想开启 10 份本地 WAV 机械声包，在键盘列表中点进咔哒爪并开启「允许完全访问」（开启后依然纯离线零联网）。",
+            "第 3 步：打开备忘录或聊天软件，轻点左下角地球图标即可切换到咔哒爪。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "如何把咔哒爪设为默认优先键盘？",
+          "a": "在「设置 → 通用 → 键盘 → 键盘」点击右上角「编辑」，将咔哒爪拖动到列表顶部即可。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "iphone-spacebar-cursor-slide-and-autocorrect-tips",
+    "category": "typing",
+    "en": {
+      "title": "Mastering Spacebar Cursor Sliding, Autocorrect & Custom Phrases on iPhone",
+      "description": "Type faster on iPhone with smooth spacebar trackpad cursor sliding, native English autocorrect, and one-tap custom phrase snippets.",
+      "tldr": "A fun retro keyboard still has to perform as a fast daily driver. ClackPaw pairs its 4 pixel pets and Cream Desk visuals with native English autocorrect, auto-capitalization, smooth spacebar cursor sliding, and customizable quick phrases stored strictly on-device.",
+      "kpis": [
+        {
+          "label": "Cursor Control",
+          "value": "Spacebar Slide Trackpad"
+        },
+        {
+          "label": "English Typing",
+          "value": "Native Autocorrect"
+        },
+        {
+          "label": "Shortcuts",
+          "value": "Custom Phrase Bar"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 Daily-Driver Speed Tips",
+          "bullets": [
+            "Slide your thumb across the spacebar to glide the text cursor precisely to any typo without hunting with a magnifying loupe.",
+            "Save frequently typed email addresses, shipping notes, or sign-offs in ClackPaw's custom phrase bar for one-tap insertion.",
+            "Keep native English autocorrect and auto-capitalization enabled in the companion app so fast thumb typing stays clean."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Are my custom phrases synced to a cloud server?",
+          "a": "No. Custom phrases are stored strictly inside local on-device UserDefaults / App Group storage."
+        }
+      ]
+    },
+    "zh": {
+      "title": "iPhone 高效打字技巧：空格滑动移光标、英文原生纠错与常用短语条",
+      "description": "高颜值复古键盘同样要好用顺手：掌握空格滑移光标、英文智能纠错与一键常用短语，让日常输入又快又稳。",
+      "tldr": "好用的复古机械键盘必须经得起日常高频打字考验。咔哒爪在 4 只像素萌宠与立体键帽之外，完整配备英文原生纠错、自动大写、空格滑动移光标与本地自定义短语条。",
+      "kpis": [
+        {
+          "label": "光标控制",
+          "value": "空格滑动移光标"
+        },
+        {
+          "label": "英文输入",
+          "value": "原生智能纠错"
+        },
+        {
+          "label": "高频提效",
+          "value": "自定义常用短语条"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "提升日常打字速度的 3 个实用技巧",
+          "bullets": [
+            "在空格键上左右滑动手指即可像触控板一样精准移动光标修改错字。",
+            "把常用邮箱、收货地址后缀或礼貌回复存进自定义短语条，聊天时一键上屏。",
+            "开启英文原生纠错与句首自动大写，中英混输更省心。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "我保存的自定义短语会上传云端吗？",
+          "a": "不会，所有短语仅保存在你 iPhone 本机的 UserDefaults / App Group 中。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pixel-pet-keyboards-meet-clackpaw-4-companions",
+    "category": "features",
+    "en": {
+      "title": "Meet ClackPaw's 4 60fps Pixel Companions & Daily Paw-Tap Stats",
+      "description": "Explore ClackPaw's Orange Tabby, Shiba Inu, Capybara, and Tuxedo Cat 60fps pixel companions, combo hearts, music notes, and daily typing stats.",
+      "tldr": "Every keystroke in ClackPaw animates one of four 60fps pixel companions — Orange Tabby, Shiba Inu, Capybara, or Tuxedo Cat — tapping left and right paws in sync with your typing speed, bursting combo hearts and music notes, and logging your local daily paw-tap stats.",
+      "kpis": [
+        {
+          "label": "Pixel Pets",
+          "value": "4 60fps Companions"
+        },
+        {
+          "label": "Combo Effects",
+          "value": "Hearts & Music Notes"
+        },
+        {
+          "label": "Tracking",
+          "value": "Local Daily Paw-Tap Stats"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "All 4 60fps Pixel Companions",
+          "table": {
+            "headers": [
+              "Companion",
+              "Personality Vibe",
+              "Best Theme Pairing"
+            ],
+            "rows": [
+              [
+                "Orange Tabby",
+                "Playful desk classic",
+                "Cream Desk Light"
+              ],
+              [
+                "Shiba Inu",
+                "Cheerful energetic buddy",
+                "Warm Retro Amber"
+              ],
+              [
+                "Capybara",
+                "Unbothered zen chill",
+                "Matcha / Earth Desk"
+              ],
+              [
+                "Tuxedo Cat",
+                "Sleek midnight companion",
+                "Dark Roast / Midnight"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does the 60fps animation slow down typing or waste battery?",
+          "a": "No. The sprite loop runs only while you actively tap keys and stays comfortably inside ClackPaw's ~32 MB memory budget."
+        }
+      ]
+    },
+    "zh": {
+      "title": "咔哒爪 4 只 60fps 像素萌宠与今日猫爪战绩玩法全介绍",
+      "description": "认识咔哒爪内置的橘猫、柴犬、水豚与奶牛黑猫 4 只 60fps 互动像素萌宠，以及连击冒爱心与今日猫爪战绩功能。",
+      "tldr": "在咔哒爪中，每一次敲键都会驱动橘猫、柴犬、水豚或奶牛黑猫 4 只 60fps 像素萌宠实时左右拍爪，高速连击触发爱心与音符彩蛋，并在本机记录你的今日猫爪打字战绩。",
+      "kpis": [
+        {
+          "label": "像素萌宠",
+          "value": "4 只 60fps 互动萌宠"
+        },
+        {
+          "label": "连击彩蛋",
+          "value": "冒爱心与音符"
+        },
+        {
+          "label": "本机统计",
+          "value": "今日猫爪战绩"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "4 只像素萌宠与复古主题搭配灵感",
+          "table": {
+            "headers": [
+              "像素萌宠",
+              "性格氛围",
+              "推荐主题搭配"
+            ],
+            "rows": [
+              [
+                "橘猫（Orange Tabby）",
+                "经典桌搭小可爱",
+                "Cream Desk 奶油浅色"
+              ],
+              [
+                "柴犬（Shiba Inu）",
+                "元气活力陪伴",
+                "复古暖陶配色"
+              ],
+              [
+                "水豚（Capybara）",
+                "情绪稳定松弛感",
+                "复古抹茶 / 大地色"
+              ],
+              [
+                "奶牛黑猫（Tuxedo Cat）",
+                "酷感深夜搭子",
+                "深烘暗黑主题"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "60fps 像素动画会卡顿或很耗电吗？",
+          "a": "不会，精灵帧仅在你实际敲击按键时触发渲染，整体内存稳压约 32 MB。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cream-desk-light-and-dark-retro-keyboard-themes",
+    "category": "themes",
+    "en": {
+      "title": "Cream Desk & 4 Dual-Mode Retro Sculpted Keycap Themes for iPhone",
+      "description": "How sculpted keycap shadows, warm paper palettes, and automatic dark-mode switching reduce eye strain compared to harsh neon keyboard skins.",
+      "tldr": "ClackPaw's 4 retro dual-mode themes (including Cream Desk) borrow from classic warm-paper and dark-roast industrial keyboards — giving every key subtle 3D sculpted depth and crisp high-contrast legends that stay comfortable day and night.",
+      "kpis": [
+        {
+          "label": "Theme Count",
+          "value": "4 Dual-Mode Themes"
+        },
+        {
+          "label": "Design Style",
+          "value": "3D Sculpted Keycaps"
+        },
+        {
+          "label": "Auto Dark Mode",
+          "value": "Follows iOS Appearance"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Why Sculpted Keycap Contrast Improves Typing Accuracy",
+          "bullets": [
+            "Distinct key boundaries help peripheral vision locate borders faster than flat borderless skins.",
+            "Warm paper backgrounds soften harsh blue-white glare during daytime messaging.",
+            "Paired dark-roast themes switch cleanly at night without blinding bright key legends."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do ClackPaw themes switch automatically with iOS Dark Mode?",
+          "a": "Yes. Each of the 4 retro themes includes coordinated light and dark keycap palettes."
+        }
+      ]
+    },
+    "zh": {
+      "title": "Cream Desk 与 4 套复古双主题立体键帽：为什么柔和对比度更耐看？",
+      "description": "解析咔哒爪 4 套浅/深双主题立体键帽的色彩与光影设计，如何兼顾复古桌搭美感与长时间打字护眼清晰度。",
+      "tldr": "咔哒爪的 4 套复古双主题键帽（含 Cream Desk 奶油桌面）采用温润暖纸与深烘炭黑工业色板，赋予每颗键帽细腻的立体阴影与高清晰字标，日夜打字均柔和耐看。",
+      "kpis": [
+        {
+          "label": "主题数量",
+          "value": "4 套浅/深双主题"
+        },
+        {
+          "label": "键帽工艺",
+          "value": "立体微阴影键帽"
+        },
+        {
+          "label": "暗黑适配",
+          "value": "自动跟随系统外观"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "立体键帽边界为何能减少误触",
+          "bullets": [
+            "清晰的键帽微凸轮廓比扁平无边界皮肤更利于余光定位。",
+            "暖纸底色柔和护眼，白天长时间打字不易视觉疲劳。",
+            "配套深色主题夜间自动切换，字标清晰不刺眼。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "4 套复古主题都支持自动跟随 iOS 深色模式吗？",
+          "a": "支持，每套主题均精细调校了浅色与深色双套键帽配色。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "language-pure-kaomoji-and-quick-phrase-bar",
+    "category": "typing",
+    "en": {
+      "title": "Language-Pure Kaomoji & Quick Phrase Bar: Faster Expressive Messaging on iOS",
+      "description": "Use ClackPaw's curated kaomoji bar and custom local phrase snippets to reply faster without digging through emoji pages.",
+      "tldr": "Instead of mixing messy symbols across languages, ClackPaw organizes a language-pure kaomoji bar alongside your own customizable quick phrases right above the key row — letting you drop expressive faces or routine replies in a single tap.",
+      "kpis": [
+        {
+          "label": "Location",
+          "value": "Top Quick Bar"
+        },
+        {
+          "label": "Customization",
+          "value": "Local Phrase Editor"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% On-Device Storage"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "5 High-Value Custom Phrases to Save First",
+          "bullets": [
+            "Your primary email address for quick form fills.",
+            "A polite 'On my way, be there in 10 minutes' commuter reply.",
+            "Your favorite cozy kaomoji sign-offs for friends and family.",
+            "Short meeting follow-up templates for work chats.",
+            "Commonly typed tags or formatting snippets for mobile note apps."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I edit or reorder my custom phrases anytime?",
+          "a": "Yes. Open the ClackPaw companion app to add, edit, or reorder your custom local phrases anytime."
+        }
+      ]
+    },
+    "zh": {
+      "title": "纯语种颜文字条与自定义常用短语：让 iPhone 聊天回复快人一步",
+      "description": "介绍如何利用咔哒爪键盘顶部的纯语种颜文字条与自定义常用短语，一键输入高频回复与可爱表情。",
+      "tldr": "无需在几十页表情里来回翻找，咔哒爪把干净清爽的纯语种颜文字条和你的个人常用短语直接放在键盘上方，聊天气氛与回复效率一步到位。",
+      "kpis": [
+        {
+          "label": "快捷位置",
+          "value": "键盘顶部快捷条"
+        },
+        {
+          "label": "自由编辑",
+          "value": "宿主 App 本地管理"
+        },
+        {
+          "label": "数据隐私",
+          "value": "100% 仅存本机"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "建议优先收藏的 5 条高频短语",
+          "bullets": [
+            "常用个人邮箱，填表登录一键上屏。",
+            "通勤常用回复（如「正在路上，约 10 分钟到」）。",
+            "和朋友家人聊天最爱用的颜文字与暖心结尾。",
+            "工作沟通里的简短确认模板。",
+            "写手机笔记常用的标签或日期前缀。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "自定义短语可以随时增删排序吗？",
+          "a": "可以，打开咔哒爪主 App 即可随时编辑与调整顺序，数据仅留存本机。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "iphone-keyboard-haptics-battery-and-feel-guide",
+    "category": "sound",
+    "en": {
+      "title": "iPhone Keyboard Haptics Explained: Tuning 3 Tactile Levels Without Battery Drain",
+      "description": "How iPhone's Taptic Engine delivers crisp mechanical feedback across ClackPaw's 3 haptic levels with negligible battery impact.",
+      "tldr": "iPhone's Taptic Engine uses a linear resonant actuator that fires in milliseconds for crisp, localized taps. ClackPaw pairs its 10 local WAV mechanical sound packs with 3 tuned haptic intensities (Light, Medium, Strong) so you can dial in your ideal tactile feel.",
+      "kpis": [
+        {
+          "label": "Actuator",
+          "value": "iPhone Taptic Engine"
+        },
+        {
+          "label": "ClackPaw Levels",
+          "value": "3 Tuned Intensities"
+        },
+        {
+          "label": "Battery Impact",
+          "value": "Negligible"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Choosing Your Haptic Intensity",
+          "bullets": [
+            "Light: subtle confirmation for fast, quiet night typing.",
+            "Medium: balanced mechanical feel paired with Mahjong Thock.",
+            "Strong: crisp, decisive feedback paired with Blue Clicky."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I use ClackPaw's 3 haptic levels even when my iPhone is muted?",
+          "a": "Yes. Tactile haptic feedback works cleanly even when sound is turned down or muted."
+        }
+      ]
+    },
+    "zh": {
+      "title": "iPhone 键盘震动触感怎么调最舒服？3 档精细触感与续航实测说明",
+      "description": "解析 iPhone 线性马达（Taptic Engine）如何配合咔哒爪 3 档触感强度还原机械键帽手感，且对日常续航几乎无感。",
+      "tldr": "iPhone 内置线性马达响应仅毫秒级。咔哒爪将 10 份本地 WAV 声包与轻/中/强 3 档精细触觉反馈独立解耦，静音状态下也能享受利落的机械回弹手感。",
+      "kpis": [
+        {
+          "label": "硬件基础",
+          "value": "iPhone 线性马达"
+        },
+        {
+          "label": "触感调节",
+          "value": "轻 / 中 / 强 3 档"
+        },
+        {
+          "label": "续航影响",
+          "value": "极低"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 档触感强度的场景搭配",
+          "bullets": [
+            "轻档：夜间安静码字，细腻不震手。",
+            "中档：日常万能平衡档，搭配麻将红轴恰到好处。",
+            "强档：段落感干脆利落，搭配机械青轴手感十足。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "手机开静音时还能保留 3 档触感反馈吗？",
+          "a": "可以，声音与触感独立控制，静音开会也能保留细腻震动反馈。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-to-verify-an-ios-keyboard-is-truly-offline",
+    "category": "privacy",
+    "en": {
+      "title": "How to Verify an iOS Keyboard Is Truly Offline (App Privacy Report Guide)",
+      "description": "Use Apple's built-in App Privacy Report in iOS Settings to confirm a keyboard makes zero network connections.",
+      "tldr": "You never have to take a privacy promise on faith on iOS. Apple's built-in App Privacy Report records every domain contacted by any installed app or extension — letting you verify directly that ClackPaw records zero network activity.",
+      "kpis": [
+        {
+          "label": "Built-In Audit Tool",
+          "value": "iOS App Privacy Report"
+        },
+        {
+          "label": "Expected Domains",
+          "value": "0 Network Requests"
+        },
+        {
+          "label": "Privacy Label",
+          "value": "Data Not Collected"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 Steps to Audit Any Keyboard Yourself on iPhone",
+          "bullets": [
+            "Open iPhone Settings → Privacy & Security → App Privacy Report and turn it ON.",
+            "Type normally with the keyboard for a day or two.",
+            "Return to App Privacy Report → App Network Activity: a truly offline keyboard like ClackPaw shows zero contacted domains."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does ClackPaw embed any crash-reporting or analytics SDK?",
+          "a": "No. ClackPaw embeds zero third-party SDKs and makes zero network requests."
+        }
+      ]
+    },
+    "zh": {
+      "title": "如何用 iPhone 自带工具亲手验证第三方键盘是否真的纯离线？",
+      "description": "教你打开 iOS 系统自带的「App 隐私报告」，直接核验第三方键盘扩展是否发起过任何网络域名请求。",
+      "tldr": "在 iPhone 上检验一款键盘是否真的纯离线非常简单：开启系统自带的「App 隐私报告」，正常打字一两天后查看网络活动记录，真离线键盘（如咔哒爪）的联网域名数应严格为 0。",
+      "kpis": [
+        {
+          "label": "系统审计工具",
+          "value": "iOS App 隐私报告"
+        },
+        {
+          "label": "预期联网域名",
+          "value": "0 次网络请求"
+        },
+        {
+          "label": "隐私标签",
+          "value": "Data Not Collected"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 步亲手审计任何 iOS 键盘",
+          "bullets": [
+            "打开 iPhone「设置 → 隐私与安全性 → App 隐私报告」并开启记录。",
+            "正常使用目标键盘打字 1–2 天。",
+            "回到「App 隐私报告 → App 网络活动」查看：纯离线键盘不会出现任何外部域名连接。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "咔哒爪内置第三方崩溃统计或数据分析 SDK 吗？",
+          "a": "绝不内置，零第三方 SDK、零后台服务器、零网络请求。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "retro-desk-aesthetic-iphone-typing-setup",
+    "category": "themes",
+    "en": {
+      "title": "Building a Cozy Retro Desk Aesthetic on iPhone (Keyboard + Wallpaper + Widgets)",
+      "description": "Pair Cream Desk sculpted keycaps, pixel companions, and calm Home Screen widgets for a cohesive tactile iPhone aesthetic.",
+      "tldr": "If you love warm-paper industrial desk setups, extending that calm visual language to your iPhone makes daily messaging and planning far more pleasant. Pair ClackPaw's Cream Desk theme and 60fps pixel pet with warm-paper widgets across PHKA Lab's offline utilities.",
+      "kpis": [
+        {
+          "label": "Color Palette",
+          "value": "Warm Paper & Charcoal"
+        },
+        {
+          "label": "Keyboard",
+          "value": "ClackPaw 4 Dual Themes"
+        },
+        {
+          "label": "Companion Apps",
+          "value": "PHKA Lab Offline Suite"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 Ingredients of a Cohesive Retro iPhone Setup",
+          "bullets": [
+            "Choose a calm warm-beige or muted-charcoal wallpaper so icons and widgets breathe.",
+            "Match ClackPaw's Cream Desk light/dark keycaps and one of the 4 pixel companions (Orange Tabby, Shiba Inu, Capybara, Tuxedo Cat).",
+            "Add tactile WidgetKit instruments like PacePip's pixel step pet or DateMap's whole-month calendar grid."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I switch between light and dark retro themes automatically?",
+          "a": "Yes. ClackPaw's 4 retro themes include coordinated light and dark variants."
+        }
+      ]
+    },
+    "zh": {
+      "title": "打造奶油复古桌搭风 iPhone：键盘主题、壁纸与桌面小组件搭配指南",
+      "description": "用奶油暖纸色板、立体机械键帽、像素萌宠与克制工业风小组件，把桌面级复古质感延伸到日常 iPhone 体验。",
+      "tldr": "喜欢温润奶油桌搭质感？把咔哒爪（ClackPaw）的 Cream Desk 立体键帽与 4 只像素萌宠，搭配低饱和暖纸壁纸与步豆/月览日历小组件，就能在 iPhone 上搭建一整套清爽耐看的复古美学。",
+      "kpis": [
+        {
+          "label": "核心色板",
+          "value": "暖纸米白 / 炭黑深烘"
+        },
+        {
+          "label": "复古键盘",
+          "value": "咔哒爪 4 套双主题"
+        },
+        {
+          "label": "配套工具",
+          "value": "PHKA Lab 本地工具矩阵"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "复古奶油风 iPhone 桌搭 3 要素",
+          "bullets": [
+            "选用低饱和暖米白或深炭黑极简壁纸，留出视觉呼吸感。",
+            "键盘选用咔哒爪 Cream Desk 立体键帽，并挑选橘猫、柴犬、水豚或奶牛黑猫陪伴。",
+            "主屏搭配步豆像素小宠或月览日历整月网格小组件，整体风格高度统一。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "浅色和深色奶油主题可以随系统自动切换吗？",
+          "a": "可以，4 套主题均自带协调的浅色与深色双模式。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "zero-subscription-ios-keyboard-apps-guide",
+    "category": "pricing",
+    "en": {
+      "title": "One-Time Purchase iOS Keyboard Apps: Why You Shouldn't Rent Typing Sounds",
+      "description": "Compare weekly-subscription theme keyboards with one-time purchase offline keyboards like ClackPaw.",
+      "tldr": "Many theme keyboards on the App Store charge recurring weekly or monthly subscriptions just to keep custom fonts or sounds active — while still showing ads. ClackPaw is a straightforward one-time purchase with zero subscriptions, zero ads, and 100% offline privacy.",
+      "kpis": [
+        {
+          "label": "Purchase Model",
+          "value": "One-Time Purchase"
+        },
+        {
+          "label": "Subscriptions",
+          "value": "Zero Recurring Fees"
+        },
+        {
+          "label": "Ads & Trackers",
+          "value": "Zero"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Weekly Subscription Keyboards vs. One-Time Offline Keyboards",
+          "table": {
+            "headers": [
+              "Dimension",
+              "Subscription Theme Keyboards",
+              "One-Time Offline Keyboard (ClackPaw)"
+            ],
+            "rows": [
+              [
+                "Billing",
+                "Weekly / monthly auto-renewal",
+                "Single one-time purchase (see App Store for local pricing)"
+              ],
+              [
+                "Privacy",
+                "Often bundles ad & analytics SDKs",
+                "100% Offline · No Network Requests (Data Not Collected)"
+              ],
+              [
+                "Stability",
+                "Heavy SDKs trigger 48 MB crashes",
+                "Lean ~32 MB anti-jetsam footprint"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will I ever be charged a recurring fee for ClackPaw?",
+          "a": "Never. ClackPaw is a one-time purchase with zero subscriptions and zero ads."
+        }
+      ]
+    },
+    "zh": {
+      "title": "拒绝为打字音效按周续费：一次性买断制 iPhone 键盘选购指南",
+      "description": "对比按周/按月扣费的订阅制皮肤键盘与纯离线一次性买断键盘在隐私、稳定性与长期花费上的差异。",
+      "tldr": "应用商店里不少皮肤键盘以「按周订阅」持续扣费，还夹带广告弹窗。咔哒爪坚持一次性买断，无订阅、无广告、纯离线零联网，一次解锁全部 4 只像素萌宠、4 套双主题与 10 份本地 WAV 声包。",
+      "kpis": [
+        {
+          "label": "付费方式",
+          "value": "一次性买断"
+        },
+        {
+          "label": "自动续费",
+          "value": "零订阅扣费"
+        },
+        {
+          "label": "广告与追踪",
+          "value": "零广告 · 零追踪"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "按周订阅皮肤键盘 vs. 一次性买断离线键盘",
+          "table": {
+            "headers": [
+              "对比维度",
+              "订阅制皮肤键盘",
+              "一次性买断离线键盘（咔哒爪）"
+            ],
+            "rows": [
+              [
+                "扣费模式",
+                "按周或按月持续自动续订",
+                "一次性买断（以 App Store 当地页面实显为准）"
+              ],
+              [
+                "隐私安全",
+                "常见广告与行为统计 SDK",
+                "纯离线 · 无网络请求（Data Not Collected）"
+              ],
+              [
+                "运行稳定",
+                "重型 SDK 易触发 48 MB 强杀",
+                "约 32 MB 轻快水位防强杀"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "买断咔哒爪之后还会有任何隐藏月费吗？",
+          "a": "绝无隐藏月费，一次性买断、无订阅、无广告。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fix-ios-custom-keyboard-switching-back-to-default",
+    "category": "troubleshooting",
+    "en": {
+      "title": "Custom iPhone Keyboard Keeps Switching Back to Default? 4 Real Fixes",
+      "description": "Fix the most frustrating iOS third-party keyboard issue by checking keyboard order, memory stability, and system password field behavior.",
+      "tldr": "If your custom keyboard keeps disappearing on iPhone, either iOS is killing a memory-heavy keyboard over the 48 MB limit, or the system keyboard sits above it in Settings. Switching to a lean ~32 MB keyboard like ClackPaw and putting it first in Settings solves it.",
+      "kpis": [
+        {
+          "label": "Primary Fix",
+          "value": "Lean ~32 MB Keyboard"
+        },
+        {
+          "label": "Settings Tip",
+          "value": "Drag to Top of List"
+        },
+        {
+          "label": "Normal Exception",
+          "value": "Password Fields"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "4 Quick Fixes for Keyboard Switching Back",
+          "bullets": [
+            "Move ClackPaw to the top of Settings → General → Keyboard → Keyboards so iOS prefers it in new apps.",
+            "Avoid bloated ad-funded keyboards that exceed Apple's ~48 MB jetsam limit; ClackPaw stays around ~32 MB.",
+            "Remember that iOS intentionally switches to Apple's system keyboard on password, PIN, and payment fields for security.",
+            "After an iOS update, restart your iPhone once if third-party keyboard extensions fail to appear."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does tapping the globe key cycle back immediately?",
+          "a": "Yes. One tap on the bottom-left globe icon switches straight back to ClackPaw."
+        }
+      ]
+    },
+    "zh": {
+      "title": "iPhone 第三方键盘老是自动切回自带键盘？4 个立竿见影的解决方法",
+      "description": "从键盘排序设置、48 MB 内存强杀红线到密码框安全机制，彻底解决第三方键盘频繁消失切回默认键盘的困扰。",
+      "tldr": "第三方键盘老是切回自带键盘，通常是因为内存超 48 MB 被系统强杀，或者系统默认键盘排在首位。换用稳压约 32 MB 的轻量键盘（如咔哒爪）并在设置中将其拖至首位即可显著改善。",
+      "kpis": [
+        {
+          "label": "核心治本",
+          "value": "约 32 MB 轻量键盘"
+        },
+        {
+          "label": "设置技巧",
+          "value": "拖动至键盘列表首位"
+        },
+        {
+          "label": "正常现象",
+          "value": "密码框强制系统键盘"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "4 步解决第三方键盘频繁切回",
+          "bullets": [
+            "进入「设置 → 通用 → 键盘 → 键盘 → 编辑」，把咔哒爪拖到列表最上方。",
+            "避开集成广告 SDK 易超 48 MB 红线的臃肿键盘；咔哒爪稳压约 32 MB 不易被强杀。",
+            "密码、验证码与支付框会自动切回苹果原生键盘，这是正常的系统安全保护。",
+            "升级 iOS 后若偶发扩展未加载，重启一次 iPhone 即可恢复。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "切回原生键盘后怎么最快切回来？",
+          "a": "轻点左下角地球键一次即可立刻切回咔哒爪。"
+        }
+      ]
+    }
+  }
+]

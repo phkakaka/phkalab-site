@@ -148,6 +148,7 @@ def render_page(
     t_year_plan = "全年视觉月历排期规划器" if lang == "zh" else "Year Visual Schedule Planner"
     t_explore_calc = "旅行探索面积计算器" if lang == "zh" else "Travel Exploration Calculator"
     t_cp_checker = "CarPlay 驻车视频自查工具" if lang == "zh" else "CarPlay Video Checker"
+    t_shoe_calc = "跑鞋里程寿命计算器" if lang == "zh" else "Running Shoe Mileage Calculator"
     t_guides = "全部指南库" if lang == "zh" else "All Guides"
     t_sitemap = "站点地图 (XML)" if lang == "zh" else "Sitemap (XML)"
 
@@ -228,6 +229,7 @@ def render_page(
             <li><a href="{tools_prefix}/tools/device-cost-per-day-calculator/">{esc(t_dev_calc)}</a></li>
             <li><a href="{tools_prefix}/tools/travel-exploration-calculator/">{esc(t_explore_calc)}</a></li>
             <li><a href="{tools_prefix}/tools/carplay-parked-video-checker/">{esc(t_cp_checker)}</a></li>
+            <li><a href="{tools_prefix}/tools/running-shoe-mileage-calculator/">{esc(t_shoe_calc)}</a></li>
             <li><a href="{tools_prefix}/guides/">{esc(t_guides)}</a></li>
           </ul>
         </div>
@@ -345,7 +347,7 @@ def app_cta_box(site: dict[str, Any], app_key: str, lang: str, extra_link: tuple
     """
 
 
-def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], cabinreel_guides: list[dict[str, Any]], pillar_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
+def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], cabinreel_guides: list[dict[str, Any]], pacepip_guides: list[dict[str, Any]], clackpaw_guides: list[dict[str, Any]], pillar_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
     domain = site["domain"].rstrip("/")
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
@@ -435,7 +437,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             </a>
             """)
 
-        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pillar_guides)
+        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pacepip_guides) + len(clackpaw_guides) + len(pillar_guides)
         if is_zh:
             body = f"""
             <section class="hero">
@@ -445,7 +447,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <p class="hero-lead">我们把高频生活、探索与驻车场景做成打开即用的原生 iOS 工具，零账号、零广告、零开发者后台收集，提供透明的买断制方案。</p>
                 <div class="hero-actions">
                   <a class="btn btn-primary" href="#apps">浏览 7 款 iOS App</a>
-                  <a class="btn btn-secondary" href="/zh/tools/">打开 5 款免费在线工具</a>
+                  <a class="btn btn-secondary" href="/zh/tools/">打开 6 款免费在线工具</a>
                   <a class="btn btn-secondary" href="/zh/guides/">阅读 {total_guides} 篇实用指南</a>
                 </div>
                 <div class="principles">
@@ -473,8 +475,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>5 款免费在线实用工具</h2>
-                    <p class="section-sub">无需登录、纯浏览器本机运行：耗材年花费、全年视觉排期（.ics 导出）、数码日均成本、探索面积与 CarPlay 驻车视频兼容性自查。</p>
+                    <h2>6 款免费在线实用工具</h2>
+                    <p class="section-sub">无需登录、纯浏览器本机运行：耗材年花费、全年视觉排期（.ics 导出）、数码日均成本、探索面积、CarPlay 驻车自查与跑鞋里程寿命计算器。</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/zh/tools/">查看全部工具 →</a>
                 </div>
@@ -509,6 +511,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                     <p style="margin:0;color:var(--text-muted);font-size:15px;">选择 iOS 版本、车机固件与片源类型（本地 MP4/MOV、WebDAV、SMB、Emby、M3U），一键自查兼容性与 NAS 接入清单。</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/carplay-parked-video-checker/">立即自查 →</a>
                   </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">步豆配套工具</span>
+                    <h3 style="margin:0;">跑鞋里程寿命与退役日期计算器</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">支持公里/英里切换，按跑鞋类型、周跑量、路面与已跑里程即时算出剩余寿命%、预计退役日期与单公里折旧。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/running-shoe-mileage-calculator/">立即测算 →</a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -535,7 +543,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <p class="hero-lead">We craft calm, tactile native iOS utilities that keep your data on your iPhone, respect your attention with zero ad trackers, and offer transparent lifetime unlock options.</p>
                 <div class="hero-actions">
                   <a class="btn btn-primary" href="#apps">Explore Our 7 Apps</a>
-                  <a class="btn btn-secondary" href="/tools/">Try 5 Free Web Tools</a>
+                  <a class="btn btn-secondary" href="/tools/">Try 6 Free Web Tools</a>
                   <a class="btn btn-secondary" href="/guides/">Read {total_guides} Practical Guides</a>
                 </div>
                 <div class="principles">
@@ -563,8 +571,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>5 Free Interactive Web Tools</h2>
-                    <p class="section-sub">Client-side, private, zero login. Estimate consumable spend, plan a year with .ics export, compute device cost per day, calculate fog area, or check CarPlay video compatibility.</p>
+                    <h2>6 Free Interactive Web Tools</h2>
+                    <p class="section-sub">Client-side, private, zero login. Estimate consumable spend, plan a year with .ics export, compute device cost per day, calculate fog area, check CarPlay video, or track running shoe mileage.</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/tools/">All Tools →</a>
                 </div>
@@ -598,6 +606,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                     <h3 style="margin:0;">CarPlay Parked Video & NAS Compatibility Checker</h3>
                     <p style="margin:0;color:var(--text-muted);font-size:15px;">Check iOS 26.4+ and head-unit MFi video compatibility, audio fallback behavior, and private NAS (WebDAV/SMB/Emby) setup checklist.</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/carplay-parked-video-checker/">Open Checker →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">PacePip Companion</span>
+                    <h3 style="margin:0;">Running Shoe Mileage & Retirement Calculator</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Switch miles or km, pick shoe type, surface, weekly mileage & current distance to estimate remaining %, retirement date, and cost per mile/km.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/running-shoe-mileage-calculator/">Open Calculator →</a>
                   </div>
                 </div>
               </div>
@@ -656,6 +670,8 @@ def build_app_pages(
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
     cabinreel_guides: list[dict[str, Any]],
+    pacepip_guides: list[dict[str, Any]],
+    clackpaw_guides: list[dict[str, Any]],
     pillar_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
@@ -667,6 +683,8 @@ def build_app_pages(
         "oncehad": oncehad_guides[:6],
         "mistatlas": mistatlas_guides[:6],
         "cabinreel": cabinreel_guides[:6],
+        "pacepip": pacepip_guides[:6],
+        "clackpaw": clackpaw_guides[:6],
     }
     tool_links = {
         "dueswap": ("全屋耗材年花费计算器", "Home Consumables Calculator", "/tools/home-consumables-cost-calculator/"),
@@ -674,6 +692,7 @@ def build_app_pages(
         "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
         "mistatlas": ("旅行探索面积计算器", "Travel Exploration Calculator", "/tools/travel-exploration-calculator/"),
         "cabinreel": ("CarPlay 驻车视频自查工具", "CarPlay Video Checker", "/tools/carplay-parked-video-checker/"),
+        "pacepip": ("跑鞋里程寿命计算器", "Running Shoe Mileage Calculator", "/tools/running-shoe-mileage-calculator/"),
     }
 
     for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip", "clackpaw"):
@@ -848,6 +867,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
         "mistatlas": ("旅行探索面积计算器", "Travel Exploration Calculator", "/tools/travel-exploration-calculator/"),
         "cabinreel": ("CarPlay 驻车视频自查工具", "CarPlay Video Checker", "/tools/carplay-parked-video-checker/"),
+        "pacepip": ("跑鞋里程寿命计算器", "Running Shoe Mileage Calculator", "/tools/running-shoe-mileage-calculator/"),
     }
 
     privacy_specific = {
@@ -860,12 +880,12 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
             "zh": "月览日历（DateMap）仅在你明确授权后，通过苹果原生框架在设备本地读写系统日历、提醒事项及可选的定位信息，绝不上传至任何开发者服务器，也无需注册或登录任何第三方账号。",
         },
         "oncehad": {
-            "en": "Your entire personal archive of phones, earbuds, and smartwatches — including purchase dates, prices, resale values, and personal notes — stays 100% locally on your iPhone. OnceHad includes offline local backup file export and restore via iOS Files and never uploads your records to any server.",
-            "zh": "你的全部手机、耳机与电子手表个人档案（含入手日期、购买价格、二手残值与备注）均 100% 保存在你的 iPhone 本地。数码收藏盒内置纯本机离线备份文件导出与恢复功能，绝不向任何云端服务器上传记录。",
+            "en": "Your entire personal archive of phones, earbuds, and smartwatches — including purchase dates, prices, resale values, and personal notes — stays locally on your iPhone. Local Photo EXIF scanning reads device model tags strictly on-device with zero photo uploads. OnceHad v1.2.0 includes offline local backup file export and optional private iCloud document backup under your own Apple Account, with zero developer servers.",
+            "zh": "你的全部手机、耳机与电子手表个人档案（含入手日期、购买价格、二手残值与备注）均保存在你的 iPhone 本地。本地照片 EXIF 扫描仅在设备端读取设备机型元数据，绝不上传原图。数码收藏盒 v1.2.0 支持纯本机离线备份文件导出与可选个人 iCloud 私有文档备份，零开发者服务器。",
         },
         "mistatlas": {
-            "en": "MistAtlas accesses device GPS location (standard WGS-84 coordinates) strictly to clear your personal exploration fog and compute explored area, distance, and regional achievements on your iPhone. All personal footprints and exploration records remain strictly in on-device local storage on your current device — zero user accounts, zero developer servers, zero ad tracking, and zero uploads of your personal GPS history.",
-            "zh": "迷雾图志（MistAtlas）仅在你授权后读取设备 GPS 定位（标准 WGS-84 坐标），用于在本地实时点亮你的探索迷雾并统计探索面积、里程与区域成就。全部个人足迹与探索记录严格保存在你的当前本机设备本地，无账号、无开发者服务器、无广告追踪，绝不上传任何个人 GPS 历史轨迹。",
+            "en": "MistAtlas v1.1 accesses device GPS location (standard WGS-84 coordinates) strictly to clear your personal exploration fog and compute explored area, distance, and regional achievements on your iPhone — supporting foreground tracking as well as optional user-enabled background fog clearing and Live Activities. Personal footprints stay on your iPhone with optional private iCloud sync under your own Apple Account, zero developer accounts, zero developer servers, and zero ad tracking. Base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting your GPS history.",
+            "zh": "迷雾图志（MistAtlas）v1.1 仅在你授权后读取设备 GPS 定位（标准 WGS-84 坐标），用于在本地实时点亮探索迷雾并统计探索面积、里程与区域成就，支持前台记录及可选开启的后台持续除雾与灵动岛/实时活动状态展示。全部个人足迹保存在本机，支持可选个人 iCloud 私有同步，无开发者账号、无开发者服务器、无广告追踪；底图矢量瓦片按需向公共服务 OpenFreeMap（tiles.openfreemap.org）加载，绝不上传个人 GPS 历史轨迹。",
         },
         "cabinreel": {
             "en": "CabinReel operates strictly as a Bring Your Own Content (BYOC) media player: it plays local MP4/MOV videos you import from iPhone Files or Photos and connects directly from your iPhone to your own private LAN/NAS servers (WebDAV, SMB, Emby) or personal M3U URLs. Zero built-in third-party movies or broadcast feeds, zero user accounts, zero ads, zero developer servers, and zero uploads of your videos, playlists, or NAS credentials. All NAS credentials are stored exclusively inside encrypted iOS Keychain on your device.",
@@ -876,8 +896,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
             "zh": "仅在你主动明确授权后，步豆（PacePip）会在你的 iPhone 本机申请严格只读的 Apple 健康（HealthKit）权限：步数（stepCount）、跑步体能训练（running Workouts）及可选只读步行/跑步距离（distanceWalkingRunning）。可选的本地提醒通知仅在你手动开启提醒时才向系统申请通知权限。全部数据 100% 纯本机处理并留存在 iPhone 本地 App Group 容器（仅在步豆主 App 与步豆自有桌面小组件间本机共享），零账号、零云端服务器、绝不写入 iCloud / CloudKit、零第三方统计或广告追踪 SDK、不出售或共享数据（App Store 隐私标签：Data Not Collected），卸载 App 即彻底清空本机全部应用数据。",
         },
         "clackpaw": {
-            "en": "ClackPaw operates 100% Offline with No Network Requests (App Store Privacy Label: Data Not Collected). Pixel tabby cat animations, Cream Desk themes, local dictionary suggestions, quick phrases/kaomoji, and standard iOS key clicks work without enabling Allow Full Access. Enabling optional Allow Full Access is required solely by iOS so the keyboard extension can play its 3 locally bundled WAV sound files (Mahjong Thock, Blue Clicky, Soft Purr) — even with Allow Full Access enabled, ClackPaw makes zero network connections, logs zero keystrokes, and stores preferences strictly inside local on-device UserDefaults / App Group.",
-            "zh": "咔哒爪（ClackPaw）严格坚持「纯离线 · 无网络请求」（App Store 隐私标签：Data Not Collected）。像素橘猫动画、Cream Desk 主题、本地词典联想、常用短语/颜文字与系统键音无需开启「允许完全访问」即可完整使用；可选开启完全访问仅用于让 iOS 允许键盘扩展播放本机内置的 3 档 WAV 音效（麻将红轴 / 机械青轴 / 猫呼噜），开启后依然零联网、零击键记录、零上传、零追踪，所有偏好仅保存于本机 UserDefaults / App Group 容器中。",
+            "en": "ClackPaw operates 100% Offline with No Network Requests (App Store Privacy Label: Data Not Collected). All 4 60fps pixel companions (Orange Tabby, Shiba Inu, Capybara, Tuxedo Cat), 4 dual-mode sculpted keycap themes, native English autocorrect, custom phrases, language-pure kaomoji, and standard iOS key clicks work without enabling Allow Full Access. Enabling optional Allow Full Access is required solely by iOS so the keyboard extension can play its 10 locally bundled WAV sound packs — even with Allow Full Access enabled, ClackPaw makes zero network connections, logs zero keystrokes, and stores preferences strictly inside local on-device UserDefaults / App Group.",
+            "zh": "咔哒爪（ClackPaw）严格坚持「纯离线 · 无网络请求」（App Store 隐私标签：Data Not Collected）。4 只 60fps 像素桌宠（橘猫、柴犬、卡皮巴拉、奶牛猫）、4 套明暗双模立体键帽主题、原生英文纠错、自定义短语、语言纯净颜文字与系统键音无需开启「允许完全访问」即可完整使用；可选开启完全访问仅用于让 iOS 允许键盘扩展播放本机内置的 10 套 WAV 音效包，开启后依然零联网、零击键记录、零上传、零追踪，全部偏好仅保存于本机 UserDefaults / App Group 容器中。",
         },
     }
 
@@ -926,15 +946,15 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         },
         "mistatlas": {
             "en": [
-                {"q": "Which iOS Location permission does MistAtlas v1.0 use?", "a": "MistAtlas v1.0 uses foreground 'While Using the App' (When In Use) location only. Real-time fog clearing and personal exploration tracking work while using the app and pause automatically when the screen locks."},
-                {"q": "How do I optimize battery life during walks or hikes?", "a": "Lower screen brightness slightly while keeping MistAtlas open in the foreground, keep Wi-Fi enabled outdoors for faster urban GPS convergence, and lock your screen during indoor breaks so tracking pauses automatically."},
-                {"q": "Where are my exploration footprints stored in MistAtlas v1.0?", "a": "All personal footprints, cleared fog areas (km²), distance (km), and regional achievements in v1.0 are stored strictly in on-device local storage on your current iPhone — with no user account and no developer server. Base vector map tiles and glyphs load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting your GPS history."},
+                {"q": "Which iOS Location permissions does MistAtlas v1.1 support?", "a": "MistAtlas v1.1 supports standard foreground 'While Using the App' tracking by default, plus optional background fog clearing ('Always') with Live Activities / Dynamic Island progress and auto-sleep battery protection when stationary."},
+                {"q": "How do I backfill past trips from Apple Fitness, GPX/KML, or Photos?", "a": "Open the Import hub in MistAtlas v1.1 to read past Apple Fitness workouts, GPX/KML tracks, or local photo GPS metadata completely on-device with zero uploads, and use Fog Eraser or dirty-track deletion anytime to clean up flight lines or GPS jumps."},
+                {"q": "Where are my exploration footprints stored in MistAtlas v1.1?", "a": "All personal footprints, cleared fog areas (km²), distance (km), 16 pixel badges, and memory pins stay on your iPhone with optional private iCloud sync under your own Apple Account — zero developer servers. Base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting your GPS history, and offline map packs support zero-signal trails."},
                 {"q": "Which skins are free and how do I restore MistAtlas Pro?", "a": "Pixel Realm is free by default; MistAtlas Pro unlocks Parchment Atlas, Cyber Neon, and Ink Scroll via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) purchase. To restore Pro, sign into the same Apple Account and tap 'Restore Purchases' in Settings."},
             ],
             "zh": [
-                {"q": "迷雾图志 v1.0 使用哪一档 iOS 定位权限？", "a": "迷雾图志 v1.0 仅使用前台「使用 App 期间」（When In Use）定位权限。使用 App 期间实时驱散迷雾与记录个人探索轨迹，屏幕关闭或切入后台自动挂起。"},
-                {"q": "徒步或城市漫步时如何兼顾省电与流畅记录？", "a": "前台打开迷雾图志行走时适度调低屏幕亮度，室外保持 Wi-Fi 开关以加速高楼区定位收敛；进入室内休息时锁屏，定位即自动挂起省电。"},
-                {"q": "迷雾图志 v1.0 的足迹与探索记录保存在哪里？", "a": "v1.0 的全部个人足迹、点亮面积（km²）、里程（km）与区域成就严格保存在你当前 iPhone 设备本地，无账号、无开发者服务器上传；地图底图渲染按需向公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片与字形，绝不上传个人轨迹。"},
+                {"q": "迷雾图志 v1.1 支持哪些 iOS 定位权限？", "a": "迷雾图志 v1.1 默认支持前台「使用 App 期间」定位除雾，同时新增可选「始终」后台持续除雾与灵动岛 / Live Activities 实时进度，静止时自动进入省电休眠。"},
+                {"q": "如何从 Apple 健身、GPX/KML 或照片补录历史足迹？", "a": "在迷雾图志 v1.1 导入入口即可纯本机零上传导入 Apple 健身历史体能训练、GPX/KML 轨迹或本地相册 GPS 坐标；遇到飞机直线或漂移噪点，可随时使用脏轨迹删除与迷雾橡皮擦手动清理。"},
+                {"q": "迷雾图志 v1.1 的足迹与探索记录保存在哪里？", "a": "个人足迹、点亮面积（km²）、里程（km）、16 枚像素徽章与回忆图钉保存在 iPhone 本地，并支持可选个人 iCloud 私有同步，零开发者服务器；底图矢量瓦片按需向公共服务 OpenFreeMap（tiles.openfreemap.org）加载，绝不上传个人轨迹，徒步无网环境也可提前下载离线地图包。"},
                 {"q": "4 套皮肤如何分层？如何恢复 MistAtlas Pro 权限？", "a": "免费版默认开放像素大陆（Pixel Realm）；MistAtlas Pro 解锁羊皮纸图志、赛博霓虹、水墨长卷三套典藏皮肤（月付 $1.99、年付 $12.99 含 7 天免费试用或一次性终身买断 $24.99，以 App Store 当地实际显示为准）。使用原 Apple Account 在设置中点击「恢复购买」即可恢复。"},
             ],
         },
@@ -1998,7 +2018,7 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
           {bc_html}
           <section class="hero" style="padding-top:16px;">
             <span class="hero-eyebrow">{'免费工具 · 纯浏览器本机运算' if is_zh else 'FREE TOOLS · 100% CLIENT-SIDE'}</span>
-            <h1>{'5 款免费实用在线工具' if is_zh else '5 Free Interactive Web Tools'}</h1>
+            <h1>{'6 款免费实用在线工具' if is_zh else '6 Free Interactive Web Tools'}</h1>
             <p class="hero-lead">{'所有计算、排期与兼容自查均在你的浏览器本地完成，不上传任何个人数据。支持复制摘要或一键导出标准 .ics 日历文件，并可搭配 PHKA Lab 原生 iOS 工具长期使用。' if is_zh else 'Every calculation, export, and compatibility check runs locally in your browser with zero server uploads. Pair them with our native iOS apps anytime.'}</p>
             <div class="grid-2" style="margin-top:24px;">
               <article class="card">
@@ -2030,6 +2050,12 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
                 <h2 style="margin:0;font-size:20px;">{'CarPlay 驻车视频兼容性与 NAS 协议自查工具' if is_zh else 'CarPlay Parked Video Compatibility & NAS Checklist'}</h2>
                 <p style="margin:0;color:var(--text-muted);font-size:15px;">{'选择 iOS 版本、车机/互联盒固件情况与计划播放的自有片源（本地 MP4/MOV、WebDAV、SMB、Emby、M3U），即时获取兼容判定与私有 NAS 接入清单。' if is_zh else 'Select your iOS version, head-unit firmware status, and BYOC media source (Local MP4/MOV, WebDAV, SMB, Emby, M3U) for instant compatibility & NAS setup guidance.'}</p>
                 <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/carplay-parked-video-checker/">{'打开驻车视频自查 →' if is_zh else 'Open CarPlay Checker →'}</a>
+              </article>
+              <article class="card">
+                <span class="pill pill-accent" style="align-self:flex-start;">{'步豆 PacePip 配套' if is_zh else 'PacePip Companion'}</span>
+                <h2 style="margin:0;font-size:20px;">{'跑鞋里程寿命与退役日期计算器' if is_zh else 'Running Shoe Mileage & Retirement Calculator'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'支持公里/英里实时切换，按跑鞋类型、周跑量、跑步路面、当前已跑里程与入手价即时算出剩余寿命%、预计退役日期与单公里/英里折旧。' if is_zh else 'Switch between miles and km, choose shoe type, surface, weekly volume, current mileage, and price to compute remaining lifespan %, estimated retirement date, and cost per mile/km.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/running-shoe-mileage-calculator/">{'打开跑鞋计算器 →' if is_zh else 'Open Shoe Calculator →'}</a>
               </article>
             </div>
           </section>
@@ -2666,6 +2692,170 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
         write_text("zh/tools/carplay-parked-video-checker/index.html" if is_zh else "tools/carplay-parked-video-checker/index.html", html_out)
         sitemap_urls.append(domain + f"{prefix}{en_path}")
 
+    # 7. Running Shoe Mileage & Retirement Calculator (PacePip Companion)
+    for lang in ("en", "zh"):
+        is_zh = lang == "zh"
+        prefix = "/zh" if is_zh else ""
+        en_path = "/tools/running-shoe-mileage-calculator/"
+        bc_html, bc_ld = breadcrumb_html_and_ld(
+            domain,
+            [
+                ("首页" if is_zh else "Home", f"{prefix}/"),
+                ("免费工具" if is_zh else "Tools", f"{prefix}/tools/"),
+                ("跑鞋里程寿命计算器" if is_zh else "Running Shoe Mileage Calculator", f"{prefix}{en_path}"),
+            ],
+        )
+        title = (
+            "免费跑鞋里程寿命与退役日期计算器（支持 km / 英里）| PHKA Lab"
+            if is_zh
+            else "Free Running Shoe Mileage & Retirement Date Calculator (Miles / km) | PHKA Lab"
+        )
+        desc = (
+            "纯浏览器本机运行的跑鞋里程寿命计算器：支持公里/英里切换，按跑鞋类型、周跑量、路面与当前已跑里程即时算出剩余寿命百分比、预计退役日期与单公里折旧。"
+            if is_zh
+            else "100% client-side running shoe mileage calculator: toggle miles or km, enter shoe type, weekly volume, surface, and current distance to estimate remaining lifespan %, retirement date, and cost per mile/km."
+        )
+        shoe_faqs = [
+            {
+                "q": "跑鞋一般跑多少公里或多少英里需要更换？" if is_zh else "How many miles or kilometers do running shoes typically last?",
+                "a": "日常缓震慢跑鞋通常在 550–800 km（350–500 英里）左右，600 km 是最常用的提醒基线；轻量速度鞋约 400–550 km，碳板竞速鞋约 250–400 km。" if is_zh else "Daily cushioned trainers typically last 350–500 miles (550–800 km), with 600 km (~375 miles) as a practical checkpoint. Lightweight tempo pairs average 250–350 miles and carbon racers average 150–250 miles.",
+            },
+            {
+                "q": "路面类型为什么会影响跑鞋退役日期？" if is_zh else "Why does running surface affect estimated shoe retirement date?",
+                "a": "跑步机与塑胶跑道缓冲较好，可延长约 10–15% 寿命；水泥地与碎石越野路会加速外底磨损与中底压缩约 10–20%。" if is_zh else "Cushioned treadmills and rubber tracks can extend midsole life by 10–15%, whereas concrete sidewalks and rocky trails accelerate outsole and foam wear by 10–20%.",
+            },
+            {
+                "q": "如何在 iPhone 上自动记录每双跑鞋的里程？" if is_zh else "How can I track my running shoe mileage automatically on iPhone?",
+                "a": "使用步豆（PacePip）的 600 km 跑鞋耐久副卡即可本机只读 Apple 健康跑步训练自动累加里程，跑满后移入「跑鞋退役纪念墙」并生成一键像素退役战报卡。" if is_zh else "PacePip's 600 km running shoe card reads Apple Health running workouts strictly on-device, supports initial/manual mileage & optional walking distance, and archives finished pairs in the Retired Shoe Hall.",
+            },
+        ]
+        faq_block, faq_ld = faq_html_and_ld(shoe_faqs, "跑鞋里程常见问题" if is_zh else "Running Shoe Mileage FAQ")
+        body = f"""
+        <div class="container-narrow">
+          {bc_html}
+          <header class="article-header">
+            <span class="pill pill-accent">{'步豆 PacePip 配套 · 纯本地计算' if is_zh else 'PACEPIP COMPANION · 100% CLIENT-SIDE'}</span>
+            <h1>{'跑鞋里程寿命与退役日期计算器' if is_zh else 'Running Shoe Mileage & Retirement Calculator'}</h1>
+            <p class="hero-lead" style="margin-bottom:0;">{'输入跑鞋类型、周跑量、常见路面、当前已跑里程与入手价，实时算出剩余寿命百分比、预计退役日期与单公里/英里折旧参考（数据纯本机运算不上传）。' if is_zh else 'Pick your shoe type, running surface, weekly volume, current mileage, and optional price to calculate remaining lifespan %, estimated retirement date, and cost per mile or km — 100% in your browser.'}</p>
+          </header>
+
+          <section class="card" style="margin-bottom:24px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+              <div>
+                <label for="rs-unit" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">{'距离单位' if is_zh else 'Distance Unit'}</label>
+                <select id="rs-unit" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:15px;">
+                  <option value="km"{' selected' if is_zh else ''}>{'公里 (km)' if is_zh else 'Kilometers (km)'}</option>
+                  <option value="mi"{'' if is_zh else ' selected'}>{'英里 (miles)' if is_zh else 'Miles (mi)'}</option>
+                </select>
+              </div>
+              <div>
+                <label for="rs-type" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">{'跑鞋类型' if is_zh else 'Shoe Category'}</label>
+                <select id="rs-type" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:15px;">
+                  <option value="650">{'日常缓震慢跑鞋 (~650 km / 400 mi)' if is_zh else 'Daily Cushioned Trainer (~400 mi / 650 km)'}</option>
+                  <option value="480">{'轻量化速度训练鞋 (~480 km / 300 mi)' if is_zh else 'Lightweight Tempo Trainer (~300 mi / 480 km)'}</option>
+                  <option value="320">{'碳板竞速比赛鞋 (~320 km / 200 mi)' if is_zh else 'Carbon-Plated Racer (~200 mi / 320 km)'}</option>
+                  <option value="600">{'越野跑鞋 (~600 km / 375 mi)' if is_zh else 'Trail Running Shoe (~375 mi / 600 km)'}</option>
+                </select>
+              </div>
+              <div>
+                <label for="rs-surface" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">{'主要跑步路面' if is_zh else 'Primary Surface'}</label>
+                <select id="rs-surface" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:15px;">
+                  <option value="1.0">{'柏油公路 (1.00x 基线)' if is_zh else 'Asphalt Road (1.00x Baseline)'}</option>
+                  <option value="1.12">{'跑步机 / 塑胶跑道 (+12%)' if is_zh else 'Treadmill / Track (+12%)'}</option>
+                  <option value="0.90">{'硬质水泥地 (-10%)' if is_zh else 'Concrete Sidewalk (-10%)'}</option>
+                  <option value="0.82">{'碎石技术越野路 (-18%)' if is_zh else 'Rocky Technical Trail (-18%)'}</option>
+                </select>
+              </div>
+              <div>
+                <label for="rs-weekly" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">{'每周跑量' if is_zh else 'Weekly Mileage'}</label>
+                <input id="rs-weekly" type="number" min="1" step="1" value="{'25' if is_zh else '20'}" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:15px;">
+              </div>
+              <div>
+                <label for="rs-current" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">{'当前已跑里程' if is_zh else 'Current Logged Distance'}</label>
+                <input id="rs-current" type="number" min="0" step="1" value="{'180' if is_zh else '120'}" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:15px;">
+              </div>
+              <div>
+                <label for="rs-price" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">{'购入价格（可选）' if is_zh else 'Purchase Price (Optional)'}</label>
+                <input id="rs-price" type="number" min="0" step="1" value="{'799' if is_zh else '140'}" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:15px;">
+              </div>
+            </div>
+
+            <div class="kpi-grid" style="margin-top:22px;">
+              <div class="kpi-cell"><div class="kpi-label">{'剩余寿命' if is_zh else 'Remaining Lifespan'}</div><div id="rs-out-pct" class="kpi-value mono">--%</div></div>
+              <div class="kpi-cell"><div class="kpi-label">{'预计剩余里程' if is_zh else 'Remaining Distance'}</div><div id="rs-out-rem" class="kpi-value mono">--</div></div>
+              <div class="kpi-cell"><div class="kpi-label">{'预计退役日期' if is_zh else 'Est. Retirement Date'}</div><div id="rs-out-date" class="kpi-value mono">--</div></div>
+              <div class="kpi-cell"><div class="kpi-label">{'预计单程折旧' if is_zh else 'Est. Cost / Distance'}</div><div id="rs-out-cost" class="kpi-value mono">--</div></div>
+            </div>
+            <div style="margin-top:16px;">
+              <div style="height:12px;border-radius:999px;background:var(--surface-alt);overflow:hidden;border:1px solid var(--border);">
+                <div id="rs-bar" style="height:100%;width:70%;background:var(--accent);transition:width .2s ease;"></div>
+              </div>
+              <p id="rs-note" style="margin:10px 0 0;font-size:14px;color:var(--text-muted);"></p>
+            </div>
+          </section>
+
+          <script>
+          (function(){{
+            var isZh = {'true' if is_zh else 'false'};
+            var elUnit = document.getElementById('rs-unit');
+            var elType = document.getElementById('rs-type');
+            var elSurf = document.getElementById('rs-surface');
+            var elWeek = document.getElementById('rs-weekly');
+            var elCurr = document.getElementById('rs-current');
+            var elPrice = document.getElementById('rs-price');
+            function calc() {{
+              var unit = elUnit.value;
+              var baseKm = parseFloat(elType.value) || 650;
+              var mult = parseFloat(elSurf.value) || 1.0;
+              var maxDist = unit === 'mi' ? (baseKm * mult) / 1.60934 : (baseKm * mult);
+              var weekly = Math.max(0.5, parseFloat(elWeek.value) || 10);
+              var curr = Math.max(0, parseFloat(elCurr.value) || 0);
+              var price = Math.max(0, parseFloat(elPrice.value) || 0);
+              var rem = Math.max(0, maxDist - curr);
+              var pct = Math.max(0, Math.min(100, Math.round((rem / maxDist) * 100)));
+              var weeksLeft = rem / weekly;
+              var d = new Date(Date.now() + weeksLeft * 7 * 86400000);
+              var dateStr = rem <= 0 ? (isZh ? '已达参考上限' : 'Ready to Retire') : d.toISOString().slice(0, 10);
+              var unitLabel = unit === 'mi' ? (isZh ? '英里' : 'mi') : 'km';
+              var curSym = isZh ? '¥' : '$';
+              document.getElementById('rs-out-pct').textContent = pct + '%';
+              document.getElementById('rs-out-rem').textContent = Math.round(rem) + ' / ' + Math.round(maxDist) + ' ' + unitLabel;
+              document.getElementById('rs-out-date').textContent = dateStr;
+              document.getElementById('rs-out-cost').textContent = price > 0 ? (curSym + (price / maxDist).toFixed(2) + ' / ' + unitLabel) : '--';
+              var bar = document.getElementById('rs-bar');
+              bar.style.width = pct + '%';
+              bar.style.background = pct > 35 ? '#2D8A4E' : (pct > 15 ? '#D97706' : '#DC2626');
+              document.getElementById('rs-note').textContent = rem <= 0
+                ? (isZh ? '当前跑鞋已达到或超过参考里程上限，建议检查中底回弹并考虑收入步豆「跑鞋退役纪念墙」。' : 'This pair has reached its reference mileage ceiling — check midsole rebound and consider archiving it in PacePip\\'s Retired Shoe Hall.')
+                : (isZh ? ('按当前周跑量估算还可稳定服役约 ' + weeksLeft.toFixed(1) + ' 周。想自动同步 Apple 健康跑步训练里程？试试步豆 PacePip。') : ('At your current weekly volume, this pair has about ' + weeksLeft.toFixed(1) + ' weeks left. Track mileage automatically on iPhone with PacePip.'));
+            }}
+            [elUnit, elType, elSurf, elWeek, elCurr, elPrice].forEach(function(el){{ el.addEventListener('input', calc); el.addEventListener('change', calc); }});
+            calc();
+          }})();
+          </script>
+
+          {faq_block}
+
+          {app_cta_box(site, "pacepip", lang, ("阅读跑鞋与计步指南" if is_zh else "Read Shoe & Step Guides", f"{prefix}/guides/"))}
+        </div>
+        """
+        app_ld = {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": title,
+            "url": domain + f"{prefix}{en_path}",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        }
+        html_out = render_page(
+            site=site, lang=lang, en_path=en_path, title=title, description=desc,
+            body_html=body, active_nav="tools", json_ld=[app_ld, faq_ld, bc_ld],
+            og_image="/assets/img/pacepip-04-shoes.jpg",
+        )
+        write_text("zh/tools/running-shoe-mileage-calculator/index.html" if is_zh else "tools/running-shoe-mileage-calculator/index.html", html_out)
+        sitemap_urls.append(domain + f"{prefix}{en_path}")
+
 
 def build_guides_index(
     site: dict[str, Any],
@@ -2674,11 +2864,13 @@ def build_guides_index(
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
     cabinreel_guides: list[dict[str, Any]],
+    pacepip_guides: list[dict[str, Any]],
+    clackpaw_guides: list[dict[str, Any]],
     pillar_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
-    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pillar_guides)
+    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pacepip_guides) + len(clackpaw_guides) + len(pillar_guides)
 
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
@@ -2749,6 +2941,24 @@ def build_guides_index(
                 f'<span>{esc(gl["tldr"][:90])}…</span>'
                 f'</a>'
             )
+        for g in pacepip_guides:
+            gl = g[lang]
+            cards.append(
+                f'<a class="related-card" data-guide-cat="pacepip" href="{prefix}/guides/pacepip/{g["slug"]}/">'
+                f'<span class="pill" style="margin-bottom:6px;display:inline-block;">{esc(site["apps"]["pacepip"][lang]["name"])}</span>'
+                f'<strong>{esc(gl["title"])}</strong>'
+                f'<span>{esc(gl["tldr"][:90])}…</span>'
+                f'</a>'
+            )
+        for g in clackpaw_guides:
+            gl = g[lang]
+            cards.append(
+                f'<a class="related-card" data-guide-cat="clackpaw" href="{prefix}/guides/clackpaw/{g["slug"]}/">'
+                f'<span class="pill" style="margin-bottom:6px;display:inline-block;">{esc(site["apps"]["clackpaw"][lang]["name"])}</span>'
+                f'<strong>{esc(gl["title"])}</strong>'
+                f'<span>{esc(gl["tldr"][:90])}…</span>'
+                f'</a>'
+            )
 
         body = f"""
         <div class="container">
@@ -2766,6 +2976,8 @@ def build_guides_index(
             <button type="button" class="filter-tab" data-filter="oncehad">{f'数码档案 ({len(oncehad_guides)})' if is_zh else f'OnceHad ({len(oncehad_guides)})'}</button>
             <button type="button" class="filter-tab" data-filter="mistatlas">{f'迷雾探索 ({len(mistatlas_guides)})' if is_zh else f'MistAtlas ({len(mistatlas_guides)})'}</button>
             <button type="button" class="filter-tab" data-filter="cabinreel">{f'驻车影院 ({len(cabinreel_guides)})' if is_zh else f'CabinReel ({len(cabinreel_guides)})'}</button>
+            <button type="button" class="filter-tab" data-filter="pacepip">{f'步豆计步 ({len(pacepip_guides)})' if is_zh else f'PacePip ({len(pacepip_guides)})'}</button>
+            <button type="button" class="filter-tab" data-filter="clackpaw">{f'咔哒爪键盘 ({len(clackpaw_guides)})' if is_zh else f'ClackPaw ({len(clackpaw_guides)})'}</button>
           </div>
 
           <div class="guide-list-grid">{"".join(cards)}</div>
@@ -2974,6 +3186,11 @@ def build_editorial_guides(
                     "打开 CarPlay 驻车视频自查" if is_zh else "Open CarPlay Video Checker",
                     f"{prefix}/tools/carplay-parked-video-checker/",
                 )
+            elif app_key == "pacepip":
+                extra_cta = (
+                    "打开跑鞋里程寿命计算器" if is_zh else "Open Shoe Mileage Calculator",
+                    f"{prefix}/tools/running-shoe-mileage-calculator/",
+                )
 
             body = f"""
             <div class="container-narrow">
@@ -3041,6 +3258,8 @@ def build_pillar_guides(
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
     cabinreel_guides: list[dict[str, Any]],
+    pacepip_guides: list[dict[str, Any]],
+    clackpaw_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
@@ -3051,6 +3270,8 @@ def build_pillar_guides(
         "oncehad": oncehad_guides,
         "mistatlas": mistatlas_guides,
         "cabinreel": cabinreel_guides,
+        "pacepip": pacepip_guides,
+        "clackpaw": clackpaw_guides,
     }
     tool_labels = {
         "dueswap": ("打开全屋耗材年花费计算器", "Open Home Consumables Calculator"),
@@ -3058,7 +3279,7 @@ def build_pillar_guides(
         "oncehad": ("打开日均成本计算器", "Open Cost-Per-Day Calculator"),
         "mistatlas": ("打开旅行探索面积计算器", "Open Exploration Calculator"),
         "cabinreel": ("打开 CarPlay 驻车视频自查", "Open CarPlay Video Checker"),
-        "pacepip": ("浏览全部免费在线工具", "Browse All Free Web Tools"),
+        "pacepip": ("打开跑鞋里程寿命计算器", "Open Shoe Mileage Calculator"),
         "clackpaw": ("浏览全部免费在线工具", "Browse All Free Web Tools"),
     }
 
@@ -3185,6 +3406,8 @@ def build_infra_files(
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
     cabinreel_guides: list[dict[str, Any]],
+    pacepip_guides: list[dict[str, Any]],
+    clackpaw_guides: list[dict[str, Any]],
     pillar_guides: list[dict[str, Any]],
     sitemap_urls: list[str],
 ) -> None:
@@ -3281,11 +3504,11 @@ Sitemap: {domain}/sitemap.xml
         "",
         "## Official Apps",
         f"- [DueSwap / 换新记 (v1.4.0)]({domain}/dueswap/): Local-first home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), optional Apple native iCloud private sync (Pro, off by default via Apple CloudKit Private Database — zero developer access, App Store Data Not Collected) + .dueswap ZIP photo-archive backup (100% compatible with legacy JSON), warm-paper industrial shopping receipt long-image export, usage-count (+1 mapped to 20-segment gauge) & one-time fixed expiry dates, 30-second scene starter packs, instant home search & sorting, undoable one-tap device-group batch swap, 3-step NFC sticker tap-to-swap guide, long-press notification actions with same-day bundling & weekend follow-ups, Room & Member tags, Seasonal Pause / Hibernation switch, 1–2 on-device part photos + direct refill URLs & swap notes, adaptive cycle hints from last 3 swaps, 12-month Stats ledger (actual paid price & notes + OLED total + 90-day mechanical cashflow ruler), Siri & Shortcuts voice logging, 4 industrial finishes, interactive Home & Lock Screen widgets. One-time Pro unlock, no subscription.",
-        f"- [DateMap / 月览日历 (v1.34)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle. One-time Pro unlock, no subscription.",
-        f"- [OnceHad / 数码收藏盒 (v1.1.0)]({domain}/oncehad/): Offline personal archive & automatic cost-per-day timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,600+ offline model spec catalog, automatic daily ownership cost timelines, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore. One-time Pro unlock, no subscription.",
-        f"- [MistAtlas / 迷雾图志 (iOS 1.0)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561). Free default skin: Pixel Realm (像素大陆); MistAtlas Pro unlocks 3 collector vector skins: Parchment Atlas (羊皮纸图志), Cyber Neon (赛博霓虹), and Ink Scroll (水墨长卷). Real-time fog clearing and personal exploration tracking while using the app (foreground When In Use location only; pauses automatically when the screen locks), explored area (km²), distance (km), regional achievements, and theme-synced Small & Medium WidgetKit widgets. All WGS-84 footprints stay strictly in on-device local storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: Free with Pixel Realm; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing.",
-        f"- [CabinReel / 驻车影院 (v1.2.0)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (App Store ID: 6853921913, https://apps.apple.com/app/id6853921913; BYOC — zero built-in movies or broadcast feeds, plus a built-in 15s test clip). Direct Plex, Emby, WebDAV & SMB private NAS access (Synology & ZSpace), cinema-grade 4K/HDR & multi-season poster walls, Wi-Fi QR browser drag-and-drop MKV transfer & USB drive offline caching, anti-glare car subtitles (±0.5s sync, aspect fill, vocal boost, nap timer), encrypted cross-device backup, and automatic CarPlay audio-only Now Playing fallback when driving or on audio-only head units; credentials stay strictly inside iOS Keychain.",
-        f"- [ClackPaw / 咔哒爪 (iOS 1.0)]({domain}/clackpaw/): Creamy retro mechanical-style, 100% Offline · No Network Requests pixel tabby cat iOS keyboard (App Store ID: 6854959968, https://apps.apple.com/app/id6854959968; one-time purchase, no subscriptions, no ads — see App Store for local pricing). Cream Desk light & dark sculpted keycaps, real-time paw-tapping orange tabby cat with combo hearts & music notes, top-left capsule switching 3 locally bundled WAV profiles (Mahjong Thock, Blue Clicky, Soft Purr), quick phrase & kaomoji bar, lean 32 MB memory footprint. Pixel cat animations, local dictionary suggestions, and system key clicks work without Allow Full Access; optional Allow Full Access is used solely for local WAV playback with zero network requests and zero keystroke logging (Data Not Collected).",
+        f"- [DateMap / 月览日历 (v1.36)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, on-device photo/screenshot OCR event creation, .ics import/RSVP, calendar groups linked to iOS Focus modes, drag-to-reschedule day timeline, global multi-country holidays & ISO week numbers, morning briefing, on-device two-way Apple Calendar & Reminders sync via EventKit, and all-day strong alarms. One-time Pro unlock, no subscription.",
+        f"- [OnceHad / 数码收藏盒 (v1.2.0)]({domain}/oncehad/): Personal museum archive & automatic cost-per-day timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). One-tap current-iPhone auto-detect + pure on-device photo EXIF scan to rediscover past phones with zero uploads, 3,600+ offline model specs, 100/365/730/1000-day milestone cards, museum display-case detail page, watermark-free 3:4/9:16/16:9 posters, end-to-end Hide Amounts privacy toggle, 10-second dot-matrix animated timeline video (Pro), 6 currencies, and local + private iCloud document backup. One-time Pro unlock, no subscription.",
+        f"- [MistAtlas / 迷雾图志 (iOS 1.1)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561). Free default skin: Pixel Realm (像素大陆); MistAtlas Pro unlocks 3 collector vector skins: Parchment Atlas (羊皮纸图志), Cyber Neon (赛博霓虹), and Ink Scroll (水墨长卷). v1.1 adds optional background fog clearing & Lock Screen Live Activities, one-tap zero-upload history backfill from Apple Fitness / GPX / KML / local photo GPS EXIF, dirty-track deletion & Fog Eraser, 16 4x4 pixel badges, pixel memory pins, HD Timelapse MP4 postcards, offline map packs, optional private iCloud sync, and companion watch pixel radar evolution. Base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: Free with Pixel Realm; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing.",
+        f"- [CabinReel / 驻车影院 (v1.2.0)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (App Store ID: 6853921913, https://apps.apple.com/app/id6853921913; BYOC — zero built-in movies or broadcast feeds, plus a built-in 15s test clip). Direct Plex, Emby, Jellyfin, WebDAV & SMB private NAS access (Synology & ZSpace), cinema-grade 4K/HDR & multi-season poster walls, Wi-Fi QR browser drag-and-drop MKV transfer & USB-C drive offline caching, anti-glare car subtitles (±0.5s sync, aspect fill, +7dB vocal boost, nap timer), encrypted cross-device backup, and automatic CarPlay audio-only Now Playing fallback when driving or on audio-only head units; credentials stay strictly inside iOS Keychain.",
+        f"- [ClackPaw / 咔哒爪 (iOS 1.0)]({domain}/clackpaw/): Creamy retro mechanical-style, 100% Offline · No Network Requests pixel pet iOS keyboard (App Store ID: 6854959968, https://apps.apple.com/app/id6854959968; one-time purchase, no subscriptions, no ads — see App Store for local pricing). 4 60fps pixel companions (Orange Tabby, Shiba Inu, Capybara, Tuxedo Cat) × 4 retro dual-mode sculpted keycap themes, 10 locally bundled WAV mechanical sound packs (incl. Mahjong Thock, Blue Clicky, Soft Purr) + 3 haptic levels, native English autocorrect, spacebar cursor slide, custom phrases, language-pure kaomoji bar, daily paw-tap stats, and lean ~32 MB memory footprint. Core typing, pixel pets, and system key clicks work without Allow Full Access; optional Allow Full Access is used solely for local WAV playback with zero network requests and zero keystroke logging (Data Not Collected).",
         f"- [PacePip / 步豆 (v1.0)]({domain}/pacepip/): iPhone-only 16-bit retro handheld pixel step pet & interactive Home Screen widget (App Store ID: 6854959606, https://apps.apple.com/app/id6854959606). Zero smartwatch dependency; 5 day/night 16-bit pixel stages synced across main screen, widgets, and share cards (Classic Meadow free, Coastal Boardwalk unlockable free via mileage/Pip Beans, Sakura/Rooftop Night/Snow Camp in Pro with free gallery preview); 6 real-activity & time-of-day pixel easter eggs (10K fireworks, 5K/10K trophies, 7/14/30-day streak props, morning yawn, dusk fireflies, sprint headband) + 35-day streak pedestal; zero-microtransaction Pip Bean Shop (6 bean-only pixel props across 2 stage slots) + Lv.15/25 bond tiers; iOS 17+ interactive Home Screen widgets (Feed & Pet via AppIntent), 8-bit audio & haptics, 4 Pro retro shell themes, 600 km running shoe durability card + Retired Shoe Hall (pixel retirement badges & one-tap retirement recap cards without taking active slots). 100% offline read-only Apple Health (stepCount, running Workouts, optional distanceWalkingRunning), zero new permissions, Data Not Collected, never written to iCloud, optional one-time Lifetime Pro with zero subscriptions or ads.",
         "",
         "## Official Support & Privacy Policies",
@@ -3303,6 +3526,7 @@ Sitemap: {domain}/sitemap.xml
         f"- [Phone, Earbuds & Smartwatch Cost-Per-Day Calculator]({domain}/tools/device-cost-per-day-calculator/) ([中文]({domain}/zh/tools/device-cost-per-day-calculator/))",
         f"- [Travel Exploration Area & Fog Coverage Calculator]({domain}/tools/travel-exploration-calculator/) ([中文]({domain}/zh/tools/travel-exploration-calculator/))",
         f"- [CarPlay Parked Video Compatibility & NAS Checklist]({domain}/tools/carplay-parked-video-checker/) ([中文]({domain}/zh/tools/carplay-parked-video-checker/))",
+        f"- [Running Shoe Mileage & Retirement Calculator (Miles / km)]({domain}/tools/running-shoe-mileage-calculator/) ([中文]({domain}/zh/tools/running-shoe-mileage-calculator/))",
         "",
         "## Bilingual Reference Guides",
         f"- [All Guides Directory (EN)]({domain}/guides/) | [中文指南库]({domain}/zh/guides/)",
@@ -3376,6 +3600,20 @@ Sitemap: {domain}/sitemap.xml
         zh_u = f"{domain}/zh/guides/cabinreel/{g['slug']}/"
         full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
         full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
+    full_lines.append("")
+    full_lines.append(f"## PacePip Step Pet & Running Shoe Guides ({len(pacepip_guides)} Topics, EN + ZH)")
+    for g in pacepip_guides:
+        en_u = f"{domain}/guides/pacepip/{g['slug']}/"
+        zh_u = f"{domain}/zh/guides/pacepip/{g['slug']}/"
+        full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
+        full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
+    full_lines.append("")
+    full_lines.append(f"## ClackPaw Offline Mechanical Keyboard Guides ({len(clackpaw_guides)} Topics, EN + ZH)")
+    for g in clackpaw_guides:
+        en_u = f"{domain}/guides/clackpaw/{g['slug']}/"
+        zh_u = f"{domain}/zh/guides/clackpaw/{g['slug']}/"
+        full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
+        full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
     write_text("llms-full.txt", "\n".join(full_lines) + "\n")
 
 
@@ -3392,6 +3630,8 @@ def main() -> None:
     oncehad_guides = load_json(DATA_DIR / "oncehad_guides.json") + load_json(DATA_DIR / "oncehad_guides_part2.json")
     mistatlas_guides = load_json(DATA_DIR / "mistatlas_guides.json")
     cabinreel_guides = load_json(DATA_DIR / "cabinreel_guides.json")
+    pacepip_guides = load_json(DATA_DIR / "pacepip_guides.json")
+    clackpaw_guides = load_json(DATA_DIR / "clackpaw_guides.json")
     pillar_guides = load_json(DATA_DIR / "pillar_guides.json")
 
     if DIST_DIR.exists():
@@ -3400,24 +3640,26 @@ def main() -> None:
     shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
 
     sitemap_urls: list[str] = []
-    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
-    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
+    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
+    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
     build_support_and_privacy_pages(site, sitemap_urls)
     build_tool_pages(site, sitemap_urls)
-    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
-    build_pillar_guides(site, pillar_guides, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)
+    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
+    build_pillar_guides(site, pillar_guides, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, sitemap_urls)
     build_dueswap_guides(site, dueswap_guides, sitemap_urls)
     build_editorial_guides(site, "datemap", datemap_guides, sitemap_urls)
     build_editorial_guides(site, "oncehad", oncehad_guides, sitemap_urls)
     build_editorial_guides(site, "mistatlas", mistatlas_guides, sitemap_urls)
     build_editorial_guides(site, "cabinreel", cabinreel_guides, sitemap_urls)
-    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
+    build_editorial_guides(site, "pacepip", pacepip_guides, sitemap_urls)
+    build_editorial_guides(site, "clackpaw", clackpaw_guides, sitemap_urls)
+    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
 
     elapsed = time.perf_counter() - t0
     html_count = len(list(DIST_DIR.rglob("*.html")))
     print(f"Built PHKA Lab static site -> {DIST_DIR}")
     print(f"  HTML pages: {html_count} (sitemap URLs: {len(set(sitemap_urls))})")
-    print(f"  Guides: Pillar={len(pillar_guides)}x2, DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2, CabinReel={len(cabinreel_guides)}x2")
+    print(f"  Guides: Pillar={len(pillar_guides)}x2, DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2, CabinReel={len(cabinreel_guides)}x2, PacePip={len(pacepip_guides)}x2, ClackPaw={len(clackpaw_guides)}x2")
     print(f"  Elapsed: {elapsed:.2f}s")
 
 

@@ -1,0 +1,1910 @@
+[
+  {
+    "slug": "iphone-step-counter-without-smartwatch",
+    "category": "steps",
+    "en": {
+      "title": "How to Count Steps on iPhone Without a Smartwatch (Accurate Setup Guide)",
+      "description": "Use your iPhone's built-in motion coprocessor and read-only Apple Health apps like PacePip to track daily steps accurately with zero wearable hardware.",
+      "tldr": "Every modern iPhone tracks steps automatically via its built-in motion coprocessor inside Apple Health. Pairing read-only Apple Health data with an interactive Home Screen companion like PacePip turns everyday walking into a visual habit without buying a smartwatch.",
+      "kpis": [
+        {
+          "label": "Hardware Needed",
+          "value": "iPhone Only"
+        },
+        {
+          "label": "Battery Impact",
+          "value": "Minimal (Motion Chip)"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% On-Device Read-Only"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 Settings to Check for Accurate iPhone-Only Step Counting",
+          "bullets": [
+            "Open iPhone Settings → Privacy & Security → Motion & Fitness and ensure Fitness Tracking and Health are enabled.",
+            "Carry your iPhone in a front trouser pocket, jacket pocket, or waist belt while walking — handheld or desk-bound stretches are not counted.",
+            "Grant read-only Step Count permission to PacePip so your Home Screen widget reflects real daily progress automatically."
+          ]
+        },
+        {
+          "h2": "iPhone Motion Sensor vs. Wrist Wearables",
+          "table": {
+            "headers": [
+              "Factor",
+              "iPhone-Only (Apple Health + PacePip)",
+              "Dedicated Wrist Wearable"
+            ],
+            "rows": [
+              [
+                "Extra Hardware Cost",
+                "Zero (uses your existing iPhone)",
+                "Requires purchasing & charging a second device"
+              ],
+              [
+                "Daily Charging Burden",
+                "None beyond your phone",
+                "Daily or multi-day charger routine"
+              ],
+              [
+                "Step Accuracy in Pocket",
+                "High for walking, commuting & outdoor runs",
+                "Also counts indoor steps when phone is on desk"
+              ],
+              [
+                "Home Screen Motivation",
+                "iOS 17+ interactive pixel pet widget",
+                "Typically viewed on watch face"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does iPhone count steps when offline or in Airplane Mode?",
+          "a": "Yes. The iPhone motion coprocessor logs steps locally on-device without cellular or Wi-Fi and syncs directly into Apple Health."
+        },
+        {
+          "q": "Does PacePip write data into Apple Health?",
+          "a": "No. PacePip requests strictly read-only access and never writes to Apple Health or uploads your data."
+        }
+      ]
+    },
+    "zh": {
+      "title": "不买智能手表，只用 iPhone 如何精准计步？（完整设置指南）",
+      "description": "利用 iPhone 内置运动协处理器与只读 Apple 健康架构，无需额外硬件即可精准记录每日步数并养成步行习惯。",
+      "tldr": "每台现代 iPhone 都内置低功耗运动协处理器，会在 Apple 健康中自动记录步数。搭配步豆（PacePip）纯本机只读桌面交互小组件，无需智能手表即可把日常走路变成有趣的像素养成习惯。",
+      "kpis": [
+        {
+          "label": "所需硬件",
+          "value": "仅需一台 iPhone"
+        },
+        {
+          "label": "耗电表现",
+          "value": "极低（协处理器）"
+        },
+        {
+          "label": "隐私边界",
+          "value": "100% 本机只读"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "确保 iPhone 精准计步的 3 项系统检查",
+          "bullets": [
+            "打开 iPhone「设置 → 隐私与安全性 → 运动与健身」，确认已开启「健身跟踪」与「健康」。",
+            "步行时将手机放在裤袋、外套口袋或腰包中，随步伐自然摆动即可精准计步。",
+            "授权步豆只读「步数」后，即可在主屏幕小组件实时查看当日步数与像素宠状态。"
+          ]
+        },
+        {
+          "h2": "纯 iPhone 计步 vs. 佩戴智能手表对比",
+          "table": {
+            "headers": [
+              "对比维度",
+              "纯 iPhone（Apple 健康 + 步豆）",
+              "额外佩戴智能手表"
+            ],
+            "rows": [
+              [
+                "硬件成本",
+                "零额外支出，直接用现有手机",
+                "需额外购买并维护一块手表"
+              ],
+              [
+                "充电负担",
+                "无额外充电焦虑",
+                "需频繁给手表充电"
+              ],
+              [
+                "通勤/户外准确度",
+                "放口袋行走与跑步准确度高",
+                "手机放桌面时室内走动也可计入"
+              ],
+              [
+                "桌面轻互动",
+                "iOS 17+ 桌面一键喂豆摸头",
+                "主要在表盘查看数字"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "开飞行模式或断网时 iPhone 还能计步吗？",
+          "a": "可以。运动协处理器完全在本机离线记录步数并写入系统健康，无需网络。"
+        },
+        {
+          "q": "步豆会修改或写入我的 Apple 健康数据吗？",
+          "a": "不会。步豆严格仅申请只读权限，绝不写入、绝不上传云端。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "when-to-replace-running-shoes-300-500-miles",
+    "category": "shoes",
+    "en": {
+      "title": "When to Replace Running Shoes: 300–500 Miles (500–800 km) Lifespan Guide",
+      "description": "Learn standard midsole lifespan ranges (300–500 miles / 500–800 km) by shoe type, road surface, and visible wear signs — plus how to track mileage automatically.",
+      "tldr": "Most daily training running shoes last between 300 and 500 miles (about 500 to 800 km), with 600 km (~375 miles) serving as a practical replacement checkpoint. Lightweight carbon racers wear faster (150–250 miles), while trail shoes depend heavily on lug wear.",
+      "kpis": [
+        {
+          "label": "Daily Trainers",
+          "value": "300–500 mi / 500–800 km"
+        },
+        {
+          "label": "Practical Checkpoint",
+          "value": "600 km (~375 mi)"
+        },
+        {
+          "label": "Carbon Racers",
+          "value": "150–250 mi / 250–400 km"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Typical Running Shoe Lifespan by Category",
+          "table": {
+            "headers": [
+              "Shoe Category",
+              "Typical Miles",
+              "Typical Kilometers",
+              "Primary Wear Indicator"
+            ],
+            "rows": [
+              [
+                "Daily Cushioned Trainer",
+                "350–500 mi",
+                "550–800 km",
+                "Deep midsole creasing & flat rebound"
+              ],
+              [
+                "Lightweight Tempo Trainer",
+                "250–350 mi",
+                "400–550 km",
+                "Forefoot foam compression"
+              ],
+              [
+                "Carbon-Plated Racer",
+                "150–250 mi",
+                "250–400 km",
+                "Noticeable loss of snap & outsole rubber wear"
+              ],
+              [
+                "Trail Running Shoe",
+                "300–450 mi",
+                "500–700 km",
+                "Rounded lugs & upper mesh tears"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "3 Quick Physical Checks Alongside Mileage",
+          "bullets": [
+            "Press your thumb into the midsole foam under the heel and forefoot: tired foam feels dense and fails to spring back quickly.",
+            "Place both shoes on a flat table and check from behind for uneven outer-heel tilt.",
+            "Log each pair's starting mileage and auto-capture runs in PacePip's 600 km shoe card — and try our free Running Shoe Mileage Calculator to estimate your exact retirement date."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does walking in running shoes count toward midsole wear?",
+          "a": "Yes. Everyday walking still compresses EVA and PEBA midsole foam over time, which is why PacePip lets you optionally include walking distance on your shoe card."
+        },
+        {
+          "q": "What should I do when a pair reaches its mileage limit?",
+          "a": "Archive it into PacePip's Retired Shoe Hall to keep a pixel badge and retirement recap card without occupying an active shoe slot."
+        }
+      ]
+    },
+    "zh": {
+      "title": "跑鞋多少公里该换？300–500 英里（500–800 km）寿命对照与自查指南",
+      "description": "按日常慢跑鞋、竞速训练鞋、碳板鞋与越野鞋拆解跑鞋中底参考寿命（300–500 英里 / 500–800 公里）及 3 项外观自查方法。",
+      "tldr": "大多数日常缓震慢跑鞋的参考寿命在 500–800 公里（300–500 英里），工程上常以 600 公里作为换鞋提醒基线；竞速碳板鞋衰减更快（约 250–400 公里），越野鞋则需同步关注鞋底耳齿磨损。",
+      "kpis": [
+        {
+          "label": "日常慢跑鞋",
+          "value": "500–800 km"
+        },
+        {
+          "label": "通用提醒基线",
+          "value": "600 km（约 375 英里）"
+        },
+        {
+          "label": "碳板竞速鞋",
+          "value": "250–400 km"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "四类常见跑鞋参考寿命对照表",
+          "table": {
+            "headers": [
+              "跑鞋类型",
+              "参考公里数",
+              "参考英里数",
+              "主要衰减信号"
+            ],
+            "rows": [
+              [
+                "日常缓震慢跑鞋",
+                "550–800 km",
+                "350–500 mi",
+                "中底深折痕明显、回弹发闷"
+              ],
+              [
+                "轻量化速度训练鞋",
+                "400–550 km",
+                "250–350 mi",
+                "前掌发泡压缩变薄"
+              ],
+              [
+                "碳板竞速鞋",
+                "250–400 km",
+                "150–250 mi",
+                "推进脚感下降、外底橡胶磨平"
+              ],
+              [
+                "越野跑鞋",
+                "500–700 km",
+                "300–450 mi",
+                "大底防滑齿磨圆、鞋面破损"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "除里程外的 3 项快速外观自查",
+          "bullets": [
+            "用拇指按压中底后跟与前掌：老化中底手感发硬发死、回弹迟缓。",
+            "把两只鞋并排放在平坦桌面上从后方观察，检查鞋跟外侧是否明显歪斜。",
+            "用本站免费的「跑鞋里程寿命计算器」即可估算预计退役日期，并在步豆 600 km 跑鞋副卡自动记录每双鞋的里程。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "平时穿跑鞋通勤走路也会消耗中底寿命吗？",
+          "a": "会。日常步行同样会持续压缩中底发泡材料，因此在步豆的跑鞋页中可以按需开启「计入日常步行距离」。"
+        },
+        {
+          "q": "跑鞋满里程退役后怎么留念又不占槽位？",
+          "a": "在步豆中可将功成身退的跑鞋移入「跑鞋退役纪念墙（Retired Shoe Hall）」，获得像素勋章与一键退役战报卡，且不占活跃鞋槽位。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "interactive-home-screen-step-widget-ios",
+    "category": "widgets",
+    "en": {
+      "title": "Interactive Home Screen Step Widgets on iOS 17+: How AppIntent Widgets Work",
+      "description": "Discover how iOS 17+ AppIntent interactive widgets let you check steps, feed your pixel pet, and keep daily walking visible right on your iPhone Home Screen.",
+      "tldr": "Unlike older iOS widgets that merely open an app when tapped, iOS 17+ AppIntent interactive widgets execute actions directly on your Home Screen. PacePip uses interactive widgets so you can tap Feed or Pet on your synced pixel stage in two seconds without launching the app.",
+      "kpis": [
+        {
+          "label": "iOS Framework",
+          "value": "iOS 17+ AppIntent"
+        },
+        {
+          "label": "Widget Sizes",
+          "value": "Small & Medium"
+        },
+        {
+          "label": "Synced Visuals",
+          "value": "5 Pixel Stages + 4 Shells"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Static vs. Interactive Home Screen Step Widgets",
+          "table": {
+            "headers": [
+              "Capability",
+              "Legacy Static Step Widget",
+              "iOS 17+ Interactive Widget (PacePip)"
+            ],
+            "rows": [
+              [
+                "Tap Behavior",
+                "Always launches full app",
+                "Triggers Feed / Pet actions directly on Home Screen"
+              ],
+              [
+                "Visual Context",
+                "Plain numbers or ring",
+                "Live 16-bit pixel companion + synced day/night stage"
+              ],
+              [
+                "Setup Time",
+                "Manual widget placement",
+                "Guided 2-step adoption & Home Screen setup"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "Best Home Screen Placement for Daily Consistency",
+          "bullets": [
+            "Place a Medium interactive widget on your first Home Screen page so you see your step goal every time you unlock your phone.",
+            "Match your retro handheld shell and day/night pixel stage to your iPhone wallpaper for a cohesive minimal desk aesthetic.",
+            "If Low Power Mode temporarily slows background refreshes, tap Sync once inside PacePip to refresh WidgetKit immediately."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do interactive widgets drain iPhone battery?",
+          "a": "No. WidgetKit runs on Apple's scheduled timeline budget and only executes lightweight local state updates when you tap a button."
+        },
+        {
+          "q": "Can I change the widget theme color?",
+          "a": "Yes. Switching among PacePip's 5 day/night pixel stages and 4 Pro retro handheld shells automatically updates your Home Screen widgets."
+        }
+      ]
+    },
+    "zh": {
+      "title": "iOS 17+ 主屏幕交互式计步小组件怎么玩？AppIntent 桌面直操指南",
+      "description": "解析 iOS 17+ AppIntent 交互式小组件与传统静态计步组件的区别，教你把像素步数小宠放到主屏实现一键喂豆与摸头。",
+      "tldr": "传统 iOS 小组件点击只能跳转打开 App，而 iOS 17+ 的 AppIntent 交互式小组件支持直接在桌面执行操作。步豆（PacePip）将像素场景舞台与小组件深度联动，主屏幕轻点即可喂豆摸头。",
+      "kpis": [
+        {
+          "label": "系统框架",
+          "value": "iOS 17+ AppIntent"
+        },
+        {
+          "label": "支持尺寸",
+          "value": "小号 / 中号"
+        },
+        {
+          "label": "桌面联动",
+          "value": "5 像素舞台 + 4 外壳"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "传统静态计步组件 vs. iOS 17+ 交互式小组件",
+          "table": {
+            "headers": [
+              "体验维度",
+              "传统静态计步组件",
+              "iOS 17+ 交互式组件（步豆）"
+            ],
+            "rows": [
+              [
+                "点击响应",
+                "只能跳转打开主 App",
+                "直接在桌面完成「喂豆」「摸头」互动"
+              ],
+              [
+                "视觉反馈",
+                "单调数字或圆环",
+                "16-bit 像素小宠 + 日夜双色场景舞台联动"
+              ],
+              [
+                "上手成本",
+                "自行摸索添加",
+                "内置 2 步领养与桌面组件引导"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "提高日常步行坚持率的桌面摆放技巧",
+          "bullets": [
+            "把中号交互小组件放在 iPhone 首屏上方，每次解锁都能一眼看到今日步数与像素宠心情。",
+            "将复古掌机外壳与 5 套像素场景舞台搭配你的锁屏/桌面壁纸，打造清爽统一的桌搭风格。",
+            "低电量模式可能延后系统刷新，轻点步豆内「同步」键即可立即刷新桌面小组件。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "交互式桌面小组件会额外耗电吗？",
+          "a": "不会。WidgetKit 遵循系统时间线调度预算，仅在你点击按钮时执行轻量级本机状态更新。"
+        },
+        {
+          "q": "更换场景舞台或外壳后小组件会同步变色吗？",
+          "a": "会。切换 5 套日夜像素舞台或 4 款 Pro 复古外壳后，桌面小组件会实时同步换装。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "private-healthkit-pedometer-apps-iphone",
+    "category": "privacy",
+    "en": {
+      "title": "Private HealthKit Pedometer Apps for iPhone: What 'Data Not Collected' Actually Means",
+      "description": "Understand how to verify whether an iPhone step counter keeps your HealthKit data 100% on-device with zero accounts, zero ad SDKs, and zero cloud uploads.",
+      "tldr": "Many free step counters monetize location or activity habits through accounts and ad trackers. Choosing a read-only, offline HealthKit pedometer like PacePip ensures your Step Count, Workouts, and Distance stay strictly on your iPhone with an App Store 'Data Not Collected' privacy label.",
+      "kpis": [
+        {
+          "label": "App Store Label",
+          "value": "Data Not Collected"
+        },
+        {
+          "label": "HealthKit Mode",
+          "value": "Read-Only Local"
+        },
+        {
+          "label": "Network Uploads",
+          "value": "Zero Servers / Zero Ads"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "4-Point Privacy Checklist Before Granting HealthKit Access",
+          "bullets": [
+            "Check the App Store Privacy Nutrition Label: look for 'Data Not Collected' rather than 'Data Linked to You'.",
+            "Inspect the iOS Health permission sheet: a pure step/shoe tracker only needs read access (Step Count, Workouts, optional Distance) and should never ask for write access.",
+            "Confirm whether an account login is mandatory — local-first utilities work immediately without email or phone registration.",
+            "Verify that deleting the app erases all local preferences without leaving shadow profiles on remote servers."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can a developer read my HealthKit data if the app has no backend server?",
+          "a": "No. In an offline on-device app like PacePip, HealthKit readings remain inside your iPhone's local App Group solely for the app and its own widgets."
+        },
+        {
+          "q": "Does PacePip sync HealthKit data to iCloud?",
+          "a": "No. PacePip never writes HealthKit data to iCloud or CloudKit."
+        }
+      ]
+    },
+    "zh": {
+      "title": "如何挑选真正保护隐私的 iPhone 计步 App？读懂 HealthKit 与 Data Not Collected",
+      "description": "教你通过 App Store 隐私标签、只读权限面板与零账号架构，避开借计步收集用户行为数据的广告类应用。",
+      "tldr": "许多免费计步软件通过账号体系与第三方广告 SDK 采集日常活动画像。选择像步豆（PacePip）这样严格只读 Apple 健康、纯本机离线且标注 Data Not Collected 的工具，才能让健康数据只留在你的 iPhone。",
+      "kpis": [
+        {
+          "label": "隐私标签",
+          "value": "Data Not Collected"
+        },
+        {
+          "label": "健康权限",
+          "value": "纯本机只读"
+        },
+        {
+          "label": "云端上传",
+          "value": "零服务器 / 零广告"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "授权 Apple 健康前的 4 项隐私自查清单",
+          "bullets": [
+            "查看 App Store 页面底部的「App 隐私」标签，优先选择「不收集数据（Data Not Collected）」。",
+            "核对系统授权弹窗：纯计步与跑鞋工具只需只读步数、体能训练及可选距离，绝不需要写入权限。",
+            "确认是否强制注册账号——真正的本地优先工具打开即用，无需手机号或邮箱。",
+            "确认卸载应用即可彻底清空本机数据，不在外部服务器留存任何档案。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "没有后台服务器的计步 App 开发者能看到我的步数吗？",
+          "a": "不能。步豆的所有 HealthKit 读取均严格留存在你的 iPhone 本机 App Group 容器内，仅用于主 App 与自有小组件。"
+        },
+        {
+          "q": "步豆会把健康数据写入 iCloud 吗？",
+          "a": "不会。步豆绝不向 iCloud 或 CloudKit 写入任何健康数据。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tracking-multiple-pairs-of-running-shoes",
+    "category": "shoes",
+    "en": {
+      "title": "How to Rotate and Track Multiple Pairs of Running Shoes on iPhone",
+      "description": "Manage a 2-to-3 pair running shoe rotation (daily trainer, tempo pair, trail pair) with initial mileage, manual logs, and a Retired Shoe Hall archive.",
+      "tldr": "Rotating two or three pairs of running shoes lets midsole foam recover between runs and matches footwear to road or trail surfaces. Tracking each pair's exact mileage locally in PacePip prevents guesswork and archives finished pairs cleanly in the Retired Shoe Hall.",
+      "kpis": [
+        {
+          "label": "Ideal Rotation",
+          "value": "2–3 Active Pairs"
+        },
+        {
+          "label": "Foam Recovery",
+          "value": "24–48 Hours"
+        },
+        {
+          "label": "Archive",
+          "value": "Retired Shoe Hall"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Classic 3-Shoe Rotation Blueprint",
+          "table": {
+            "headers": [
+              "Slot",
+              "Role",
+              "Typical Share of Mileage",
+              "Target Limit"
+            ],
+            "rows": [
+              [
+                "Daily Trainer",
+                "Easy runs & everyday volume",
+                "60–70%",
+                "600–750 km"
+              ],
+              [
+                "Tempo / Speed Pair",
+                "Intervals & faster sessions",
+                "20–30%",
+                "400–550 km"
+              ],
+              [
+                "Trail / Wet-Weather Pair",
+                "Gravel, park paths & rain",
+                "10–20%",
+                "500–650 km"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "How to Keep Rotation Mileage Accurate Without Spreadsheets",
+          "bullets": [
+            "Set your most-used pair as Primary so Apple Health running workouts auto-tally with duplicate protection.",
+            "Enter initial mileage for any pair you already wore before installing, and switch Primary whenever you lace up a different pair.",
+            "When a pair hits its durability ceiling, move it to the Retired Shoe Hall to earn a pixel retirement badge and free up your active slot."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do retired shoes count against my active shoe slots?",
+          "a": "No. In PacePip, archived pairs live in the Retired Shoe Hall and never take up active shoe slots."
+        },
+        {
+          "q": "Can I log a run manually if I forgot to start a workout?",
+          "a": "Yes. You can log manual mileage adjustments anytime alongside automatic Apple Health capture."
+        }
+      ]
+    },
+    "zh": {
+      "title": "多双跑鞋轮换怎么记里程？iPhone 跑鞋轮换与退役归档指南",
+      "description": "拆解 2–3 双跑鞋（日常慢跑、速度训练、越野/雨天鞋）的科学轮换比例，以及在 iPhone 本机高效记录初始里程与退役留念的方法。",
+      "tldr": "用 2 到 3 双跑鞋交替轮换，既能让中底发泡在两次跑步间充分回弹，也能适配不同路面。在步豆（PacePip）里设定主战鞋、录入初始里程并在跑满后收入跑鞋退役纪念墙，告别手工表格。",
+      "kpis": [
+        {
+          "label": "推荐轮换",
+          "value": "2–3 双活跃跑鞋"
+        },
+        {
+          "label": "中底回弹",
+          "value": "间隔 24–48 小时"
+        },
+        {
+          "label": "退役归档",
+          "value": "跑鞋退役纪念墙"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "经典 3 双跑鞋轮换配置参考",
+          "table": {
+            "headers": [
+              "鞋位角色",
+              "适用场景",
+              "常见里程占比",
+              "参考寿命上限"
+            ],
+            "rows": [
+              [
+                "日常慢跑鞋",
+                "轻松跑与日常堆量",
+                "60–70%",
+                "600–750 km"
+              ],
+              [
+                "速度训练鞋",
+                "间歇跑与节奏跑",
+                "20–30%",
+                "400–550 km"
+              ],
+              [
+                "越野 / 雨天鞋",
+                "公园土路、砂石与湿滑路面",
+                "10–20%",
+                "500–650 km"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "告别表格：3 步保持多双跑鞋里程精准",
+          "bullets": [
+            "将最常穿的一双设为「主战鞋」，Apple 健康新增跑步训练时自动去重累加。",
+            "已穿过的旧鞋在编辑页填入初始里程，换穿其他鞋时一键切换主战鞋或手补距离。",
+            "跑满寿命后一键退役至「跑鞋退役纪念墙」，领取像素勋章并释放活跃鞋槽位。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "退役后的跑鞋会占用活跃跑鞋槽位吗？",
+          "a": "不会。移入步豆「跑鞋退役纪念墙（Retired Shoe Hall）」的跑鞋不占活跃槽位，还可导出专属像素退役战报卡。"
+        },
+        {
+          "q": "忘记开跑步记录可以手动补里程吗？",
+          "a": "可以，随时支持在跑鞋页手动补录距离。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "daily-walking-streak-motivation-tips",
+    "category": "habits",
+    "en": {
+      "title": "Daily Walking Streak Motivation: Building a Sustainable 7- to 35-Day Habit",
+      "description": "Why realistic step goals (3,000–20,000), micro-rewards, and visual streak pedestals outperform all-or-nothing 10,000-step pressure.",
+      "tldr": "The fastest way to break a walking habit is setting an unrealistic goal on busy weekdays. Pairing a flexible daily target (such as 6,000–8,000 steps) with tangible visual milestones — like PacePip's 7-day streak bar, 6 real-activity pixel easter eggs, and 35-day streak pedestal — keeps consistency effortless.",
+      "kpis": [
+        {
+          "label": "Flexible Target",
+          "value": "3,000–20,000 Steps"
+        },
+        {
+          "label": "Short Loop",
+          "value": "7-Day Pixel Streak"
+        },
+        {
+          "label": "Long Milestone",
+          "value": "35-Day Pedestal"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Choosing a Step Goal You Can Actually Sustain",
+          "table": {
+            "headers": [
+              "Daily Step Goal",
+              "Approx. Walking Time",
+              "Best For"
+            ],
+            "rows": [
+              [
+                "5,000 steps",
+                "35–45 min",
+                "Desk workers building a baseline streak"
+              ],
+              [
+                "7,500 steps",
+                "55–65 min",
+                "Balanced daily commuters"
+              ],
+              [
+                "10,000 steps",
+                "75–90 min",
+                "Active walkers & triggering 10K pixel fireworks"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "Micro-Habits That Protect Your Streak",
+          "bullets": [
+            "Anchor a 15-minute post-lunch walk to clear ~1,500 steps effortlessly.",
+            "Keep optional on-device evening check-in reminders enabled only if you want a gentle nudge before bedtime.",
+            "Celebrate milestone runs and streaks with zero-microtransaction Pip Bean Shop props instead of pay-to-win loot boxes."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What triggers the 10K fireworks easter egg in PacePip?",
+          "a": "Reaching 10,000 steps in a day automatically triggers the pixel fireworks celebration on your companion's stage."
+        },
+        {
+          "q": "Can I change my daily step target later?",
+          "a": "Yes. You can adjust your daily step target anytime between 3,000 and 20,000 steps in Settings."
+        }
+      ]
+    },
+    "zh": {
+      "title": "每日步行连击怎么坚持？从 7 天到 35 天不中断的轻量习惯指南",
+      "description": "为什么 6,000–8,000 步的弹性目标配合可视化连击底座，比硬扛日行万步更容易长期坚持。",
+      "tldr": "步行习惯中断的最大原因，往往是工作日定了过高的死目标。把每日目标设在可稳定达成的区间（如 6,000–8,000 步），搭配步豆的 7 天连击灯带、6 个真实运动彩蛋与 35 天连击底座，每天 2 秒轻互动即可稳步连击。",
+      "kpis": [
+        {
+          "label": "弹性目标",
+          "value": "3,000–20,000 步"
+        },
+        {
+          "label": "短期反馈",
+          "value": "7 天像素连击灯带"
+        },
+        {
+          "label": "长期里程碑",
+          "value": "35 天连击底座"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "不同人群的每日步数目标参考",
+          "table": {
+            "headers": [
+              "每日步数目标",
+              "约需步行时长",
+              "适用节奏"
+            ],
+            "rows": [
+              [
+                "5,000 步",
+                "约 35–45 分钟",
+                "久坐办公族建立基础连击"
+              ],
+              [
+                "7,500 步",
+                "约 55–65 分钟",
+                "日常通勤与下班散步"
+              ],
+              [
+                "10,000 步",
+                "约 75–90 分钟",
+                "进阶步行者（可触发 10K 步像素烟花彩蛋）"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "保护连击不断档的 3 个微习惯",
+          "bullets": [
+            "午饭后固定散步 15 分钟，轻松收割约 1,500 步。",
+            "按需开启纯本机的晚间打卡提醒（默认关闭），在睡前补足最后几百步。",
+            "用走路攒下的步豆在步豆像素小铺免费兑换 6 款场景摆件，拒绝氪金抽卡焦虑。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "步豆里的 10K 步烟花彩蛋怎么触发？",
+          "a": "单日步数达到 10,000 步时，像素场景舞台会自动绽放 10K 像素烟花彩蛋。"
+        },
+        {
+          "q": "每日步数目标以后可以随时调整吗？",
+          "a": "可以，在设置中可在 3,000 至 20,000 步之间随时自由调整。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "running-shoe-cost-per-mile-and-km-guide",
+    "category": "shoes",
+    "en": {
+      "title": "Running Shoe Cost Per Mile & Cost Per Kilometer: How to Measure True Value",
+      "description": "Calculate your running shoe cost per mile and cost per km across budget trainers, daily workhorses, and carbon racers to budget smarter.",
+      "tldr": "Dividing a running shoe's purchase price by its actual logged distance (in miles or km) reveals its true value. A $140 daily trainer retired at 400 miles costs $0.35/mile ($0.22/km), whereas a $250 racer retired at 200 miles costs $1.25/mile ($0.78/km).",
+      "kpis": [
+        {
+          "label": "Daily Trainer Avg",
+          "value": "$0.25–$0.40 / mi"
+        },
+        {
+          "label": "Carbon Racer Avg",
+          "value": "$0.80–$1.40 / mi"
+        },
+        {
+          "label": "Free Tool",
+          "value": "Shoe Mileage Calculator"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Cost-Per-Mile & Cost-Per-Km Benchmarks",
+          "table": {
+            "headers": [
+              "Example Shoe Tier",
+              "Purchase Price",
+              "Expected Lifespan",
+              "Cost / Mile",
+              "Cost / km"
+            ],
+            "rows": [
+              [
+                "Value Daily Trainer",
+                "$110",
+                "400 mi (640 km)",
+                "$0.28 / mi",
+                "$0.17 / km"
+              ],
+              [
+                "Max-Cushion Trainer",
+                "$160",
+                "450 mi (720 km)",
+                "$0.36 / mi",
+                "$0.22 / km"
+              ],
+              [
+                "Carbon Race Shoe",
+                "$250",
+                "200 mi (320 km)",
+                "$1.25 / mi",
+                "$0.78 / km"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How can I estimate my shoe's retirement date and cost per km?",
+          "a": "Use PHKA Lab's free browser-based Running Shoe Mileage Calculator to enter your shoe type, weekly mileage, surface, and price for an instant breakdown."
+        }
+      ]
+    },
+    "zh": {
+      "title": "跑鞋每公里折旧怎么算？不同价位跑鞋的真实单公里成本对照",
+      "description": "按入手价除以实际服役公里数（或英里数），横向对比日常慢跑鞋、顶级缓震鞋与碳板竞速鞋的真实单公里成本。",
+      "tldr": "衡量一双跑鞋值不值，最客观的指标是「入手价 ÷ 实际跑量」。一双 700 元服役 650 公里的慢跑鞋每公里仅约 1.08 元，而一双 1,600 元服役 300 公里的碳板鞋每公里高达 5.33 元。",
+      "kpis": [
+        {
+          "label": "日常慢跑鞋参考",
+          "value": "约 0.8–1.5 元 / km"
+        },
+        {
+          "label": "碳板竞速鞋参考",
+          "value": "约 ¥4.0–6.0 / km"
+        },
+        {
+          "label": "免费工具",
+          "value": "跑鞋里程寿命计算器"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "三档跑鞋单公里折旧成本参考表",
+          "table": {
+            "headers": [
+              "跑鞋档位示例",
+              "参考入手价",
+              "参考服役里程",
+              "每公里成本"
+            ],
+            "rows": [
+              [
+                "高性价比日常慢跑鞋",
+                "¥500",
+                "650 km",
+                "0.77 元 / km"
+              ],
+              [
+                "顶级缓震训练鞋",
+                "¥1,000",
+                "700 km",
+                "¥1.43 / km"
+              ],
+              [
+                "碳板竞速比赛鞋",
+                "¥1,600",
+                "300 km",
+                "¥5.33 / km"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "哪里可以在线试算我当前跑鞋的退役日期和每公里成本？",
+          "a": "直接打开本站免费的「跑鞋里程寿命计算器」，支持公里/英里切换与路面系数修正。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "treadmill-vs-road-running-shoe-wear",
+    "category": "shoes",
+    "en": {
+      "title": "Treadmill vs. Road vs. Trail: How Running Surface Affects Shoe Lifespan",
+      "description": "Compare midsole compression and outsole abrasion across asphalt roads, concrete sidewalks, cushioned treadmills, and rocky trails.",
+      "tldr": "Running surface dramatically changes how quickly shoes wear out. Cushioned treadmills and rubber tracks can extend shoe life by 10–15%, whereas rough concrete and rocky trails can shorten outsole and foam durability by 10–20%.",
+      "kpis": [
+        {
+          "label": "Treadmill / Track",
+          "value": "+10–15% Lifespan"
+        },
+        {
+          "label": "Asphalt Road",
+          "value": "Baseline (1.0x)"
+        },
+        {
+          "label": "Rocky Trail / Concrete",
+          "value": "−10–20% Lifespan"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Surface Multiplier Reference Table",
+          "table": {
+            "headers": [
+              "Primary Surface",
+              "Lifespan Factor",
+              "Main Wear Mechanism"
+            ],
+            "rows": [
+              [
+                "Treadmill / Synthetic Track",
+                "1.10x – 1.15x",
+                "Gradual midsole compression; minimal outsole abrasion"
+              ],
+              [
+                "Asphalt Road",
+                "1.00x (Baseline)",
+                "Balanced rubber abrasion and foam fatigue"
+              ],
+              [
+                "Concrete Sidewalk",
+                "0.90x",
+                "Higher impact forces compress foam slightly faster"
+              ],
+              [
+                "Rocky Technical Trail",
+                "0.80x – 0.85x",
+                "Lug shearing, rock cuts & upper mesh stress"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I factor running surface into my retirement date estimate?",
+          "a": "Yes — our free Running Shoe Mileage Calculator includes Road, Treadmill/Track, Concrete, and Trail surface presets."
+        }
+      ]
+    },
+    "zh": {
+      "title": "跑步机、柏油路、水泥地与越野路面：路面如何影响跑鞋寿命？",
+      "description": "对比塑胶跑道/跑步机、柏油公路、硬质水泥地与碎石越野路面对跑鞋中底与大底磨损的差异系数。",
+      "tldr": "跑步路面会显著影响跑鞋衰减速度：带缓冲的跑步机与塑胶跑道通常可延长约 10–15% 寿命，而坚硬水泥地与碎石越野路会加速大底磨损与中底疲劳约 10–20%。",
+      "kpis": [
+        {
+          "label": "跑步机 / 塑胶跑道",
+          "value": "寿命约 +10–15%"
+        },
+        {
+          "label": "柏油公路",
+          "value": "标准基线（1.0x）"
+        },
+        {
+          "label": "水泥地 / 碎石越野",
+          "value": "寿命约 −10–20%"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "不同常见路面的跑鞋寿命系数参考",
+          "table": {
+            "headers": [
+              "主要路面",
+              "寿命系数",
+              "主要损耗来源"
+            ],
+            "rows": [
+              [
+                "跑步机 / 塑胶跑道",
+                "1.10x – 1.15x",
+                "大底磨损极轻，以中底缓慢疲劳为主"
+              ],
+              [
+                "柏油公路",
+                "1.00x（基线）",
+                "外底摩擦与中底压缩相对均衡"
+              ],
+              [
+                "硬质水泥人行道",
+                "0.90x",
+                "地面反作用力更大，中底衰减略快"
+              ],
+              [
+                "碎石技术越野路",
+                "0.80x – 0.85x",
+                "耳齿切削、碎石划伤与鞋面撕扯"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "计算跑鞋退役日期时能把路面类型算进去吗？",
+          "a": "可以，本站免费的「跑鞋里程寿命计算器」内置柏油路、跑步机/跑道、水泥地与越野路四种路面修正系数。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-many-steps-in-a-mile-and-kilometer",
+    "category": "steps",
+    "en": {
+      "title": "How Many Steps Are in a Mile and a Kilometer? (Walking vs. Running Table)",
+      "description": "Quick conversion reference for steps per mile, steps per kilometer, and how stride length shifts between casual walking and brisk running.",
+      "tldr": "An average adult takes roughly 2,000 to 2,200 steps per mile (about 1,250 to 1,400 steps per kilometer) when walking, and 1,400 to 1,700 steps per mile (870 to 1,050 steps per kilometer) when running at a moderate pace.",
+      "kpis": [
+        {
+          "label": "Walking / Mile",
+          "value": "2,000–2,200 Steps"
+        },
+        {
+          "label": "Walking / km",
+          "value": "1,250–1,400 Steps"
+        },
+        {
+          "label": "Running / km",
+          "value": "870–1,050 Steps"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Quick Step-to-Distance Reference Table",
+          "table": {
+            "headers": [
+              "Daily Step Count",
+              "Approx. Walking Miles",
+              "Approx. Walking km"
+            ],
+            "rows": [
+              [
+                "3,000 steps",
+                "1.4 mi",
+                "2.2 km"
+              ],
+              [
+                "5,000 steps",
+                "2.3 mi",
+                "3.7 km"
+              ],
+              [
+                "8,000 steps",
+                "3.7 mi",
+                "6.0 km"
+              ],
+              [
+                "10,000 steps",
+                "4.7 mi",
+                "7.5 km"
+              ],
+              [
+                "15,000 steps",
+                "7.0 mi",
+                "11.2 km"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How does iPhone estimate my walking distance automatically?",
+          "a": "iOS combines your height setting in Apple Health with step cadence from the motion coprocessor to estimate walking + running distance locally."
+        }
+      ]
+    },
+    "zh": {
+      "title": "1 公里和 1 英里大约是多少步？步行与跑步步数换算速查表",
+      "description": "提供 3,000 到 15,000 步对应的公里与英里速查换算，并说明步幅在日常步行与慢跑间的差异。",
+      "tldr": "成年人日常步行 1 公里大约为 1,250–1,400 步（1 英里约 2,000–2,200 步）；慢跑时步幅拉大，每公里约 870–1,050 步。",
+      "kpis": [
+        {
+          "label": "步行 / 公里",
+          "value": "约 1,250–1,400 步"
+        },
+        {
+          "label": "步行 / 英里",
+          "value": "约 2,000–2,200 步"
+        },
+        {
+          "label": "慢跑 / 公里",
+          "value": "约 870–1,050 步"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "常见每日步数与距离速查表",
+          "table": {
+            "headers": [
+              "每日步数",
+              "约合步行公里",
+              "约合步行英里"
+            ],
+            "rows": [
+              [
+                "3,000 步",
+                "2.2 km",
+                "1.4 mi"
+              ],
+              [
+                "5,000 步",
+                "3.7 km",
+                "2.3 mi"
+              ],
+              [
+                "8,000 步",
+                "6.0 km",
+                "3.7 mi"
+              ],
+              [
+                "10,000 步",
+                "7.5 km",
+                "4.7 mi"
+              ],
+              [
+                "15,000 步",
+                "11.2 km",
+                "7.0 mi"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "iPhone 是怎么自动估算我的步行距离的？",
+          "a": "iOS 会结合你在 Apple 健康里填写的身高信息与运动协处理器的步频数据，在本地自动推算步行+跑步距离。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pacepip-pixel-stages-and-easter-eggs-guide",
+    "category": "features",
+    "en": {
+      "title": "Guide to PacePip's 5 Day/Night Pixel Stages, 6 Activity Easter Eggs & Zero-IAP Bean Shop",
+      "description": "Explore how PacePip's Classic Meadow, Coastal Boardwalk, Sakura, Rooftop Night, Snow Camp stages, 6 real-activity easter eggs, and bean-only shop work.",
+      "tldr": "PacePip turns real iPhone steps and workouts into a living 16-bit pocket world with zero microtransactions: 5 day/night pixel stages (2 free/unlockable via walking + 3 Pro with free preview), 6 real-activity & time-of-day easter eggs, a 35-day streak pedestal, and a 6-prop Pip Bean Shop.",
+      "kpis": [
+        {
+          "label": "Pixel Stages",
+          "value": "5 Day/Night Themes"
+        },
+        {
+          "label": "Activity Easter Eggs",
+          "value": "6 Real Triggers"
+        },
+        {
+          "label": "Shop Model",
+          "value": "100% Earned Beans (Zero IAP)"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "All 5 Day/Night Pixel Stages & How to Unlock Them",
+          "table": {
+            "headers": [
+              "Stage",
+              "Day / Night Palette",
+              "Unlock Path"
+            ],
+            "rows": [
+              [
+                "Classic Meadow",
+                "Sunny green / starry night",
+                "Free from day one"
+              ],
+              [
+                "Coastal Boardwalk",
+                "Ocean breeze / harbor glow",
+                "Free unlock via mileage or earned Pip Beans"
+              ],
+              [
+                "Sakura",
+                "Spring petals / lantern dusk",
+                "Lifetime Pro (free gallery preview)"
+              ],
+              [
+                "Rooftop Night",
+                "Sunset skyline / neon twilight",
+                "Lifetime Pro (free gallery preview)"
+              ],
+              [
+                "Snow Camp",
+                "Crisp alpine / campfire night",
+                "Lifetime Pro (free gallery preview)"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "6 Real-Activity & Time-of-Day Pixel Easter Eggs",
+          "bullets": [
+            "10K Step Fireworks: celebrate crossing 10,000 daily steps with pixel sky bursts.",
+            "5K & 10K Run Trophies: earned automatically when Apple Health logs qualifying running workouts.",
+            "7 / 14 / 30-Day Streak Props + 35-Day Streak Pedestal: reward steady daily consistency.",
+            "Morning Yawn, Dusk Fireflies & Sprint Headband: bring time-of-day and active-run charm to your pocket screen."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I buy Pip Beans with real money?",
+          "a": "No. PacePip has zero consumable microtransactions — Pip Beans are earned strictly by walking and running."
+        },
+        {
+          "q": "Do pixel stages sync to Home Screen widgets and share cards?",
+          "a": "Yes. Your active stage and shell theme sync live across the main console, Home Screen widgets, and pixel recap share cards."
+        }
+      ]
+    },
+    "zh": {
+      "title": "步豆（PacePip）5 套日夜像素舞台、6 大真实彩蛋与零氪金小铺全攻略",
+      "description": "一文看懂步豆经典草坪、海滨木栈道、樱花、夜跑天台、雪地露营 5 套像素场景舞台、6 个真实运动彩蛋与纯步豆小铺玩法。",
+      "tldr": "步豆把真实步数与跑步变成零氪金的 16-bit 掌机世界：5 套日夜双色像素场景舞台（2 套免费/可步行解锁 + 3 套 Pro 支持图鉴预览）、6 个真实运动与时段彩蛋、35 天连击底座与 6 款纯步豆兑换摆件。",
+      "kpis": [
+        {
+          "label": "像素场景舞台",
+          "value": "5 套日夜双色"
+        },
+        {
+          "label": "真实运动彩蛋",
+          "value": "6 大触发彩蛋"
+        },
+        {
+          "label": "小铺机制",
+          "value": "纯步豆兑换（零氪金）"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "5 套日夜像素场景舞台与解锁方式",
+          "table": {
+            "headers": [
+              "场景舞台",
+              "日夜双色氛围",
+              "解锁方式"
+            ],
+            "rows": [
+              [
+                "Classic Meadow 经典草坪",
+                "晴日草地 / 星空夜色",
+                "开箱即免费使用"
+              ],
+              [
+                "Coastal Boardwalk 海滨木栈道",
+                "海风木桥 / 港湾夜灯",
+                "按累计里程或步豆免费解锁"
+              ],
+              [
+                "Sakura 樱花舞台",
+                "春日落樱 / 夜樱灯笼",
+                "终身 Pro（图鉴可免费预览）"
+              ],
+              [
+                "Rooftop Night 夜跑天台",
+                "落日天际 / 城市夜光",
+                "终身 Pro（图鉴可免费预览）"
+              ],
+              [
+                "Snow Camp 雪地露营",
+                "晴雪山林 / 营地篝火",
+                "终身 Pro（图鉴可免费预览）"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "6 个真实运动与时段像素彩蛋",
+          "bullets": [
+            "10K 步烟花：单日走满 10,000 步自动绽放像素烟花。",
+            "5K / 10K 跑步奖杯：读取到对应距离跑步训练自动陈列。",
+            "7 / 14 / 30 天连击摆件 + 35 天连击底座：记录长期不断档的坚持。",
+            "清晨哈欠、傍晚萤火虫、冲刺头巾：随真实时段与运动状态灵动呈现。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "步豆像素小铺里的摆件需要花钱充豆吗？",
+          "a": "完全不需要。步豆坚持零氪金消耗品，全部 6 款摆件（2 个舞台槽位）均仅靠真实走路/跑步攒豆兑换。"
+        },
+        {
+          "q": "场景舞台会联动桌面小组件和战报卡吗？",
+          "a": "会，主屏、桌面交互小组件与一键像素战报卡会实时同步你的舞台与外壳配色。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-to-archive-retired-running-shoes-keepsake",
+    "category": "shoes",
+    "en": {
+      "title": "Retiring Old Running Shoes: How to Archive Mileage & Export a Keepsake Recap Card",
+      "description": "Give your favorite running shoes a proper send-off with PacePip's Retired Shoe Hall, pixel retirement badges, and one-tap retirement recap cards.",
+      "tldr": "Every retired pair of running shoes carries months of early mornings, tempo loops, and race finishes. PacePip's Retired Shoe Hall archives finished pairs with total distance, active days, a pixel retirement badge, and a one-tap shareable recap card — without taking up active shoe slots.",
+      "kpis": [
+        {
+          "label": "Active Slot Impact",
+          "value": "0 Slots Used"
+        },
+        {
+          "label": "Keepsake Asset",
+          "value": "Pixel Badge + Recap Card"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% On-Device Render"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 Steps to Retire a Pair Cleanly",
+          "bullets": [
+            "Confirm final mileage (including any last manual runs or walking distance toggle).",
+            "Tap Retire in the Shoes tab to transfer the pair into the Retired Shoe Hall and earn its pixel retirement badge.",
+            "Export a one-tap pixel retirement recap card rendered strictly on your iPhone to save in Photos or share with running friends."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I still view total lifetime kilometers of my retired pairs?",
+          "a": "Yes. The Retired Shoe Hall preserves each retired pair's final distance, dates, and pixel badge permanently on-device."
+        }
+      ]
+    },
+    "zh": {
+      "title": "旧跑鞋退役如何留念？跑鞋退役纪念墙与一键像素战报卡玩法",
+      "description": "了解如何把跑满 600 公里的旧跑鞋归档进步豆「跑鞋退役纪念墙」，不占活跃槽位并一键生成像素退役战报卡。",
+      "tldr": "每一双功成身退的跑鞋都陪你跑过无数清晨与赛道。步豆的「跑鞋退役纪念墙（Retired Shoe Hall）」会完整保留它的服役里程与像素退役勋章，并支持一键导出本机渲染的像素退役战报卡，同时释放活跃鞋槽位。",
+      "kpis": [
+        {
+          "label": "占用活跃槽位",
+          "value": "0 占用"
+        },
+        {
+          "label": "纪念资产",
+          "value": "像素勋章 + 退役战报卡"
+        },
+        {
+          "label": "隐私方式",
+          "value": "100% 本机渲染"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "3 步给旧跑鞋一场体面的退役仪式",
+          "bullets": [
+            "核对最后一次跑步或手补里程，确认累计公里数准确无误。",
+            "在跑鞋页点击「退役」，将它移入跑鞋退役纪念墙并点亮专属像素退役勋章。",
+            "点击生成一键跑鞋退役战报卡（纯本机渲染），随时存入相册或分享给跑友。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "退役后的跑鞋记录以后还能随时翻看吗？",
+          "a": "可以，所有退役跑鞋的最终里程、服役天数与像素勋章都会永久保存在本机纪念墙中。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fix-iphone-step-widget-not-updating",
+    "category": "troubleshooting",
+    "en": {
+      "title": "iPhone Step Counter Widget Not Updating? 5 Quick WidgetKit Fixes",
+      "description": "Troubleshoot stale step counts on iOS Home Screen widgets by checking HealthKit read permissions, Low Power Mode, and manual WidgetKit refresh.",
+      "tldr": "When an iPhone step widget lags behind Apple Health, the cause is almost always Low Power Mode throttling, revoked HealthKit read permission, or a paused WidgetKit timeline. Five quick checks fix it in under a minute.",
+      "kpis": [
+        {
+          "label": "Most Common Cause",
+          "value": "Low Power Mode"
+        },
+        {
+          "label": "Fix Time",
+          "value": "< 60 Seconds"
+        },
+        {
+          "label": "Permission Needed",
+          "value": "Health Read-Only"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "5-Step Troubleshooting Checklist",
+          "bullets": [
+            "Open PacePip and tap Sync on the pocket console to force an immediate WidgetKit timeline reload.",
+            "Check Control Center for Low Power Mode — iOS aggressively defers background widget updates while Low Power Mode is active.",
+            "Verify Health access: iPhone Settings → Health → Data Access & Devices → PacePip → ensure Steps and Workouts are turned ON.",
+            "Confirm Motion & Fitness is enabled in Settings → Privacy & Security → Motion & Fitness.",
+            "After a major iOS update, remove and re-add the Home Screen widget once to clear stale system caches."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Why do iOS widgets not update every single second?",
+          "a": "Apple enforces a system-wide daily refresh budget for all WidgetKit extensions to preserve iPhone battery life."
+        }
+      ]
+    },
+    "zh": {
+      "title": "iPhone 桌面计步小组件不刷新怎么办？5 步快速排查指南",
+      "description": "针对 iOS 主屏幕计步小组件数字延迟或未更新的问题，逐项排查低电量模式、Apple 健康只读权限与 WidgetKit 手动刷新。",
+      "tldr": "iPhone 桌面计步小组件偶发延迟，九成源于低电量模式限制后台刷新、健康只读权限未开或系统时间线缓存。按以下 5 步一分钟内即可恢复。",
+      "kpis": [
+        {
+          "label": "最常见原因",
+          "value": "低电量模式限流"
+        },
+        {
+          "label": "排查耗时",
+          "value": "< 1 分钟"
+        },
+        {
+          "label": "所需权限",
+          "value": "健康本机只读"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "5 步快速恢复小组件实时刷新",
+          "bullets": [
+            "打开步豆主界面轻点掌机上的「同步」键，立即触发 WidgetKit 刷新。",
+            "检查控制中心是否开启了「低电量模式」——低电量模式下 iOS 会大幅推迟小组件后台更新。",
+            "前往「设置 → 健康 → 数据访问与设备 → 步豆」，确认已开启步数与体能训练只读权限。",
+            "在「设置 → 隐私与安全性 → 运动与健身」中确认健身跟踪已打开。",
+            "升级 iOS 大版本后如遇卡顿，移除并重新添加一次小组件即可清掉系统旧缓存。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "为什么 iOS 小组件不会每秒实时跳数字？",
+          "a": "为了保护 iPhone 续航，Apple 对所有 WidgetKit 扩展都设有统一的每日后台刷新配额。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "retro-handheld-step-pet-vs-fitness-rings",
+    "category": "habits",
+    "en": {
+      "title": "16-Bit Pixel Step Pet vs. Standard Activity Rings: Which Keeps You Walking Longer?",
+      "description": "Compare playful 16-bit pixel pet feedback on your Home Screen with abstract numeric rings for sustaining everyday walking streaks.",
+      "tldr": "Abstract rings and spreadsheets motivate analytical athletes, but many everyday walkers stop checking them after a few weeks. A 16-bit pixel pet living right on your iPhone Home Screen adds warm emotional feedback — feeding, patting, day/night moods, and activity easter eggs — with zero social pressure.",
+      "kpis": [
+        {
+          "label": "Interaction Style",
+          "value": "2-Second Feed & Pet"
+        },
+        {
+          "label": "Social Pressure",
+          "value": "Zero Leaderboards"
+        },
+        {
+          "label": "Companion Depth",
+          "value": "Lv.15 / Lv.25 Bond Tiers"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Comparing Motivation Loops",
+          "table": {
+            "headers": [
+              "Dimension",
+              "Standard Numeric Rings",
+              "16-Bit Pixel Step Pet (PacePip)"
+            ],
+            "rows": [
+              [
+                "Daily Check-In Feel",
+                "Metric inspection",
+                "Warm 2-second Feed & Pet interaction on Home Screen"
+              ],
+              [
+                "Milestone Rewards",
+                "Static badges inside app",
+                "6 live stage easter eggs, 35-day pedestal & Pip Bean Shop props"
+              ],
+              [
+                "Hardware Requirement",
+                "Best with wrist wearable",
+                "100% iPhone-only with zero smartwatch needed"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does PacePip have annoying push notifications?",
+          "a": "No. Optional on-device evening check-in and shoe durability reminders are off by default and only run locally if you turn them on."
+        }
+      ]
+    },
+    "zh": {
+      "title": "16-bit 像素计步宠 vs. 传统数字运动圆环：哪种更能让你坚持走路？",
+      "description": "对比抽象数字圆环与主屏 16-bit 像素宠物养成在日常散步激励、情绪正反馈与硬件门槛上的差异。",
+      "tldr": "冰冷的数字圆环适合硬核数据党，但很多日常散步用户几周后就不再点开。住在 iPhone 桌面上的 16-bit 像素小宠用 2 秒喂豆摸头、昼夜 6 态心情与 6 大运动彩蛋带来温和陪伴，零社交攀比压力。",
+      "kpis": [
+        {
+          "label": "互动方式",
+          "value": "桌面 2 秒喂豆摸头"
+        },
+        {
+          "label": "社交压力",
+          "value": "零排行榜攀比"
+        },
+        {
+          "label": "羁绊深度",
+          "value": "Lv.15 / Lv.25 高阶羁绊"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "两种日常步行激励机制对比",
+          "table": {
+            "headers": [
+              "对比维度",
+              "传统数字运动圆环",
+              "16-bit 像素计步宠（步豆）"
+            ],
+            "rows": [
+              [
+                "每日打卡感受",
+                "查看冰冷数值",
+                "主屏幕 2 秒轻点喂豆与摸头，温和解压"
+              ],
+              [
+                "阶段性奖励",
+                "应用内静态图标",
+                "6 大场景彩蛋、35 天连击底座与纯步豆小铺摆件"
+              ],
+              [
+                "硬件门槛",
+                "更依赖智能手表",
+                "纯 iPhone 即可玩转，零手表依赖"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "步豆会频繁弹窗推送打扰我吗？",
+          "a": "不会。所有本地提醒默认关闭，仅当你主动在设置中开启时才会在本机温和提醒。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "zero-subscription-step-tracker-apps-ios",
+    "category": "pricing",
+    "en": {
+      "title": "Zero-Subscription Step & Running Shoe Tracker Apps for iPhone (2027)",
+      "description": "Why one-time lifetime unlock utilities beat recurring monthly step-tracker subscriptions and ad-heavy pedometers.",
+      "tldr": "Basic step counting and shoe mileage tracking rely entirely on your iPhone's own sensors and local storage — there is no ongoing cloud server cost justifying a $5–$10/month subscription. PacePip keeps core features free and offers a single one-time Lifetime Pro unlock with zero ads and zero microtransactions.",
+      "kpis": [
+        {
+          "label": "Billing Model",
+          "value": "One-Time Lifetime Pro"
+        },
+        {
+          "label": "Subscriptions",
+          "value": "Zero Recurring Fees"
+        },
+        {
+          "label": "Consumable IAP",
+          "value": "Zero (Bean-Only Shop)"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Subscription Fitness Apps vs. One-Time Local Utilities",
+          "table": {
+            "headers": [
+              "Factor",
+              "Subscription Step / Shoe Apps",
+              "One-Time Local Utility (PacePip)"
+            ],
+            "rows": [
+              [
+                "3-Year Ownership Cost",
+                "Repeated annual renewals",
+                "Free core or single one-time Lifetime Pro"
+              ],
+              [
+                "In-App Microtransactions",
+                "Often sells coins or energy",
+                "Zero microtransactions (Pip Bean Shop is 100% earned)"
+              ],
+              [
+                "Ad Banners & Trackers",
+                "Common in free tiers",
+                "Zero ads, zero trackers (Data Not Collected)"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I restore Lifetime Pro if I upgrade to a new iPhone?",
+          "a": "Sign into the App Store with the same Apple Account and tap Restore Purchases in PacePip Settings."
+        }
+      ]
+    },
+    "zh": {
+      "title": "2027 拒绝按月扣费：一次性买断制 iPhone 计步与跑鞋里程工具指南",
+      "description": "解析为什么纯本机计步与跑鞋里程记录不需要按月订阅，以及买断制本地优先工具在长期成本与零广告体验上的优势。",
+      "tldr": "计步与跑鞋里程追踪完全依托 iPhone 本机传感器和本地存储，根本不需要昂贵的月费订阅。步豆（PacePip）提供免费核心体验与可选一次性终身买断 Pro，零订阅、零广告、零氪金消耗品。",
+      "kpis": [
+        {
+          "label": "付费模式",
+          "value": "一次性终身买断 Pro"
+        },
+        {
+          "label": "自动续订",
+          "value": "零订阅扣费"
+        },
+        {
+          "label": "氪金内购",
+          "value": "零消耗品（纯步豆小铺）"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "订阅制计步软件 vs. 一次性买断本地工具",
+          "table": {
+            "headers": [
+              "对比维度",
+              "订阅制计步 / 跑步软件",
+              "一次性买断本地工具（步豆）"
+            ],
+            "rows": [
+              [
+                "长期使用成本",
+                "按月或按年持续扣费",
+                "核心免费，可选一次性终身买断 Pro"
+              ],
+              [
+                "氪金消耗品",
+                "常售卖虚拟币或体力",
+                "零氪金消耗品（像素小铺全靠步数兑换）"
+              ],
+              [
+                "广告与追踪",
+                "免费版常见开屏与信息流广告",
+                "零广告、零追踪（Data Not Collected）"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "换新 iPhone 后已买断的终身 Pro 需要重新买吗？",
+          "a": "不需要，登录同一个 Apple 账户在设置中点击「恢复购买」即可免费恢复。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "including-walking-distance-in-running-shoe-mileage",
+    "category": "shoes",
+    "en": {
+      "title": "Should You Include Daily Walking Distance in Your Running Shoe Mileage?",
+      "description": "Decide when to toggle walking distance inclusion on or off for your running shoes — especially if you wear one pair for both commuting and runs.",
+      "tldr": "If you reserve a pair exclusively for running workouts, track running workouts only. If you wear your trainers for daily commuting, travel, or long dog walks as well, toggling on optional walking distance (distanceWalkingRunning) gives a far more honest picture of midsole fatigue.",
+      "kpis": [
+        {
+          "label": "Dedicated Run Pair",
+          "value": "Workouts Only"
+        },
+        {
+          "label": "All-Day Trainer",
+          "value": "Include Walking Distance"
+        },
+        {
+          "label": "HealthKit Type",
+          "value": "distanceWalkingRunning (Optional)"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Quick Decision Rule",
+          "bullets": [
+            "Keep Walking Distance OFF for dedicated race shoes or trainers you only lace up for scheduled runs.",
+            "Turn Walking Distance ON in PacePip's Shoes tab if you wear the same comfortable pair for errands, travel days, and easy jogs.",
+            "Permission stays strictly read-only and on-device — only requested if you manually opt in."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I toggle walking distance per shoe setup?",
+          "a": "Yes. PacePip's Shoes tab lets you control walking distance inclusion and add manual mileage entries anytime."
+        }
+      ]
+    },
+    "zh": {
+      "title": "跑鞋里程统计要不要把日常步行距离算进去？实用判断标准",
+      "description": "区分专鞋专用与一鞋多穿场景，说明何时该在跑鞋里程工具中开启可选的日常步行距离统计。",
+      "tldr": "如果这双跑鞋只在跑步训练时穿，仅统计跑步体能训练即可；如果平时通勤、出差或遛弯也常穿它，开启可选的「计入日常步行距离（distanceWalkingRunning）」能更真实地反映中底寿命消耗。",
+      "kpis": [
+        {
+          "label": "专鞋专用",
+          "value": "仅统计跑步训练"
+        },
+        {
+          "label": "通勤慢跑两用",
+          "value": "建议计入步行距离"
+        },
+        {
+          "label": "权限说明",
+          "value": "可选本机只读"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "两条一眼看懂的选择建议",
+          "bullets": [
+            "竞速鞋或专用于跑步训练的主战鞋：保持步行计入关闭，数据最纯粹。",
+            "日常通勤兼慢跑的万能鞋：在步豆跑鞋页开启「计入日常步行里程」，避免实际中底已疲劳却显示里程偏低。",
+            "该权限默认不开启，仅在你手动勾选后才于本机只读 Apple 健康距离数据。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "以后可以随时关闭步行距离计入吗？",
+          "a": "可以，随时在跑鞋编辑页一键开关，不影响已有的跑步训练记录。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "beginners-5k-10k-running-shoe-mileage-plan",
+    "category": "shoes",
+    "en": {
+      "title": "Beginner 5K & 10K Training Plan: How Many Miles Will Your First Pair Log?",
+      "description": "Estimate total shoe mileage across an 8-week 5K or 10-week 10K plan and celebrate your first 5K/10K pixel trophies locally on iPhone.",
+      "tldr": "A typical 8-week beginner 5K plan logs roughly 80–120 miles (130–190 km), while a 10-week 10K plan adds 150–220 miles (240–350 km). A single 600 km daily trainer easily carries most new runners through both milestones with room to spare.",
+      "kpis": [
+        {
+          "label": "8-Week 5K Plan",
+          "value": "130–190 km Total"
+        },
+        {
+          "label": "10-Week 10K Plan",
+          "value": "240–350 km Total"
+        },
+        {
+          "label": "PacePip Reward",
+          "value": "5K & 10K Pixel Trophies"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "Training Block Mileage Breakdown",
+          "table": {
+            "headers": [
+              "Goal Plan",
+              "Duration",
+              "Weekly Volume",
+              "Total Shoe Mileage Added"
+            ],
+            "rows": [
+              [
+                "First 5K",
+                "8 weeks",
+                "15–24 km / wk",
+                "130–190 km (~25% of 600 km)"
+              ],
+              [
+                "First 10K",
+                "10 weeks",
+                "24–35 km / wk",
+                "240–350 km (~50% of 600 km)"
+              ],
+              [
+                "Half Marathon Build",
+                "12 weeks",
+                "35–55 km / wk",
+                "420–650 km (~1 full shoe cycle)"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does PacePip reward my first 5K or 10K run automatically?",
+          "a": "Yes. When Apple Health logs a 5K or 10K running workout, PacePip automatically unlocks the 5K/10K pixel trophy easter egg on your companion's stage."
+        }
+      ]
+    },
+    "zh": {
+      "title": "新手备战 5K / 10K 跑步计划：第一双跑鞋会消耗多少寿命？",
+      "description": "测算 8 周 5K 与 10 周 10K 训练周期的累计跑鞋里程，了解一双 600 km 日常慢跑鞋能陪你跑完几个阶段。",
+      "tldr": "一份标准的 8 周新手 5K 计划约消耗 130–190 公里跑鞋寿命，10 周 10K 计划约消耗 240–350 公里——一双 600 km 的日常慢跑鞋完全足以陪你稳稳拿下人生第一个 5K 与 10K 奖杯。",
+      "kpis": [
+        {
+          "label": "8 周 5K 计划",
+          "value": "累计 130–190 km"
+        },
+        {
+          "label": "10 周 10K 计划",
+          "value": "累计 240–350 km"
+        },
+        {
+          "label": "步豆彩蛋",
+          "value": "5K / 10K 像素奖杯"
+        }
+      ],
+      "sections": [
+        {
+          "h2": "新手进阶周期跑鞋里程消耗表",
+          "table": {
+            "headers": [
+              "训练目标",
+              "参考周期",
+              "周跑量参考",
+              "累计消耗跑鞋里程"
+            ],
+            "rows": [
+              [
+                "人生首个 5K",
+                "8 周",
+                "15–24 km / 周",
+                "130–190 km（约占 600 km 的 25%）"
+              ],
+              [
+                "首个 10K 完赛",
+                "10 周",
+                "24–35 km / 周",
+                "240–350 km（约占 600 km 的 50%）"
+              ],
+              [
+                "半程马拉松备赛",
+                "12 周",
+                "35–55 km / 周",
+                "420–650 km（约 1 双完整周期）"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "跑完第一个 5K 或 10K 后步豆会自动纪念吗？",
+          "a": "会。当 Apple 健康记录到 5K 或 10K 跑步训练时，步豆会自动在像素舞台点亮对应的 5K / 10K 像素奖杯彩蛋。"
+        }
+      ]
+    }
+  }
+]

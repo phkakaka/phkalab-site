@@ -33,10 +33,22 @@
           "Local-first by default with zero accounts, zero ads, zero tracking SDKs (App Store Data Not Collected), and a one-time Pro purchase with zero subscriptions"
         ],
         "screenshots": [
-          {"src": "/assets/img/dueswap-01-icons.jpg", "caption": "87 custom matte 3D object icons across 9 calibrated scenes & 30-second starter packs"},
-          {"src": "/assets/img/dueswap-02-board.jpg", "caption": "20-segment lifespan board with fast search/sort, usage counts, group batch swap & 4 industrial themes"},
-          {"src": "/assets/img/dueswap-03-catalog.jpg", "caption": "9 scenes, 134 calibrated templates & warm-paper shopping receipt export"},
-          {"src": "/assets/img/dueswap-04-cost.jpg", "caption": "12-month Stats OLED ledger, 90-day cashflow ruler, .dueswap backup & opt-in iCloud private sync"}
+          {
+            "src": "/assets/img/dueswap-01-icons.jpg",
+            "caption": "87 custom matte 3D object icons across 9 calibrated scenes & 30-second starter packs"
+          },
+          {
+            "src": "/assets/img/dueswap-02-board.jpg",
+            "caption": "20-segment lifespan board with fast search/sort, usage counts, group batch swap & 4 industrial themes"
+          },
+          {
+            "src": "/assets/img/dueswap-03-catalog.jpg",
+            "caption": "9 scenes, 134 calibrated templates & warm-paper shopping receipt export"
+          },
+          {
+            "src": "/assets/img/dueswap-04-cost.jpg",
+            "caption": "12-month Stats OLED ledger, 90-day cashflow ruler, .dueswap backup & opt-in iCloud private sync"
+          }
         ],
         "faqs": [
           {
@@ -80,10 +92,22 @@
           "默认纯本机运行、免注册、无广告、无第三方追踪 SDK（符合 App Store Data Not Collected），一次性买断无订阅"
         ],
         "screenshots": [
-          {"src": "/assets/img/dueswap-01-icons.jpg", "caption": "87 款 3D 彩色实体器物图标墙与 30 秒场景新手包"},
-          {"src": "/assets/img/dueswap-02-board.jpg", "caption": "20 格寿命看板：极速搜索排序、按次计数、同组批量换新与 4 套工业涂装"},
-          {"src": "/assets/img/dueswap-03-catalog.jpg", "caption": "9 大场景 134 款精校模板与暖纸工业风采购小票长图"},
-          {"src": "/assets/img/dueswap-04-cost.jpg", "caption": "12 个月盘点流水、90 天机械标尺、.dueswap 打包备份与可选 iCloud 私有同步"}
+          {
+            "src": "/assets/img/dueswap-01-icons.jpg",
+            "caption": "87 款 3D 彩色实体器物图标墙与 30 秒场景新手包"
+          },
+          {
+            "src": "/assets/img/dueswap-02-board.jpg",
+            "caption": "20 格寿命看板：极速搜索排序、按次计数、同组批量换新与 4 套工业涂装"
+          },
+          {
+            "src": "/assets/img/dueswap-03-catalog.jpg",
+            "caption": "9 大场景 134 款精校模板与暖纸工业风采购小票长图"
+          },
+          {
+            "src": "/assets/img/dueswap-04-cost.jpg",
+            "caption": "12 个月盘点流水、90 天机械标尺、.dueswap 打包备份与可选 iCloud 私有同步"
+          }
         ],
         "faqs": [
           {
@@ -111,7 +135,7 @@
     },
     "datemap": {
       "id": "datemap",
-      "software_version": "1.34",
+      "software_version": "1.36",
       "app_store_id": "6815423476",
       "app_store_url": "https://apps.apple.com/app/id6815423476",
       "icon": "/assets/img/icon-datemap.png?v=20261231",
@@ -119,31 +143,44 @@
       "en": {
         "name": "DateMap",
         "full_name": "DateMap — Whole-Month Calendar Widget",
-        "tagline": "Whole-month Home Screen widgets with multi-day bars & Apple Reminders sync",
-        "short_desc": "See your entire month directly on your iPhone Home Screen — daily titles inside each day cell, continuous multi-day color bars, lunar & holiday badges, two-way Apple Reminders sync, and strong alarm toggle for critical events.",
-        "hero_desc": "Apple's built-in calendar widget only shows dots or a narrow list. DateMap puts a true whole-month grid right on your iPhone Home Screen with readable daily text, continuous multi-day color ribbons, two-way Apple Calendar & Reminders sync, and optional strong alarms for must-not-miss schedules.",
+        "tagline": "Whole-month Home Screen widgets, on-device photo OCR, Focus calendar groups & Apple Reminders sync (v1.36)",
+        "short_desc": "See your entire month directly on your iPhone Home Screen — readable daily titles inside each day cell, continuous multi-day color bars, on-device photo/screenshot OCR event creation, .ics import/RSVP, calendar groups linked to Focus modes, drag-to-reschedule day timeline, global holidays & ISO week numbers, morning briefing, and all-day strong alarms.",
+        "hero_desc": "Apple's built-in calendar widget only shows dots or a narrow list. DateMap v1.36 (evolving through the 1.36/1.37 series) puts a true whole-month grid right on your iPhone Home Screen with readable daily text, continuous multi-day color ribbons, on-device photo & screenshot OCR event creation, .ics invite import/RSVP, calendar groups linked to iOS Focus modes, drag-to-reschedule day timeline, global multi-country holidays & ISO week numbers, morning briefing, two-way Apple Calendar & Reminders sync via EventKit, and per-event all-day strong alarms.",
         "pricing_note": "Free core experience — one-time purchase, no subscription (see App Store for local pricing).",
         "highlights": [
-          "True whole-month Home Screen widget displaying readable daily titles inside each cell",
-          "Continuous multi-day color bars spanning trips, sprints, shifts, and vacations",
-          "Built-in lunar dates, public holidays, and adjusted workday badges",
-          "On-device two-way sync with Apple Calendar & Apple Reminders via EventKit",
-          "Per-event strong alarm toggle so critical reminders never slip away silently",
-          "Zero ads, zero account, zero developer server — 100% private on your iPhone"
+          "True whole-month Home Screen widget displaying readable daily titles inside each cell with continuous multi-day color bars",
+          "On-device photo & screenshot OCR event creation, .ics calendar invite import/RSVP, and quick event templates",
+          "Calendar Groups linked to iOS Focus modes: bind separate work or personal calendar sets to different Home Screen widgets",
+          "Drag-to-reschedule day timeline with undo toast, global multi-country public holidays, lunar/workday badges, and ISO week numbers",
+          "On-device two-way sync with Apple Calendar & Apple Reminders via EventKit, plus morning briefing and per-event all-day strong alarms",
+          "Zero ads, zero account, zero developer server — 100% private on your iPhone with optional iCloud KVS preference sync"
         ],
         "screenshots": [
-          {"src": "/assets/img/datemap-01-month.jpg", "caption": "Whole-month grid with readable daily titles and continuous multi-day bars"},
-          {"src": "/assets/img/datemap-02-widgets.jpg", "caption": "Full-size Home Screen monthly calendar widgets"},
-          {"src": "/assets/img/datemap-03-themes.jpg", "caption": "Harmonized minimal themes with matching widgets"}
+          {
+            "src": "/assets/img/datemap-01-month.jpg",
+            "caption": "Whole-month grid with readable daily titles and continuous multi-day bars"
+          },
+          {
+            "src": "/assets/img/datemap-02-widgets.jpg",
+            "caption": "Full-size Home Screen monthly calendar widgets"
+          },
+          {
+            "src": "/assets/img/datemap-03-themes.jpg",
+            "caption": "Harmonized minimal themes with matching widgets"
+          }
         ],
         "faqs": [
           {
             "q": "Does DateMap sync with Apple Calendar and Apple Reminders?",
-            "a": "Yes. DateMap uses Apple's native EventKit framework on-device to provide real-time two-way sync with both Apple Calendar and Apple Reminders, without uploading your schedule to any third-party server."
+            "a": "Yes. DateMap uses Apple's native EventKit framework on-device to provide real-time two-way sync with both Apple Calendar and Apple Reminders, plus .ics invite import/RSVP and Focus-linked calendar groups."
+          },
+          {
+            "q": "How does on-device photo OCR event creation work?",
+            "a": "Snap a photo or pick a screenshot of a poster, flight, or timetable — DateMap extracts dates, times, and titles strictly on-device with Apple Vision OCR to create a calendar event in one tap with zero server upload."
           },
           {
             "q": "How does DateMap help prevent missing important reminders?",
-            "a": "For high-priority events or reminders that you cannot afford to swipe away silently, you can switch an individual entry to strong alarm mode for persistent alerting."
+            "a": "DateMap combines a daily morning briefing with per-event strong alarm mode (including all-day strong alarms) so critical schedules never slip away silently."
           },
           {
             "q": "Is DateMap a subscription app?",
@@ -154,31 +191,44 @@
       "zh": {
         "name": "月览日历",
         "full_name": "月览日历（DateMap）— 整月桌面小组件与日程视图",
-        "tagline": "整月桌面小组件，格子直显每日日程与跨天色带",
-        "short_desc": "iPhone 主屏直接铺开完整月视图：格子里直显日程标题与跨天连续色带、农历与法定节假日放假调休标识、Apple 提醒事项双向同步、重要日程单条切强闹钟。",
-        "hero_desc": "告别只能看小圆点的系统日历小组件。月览日历把清晰可读的整月日程格子直接搬上 iPhone 桌面，支持跨天连续色带、农历节假日与放假调休角标、Apple 日历与提醒事项本机双向同步，以及重要日程单条切换强闹钟，彻底防止重要事项被顺手滑掉。",
+        "tagline": "整月桌面小组件、端侧拍照 OCR 建日程、Focus 日历组与强闹钟（v1.36）",
+        "short_desc": "iPhone 主屏直接铺开完整月视图：格子里直显日程标题与跨天连续色带、纯端侧拍照/截屏 OCR 识图建日程、.ics 导入与 RSVP、日历组与 Focus 专注模式联动、日时间轴拖拽改期、全球多国节假日与 ISO 周数、晨间简报及全天强闹钟。",
+        "hero_desc": "告别只能看小圆点的系统日历小组件。月览日历 v1.36（持续迭代 1.36/1.37 系列）把清晰可读的整月日程格子直接搬上 iPhone 桌面，集成跨天连续色带、端侧拍照 OCR 识图建日程、.ics 邀请导入/RSVP、日历组与 Focus 专注模式联动、日时间轴拖拽改期、全球多国节假日与 ISO 周数、晨间简报、Apple 日历与提醒事项本机双向同步，以及重要日程单条/全天强闹钟。",
         "pricing_note": "核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。",
         "highlights": [
-          "真正的大号整月桌面小组件：每个日期格直接显示日程文字，不止是小圆点",
-          "跨天连续色带：出差、旅行、排班、假期在月视图里横向贯通，一目了然",
-          "内置农历、二十四节气与中国法定节假日「休 / 班」调休标识",
-          "基于系统 EventKit 本机直连：与 Apple 日历、Apple 提醒事项实时双向同步",
-          "重要日程单条切强闹钟：关键会议、缴费、出行提醒不怕通知横幅一滑就忘",
-          "无广告、无账号、无开发者服务器，数据只留在你的 iPhone 与 iCloud"
+          "真正的大号整月桌面小组件：每个日期格直接显示日程文字，跨天连续色带一眼贯穿出差、假期与排班",
+          "端侧拍照/截屏 OCR 识图一键建日程、.ics 日历邀请导入/RSVP 与快速日程模板",
+          "日历组 + Focus 专注模式联动：不同桌面小组件可绑定独立工作/生活日历组，按专注状态自动切换",
+          "日时间轴拖拽改期与撤销提示条，内置全球多国节假日、农历放假调休标识与 ISO 周数",
+          "基于系统 EventKit 本机直连 Apple 日历与提醒事项双向同步，配晨间简报与重要日程全天强闹钟",
+          "无广告、无账号、无开发者服务器，数据只留在你的 iPhone 与个人 iCloud"
         ],
         "screenshots": [
-          {"src": "/assets/img/datemap-01-month.jpg", "caption": "整月视图与跨天连续色带"},
-          {"src": "/assets/img/datemap-02-widgets.jpg", "caption": "iPhone 主屏整月桌面小组件"},
-          {"src": "/assets/img/datemap-03-themes.jpg", "caption": "多套克制配色主题与桌面联动"}
+          {
+            "src": "/assets/img/datemap-01-month.jpg",
+            "caption": "整月视图与跨天连续色带"
+          },
+          {
+            "src": "/assets/img/datemap-02-widgets.jpg",
+            "caption": "iPhone 主屏整月桌面小组件"
+          },
+          {
+            "src": "/assets/img/datemap-03-themes.jpg",
+            "caption": "多套克制配色主题与桌面联动"
+          }
         ],
         "faqs": [
           {
-            "q": "月览日历需要重新录入日程吗？支持 Apple 提醒事项吗？",
-            "a": "不需要重新录入。月览日历通过 iOS 原生 EventKit 直接本机双向同步 Apple 日历和 Apple 提醒事项，勾选完成或修改时间都会即时同步。"
+            "q": "月览日历需要重新录入日程吗？支持 Apple 提醒事项和 .ics 导入吗？",
+            "a": "不需要重新录入。月览日历通过 iOS 原生 EventKit 本机双向同步 Apple 日历和 Apple 提醒事项，同时支持 .ics 邀请文件导入/RSVP 与 Focus 专注模式日历组联动。"
+          },
+          {
+            "q": "拍照 OCR 识图建日程会把图片上传云端吗？",
+            "a": "绝不上传。拍照与截屏识别全程在 iPhone 端侧完成，零开发者服务器。"
           },
           {
             "q": "为什么说重要日程不容易错过？",
-            "a": "系统普通通知横幅很容易被无意识划掉。月览日历支持针对单条关键日程切换为强闹钟提醒模式，确保关键节点一定能叫醒你。"
+            "a": "月览日历提供每日晨间简报与单条/全天强闹钟提醒模式，确保关键节点一定能叫醒你。"
           },
           {
             "q": "月览日历是订阅制还是买断制？",
@@ -189,7 +239,7 @@
     },
     "oncehad": {
       "id": "oncehad",
-      "software_version": "1.1.0",
+      "software_version": "1.2.0",
       "app_store_id": "6832196270",
       "app_store_url": "https://apps.apple.com/app/id6832196270",
       "icon": "/assets/img/icon-oncehad.png?v=20261231",
@@ -197,87 +247,111 @@
       "en": {
         "name": "OnceHad",
         "full_name": "OnceHad — Phone, Earbuds & Watch Timeline Archive",
-        "tagline": "Offline personal archive & automatic cost-per-day timeline for phones, earbuds, and smartwatches (v1.1.0)",
-        "short_desc": "Log every phone, pair of earbuds, and smartwatch you have owned. Auto-match specs from 3,600+ built-in models, compute automatic cost-per-day timelines, export watermark-free high-res posters, and display Home Screen widgets — 100% offline.",
-        "hero_desc": "Every phone, pair of earbuds, and watch you carried marked a chapter of your life. OnceHad v1.1.0 (actively evolving across the 1.1/1.2 series) turns your personal hardware history into a tactile, dot-matrix timeline archive with 3,600+ built-in offline device specs, automatic daily ownership cost timelines, and watermark-free HD timeline posters — stored strictly on your iPhone.",
+        "tagline": "On-device EXIF memory scan, cost-per-day timeline & museum showcase for phones, earbuds & watches (v1.2.0)",
+        "short_desc": "Log every phone, pair of earbuds, and smartwatch you have owned. One-tap current-iPhone auto-detect + pure on-device photo EXIF scan to rediscover past phones with zero uploads, 3,600+ offline specs, 100/365/730/1000-day milestone cards, museum display-case detail view, 3:4/9:16/16:9 watermark-free posters, hide-amount privacy toggle, 10-second dot-matrix animated timeline video, 6 currencies, and private iCloud document backup.",
+        "hero_desc": "Every phone, pair of earbuds, and watch you carried marked a chapter of your life. OnceHad v1.2.0 turns your personal hardware history into a tactile museum archive: auto-detect your current iPhone in one tap or scan local photo EXIF metadata strictly on-device (zero photo uploads) to rediscover past phones automatically, match 3,600+ offline specs, celebrate 100/365/730/1000-day ownership milestones, inspect a museum display-case detail view, export 3:4 / 9:16 / 16:9 watermark-free posters or 10-second animated dot-matrix timeline videos, hide monetary amounts end-to-end when sharing, display 6 currencies, and back up locally or to your private iCloud document folder.",
         "pricing_note": "Free core experience — one-time purchase, no subscription (see App Store for local pricing).",
         "highlights": [
-          "Focused on phones, earbuds/headphones, and smartwatches you have owned",
-          "Expanded offline database of 3,600+ models with automatic hardware spec matching",
-          "Automatic cost-per-day timeline, active service duration, resale recovery, and total spend insights",
-          "Watermark-free HD timeline poster export (1080×2700) & crisp Device Spec Cards",
-          "Home Screen widgets showing active devices and days in service",
-          "100% local offline archive with local file backup & restore — zero accounts, zero cloud uploads, zero ads"
+          "Zero-typing recall: one-tap current iPhone auto-detection + pure on-device photo EXIF scan to rediscover past phones automatically with zero photo uploads",
+          "Expanded offline catalog of 3,600+ phones, earbuds/headphones, and smartwatches with automatic spec matching",
+          "Automatic cost-per-day timeline across 6 display currencies, museum display-case detail page, and 100 / 365 / 730 / 1000-day veteran milestone cards",
+          "Watermark-free multi-aspect HD posters (3:4, 9:16, 16:9) + 10-second animated dot-matrix lifeline short video export (Pro)",
+          "End-to-end Hide Amounts privacy toggle for sharing clean timelines without revealing spend, plus Home & Lock Screen widgets",
+          "Local-first archive with portable local backup and optional private iCloud document backup — zero accounts, zero developer servers, zero ads"
         ],
         "screenshots": [
-          {"src": "/assets/img/oncehad-01-home.jpg", "caption": "Personal phone, earbuds & watch collection board"},
-          {"src": "/assets/img/oncehad-02-library.jpg", "caption": "3,600+ offline model catalog with automatic spec matching"},
-          {"src": "/assets/img/oncehad-03-poster.jpg", "caption": "Watermark-free HD timeline poster studio"},
-          {"src": "/assets/img/oncehad-04-insights.jpg", "caption": "Automatic daily cost-per-day & ownership duration insights"}
+          {
+            "src": "/assets/img/oncehad-01-home.jpg",
+            "caption": "Personal phone, earbuds & watch collection board"
+          },
+          {
+            "src": "/assets/img/oncehad-02-library.jpg",
+            "caption": "3,600+ offline model catalog with automatic spec matching"
+          },
+          {
+            "src": "/assets/img/oncehad-03-poster.jpg",
+            "caption": "Watermark-free HD timeline poster studio"
+          },
+          {
+            "src": "/assets/img/oncehad-04-insights.jpg",
+            "caption": "Automatic daily cost-per-day & ownership duration insights"
+          }
         ],
         "faqs": [
           {
+            "q": "How does on-device photo EXIF scanning find my past phones?",
+            "a": "With your read-only permission, OnceHad inspects device model EXIF tags inside your local photo library strictly on your iPhone to reconstruct which phones you used and when — zero photos or metadata ever leave your device."
+          },
+          {
             "q": "Which device categories is OnceHad designed for?",
-            "a": "OnceHad is crafted specifically for phones, earbuds/headphones, and smartwatches, backed by an expanded offline catalog of 3,600+ models with auto-matched specs."
+            "a": "OnceHad is crafted specifically for phones, earbuds/headphones, and smartwatches, backed by an offline catalog of 3,600+ models with auto-matched specs and 6 currency display options."
           },
           {
-            "q": "How is daily ownership cost calculated?",
-            "a": "OnceHad automatically calculates real cost per day along your timeline using your purchase price (minus optional resale value when retired) divided by total active days in service."
+            "q": "Can I export multi-aspect posters or videos without showing how much I spent?",
+            "a": "Yes. OnceHad exports watermark-free 3:4, 9:16, and 16:9 posters, 100/365/730/1000-day milestone cards, and 10-second dot-matrix lifeline videos (Pro), with an end-to-end Hide Amounts toggle for privacy."
           },
           {
-            "q": "Are exported timeline posters watermark-free?",
-            "a": "Yes. OnceHad exports crisp, high-resolution timeline posters and device spec cards without any intrusive watermark."
-          },
-          {
-            "q": "Does OnceHad upload my device history to a server?",
-            "a": "Never. All records stay 100% offline on your iPhone, with local file backup and restore when you upgrade to a new iPhone."
+            "q": "Does OnceHad upload my device history to a developer server?",
+            "a": "Never. All records stay locally on your iPhone with portable local file backup and optional private iCloud document backup — zero accounts and zero developer servers."
           }
         ]
       },
       "zh": {
         "name": "数码收藏盒",
         "full_name": "数码收藏盒（OnceHad）— 手机、耳机与电子手表换机时间线",
-        "tagline": "离线本机记录历代手机、耳机与电子手表，3,600+ 机型库与自动日均成本时间线（v1.1.0）",
-        "short_desc": "整理你用过的每一台手机、每一副耳机与每一块电子手表：内置 3,600+ 款机型参数自动匹配，自动生成日均持有成本时间线，一键导出高清无水印换机海报与桌面小组件，纯本机离线。",
-        "hero_desc": "每一台陪伴过你的手机、耳机与电子手表，都是一段清晰的生活坐标。数码收藏盒 v1.1.0（持续演进迭代）内置 3,600+ 款离线机型参数库，自动核算真实日均持有成本时间线与服役时长，支持一键导出高清无水印换机时间线海报与桌面小组件，所有档案纯本机离线保存，零订阅无广告。",
+        "tagline": "本机识别 + 纯端侧相册 EXIF 找回旧手机、自动日均成本与博物馆陈列柜（v1.2.0）",
+        "short_desc": "整理你用过的每一台手机、每一副耳机与每一块电子手表：内置 3,600+ 款机型库，支持本机自动识别一键入盒与纯端侧相册 EXIF 扫描回忆旧手机（零上传）、100/365/730/1000 天钉子户里程碑卡、博物馆陈列柜详情页、3:4/9:16/16:9 多比例无水印海报、全链路隐藏金额脱敏、10 秒点阵动态生命线短视频、6 币种展示与 iCloud 私有文档备份。",
+        "hero_desc": "每一台陪伴过你的手机、耳机与电子手表，都是一段清晰的生活坐标。数码收藏盒 v1.2.0 带来零输入回忆建档：一键识别当前 iPhone 入盒，并支持纯端侧扫描相册 EXIF 自动回忆曾用旧手机（照片绝不上传）；内置 3,600+ 款离线机型参数库、博物馆陈列柜详情页、100/365/730/1000 天钉子户里程碑卡、3:4 / 9:16 / 16:9 多比例高清无水印海报、全链路隐藏金额隐私脱敏、10 秒点阵动态生命线短视频（Pro）、6 币种展示与 iCloud 私有文档备份，零订阅无广告。",
         "pricing_note": "核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。",
         "highlights": [
-          "专注记录个人历代手机、耳机与电子手表，构建清晰的换机时间线",
-          "持续扩充至 3,600+ 款内置离线机型参数库，选定型号即自动补全核心规格",
-          "自动日均持有成本时间线、服役天数、二手残值回血与历年累计投入统计",
-          "一键导出 1080×2700 高清无水印换机时间线海报与设备规格卡片",
-          "支持 iPhone 桌面小组件，实时展示现役设备与已服役天数",
-          "纯本机离线存储与本地文件备份恢复：不登账号、不传云端、无广告"
+          "零输入回忆建档：当前 iPhone 一键识别入盒 + 纯端侧相册 EXIF 扫描自动找回历代旧手机（照片绝不上传）",
+          "持续扩充至 3,600+ 款内置离线机型参数库，专注手机、耳机与电子手表三类随身数码",
+          "自动日均持有成本时间线（支持 6 币种展示不篡改原价）、博物馆陈列柜详情页与 100 / 365 / 730 / 1000 天钉子户里程碑卡",
+          "免费导出 3:4 / 9:16 / 16:9 多比例高清无水印海报，Pro 解锁 10 秒点阵动态生命线短视频",
+          "全链路「隐藏金额」隐私脱敏开关，晒图分享不露价格，配桌面与锁屏小组件",
+          "本地文件备份 + 可选 iCloud 私有文档备份：免账号、无开发者服务器、无广告"
         ],
         "screenshots": [
-          {"src": "/assets/img/oncehad-01-home.jpg", "caption": "手机、耳机与电子手表个人收藏总览"},
-          {"src": "/assets/img/oncehad-02-library.jpg", "caption": "3,600+ 款离线机型参数自动匹配"},
-          {"src": "/assets/img/oncehad-03-poster.jpg", "caption": "高清无水印换机时间线海报工坊"},
-          {"src": "/assets/img/oncehad-04-insights.jpg", "caption": "自动日均持有成本时间线与服役时长统计"}
+          {
+            "src": "/assets/img/oncehad-01-home.jpg",
+            "caption": "手机、耳机与电子手表个人收藏总览"
+          },
+          {
+            "src": "/assets/img/oncehad-02-library.jpg",
+            "caption": "3,600+ 款离线机型参数自动匹配"
+          },
+          {
+            "src": "/assets/img/oncehad-03-poster.jpg",
+            "caption": "高清无水印换机时间线海报工坊"
+          },
+          {
+            "src": "/assets/img/oncehad-04-insights.jpg",
+            "caption": "自动日均持有成本时间线与服役时长统计"
+          }
         ],
         "faqs": [
           {
+            "q": "相册 EXIF 扫描回忆旧手机会上传我的照片吗？",
+            "a": "绝不上传。扫描仅在你授权后于 iPhone 纯端侧读取照片元数据中的拍摄机型与时间，还原你用过的旧手机时间线，零照片离开本机。"
+          },
+          {
             "q": "数码收藏盒主要记录哪些设备？",
-            "a": "专注记录手机、耳机与电子手表三类随身数码设备，内置 3,600+ 款离线机型参数库，输入型号即可自动匹配核心规格。"
+            "a": "专注记录手机、耳机与电子手表三类随身数码设备，内置 3,600+ 款离线机型参数库并支持 6 币种展示。"
           },
           {
-            "q": "日均持有成本是怎么算出来的？",
-            "a": "按「（入手价 − 可选二手残值）÷ 实际服役天数」自动实时核算并呈现在换机时间线上，让你一眼看清哪台设备用得最值。"
+            "q": "分享换机海报或 10 秒动态生命线短视频时可以隐藏购买金额吗？",
+            "a": "可以。v1.2.0 提供全链路「隐藏金额」隐私脱敏开关，支持 3:4 / 9:16 / 16:9 多比例无水印海报、100/365/730/1000 天钉子户纪念卡与 10 秒点阵动态短视频（Pro）。"
           },
           {
-            "q": "导出的换机时间线海报有水印吗？",
-            "a": "没有。支持导出 1080×2700 高清无水印换机时间线海报以及浅色/深色设备参数卡，适合个人归档与分享。"
-          },
-          {
-            "q": "我的购买价格和设备档案会上传云端吗？",
-            "a": "不会。数码收藏盒采用纯本机离线架构，无账号、无云端上传，换新机时可通过本地备份文件完整迁移。"
+            "q": "我的设备档案怎么备份迁移？",
+            "a": "支持本地备份文件导出与可选 Apple iCloud 私有文档备份，无账号、无开发者后台服务器。"
           }
         ]
       }
     },
     "mistatlas": {
       "id": "mistatlas",
-      "software_version": "1.0",
+      "software_version": "1.1",
       "coming_soon": false,
       "app_store_id": "6853920561",
       "app_store_url": "https://apps.apple.com/app/id6853920561",
@@ -286,76 +360,82 @@
       "en": {
         "name": "MistAtlas",
         "full_name": "MistAtlas — Game-Inspired Fog Exploration Map",
-        "tagline": "Clear real-world map fog with Pixel Realm (Free Default) and 3 Pro collector skins",
-        "short_desc": "Turn every walk, bike ride, and trip into a living adventure map: Pixel Realm (Free Default) plus 3 MistAtlas Pro collector skins (Parchment Atlas, Cyber Neon, Ink Scroll), real-time fog clearing while using the app (When In Use location), explored area (km²) & regional achievements, theme-synced Home Screen widgets, and on-device WGS-84 footprint storage.",
-        "hero_desc": "Clear the fog of the real world one street at a time. MistAtlas launches free with the Pixel Realm default skin, while MistAtlas Pro unlocks three original collector vector skins (Parchment Atlas, Cyber Neon, and Ink Scroll). Real-time fog clearing and personal exploration tracking work while using the app (foreground When In Use location only; pauses automatically when the screen locks), with km / km² stats, Small & Medium WidgetKit widgets, on-device WGS-84 footprint storage, and on-demand public vector tiles from OpenFreeMap (tiles.openfreemap.org).",
+        "tagline": "Clear real-world map fog with 4 original game skins, history backfill, Live Activities & Timelapse postcards (v1.1)",
+        "short_desc": "Turn every walk, bike ride, and trip into a living adventure map: Pixel Realm (Free Default) + 3 MistAtlas Pro collector skins (Parchment Atlas, Cyber Neon, Ink Scroll), optional background fog clearing & Live Activities, zero-upload history backfill from Apple Fitness / GPX / KML / local photo GPS, dirty-track cleanup & fog eraser, 16 4x4 pixel badges, pixel memory pins, Timelapse MP4 postcards, offline map packs, private iCloud sync, and companion watch radar evolution.",
+        "hero_desc": "Clear the fog of the real world one street at a time. MistAtlas v1.1 launches free with Pixel Realm and unlocks 3 Pro collector skins (Parchment Atlas, Cyber Neon, Ink Scroll) alongside 12 major upgrades: optional background fog clearing & Lock Screen Live Activities, one-tap zero-upload history backfill from Apple Fitness workouts, GPX/KML tracks, and local photo GPS EXIF, dirty-track deletion & fog eraser, 16 4x4 pixel achievement badges, pixel memory pins, HD Timelapse MP4 fog-clearing postcards, offline map packs, optional private iCloud sync, and evolving companion watch pixel radar — with base vector tiles loaded on demand from OpenFreeMap (tiles.openfreemap.org).",
         "pricing_note": "Free default skin: Pixel Realm. MistAtlas Pro offers Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or Lifetime ($24.99 one-time) to unlock Parchment Atlas, Cyber Neon, and Ink Scroll collector skins (see App Store for local pricing).",
         "highlights": [
-          "Pixel Realm (Free Default) + 3 MistAtlas Pro collector vector skins: Parchment Atlas, Cyber Neon, and Ink Scroll",
-          "Real-time fog clearing and personal exploration tracking while using the app (foreground When In Use location only; pauses automatically when the screen locks)",
-          "Explored area (km²), total distance (km), and regional achievement milestones",
-          "Native Small & Medium WidgetKit Home Screen widgets that dynamically switch colors with your active map skin",
-          "On-device local privacy architecture: standard WGS-84 GPS footprints stay strictly on your iPhone with zero accounts, zero developer servers, and zero ad tracking",
-          "Base vector map tiles and glyphs load on demand from public OpenFreeMap (tiles.openfreemap.org) without sending any user identity or GPS history",
-          "Flexible Pro options: Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing"
+          "Pixel Realm (Free Default) + 3 MistAtlas Pro collector vector skins (Parchment Atlas, Cyber Neon, Ink Scroll) with auto dark mode at sunset",
+          "Optional background fog clearing & Lock Screen Live Activities, plus evolving companion watch pixel fog radar",
+          "One-tap zero-upload history backfill: import Apple Fitness workouts, GPX/KML files, and local photo GPS EXIF strictly on-device to illuminate past cities",
+          "Track hygiene tools: delete dirty GPS drift spikes and clean errant fog paths with the built-in Fog Eraser",
+          "Explorer Passport with 16 4x4 pixel achievement badges, pixel memory pins, daily side quests, and HD Timelapse MP4 postcard export",
+          "Offline map packs for signal-free travel + optional private iCloud sync (your own Apple iCloud container, zero developer servers)",
+          "On-device WGS-84 privacy with zero accounts and zero ads; base vector tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without sending GPS history"
         ],
         "screenshots": [
-          {"src": "/assets/img/mistatlas-preview.svg", "caption": "Pixel Realm (Free Default) plus 3 MistAtlas Pro collector skins: Parchment Atlas, Cyber Neon & Ink Scroll"}
+          {
+            "src": "/assets/img/mistatlas-preview.svg",
+            "caption": "Pixel Realm (Free Default) plus 3 MistAtlas Pro collector skins: Parchment Atlas, Cyber Neon & Ink Scroll"
+          }
         ],
         "faqs": [
           {
             "q": "Which map skins are free and which require MistAtlas Pro?",
-            "a": "Pixel Realm is included free as the default launch skin. MistAtlas Pro unlocks the three collector vector map skins — Parchment Atlas, Cyber Neon, and Ink Scroll — via Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime ($24.99) purchase (see App Store for local pricing)."
+            "a": "Pixel Realm is included free as the default skin. MistAtlas Pro unlocks Parchment Atlas, Cyber Neon, and Ink Scroll plus Pro explorer capabilities via Monthly (.99/mo), Annual (.99/yr with 7-day free trial), or one-time Lifetime (.99) purchase (see App Store for local pricing)."
           },
           {
-            "q": "How does location tracking work in MistAtlas v1.0?",
-            "a": "Real-time fog clearing and personal exploration tracking work while using the app (foreground When In Use location only; tracking pauses automatically when the screen locks)."
+            "q": "Can I import my past travels into MistAtlas without uploading files to a server?",
+            "a": "Yes. MistAtlas v1.1 imports Apple Fitness workouts, GPX/KML tracks, and local photo GPS EXIF strictly on-device with zero uploads, and includes dirty-track deletion plus a Fog Eraser to clean GPS drift spikes."
           },
           {
-            "q": "Where are my GPS coordinates and travel footprints stored?",
-            "a": "Strictly in on-device local storage on your iPhone using standard WGS-84 coordinates. Zero accounts, zero ads, and zero uploads to any developer server. Public vector map tiles and glyphs are fetched on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history."
+            "q": "Does MistAtlas v1.1 support background fog clearing, offline map packs, and private iCloud sync?",
+            "a": "Yes. v1.1 adds optional background fog clearing with Lock Screen Live Activities, downloadable offline map packs, HD Timelapse MP4 postcards, 16 4x4 pixel badges, pixel memory pins, and optional private iCloud sync strictly inside your personal Apple iCloud container (zero developer servers)."
           },
           {
-            "q": "Which area and distance units are supported in v1.0?",
-            "a": "MistAtlas v1.0 tracks explored distance in kilometers (km) and explored area in square kilometers (km²), alongside regional achievement milestones and Small/Medium Home Screen widgets."
+            "q": "What units and map tiles does MistAtlas use?",
+            "a": "MistAtlas tracks explored area in km² and distance in km, with Small & Medium WidgetKit widgets. Base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history."
           }
         ]
       },
       "zh": {
         "name": "迷雾图志",
         "full_name": "迷雾图志（MistAtlas）— 游戏风足迹迷雾探索地图",
-        "tagline": "像素大陆免费默认首发 + 3 套 Pro 典藏矢量皮肤，使用期间实时驱散迷雾",
-        "short_desc": "把每一次散步、骑行与旅行走成真实冒险地图：默认免费开放 Pixel Realm（像素大陆），MistAtlas Pro 解锁羊皮纸图志、赛博霓虹、水墨长卷三套典藏皮肤；使用 App 期间实时驱散迷雾与统计面积（km²）/ 里程（km），全部 WGS-84 足迹严格存于本机设备本地。",
-        "hero_desc": "一步步点亮现实世界的未知迷雾。迷雾图志（MistAtlas）免费版默认开放像素大陆（Pixel Realm）皮肤，升级 MistAtlas Pro 即可解锁羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）、水墨长卷（Ink Scroll）三套典藏矢量皮肤。使用 App 期间实时驱散迷雾与记录个人探索轨迹（仅用前台定位，屏幕关闭自动挂起），支持 km / km² 统计、随皮肤换色的桌面小组件，全部足迹仅存本机本地，底图按需向 OpenFreeMap（tiles.openfreemap.org）加载公共矢量瓦片。",
+        "tagline": "4 套原创游戏风皮肤、历史足迹一键回溯、后台破雾灵动岛与 Timelapse 明信片（v1.1）",
+        "short_desc": "把现实世界变成你的游戏迷雾地图：免费默认「像素大陆」+ 3 套 Pro 典藏皮肤（羊皮纸图志、赛博霓虹、水墨长卷），v1.1 重磅升级后台破雾与灵动岛、Apple 健身/GPX/KML/相册 GPS 零上传一键回溯、脏轨迹删除与迷雾橡皮擦、16 枚 4×4 像素勋章、像素记忆图钉、Timelapse MP4 破雾明信片、离线地图包、个人 iCloud 私有同步与手表端像素迷雾雷达演进。",
+        "hero_desc": "每走过一条街道，就为现实世界驱散一片战争迷雾。迷雾图志 v1.1 免费开放像素大陆（Pixel Realm）并由 MistAtlas Pro 解锁三套典藏矢量皮肤，带来 12 项核心升级：可选后台破雾与锁屏灵动岛、Apple 健身记录 / GPX / KML 与本地相册 GPS 照片零上传一键回溯、脏轨迹删除与迷雾橡皮擦、16 枚 4×4 像素勋章墙、像素记忆图钉、高清 Timelapse MP4 破雾明信片、离线地图包、个人 iCloud 私有同步及手表端像素迷雾雷达演进；底图按需向 OpenFreeMap（tiles.openfreemap.org）加载公共矢量瓦片，零账号零广告。",
         "pricing_note": "免费版默认开放 Pixel Realm（像素大陆）；MistAtlas Pro 支持按月（$1.99/月）、按年（$12.99/年，含 7 天免费试用）订阅或一次性终身买断（$24.99），解锁羊皮纸图志、赛博霓虹、水墨长卷三套典藏皮肤（以 App Store 当地实际显示为准）。",
         "highlights": [
-          "像素大陆（Pixel Realm，免费默认首发）+ MistAtlas Pro 三套典藏矢量皮肤：羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）、水墨长卷（Ink Scroll）",
-          "使用 App 期间实时驱散迷雾与记录个人探索轨迹（仅用前台定位，屏幕关闭自动挂起）",
-          "精准统计已探索面积（km²）、累计里程（km）与区域解锁成就",
-          "原生 WidgetKit 桌面小组件（小号 / 中号），随当前地图皮肤实时联动换色",
-          "本机本地隐私存储：全部标准 WGS-84 定位足迹仅存于你的设备本地，零账号、零开发者服务器、零广告追踪",
-          "地图底图按需向第三方公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片与字形，绝不发送用户身份或历史轨迹",
-          "灵活 Pro 方案：月付 $1.99、年付 $12.99（含 7 天免费试用）或一次性终身买断 $24.99（以 App Store 当地实际显示为准）"
+          "4 套原创游戏风矢量皮肤：像素大陆（Pixel Realm 免费默认）+ 羊皮纸图志、赛博霓虹、水墨长卷 3 套 Pro 典藏皮肤（支持日落自动暗夜）",
+          "可选后台破雾与锁屏灵动岛实时展示探索状态，并持续演进手表端像素迷雾雷达",
+          "全量历史足迹零上传一键回溯：纯端侧导入 Apple 健身记录、GPX / KML 轨迹与本地相册 GPS 照片，瞬间点亮多年去过的城市",
+          "轨迹净化工具：支持删除脏轨迹与迷雾橡皮擦，轻松清理漂移飞线不毁图",
+          "探索者护照：16 枚 4×4 像素勋章墙、像素记忆图钉、每日探索支线，以及高清 Timelapse MP4 破雾延时明信片导出",
+          "离线地图包支持无网区域探索 + 可选个人 iCloud 私有同步（零开发者服务器、零账号、零广告）",
+          "底图渲染按需向公共服务 OpenFreeMap（tiles.openfreemap.org）加载矢量瓦片与字形，绝不发送用户身份或个人 GPS 历史轨迹"
         ],
         "screenshots": [
-          {"src": "/assets/img/mistatlas-preview.svg", "caption": "像素大陆（免费默认首发）+ 3 套 Pro 典藏矢量皮肤：羊皮纸图志、赛博霓虹、水墨长卷"}
+          {
+            "src": "/assets/img/mistatlas-preview.svg",
+            "caption": "像素大陆（免费默认首发）+ 3 套 Pro 典藏矢量皮肤：羊皮纸图志、赛博霓虹、水墨长卷"
+          }
         ],
         "faqs": [
           {
-            "q": "4 套皮肤哪些免费、哪些属于 MistAtlas Pro？",
-            "a": "免费版默认开放像素大陆（Pixel Realm）；升级 MistAtlas Pro 即可解锁羊皮纸图志（Parchment Atlas）、赛博霓虹（Cyber Neon）、水墨长卷（Ink Scroll）三套典藏皮肤，支持月付 $1.99、年付 $12.99（含 7 天免费试用）或一次性终身买断 $24.99（以 App Store 当地实际显示为准）。"
+            "q": "4 套地图皮肤哪些免费、哪些需要 MistAtlas Pro？",
+            "a": "像素大陆（Pixel Realm）免费默认开放；MistAtlas Pro 解锁羊皮纸图志、赛博霓虹、水墨长卷三套典藏皮肤及进阶探索能力（月付 .99 / 年付 .99 含 7 天试用 / 一次性终身买断 .99，以 App Store 当地页面实显为准）。"
           },
           {
-            "q": "迷雾图志 v1.0 的定位记录是如何工作的？",
-            "a": "v1.0 仅使用前台「使用 App 期间」定位权限，使用 App 期间实时驱散迷雾与记录个人探索轨迹，屏幕关闭或切入后台时自动挂起。"
+            "q": "如何把以前去过的城市历史足迹导入迷雾图志？会上传隐私吗？",
+            "a": "v1.1 支持纯端侧一键回溯 Apple 健身记录、GPX/KML 轨迹与本地相册 GPS 照片，全程零上传；遇到定位漂移可用内置脏轨迹删除与迷雾橡皮擦精准清理。"
           },
           {
-            "q": "我的旅行定位和历史轨迹会上传到开发者服务器吗？",
-            "a": "绝不上传。全部 WGS-84 个人足迹与探索记录严格保存在你的本机设备本地，无账号、无开发者服务器、无广告追踪；底图渲染仅按需向公共服务 OpenFreeMap（tiles.openfreemap.org）请求当前视图的矢量瓦片与字形，绝不上传任何个人轨迹。"
+            "q": "v1.1 支持后台破雾、离线地图包和 iCloud 私有同步吗？",
+            "a": "全部支持。v1.1 新增可选后台破雾与锁屏灵动岛、离线地图包、16 枚 4×4 像素勋章、像素记忆图钉、Timelapse MP4 明信片，以及基于个人 Apple iCloud 私有容器的可选同步（零开发者服务器）。"
           },
           {
-            "q": "v1.0 支持哪些面积与里程单位？",
-            "a": "v1.0 统一以公里（km）与平方公里（km²）精确记录你的探索里程与已点亮面积，并配套小号/中号桌面小组件与区域成就统计。"
+            "q": "支持哪些面积与里程单位？底图数据来自哪里？",
+            "a": "统一以公里（km）与平方公里（km²）统计，配小/中号桌面小组件。地图底图按需向 OpenFreeMap（tiles.openfreemap.org）加载公共矢量瓦片，绝不上传个人轨迹。"
           }
         ]
       }
@@ -385,7 +465,10 @@
           "Compatibility notice: requires iOS 26.4+ AND a head unit or CarPlay adapter whose firmware supports Apple MFi video (older units automatically fall back to Now Playing audio)"
         ],
         "screenshots": [
-          {"src": "/assets/img/cabinreel-preview.svg", "caption": "Park-only (P) CarPlay video with Plex/NAS 4K HDR poster walls, anti-glare subtitles & automatic audio-only fallback"}
+          {
+            "src": "/assets/img/cabinreel-preview.svg",
+            "caption": "Park-only (P) CarPlay video with Plex/NAS 4K HDR poster walls, anti-glare subtitles & automatic audio-only fallback"
+          }
         ],
         "faqs": [
           {
@@ -423,7 +506,10 @@
           "实车兼容说明：需同时满足 iOS 26.4+ 且车机原厂固件或兼容 CarPlay 互联盒支持 Apple MFi 视频协议，暂不支持的老车机自动降级纯音频"
         ],
         "screenshots": [
-          {"src": "/assets/img/cabinreel-preview.svg", "caption": "P 档驻车安全放映 + Plex/NAS 4K HDR 海报墙 + 车载防反光字幕 + 行驶自动降级纯音频"}
+          {
+            "src": "/assets/img/cabinreel-preview.svg",
+            "caption": "P 档驻车安全放映 + Plex/NAS 4K HDR 海报墙 + 车载防反光字幕 + 行驶自动降级纯音频"
+          }
         ],
         "faqs": [
           {
@@ -470,10 +556,22 @@
           "100% offline & on-device privacy (Data Not Collected): read-only Apple Health access, zero accounts, zero cloud servers, zero ads, one-time Lifetime Pro with no subscription"
         ],
         "screenshots": [
-          {"src": "/assets/img/pacepip-01-hero.jpg", "caption": "16-bit retro pixel pet with 5 day/night stages, 6 activity easter eggs & Pip Bean Shop props"},
-          {"src": "/assets/img/pacepip-02-widget.jpg", "caption": "iOS 17+ interactive Home Screen widgets: Feed & Pet right on your synced pixel stage"},
-          {"src": "/assets/img/pacepip-03-moods.jpg", "caption": "Day/night pixel stages, 35-day streak pedestal, Lv.15/25 bond tiers & 4 Pro retro shells"},
-          {"src": "/assets/img/pacepip-04-shoes.jpg", "caption": "600 km running shoe durability card, Retired Shoe Hall & pixel retirement recap cards"}
+          {
+            "src": "/assets/img/pacepip-01-hero.jpg",
+            "caption": "16-bit retro pixel pet with 5 day/night stages, 6 activity easter eggs & Pip Bean Shop props"
+          },
+          {
+            "src": "/assets/img/pacepip-02-widget.jpg",
+            "caption": "iOS 17+ interactive Home Screen widgets: Feed & Pet right on your synced pixel stage"
+          },
+          {
+            "src": "/assets/img/pacepip-03-moods.jpg",
+            "caption": "Day/night pixel stages, 35-day streak pedestal, Lv.15/25 bond tiers & 4 Pro retro shells"
+          },
+          {
+            "src": "/assets/img/pacepip-04-shoes.jpg",
+            "caption": "600 km running shoe durability card, Retired Shoe Hall & pixel retirement recap cards"
+          }
         ],
         "faqs": [
           {
@@ -511,10 +609,22 @@
           "100% 纯本机离线隐私架构（Data Not Collected）：零新增权限、仅只读 Apple 健康、零账号、零云端服务器、零广告、一次性终身买断无订阅"
         ],
         "screenshots": [
-          {"src": "/assets/img/pacepip-01-hero.jpg", "caption": "16-bit 复古掌机像素小宠：5 套日夜像素舞台、6 大真实彩蛋与小铺摆件"},
-          {"src": "/assets/img/pacepip-02-widget.jpg", "caption": "iOS 17+ 主屏幕交互式小组件：场景联动桌面一键喂豆与摸头"},
-          {"src": "/assets/img/pacepip-03-moods.jpg", "caption": "昼夜像素场景、35 天连击底座、Lv.15/25 高阶羁绊与 4 款 Pro 掌机外壳"},
-          {"src": "/assets/img/pacepip-04-shoes.jpg", "caption": "600 km 跑鞋耐久副卡、跑鞋退役纪念墙（Retired Shoe Hall）与退役战报卡"}
+          {
+            "src": "/assets/img/pacepip-01-hero.jpg",
+            "caption": "16-bit 复古掌机像素小宠：5 套日夜像素舞台、6 大真实彩蛋与小铺摆件"
+          },
+          {
+            "src": "/assets/img/pacepip-02-widget.jpg",
+            "caption": "iOS 17+ 主屏幕交互式小组件：场景联动桌面一键喂豆与摸头"
+          },
+          {
+            "src": "/assets/img/pacepip-03-moods.jpg",
+            "caption": "昼夜像素场景、35 天连击底座、Lv.15/25 高阶羁绊与 4 款 Pro 掌机外壳"
+          },
+          {
+            "src": "/assets/img/pacepip-04-shoes.jpg",
+            "caption": "600 km 跑鞋耐久副卡、跑鞋退役纪念墙（Retired Shoe Hall）与退役战报卡"
+          }
         ],
         "faqs": [
           {
@@ -546,38 +656,50 @@
       "header_image": "/assets/img/clackpaw-01-keyboard-light.jpg",
       "en": {
         "name": "ClackPaw",
-        "full_name": "ClackPaw — Creamy Retro Pixel Cat Mechanical Keyboard",
-        "tagline": "100% offline retro tactile iOS keyboard with pixel tabby cat & 3 local WAV profiles (v1.0)",
-        "short_desc": "Cream Desk light & dark sculpted keycaps, a live pixel orange tabby cat tapping paws with combo hearts & music notes, a top-left capsule switching 3 local WAV sound profiles (Mahjong Thock, Blue Clicky, Soft Purr), quick phrase & kaomoji bar, ultra-light 32 MB memory footprint — 100% Offline · No Network Requests, one-time purchase with no subscriptions or ads.",
-        "hero_desc": "Bring tactile mechanical joy to iPhone typing without cloud keylogging or heavy memory bloat. ClackPaw v1.0 pairs Cream Desk light and dark sculpted keycaps with a real-time pixel orange tabby cat that taps left and right paws and pops combo hearts and music notes as you type, a one-tap top-left sound capsule cycling 3 locally bundled WAV profiles (Mahjong Thock, Blue Clicky, Soft Purr), a customizable phrase & kaomoji bar, and a lean 32 MB keyboard extension built to resist iOS memory termination. 100% Offline · No Network Requests (Data Not Collected), one-time purchase with zero subscriptions and zero ads.",
+        "full_name": "ClackPaw — Creamy Retro Pixel Pet Mechanical Keyboard",
+        "tagline": "100% offline retro tactile iOS keyboard: 4 pixel pets, 4 dual themes & 10 local WAV sound packs (v1.0)",
+        "short_desc": "4 60fps pixel companions (Orange Tabby, Shiba Inu, Capybara, Tuxedo Cat) × 4 retro dual-mode sculpted keycap themes, 10 locally bundled WAV mechanical sound packs + 3 haptic intensities, native English autocorrect, spacebar cursor slide, custom phrases, language-pure kaomoji bar, daily paw-tap stats, and a ~32 MB anti-jetsam footprint — 100% Offline · No Network Requests, one-time purchase, zero ads.",
+        "hero_desc": "Bring tactile mechanical joy to iPhone typing without cloud keylogging or heavy memory bloat. ClackPaw v1.0 pairs 4 60fps animated pixel companions (Orange Tabby, Shiba Inu, Capybara, and Tuxedo Cat) with 4 retro dual-mode sculpted keycap themes (including Cream Desk), 10 locally bundled WAV mechanical sound packs (including Mahjong Thock, Blue Clicky, and Soft Purr) + 3 finely tuned haptic levels, native English autocorrect, spacebar cursor sliding, custom quick phrases, a language-pure kaomoji bar, and daily paw-tap stats — all inside a lean ~32 MB keyboard extension built to resist iOS memory termination. 100% Offline · No Network Requests (Data Not Collected), one-time purchase with zero subscriptions and zero ads.",
         "pricing_note": "One-time purchase — no subscriptions, no ads (see App Store for local pricing).",
         "highlights": [
-          "Cream Desk light & dark sculpted retro keycap themes designed for calm readability day and night",
-          "Live pixel orange tabby cat reacting to every keystroke with alternating left/right paw taps and combo hearts & music notes",
-          "Top-left keyboard capsule switches 3 locally bundled WAV sound profiles on the fly: Mahjong Thock, Blue Clicky, and Soft Purr",
-          "Built-in quick phrase & kaomoji bar with customizable snippets stored strictly on-device",
-          "Ultra-light ~32 MB keyboard extension memory footprint engineered to stay responsive and resist iOS jetsam termination",
-          "100% Offline · No Network Requests (Data Not Collected): pixel cat animations, local dictionary suggestions, and system key clicks work without Allow Full Access; enabling optional Allow Full Access is used solely so iOS lets the keyboard play its locally bundled WAV files — still zero network calls, zero uploads, and zero tracking",
+          "4 60fps pixel companions (Orange Tabby, Shiba Inu, Capybara, Tuxedo Cat) tapping left & right paws with combo hearts, music notes, and daily paw-tap stats",
+          "4 retro dual-mode (light & dark) sculpted keycap themes including Cream Desk for comfortable readability day and night",
+          "10 locally bundled WAV mechanical sound packs (including Mahjong Thock, Blue Clicky, Soft Purr) + 3 tactile haptic intensity levels switched directly from the keyboard",
+          "Daily-driver typing essentials: native English autocorrect, auto-capitalization, spacebar cursor sliding, custom quick phrases, and a language-pure kaomoji bar",
+          "Ultra-light ~32 MB keyboard extension memory footprint (well under iOS's 48 MB termination ceiling) for smooth, crash-free typing",
+          "100% Offline · No Network Requests (Data Not Collected): pixel pet animations, local dictionary suggestions, and system key clicks work without Allow Full Access; enabling optional Allow Full Access is used solely so iOS lets the keyboard play its locally bundled WAV sound packs — still zero network calls, zero uploads, and zero tracking",
           "One-time purchase with zero subscriptions and zero ads (see App Store for local pricing)"
         ],
         "screenshots": [
-          {"src": "/assets/img/clackpaw-01-keyboard-light.jpg", "caption": "Cream Desk light sculpted keycaps with live pixel tabby cat & top-left sound capsule"},
-          {"src": "/assets/img/clackpaw-02-keyboard-dark.jpg", "caption": "Cream Desk dark retro theme with quick phrase & kaomoji bar"},
-          {"src": "/assets/img/clackpaw-03-host-light.jpg", "caption": "3 locally bundled WAV sound profiles (Mahjong Thock, Blue Clicky, Soft Purr) & setup guide"},
-          {"src": "/assets/img/clackpaw-04-host-dark.jpg", "caption": "Dark companion app: transparent offline privacy status & custom phrase editor"}
+          {
+            "src": "/assets/img/clackpaw-01-keyboard-light.jpg",
+            "caption": "Cream Desk light sculpted keycaps with live pixel tabby cat & top-left sound capsule"
+          },
+          {
+            "src": "/assets/img/clackpaw-02-keyboard-dark.jpg",
+            "caption": "Cream Desk dark retro theme with quick phrase & kaomoji bar"
+          },
+          {
+            "src": "/assets/img/clackpaw-03-host-light.jpg",
+            "caption": "3 locally bundled WAV sound profiles (Mahjong Thock, Blue Clicky, Soft Purr) & setup guide"
+          },
+          {
+            "src": "/assets/img/clackpaw-04-host-dark.jpg",
+            "caption": "Dark companion app: transparent offline privacy status & custom phrase editor"
+          }
         ],
         "faqs": [
           {
             "q": "Does ClackPaw require Allow Full Access to work?",
-            "a": "No. Pixel tabby cat animations, Cream Desk themes, local dictionary suggestions, the phrase/kaomoji bar, and standard iOS key clicks all work without turning on Allow Full Access. Turning on optional Allow Full Access is only required by iOS so the keyboard extension can play its 3 locally bundled WAV sound files (Mahjong Thock, Blue Clicky, Soft Purr) — ClackPaw still makes zero network requests and uploads zero keystrokes."
+            "a": "No. All 4 pixel companions, 4 retro themes, local dictionary & English autocorrect, spacebar cursor slide, quick phrases/kaomoji, and standard iOS key clicks work without turning on Allow Full Access. Turning on optional Allow Full Access is only required by iOS so the keyboard extension can play its 10 locally bundled WAV sound packs (including Mahjong Thock, Blue Clicky, Soft Purr) — ClackPaw still makes zero network requests and uploads zero keystrokes."
           },
           {
             "q": "Does ClackPaw log my typing or send data over the internet?",
             "a": "Never. ClackPaw is 100% Offline · No Network Requests (App Store Data Not Collected). It contains zero analytics SDKs, zero ad frameworks, zero accounts, and zero backend servers; nothing you type ever leaves your iPhone."
           },
           {
-            "q": "Why does ClackPaw emphasize a 32 MB memory footprint?",
-            "a": "iOS imposes strict memory caps on third-party keyboard extensions and abruptly kills bloated keyboards back to the system default. ClackPaw uses lightweight sprite rendering and compact local WAV buffers around 32 MB to stay fast and stable."
+            "q": "Why does ClackPaw emphasize a ~32 MB memory footprint?",
+            "a": "iOS imposes a strict ~48 MB memory ceiling on third-party keyboard extensions and abruptly kills bloated keyboards back to the system default. ClackPaw uses lightweight 60fps sprite rendering and compact local WAV buffers around 32 MB to stay fast and stable."
           },
           {
             "q": "Is ClackPaw a subscription app?",
@@ -587,30 +709,42 @@
       },
       "zh": {
         "name": "咔哒爪",
-        "full_name": "咔哒爪（ClackPaw）— 奶油复古像素猫机械风键盘",
-        "tagline": "纯离线 · 无网络请求的奶油复古机械风像素猫 iOS 键盘（v1.0）",
-        "short_desc": "奶油桌面（Cream Desk）浅/深双主题立体键帽，像素橘猫随打字实时左右拍爪并连击冒爱心与音符，键盘左上胶囊一键切换 3 档本地 WAV 音效（麻将红轴 / 机械青轴 / 猫呼噜），附常用短语与颜文字快捷条，32 MB 轻快防强杀；纯离线 · 无网络请求，一次性买断无订阅无广告。",
-        "hero_desc": "把温润解压的机械敲击手感带进 iPhone，却绝不云端记录击键、绝不臃肿闪退。咔哒爪（ClackPaw）v1.0 带来 Cream Desk 浅/深双主题立体键帽与实时交互像素橘猫（随击键左右拍爪、连击冒爱心与音符），键盘左上胶囊一键切换 3 档本地内置 WAV 音效（麻将红轴 Mahjong Thock / 机械青轴 Blue Clicky / 猫呼噜 Soft Purr），配备常用短语/颜文字快捷条，并专为 iOS 键盘扩展压低至约 32 MB 轻快内存占用防强杀；纯离线 · 无网络请求（Data Not Collected），一次性买断、无订阅无广告。",
+        "full_name": "咔哒爪（ClackPaw）— 奶油复古像素萌宠机械风键盘",
+        "tagline": "纯离线 · 无网络请求：4 只 60fps 像素萌宠 × 4 套复古键帽 + 10 份本地 WAV 机械声包（v1.0）",
+        "short_desc": "4 只 60fps 像素萌宠（橘猫 / 柴犬 / 水豚 / 奶牛黑猫）× 4 套复古双主题立体键帽、10 份纯本地 WAV 机械声包（含麻将红轴 / 机械青轴 / 猫呼噜）+ 3 档细腻触感，配备英文原生纠错、空格滑移光标、自定义常用短语、纯语种颜文字条与今日猫爪战绩，全链路稳压约 32 MB 零闪退；纯离线 · 无网络请求，一次性买断无订阅无广告。",
+        "hero_desc": "把温润解压的机械敲击手感带进 iPhone，却绝不云端记录击键、绝不臃肿闪退。咔哒爪（ClackPaw）v1.0 满血版内置 4 只 60fps 互动像素萌宠（橘猫、柴犬、水豚、奶牛黑猫）× 4 套复古浅/深双主题立体键帽（含 Cream Desk）、10 份纯本地内置 WAV 机械声包（含麻将红轴 Mahjong Thock / 机械青轴 Blue Clicky / 猫呼噜 Soft Purr）与 3 档精细触觉反馈，并配备英文原生智能纠错、空格滑动移光标、自定义短语、纯语种颜文字条与今日猫爪战绩，全链路稳压约 32 MB 轻快防强杀；纯离线 · 无网络请求（Data Not Collected），一次性买断、无订阅无广告。",
         "pricing_note": "一次性买断，无订阅、无广告（以 App Store 当地页面实显价格为准）。",
         "highlights": [
-          "奶油复古机械风（Cream Desk 浅/深双主题立体键帽），日夜打字均柔和护眼",
-          "像素橘猫随每次敲击实时左右拍爪，连击触发冒爱心与音符动画",
-          "键盘左上角胶囊按钮一键切换 3 档本地内置 WAV 音效：麻将红轴（Mahjong Thock）、机械青轴（Blue Clicky）、猫呼噜（Soft Purr）",
-          "内置常用短语与颜文字快捷条，支持本机自定义编辑",
-          "约 32 MB 轻快内存占用设计，避免 iOS 键盘扩展因超限被系统强杀切回默认键盘",
-          "纯离线 · 无网络请求（Data Not Collected）：像素猫动画、本地词典联想与系统键音无需开启「允许完全访问」即可完整使用；可选开启完全访问仅用于让 iOS 播放本地内置 WAV 音效，依然零联网、零上传、零追踪",
+          "4 只 60fps 互动像素萌宠（橘猫 / 柴犬 / 水豚 / 奶牛黑猫），随击键实时左右拍爪、连击冒爱心与音符，并记录今日猫爪战绩",
+          "4 套复古浅/深双主题立体键帽（含 Cream Desk 奶油桌面），日夜打字均柔和护眼",
+          "10 份纯本地内置 WAV 机械声包（含麻将红轴 Mahjong Thock / 机械青轴 Blue Clicky / 猫呼噜 Soft Purr）+ 3 档精细触觉反馈，键盘端一键切换",
+          "日常输入全能打磨：英文原生智能纠错、自动大写、空格滑动移光标、自定义常用短语与纯语种颜文字快捷条",
+          "约 32 MB 轻快内存占用设计（远低于 iOS 键盘扩展 48 MB 杀进程红线），长文输入零闪退",
+          "纯离线 · 无网络请求（Data Not Collected）：像素萌宠动画、本地词典联想与系统键音无需开启「允许完全访问」即可完整使用；可选开启完全访问仅用于让 iOS 播放本地内置 WAV 机械声包，依然零联网、零上传、零追踪",
           "一次性买断，无订阅、无广告（以 App Store 当地页面实显价格为准）"
         ],
         "screenshots": [
-          {"src": "/assets/img/clackpaw-01-keyboard-light.jpg", "caption": "Cream Desk 浅色立体键帽 + 实时像素橘猫与左上音效切换胶囊"},
-          {"src": "/assets/img/clackpaw-02-keyboard-dark.jpg", "caption": "Cream Desk 深色复古主题 + 常用短语与颜文字快捷条"},
-          {"src": "/assets/img/clackpaw-03-host-light.jpg", "caption": "3 档本地 WAV 音效试听（麻将红轴 / 机械青轴 / 猫呼噜）与开启引导"},
-          {"src": "/assets/img/clackpaw-04-host-dark.jpg", "caption": "深色宿主 App：透明离线隐私说明与自定义短语编辑"}
+          {
+            "src": "/assets/img/clackpaw-01-keyboard-light.jpg",
+            "caption": "Cream Desk 浅色立体键帽 + 实时像素橘猫与左上音效切换胶囊"
+          },
+          {
+            "src": "/assets/img/clackpaw-02-keyboard-dark.jpg",
+            "caption": "Cream Desk 深色复古主题 + 常用短语与颜文字快捷条"
+          },
+          {
+            "src": "/assets/img/clackpaw-03-host-light.jpg",
+            "caption": "3 档本地 WAV 音效试听（麻将红轴 / 机械青轴 / 猫呼噜）与开启引导"
+          },
+          {
+            "src": "/assets/img/clackpaw-04-host-dark.jpg",
+            "caption": "深色宿主 App：透明离线隐私说明与自定义短语编辑"
+          }
         ],
         "faqs": [
           {
             "q": "咔哒爪必须开启「允许完全访问」才能使用吗？",
-            "a": "不需要。像素橘猫动画、Cream Desk 浅/深双主题、本地词典联想、短语/颜文字快捷条与系统键音无需开启完全访问即可完整使用。可选开启「允许完全访问」仅用于让 iOS 允许键盘扩展播放本机内置的 3 档 WAV 音效（麻将红轴 / 机械青轴 / 猫呼噜），开启后依然零联网、零上传、零追踪。"
+            "a": "不需要。4 只像素萌宠动画、4 套复古双主题、英文原生纠错、空格滑移光标、短语/颜文字快捷条与系统键音无需开启完全访问即可完整使用。可选开启「允许完全访问」仅因 iOS 系统限制，用于允许键盘扩展播放本机内置的 10 份 WAV 机械声包（含麻将红轴 / 机械青轴 / 猫呼噜），开启后依然零联网、零上传、零追踪。"
           },
           {
             "q": "咔哒爪会记录我的打字内容或联网上传数据吗？",
@@ -618,7 +752,7 @@
           },
           {
             "q": "为什么强调约 32 MB 轻快防强杀？",
-            "a": "iOS 对第三方键盘扩展有严格的内存上限，体积臃肿的键盘很容易被系统强杀闪退回原生键盘。咔哒爪通过精简像素精灵帧与本地 WAV 音频缓冲将内存控制在约 32 MB，保持轻快稳定。"
+            "a": "iOS 对第三方键盘扩展有约 48 MB 的严格内存红线，体积臃肿的键盘很容易被系统强杀闪退回原生键盘。咔哒爪通过精简 60fps 像素精灵帧与本地 WAV 音频缓冲将内存稳压在约 32 MB，保持轻快稳定。"
           },
           {
             "q": "咔哒爪是买断制还是订阅制？",
