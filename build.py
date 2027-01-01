@@ -216,6 +216,7 @@ def render_page(
             <li><a href="{tools_prefix}/oncehad/">{esc(site['apps']['oncehad'][lang]['name'])}</a> · <a href="{tools_prefix}/oncehad/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/oncehad/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
             <li><a href="{tools_prefix}/mistatlas/">{esc(site['apps']['mistatlas'][lang]['name'])}</a> · <a href="{tools_prefix}/mistatlas/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/mistatlas/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
             <li><a href="{tools_prefix}/cabinreel/">{esc(site['apps']['cabinreel'][lang]['name'])}</a> · <a href="{tools_prefix}/cabinreel/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/cabinreel/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
+            <li><a href="{tools_prefix}/pacepip/">{esc(site['apps']['pacepip'][lang]['name'])}</a> · <a href="{tools_prefix}/pacepip/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/pacepip/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -355,16 +356,16 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             else "PHKA Lab — Local-First, Privacy-Focused Indie iOS Utilities"
         )
         desc = (
-            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad、迷雾图志 MistAtlas 与驻车影院 CabinReel，附 5 款免费在线交互工具与实用指南库。"
+            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad、迷雾图志 MistAtlas、驻车影院 CabinReel 与步豆 PacePip，附 5 款免费在线交互工具与实用指南库。"
             if is_zh
-            else "PHKA Lab builds privacy-focused, ad-free iOS utilities: DueSwap, DateMap, OnceHad, MistAtlas, and CabinReel — plus 5 free interactive web tools and bilingual guides."
+            else "PHKA Lab builds privacy-focused, ad-free iOS utilities: DueSwap, DateMap, OnceHad, MistAtlas, CabinReel, and PacePip — plus 5 free interactive web tools and bilingual guides."
         )
 
         app_cards = []
-        for idx, key in enumerate(("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel")):
+        for idx, key in enumerate(("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip")):
             app = site["apps"][key]
             loc = app[lang]
-            gauge = gauge_bar_html([17, 14, 19, 12, 15][idx], ["green", "amber", "green", "amber", "green"][idx])
+            gauge = gauge_bar_html([17, 14, 19, 12, 15, 16][idx], ["green", "amber", "green", "amber", "green", "green"][idx])
             pricing_pill = (
                 ("试用订阅 / 终身买断" if is_zh else "Trial Sub / Lifetime")
                 if key in ("mistatlas", "cabinreel")
@@ -376,6 +377,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 privacy_pill = "纯自有片源 · P 档驻车" if is_zh else "BYOC · Park-Only"
             elif key == "dueswap":
                 privacy_pill = "默认纯本机 · 可选 iCloud" if is_zh else "Local-First · Opt-In iCloud"
+            elif key == "pacepip":
+                privacy_pill = "纯本机 · 健康只读" if is_zh else "100% On-Device"
             else:
                 privacy_pill = "纯本机离线" if is_zh else "100% Offline"
             app_cards.append(f"""
@@ -438,7 +441,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <h1>本地优先、克制耐用的日常 iPhone 精密工具</h1>
                 <p class="hero-lead">我们把高频生活、探索与驻车场景做成打开即用的原生 iOS 工具，零账号、零广告、零开发者后台收集，提供透明的买断制方案。</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#apps">浏览 5 款 iOS App</a>
+                  <a class="btn btn-primary" href="#apps">浏览 6 款 iOS App</a>
                   <a class="btn btn-secondary" href="/zh/tools/">打开 5 款免费在线工具</a>
                   <a class="btn btn-secondary" href="/zh/guides/">阅读 {total_guides} 篇实用指南</a>
                 </div>
@@ -455,8 +458,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>5 款独立 iOS 应用</h2>
-                    <p class="section-sub">覆盖全屋耗材寿命、整月日程网格、个人数码档案、迷雾探索地图与 P 档驻车自有片源影院。</p>
+                    <h2>6 款独立 iOS 应用</h2>
+                    <p class="section-sub">覆盖全屋耗材寿命、整月日程网格、个人数码档案、迷雾探索地图、P 档驻车自有片源影院与复古像素计步小宠。</p>
                   </div>
                 </div>
                 <div class="grid-2">{"".join(app_cards)}</div>
@@ -528,7 +531,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <h1>Local-first iPhone instruments built to last — with zero ads.</h1>
                 <p class="hero-lead">We craft calm, tactile native iOS utilities that keep your data on your iPhone, respect your attention with zero ad trackers, and offer transparent lifetime unlock options.</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#apps">Explore Our 5 Apps</a>
+                  <a class="btn btn-primary" href="#apps">Explore Our 6 Apps</a>
                   <a class="btn btn-secondary" href="/tools/">Try 5 Free Web Tools</a>
                   <a class="btn btn-secondary" href="/guides/">Read {total_guides} Practical Guides</a>
                 </div>
@@ -545,8 +548,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>Five Focused iOS Utilities</h2>
-                    <p class="section-sub">Household consumables, whole-month calendar widgets, personal device archives, fog exploration maps, and parked CarPlay BYOC video.</p>
+                    <h2>Six Focused iOS Utilities</h2>
+                    <p class="section-sub">Household consumables, whole-month calendar widgets, personal device archives, fog exploration maps, parked CarPlay BYOC video, and retro pixel step companions.</p>
                   </div>
                 </div>
                 <div class="grid-2">{"".join(app_cards)}</div>
@@ -670,7 +673,7 @@ def build_app_pages(
         "cabinreel": ("CarPlay 驻车视频自查工具", "CarPlay Video Checker", "/tools/carplay-parked-video-checker/"),
     }
 
-    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel"):
+    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip"):
         app = site["apps"][app_key]
         for lang in ("en", "zh"):
             is_zh = lang == "zh"
@@ -697,7 +700,7 @@ def build_app_pages(
                     f'<span class="pill pill-accent" style="margin-bottom:6px;display:inline-block;">{esc(pgl["badge"])}</span>'
                     f'<strong>{esc(pgl["title"])}</strong><span>{esc(pgl["tldr"][:95])}…</span></a>'
                 )
-            for g in guides_map[app_key]:
+            for g in guides_map.get(app_key, []):
                 related_cards_list.append(
                     f'<a class="related-card" href="{prefix}/guides/{app_key}/{g["slug"]}/"><strong>{esc(g[lang]["title"])}</strong><span>{esc(g[lang]["tldr"][:95])}…</span></a>'
                 )
@@ -718,10 +721,23 @@ def build_app_pages(
                 eyebrow_text = "iOS 1.0 · 本机足迹存储 · 灵活 Pro（订阅或终身买断）" if is_zh else "iOS 1.0 · ON-DEVICE FOOTPRINTS · FLEXIBLE PRO (SUBSCRIPTION OR LIFETIME)"
             elif app_key == "dueswap":
                 eyebrow_text = "iOS 1.4.0 · 默认纯本机 · 可选 iCloud 私有同步" if is_zh else "iOS 1.4.0 · LOCAL-FIRST · OPT-IN iCLOUD PRIVATE SYNC"
+            elif app_key == "pacepip":
+                eyebrow_text = "iOS 17+ · 纯本机离线 · 交互式像素宠小组件" if is_zh else "iOS 17+ · 100% ON-DEVICE · INTERACTIVE PIXEL PET WIDGET"
             elif app.get("coming_soon"):
                 eyebrow_text = "iOS · 即将上线 · 本地优先" if is_zh else "iOS · COMING SOON · LOCAL-FIRST"
             else:
                 eyebrow_text = "iOS · 离线无订阅" if is_zh else "iOS · OFFLINE · NO SUBSCRIPTION"
+
+            related_section_html = ""
+            if related_html:
+                related_section_html = f"""
+              <section class="section">
+                <div class="section-head">
+                  <h2>{'精选实用指南' if is_zh else 'Related Practical Guides'}</h2>
+                  <a class="btn btn-secondary btn-sm" href="{prefix}/guides/">{'全部指南 →' if is_zh else 'All Guides →'}</a>
+                </div>
+                <div class="related-grid">{related_html}</div>
+              </section>"""
 
             body = f"""
             <div class="container">
@@ -765,16 +781,17 @@ def build_app_pages(
               <section class="section">
                 {faq_block}
               </section>
-
-              <section class="section">
-                <div class="section-head">
-                  <h2>{'精选实用指南' if is_zh else 'Related Practical Guides'}</h2>
-                  <a class="btn btn-secondary btn-sm" href="{prefix}/guides/">{'全部指南 →' if is_zh else 'All Guides →'}</a>
-                </div>
-                <div class="related-grid">{related_html}</div>
-              </section>
+              {related_section_html}
             </div>
             """
+
+            app_category = "UtilitiesApplication"
+            if app_key == "mistatlas":
+                app_category = "TravelApplication"
+            elif app_key == "cabinreel":
+                app_category = "EntertainmentApplication"
+            elif app_key == "pacepip":
+                app_category = "HealthAndFitnessApplication"
 
             soft_ld: dict[str, Any] = {
                 "@context": "https://schema.org",
@@ -782,7 +799,7 @@ def build_app_pages(
                 "name": loc["full_name"],
                 "softwareVersion": app.get("software_version", "1.0"),
                 "operatingSystem": "iOS",
-                "applicationCategory": "TravelApplication" if app_key == "mistatlas" else ("EntertainmentApplication" if app_key == "cabinreel" else "UtilitiesApplication"),
+                "applicationCategory": app_category,
                 "url": domain + f"{prefix}/{app_key}/",
                 "description": loc["short_desc"],
                 "author": {"@type": "Organization", "name": site["studio_name"]},
@@ -848,6 +865,10 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
         "cabinreel": {
             "en": "CabinReel operates strictly as a Bring Your Own Content (BYOC) media player: it plays local MP4/MOV videos you import from iPhone Files or Photos and connects directly from your iPhone to your own private LAN/NAS servers (WebDAV, SMB, Emby) or personal M3U URLs. Zero built-in third-party movies or broadcast feeds, zero user accounts, zero ads, zero developer servers, and zero uploads of your videos, playlists, or NAS credentials. All NAS credentials are stored exclusively inside encrypted iOS Keychain on your device.",
             "zh": "驻车影院（CabinReel）严格坚持纯自有片源（BYOC）架构：仅播放你从 iPhone「文件」或相册导入的本地视频，或由你的 iPhone 直连你自有的局域网/私有 NAS（WebDAV / SMB / Emby）及你自行填入的个人 M3U 地址。应用绝不内置任何第三方影视或直播源，零账号、零广告、零第三方追踪、零开发者服务器，绝不上传你的视频文件、播放列表或 NAS 凭据；全部 NAS 登录凭据仅加密保存在 iOS 本机安全存储 / 钥匙串中。",
+        },
+        "pacepip": {
+            "en": "Only after you explicitly grant permission, PacePip requests strictly read-only Apple Health (HealthKit) access on your iPhone for Step Count (stepCount), running Workouts, and optional Walking + Running Distance (distanceWalkingRunning). Optional local reminder notifications request system notification permission only if you manually enable reminders. All data stays 100% on-device inside your iPhone's local App Group container (shared solely between PacePip and its own Home Screen widgets) — zero accounts, zero cloud servers, never written to iCloud or CloudKit, zero third-party SDKs or ad trackers, never sold or shared (App Store Privacy Label: Data Not Collected), and uninstalling PacePip permanently erases all local app data.",
+            "zh": "仅在你主动明确授权后，步豆（PacePip）会在你的 iPhone 本机申请严格只读的 Apple 健康（HealthKit）权限：步数（stepCount）、跑步体能训练（running Workouts）及可选只读步行/跑步距离（distanceWalkingRunning）。可选的本地提醒通知仅在你手动开启提醒时才向系统申请通知权限。全部数据 100% 纯本机处理并留存在 iPhone 本地 App Group 容器（仅在步豆主 App 与步豆自有桌面小组件间本机共享），零账号、零云端服务器、绝不写入 iCloud / CloudKit、零第三方统计或广告追踪 SDK、不出售或共享数据（App Store 隐私标签：Data Not Collected），卸载 App 即彻底清空本机全部应用数据。",
         },
     }
 
@@ -922,11 +943,29 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 {"q": "个人 M3U 播放列表有什么格式要求？换机如何恢复 Pro？", "a": "请使用标准 UTF-8 编码的 #EXTM3U 列表且仅填入个人合法自有媒体链接（应用零内置第三方片源）。换新手机登录同一 Apple Account，在设置中点击「恢复购买」即可恢复 Pro 权限。"},
             ],
         },
+        "pacepip": {
+            "en": [
+                {"q": "How do I connect Apple Health so my steps and runs sync locally?", "a": "Tap the sync status pill next to the PacePip title, tap Connect Apple Health, and allow read-only access to Step Count (stepCount), running Workouts, and optional Walking + Running Distance (distanceWalkingRunning). All data stays 100% on your iPhone and is never uploaded or written to iCloud."},
+                {"q": "How do I add the interactive Home Screen widget to feed or pat my pet?", "a": "Long-press an empty area on your iPhone Home Screen, tap '+', search for PacePip, and add the Small or Medium widget (iOS 17+). Tap Feed or Pet directly on the widget without opening the app."},
+                {"q": "My widget or step count did not refresh right away — what should I do?", "a": "Open PacePip and tap Sync on the pocket console (or Settings → Refresh Widgets) to trigger an immediate WidgetKit update. If Low Power Mode is enabled, iOS may temporarily throttle background widget refreshes."},
+                {"q": "How does the 600 km running shoe durability card work?", "a": "New running workouts in Apple Health are automatically added to your primary running shoe with duplicate protection. You can set initial mileage for already-worn shoes, add manual mileage top-ups, or optionally include daily walking distance inside the Shoes tab."},
+                {"q": "How do I restore PacePip Lifetime Pro on a new iPhone?", "a": "Sign into the App Store with the same Apple Account used for your original one-time purchase, then open PacePip → Settings and tap Restore Purchases. Zero subscriptions or repeat charges."},
+            ],
+            "zh": [
+                {"q": "如何连接 Apple 健康让步数与跑步训练自动本机同步？", "a": "点击主屏顶部步豆标题旁的同步状态胶囊，点击「连接 Apple 健康」并允许只读「步数（stepCount）」「跑步体能训练（running Workouts）」及可选「步行/跑步距离（distanceWalkingRunning）」即可。所有健康数据 100% 在本机处理，绝不上传云端或写入 iCloud。"},
+                {"q": "如何添加桌面交互小组件直接喂豆和摸头？", "a": "长按 iPhone 主屏幕空白处，轻点左上角「+」，搜索「步豆」或「PacePip」，添加小号或中号桌面小组件（需 iOS 17+）。无需打开 App，在桌面轻点「喂豆」或「摸头」即可互动。"},
+                {"q": "桌面小组件或步数偶尔没有立刻刷新怎么办？", "a": "打开步豆轻点掌机上的「同步」键（或进入「设置 → 刷新小组件」）即可立即触发 WidgetKit 更新。若手机开启了低电量模式，iOS 系统可能会暂时延后后台刷新。"},
+                {"q": "600 km 跑鞋耐久副卡是如何累加里程的？", "a": "当 Apple 健康新增跑步训练时，步豆会自动累加至你的主战跑鞋（内置去重保护）。你还可以在跑鞋页为旧鞋填写初始里程、随时手补里程，或按需勾选计入步行距离。"},
+                {"q": "换新 iPhone 后如何恢复已买断的步豆终身 Pro？", "a": "使用原先购买时的同一个 Apple 账户登录 App Store，打开步豆 → 设置 → 点击「恢复购买」即可免费恢复，无需再次付费，也绝无自动续订。"},
+            ],
+        },
     }
 
-    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel"):
+    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip"):
         app = site["apps"][app_key]
-        zh_t, en_t, t_path = tool_links[app_key]
+        app_effective_date = "2027-01-01" if app_key == "pacepip" else effective_date
+        tool_entry = tool_links.get(app_key)
+        zh_t, en_t, t_path = tool_entry if tool_entry else ("浏览免费工具", "Free Web Tools", "/tools/")
 
         for lang in ("en", "zh"):
             is_zh = lang == "zh"
@@ -1051,9 +1090,9 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 )
             else:
                 priv_desc = (
-                    f"{loc['full_name']} 官方隐私政策：纯本机离线运行、零账号注册、零广告、零第三方追踪 SDK，数据 100% 留存用户设备本地。生效日期 {effective_date}。"
+                    f"{loc['full_name']} 官方隐私政策：纯本机离线运行、零账号注册、零广告、零第三方追踪 SDK，数据 100% 留存用户设备本地。生效日期 {app_effective_date}。"
                     if is_zh
-                    else f"Official Privacy Policy for {loc['full_name']}: 100% offline on-device architecture, zero account, zero ads, zero third-party tracking SDKs. Effective {effective_date}."
+                    else f"Official Privacy Policy for {loc['full_name']}: 100% offline on-device architecture, zero account, zero ads, zero third-party tracking SDKs. Effective {app_effective_date}."
                 )
             spec_p = privacy_specific[app_key][lang]
             if is_zh:
@@ -1063,6 +1102,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     summary_tldr_zh = f"{esc(loc['name'])} 是纯自有片源（BYOC）本地及私有 NAS 播放器：<strong>绝不内置任何第三方影视或直播源，不上传你的视频文件、播放列表或 NAS 凭据</strong>，零账号、零广告、零开发者服务器；全部 NAS 登录凭据仅加密保存在 iOS 本机钥匙串中。"
                 elif app_key == "dueswap":
                     summary_tldr_zh = f"{esc(loc['name'])} 默认纯本机存储、零账号注册、零广告、零第三方追踪 SDK（符合 App Store <strong>Data Not Collected</strong> 口径）：Apple 原生 iCloud 私有同步<strong>默认关闭</strong>且关闭状态下零任何网络访问；仅在你手动开启后经 <strong>Apple CloudKit Private Database</strong> 加密存于个人 iCloud 私有空间，<strong>开发者无法读取、收集、访问、分析或共享任何用户数据</strong>。"
+                elif app_key == "pacepip":
+                    summary_tldr_zh = f"{esc(loc['name'])} 采用 100% 纯本机离线架构（App Store 隐私标签：<strong>Data Not Collected</strong>）：仅在授权后本机只读 Apple 健康步数（<code>stepCount</code>）、跑步训练与可选步行/跑步距离（<code>distanceWalkingRunning</code>），<strong>绝不上传、不写入 iCloud / CloudKit、不出售或共享</strong>任何个人与健康数据，零账号、零广告、零第三方 SDK。"
                 else:
                     summary_tldr_zh = f"{esc(loc['name'])} 采用纯本机离线架构：<strong>不收集、不上传、不出售</strong>你的任何个人数据，零账号注册、零广告、零第三方统计或广告追踪 SDK。"
                 if app_key == "mistatlas":
@@ -1094,10 +1135,22 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                         <li><strong>本地打包备份（<code>.dueswap</code>）</strong>：本地备份升级为含实物照片的 <code>.dueswap</code> ZIP 归档文件，同时 100% 兼容历史纯 JSON 备份，完全由你自行通过系统「文件」或隔空投送保管与迁移。</li>
                       </ul>
                     """
+                elif app_key == "pacepip":
+                    extra_tile_sec_zh = """
+                      <h2>3. Apple 健康（HealthKit）只读承诺与可选本地提醒</h2>
+                      <p>步豆严格遵守 Apple 健康隐私规范（Guideline 5.1.3），仅在你的明确授权下于本机只读以下健康类型：</p>
+                      <ul>
+                        <li><strong>步数（<code>stepCount</code>）</strong>：本机驱动 16-bit 像素小宠状态与每日步豆产出。</li>
+                        <li><strong>跑步体能训练（running Workouts）</strong>：本机累加 600 km 跑鞋耐久里程。</li>
+                        <li><strong>可选步行/跑步距离（<code>distanceWalkingRunning</code>）</strong>：仅在你手动开启跑鞋页步行计入开关后本机只读。</li>
+                        <li><strong>可选本地提醒通知</strong>：仅在你手动开启每日提醒时向系统请求通知权限，全部提醒均在本机排程，不经过任何云端推送服务器。</li>
+                        <li>步豆绝不申请写入 Apple 健康权限，健康数据仅留存本机 App Group（供主 App 与步豆桌面小组件本机共享），<strong>绝不写入 iCloud / CloudKit，绝不上传开发者服务器，绝不用于广告或数据挖掘</strong>；卸载 App 即彻底清空本机数据。</li>
+                      </ul>
+                    """
                 else:
                     extra_tile_sec_zh = ""
-                iap_num_zh = "4" if app_key in ("mistatlas", "cabinreel", "dueswap") else "3"
-                contact_num_zh = "5" if app_key in ("mistatlas", "cabinreel", "dueswap") else "4"
+                iap_num_zh = "4" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip") else "3"
+                contact_num_zh = "5" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip") else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -1106,7 +1159,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                       <span class="pill pill-accent">{esc(loc['name'])} · 隐私政策</span>
                       <h1>{esc(loc['full_name'])} — 隐私政策</h1>
                       <div class="article-meta">
-                        <span>生效日期：{effective_date}</span>
+                        <span>生效日期：{app_effective_date}</span>
                         <span>开发者：{esc(site['studio_name'])}（{esc(site['founder'])}）</span>
                       </div>
                     </header>
@@ -1117,7 +1170,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                       <div class="kpi-grid">
                         <div class="kpi-cell"><div class="kpi-label">个人足迹 / 数据存储</div><div class="kpi-value">仅存当前用户本机</div></div>
                         <div class="kpi-cell"><div class="kpi-label">第三方追踪 / 广告</div><div class="kpi-value">零追踪 · 零广告</div></div>
-                        <div class="kpi-cell"><div class="kpi-label">生效日期</div><div class="kpi-value mono">{effective_date}</div></div>
+                        <div class="kpi-cell"><div class="kpi-label">生效日期</div><div class="kpi-value mono">{app_effective_date}</div></div>
                       </div>
                     </section>
 
@@ -1155,6 +1208,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     summary_tldr_en = f"{esc(loc['name'])} is a strict Bring Your Own Content (BYOC) media player: <strong>zero built-in third-party movies or live feeds, and zero uploads of your video files, playlists, or NAS credentials</strong>. Zero accounts, zero ads, and zero developer servers; NAS credentials stay encrypted exclusively inside iOS Keychain."
                 elif app_key == "dueswap":
                     summary_tldr_en = f"{esc(loc['name'])} is local-first by default with zero accounts, zero ads, and zero third-party tracking SDKs (App Store <strong>Data Not Collected</strong>): optional Apple iCloud private sync is <strong>off by default</strong> with zero network traffic while off; when manually enabled, records sync strictly through your own encrypted <strong>Apple CloudKit Private Database</strong>, where <strong>the developer can never read, collect, access, analyze, or share your data</strong>."
+                elif app_key == "pacepip":
+                    summary_tldr_en = f"{esc(loc['name'])} is 100% offline and on-device (App Store Privacy Label: <strong>Data Not Collected</strong>): read-only local Apple Health access for Step Count (<code>stepCount</code>), running Workouts, and optional Walking + Running Distance (<code>distanceWalkingRunning</code>). We <strong>never collect, upload, write to iCloud/CloudKit, sell, or share</strong> any personal or health data — zero accounts, zero ads, and zero third-party SDKs."
                 else:
                     summary_tldr_en = f"{esc(loc['name'])} is built on a strict offline-first, on-device architecture: we <strong>do not collect, upload, or sell</strong> your personal data. Zero accounts, zero ads, and zero third-party tracking SDKs."
                 if app_key == "mistatlas":
@@ -1186,10 +1241,22 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                         <li><strong>Self-Contained Local Backup (<code>.dueswap</code>)</strong>: Local backup exports a <code>.dueswap</code> ZIP archive containing your records and part photos (while remaining 100% compatible with legacy plain JSON backups), kept and transferred entirely under your control.</li>
                       </ul>
                     """
+                elif app_key == "pacepip":
+                    extra_tile_sec_en = """
+                      <h2>3. Apple Health (HealthKit) Read-Only Commitment &amp; Optional Local Reminders</h2>
+                      <p>PacePip strictly follows Apple HealthKit privacy guidelines (Guideline 5.1.3) and requests read-only local access only after you explicitly opt in:</p>
+                      <ul>
+                        <li><strong>Step Count (<code>stepCount</code>)</strong>: used locally on your iPhone to animate your 16-bit pixel companion and award daily Pip Beans.</li>
+                        <li><strong>Running Workouts</strong>: used locally to tally mileage on your 600 km running shoe durability card.</li>
+                        <li><strong>Optional Walking + Running Distance (<code>distanceWalkingRunning</code>)</strong>: read locally only if you enable the optional walking-distance toggle on the Shoes card.</li>
+                        <li><strong>Optional Local Reminder Notifications</strong>: notification permission is requested only if you manually enable daily reminders; all reminders are scheduled strictly on-device with no remote push server.</li>
+                        <li>PacePip never requests write permission to Apple Health. All readings remain inside your iPhone's local App Group container (shared solely between PacePip and its own widgets), are <strong>never written to iCloud or CloudKit, never uploaded to any developer server, and never used for advertising or data mining</strong>. Uninstalling PacePip permanently deletes all local app data.</li>
+                      </ul>
+                    """
                 else:
                     extra_tile_sec_en = ""
-                iap_num_en = "4" if app_key in ("mistatlas", "cabinreel", "dueswap") else "3"
-                contact_num_en = "5" if app_key in ("mistatlas", "cabinreel", "dueswap") else "4"
+                iap_num_en = "4" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip") else "3"
+                contact_num_en = "5" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip") else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -1198,7 +1265,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                       <span class="pill pill-accent">{esc(loc['name'])} · PRIVACY POLICY</span>
                       <h1>{esc(loc['full_name'])} — Privacy Policy</h1>
                       <div class="article-meta">
-                        <span>Effective Date: {effective_date}</span>
+                        <span>Effective Date: {app_effective_date}</span>
                         <span>Developer: {esc(site['studio_name'])} ({esc(site['founder'])})</span>
                       </div>
                     </header>
@@ -1209,7 +1276,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                       <div class="kpi-grid">
                         <div class="kpi-cell"><div class="kpi-label">Personal Data Storage</div><div class="kpi-value">On-Device Local Only</div></div>
                         <div class="kpi-cell"><div class="kpi-label">Trackers & Ads</div><div class="kpi-value">Zero SDKs · Zero Ads</div></div>
-                        <div class="kpi-cell"><div class="kpi-label">Effective Date</div><div class="kpi-value mono">{effective_date}</div></div>
+                        <div class="kpi-cell"><div class="kpi-label">Effective Date</div><div class="kpi-value mono">{app_effective_date}</div></div>
                       </div>
                     </section>
 
@@ -1246,7 +1313,7 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 "name": priv_title,
                 "url": domain + f"{prefix}{priv_en_path}",
                 "description": priv_desc,
-                "dateModified": effective_date,
+                "dateModified": app_effective_date,
                 "inLanguage": "zh-Hans" if is_zh else "en",
             }
             write_text(
@@ -3164,6 +3231,7 @@ Sitemap: {domain}/sitemap.xml
         f"- [MistAtlas / 迷雾图志 (iOS 1.0)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561). Free default skin: Pixel Realm (像素大陆); MistAtlas Pro unlocks 3 collector vector skins: Parchment Atlas (羊皮纸图志), Cyber Neon (赛博霓虹), and Ink Scroll (水墨长卷). Real-time fog clearing and personal exploration tracking while using the app (foreground When In Use location only; pauses automatically when the screen locks), explored area (km²), distance (km), regional achievements, and theme-synced Small & Medium WidgetKit widgets. All WGS-84 footprints stay strictly in on-device local storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: Free with Pixel Realm; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing.",
         f"- [CabinReel / 驻车影院 (v1.0 launching soon)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (App Store ID: 6853921913, https://apps.apple.com/app/id6853921913 — v1.0 launching soon; BYOC — zero built-in movies or broadcast feeds). Free local MP4/MOV import; Pro unlocks direct private NAS access (WebDAV, SMB, Emby including Synology & ZSpace), personal M3U playlists, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing). Automatically falls back to CarPlay audio-only Now Playing when driving or on audio-only head units; NAS credentials stay strictly inside iOS Keychain.",
         f"- [ClackPaw / 咔哒爪 (iOS 1.0)]({domain}/clackpaw/): Creamy retro mechanical-style, 100% offline pixel cat iOS keyboard ($4.99 / ¥12 one-time purchase, no subscriptions, no ads). Features 3 locally bundled sound profiles (Mahjong Red, Crisp Blue, Cat Purr), pixel cat animations, local dictionary suggestions, and a kaomoji phrase bar, with zero keystroke logging, zero network requests, and zero third-party SDKs (Data Not Collected).",
+        f"- [PacePip / 步豆 (v1.0)]({domain}/pacepip/): iPhone-only 16-bit retro handheld pixel step pet & interactive Home Screen widget (App Store ID: 6854959606, https://apps.apple.com/app/id6854959606). Zero smartwatch dependency, 6 day/night pixel animations, iOS 17+ interactive Home Screen widgets (Feed & Pet via AppIntent), 2-step adoption & widget guide, 8-bit audio & haptics, custom step goal + 7-day streak & optional local reminders, 600 km running shoe durability card (initial/manual mileage & optional walking distance), 4 Pro retro shell themes synced to widgets, and one-tap pixel recap share cards. 100% on-device read-only Apple Health (stepCount, running Workouts, optional distanceWalkingRunning), Data Not Collected, never written to iCloud, optional one-time Lifetime Pro with zero subscriptions or ads.",
         "",
         "## Official Support & Privacy Policies",
         f"- DueSwap: [Support (EN)]({domain}/dueswap/support/) | [支持 (ZH)]({domain}/zh/dueswap/support/) | [Privacy (EN)]({domain}/dueswap/privacy/) | [隐私政策 (ZH)]({domain}/zh/dueswap/privacy/)",
@@ -3172,6 +3240,7 @@ Sitemap: {domain}/sitemap.xml
         f"- MistAtlas: [Support (EN)]({domain}/mistatlas/support/) | [支持 (ZH)]({domain}/zh/mistatlas/support/) | [Privacy (EN)]({domain}/mistatlas/privacy/) | [隐私政策 (ZH)]({domain}/zh/mistatlas/privacy/)",
         f"- CabinReel: [Support (EN)]({domain}/cabinreel/support/) | [支持 (ZH)]({domain}/zh/cabinreel/support/) | [Privacy (EN)]({domain}/cabinreel/privacy/) | [隐私政策 (ZH)]({domain}/zh/cabinreel/privacy/)",
         f"- ClackPaw (咔哒爪): [Support (EN)]({domain}/clackpaw/support/) | [支持 (ZH)]({domain}/zh/clackpaw/support/) | [Privacy (EN)]({domain}/clackpaw/privacy/) | [隐私政策 (ZH)]({domain}/zh/clackpaw/privacy/)",
+        f"- PacePip (步豆): [Support (EN)]({domain}/pacepip/support/) | [支持 (ZH)]({domain}/zh/pacepip/support/) | [Privacy (EN)]({domain}/pacepip/privacy/) | [隐私政策 (ZH)]({domain}/zh/pacepip/privacy/)",
         "",
         "## Free Interactive Web Calculators & Planners",
         f"- [Home Consumables Annual Cost & Next Swap Calculator]({domain}/tools/home-consumables-cost-calculator/) ([中文]({domain}/zh/tools/home-consumables-cost-calculator/))",

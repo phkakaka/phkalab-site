@@ -153,6 +153,42 @@ MISTATLAS_COMPLIANCE_FORBIDDEN = [
     "离线优先",
 ]
 
+PACEPIP_COMPLIANCE_FORBIDDEN = [
+    # Third-party trademarks
+    "tamagotchi",
+    "game boy",
+    "gameboy",
+    "nintendo",
+    "pokemon",
+    "pikmin",
+    "nike",
+    "adidas",
+    "apple watch",
+    "garmin",
+    "strava",
+    # Medical / weight-loss / injury-prevention claims
+    "减肥",
+    "减脂",
+    "治病",
+    "治疗",
+    "防伤病",
+    "预防伤病",
+    "weight loss",
+    "prevent injury",
+    "injury prevention",
+    "medical",
+    # Hardcoded prices
+    "$4.99",
+    "¥28",
+    # Misleading iCloud sync claims
+    "icloud sync",
+    "sync with icloud",
+    "sync via icloud",
+    "支持 icloud",
+    "同步至 icloud",
+    "同步到 icloud",
+]
+
 
 def check_forbidden(text: str, rel_path: str) -> list[str]:
     low = text.lower()
@@ -189,6 +225,10 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         for term in ("offline-first", "离线优先", "zero subscriptions", "零订阅"):
             if term in low:
                 hits.append(f"{rel_path}: CabinReel pillar forbidden term '{term}'")
+    if "pacepip" in rel_path.lower():
+        for term in PACEPIP_COMPLIANCE_FORBIDDEN:
+            if term in low:
+                hits.append(f"{rel_path}: PacePip compliance forbidden term '{term}'")
     return hits
 
 
@@ -234,6 +274,7 @@ def main() -> int:
         "icon-oncehad.png",
         "icon-mistatlas.png",
         "icon-cabinreel.png",
+        "icon-pacepip.png",
     ):
         icon_p = DIST / "assets" / "img" / icon_name
         if not icon_p.exists():
@@ -310,6 +351,12 @@ def main() -> int:
         ("zh/clackpaw/privacy/index.html", ("Data Not Collected", "允许完全访问", "UserDefaults", "phkakaka7@gmail.com")),
         ("clackpaw/support/index.html", ("$4.99", "Allow Full Access", "phkakaka7@gmail.com", "/clackpaw/privacy/")),
         ("zh/clackpaw/support/index.html", ("¥12", "允许完全访问", "phkakaka7@gmail.com", "/zh/clackpaw/privacy/")),
+        ("pacepip/index.html", ("600 km", "AppIntent", "/pacepip/privacy/", "/pacepip/support/")),
+        ("zh/pacepip/index.html", ("600 km", "AppIntent", "/zh/pacepip/privacy/", "/zh/pacepip/support/")),
+        ("pacepip/privacy/index.html", ("Data Not Collected", "stepCount", "distanceWalkingRunning", "2027-01-01", "phkakaka7@gmail.com")),
+        ("zh/pacepip/privacy/index.html", ("Data Not Collected", "stepCount", "distanceWalkingRunning", "2027-01-01", "phkakaka7@gmail.com")),
+        ("pacepip/support/index.html", ("stepCount", "600 km", "phkakaka7@gmail.com", "/pacepip/privacy/")),
+        ("zh/pacepip/support/index.html", ("stepCount", "600 km", "phkakaka7@gmail.com", "/zh/pacepip/privacy/")),
     ):
         priv_path = DIST / priv_rel
         if priv_path.exists():
@@ -369,6 +416,14 @@ def main() -> int:
                     same_as = parsed.get("sameAs", [])
                     if "https://apps.apple.com/app/id6853921913" not in same_as or "https://phkalab.com/cabinreel/" not in same_as:
                         errors.append(f"{rel}: CabinReel SoftwareApplication sameAs missing required URLs")
+                if rel in ("pacepip/index.html", "zh/pacepip/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("softwareVersion") != "1.0":
+                        errors.append(f"{rel}: expected PacePip softwareVersion 1.0, got {parsed.get('softwareVersion')}")
+                    if parsed.get("downloadUrl") != "https://apps.apple.com/app/id6854959606":
+                        errors.append(f"{rel}: expected PacePip downloadUrl id6854959606")
+                    same_as = parsed.get("sameAs", [])
+                    if "https://apps.apple.com/app/id6854959606" not in same_as or "https://phkalab.com/pacepip/" not in same_as:
+                        errors.append(f"{rel}: PacePip SoftwareApplication sameAs missing required URLs")
             except json.JSONDecodeError as e:
                 errors.append(f"Invalid JSON-LD in {rel}: {e}")
 
@@ -436,6 +491,12 @@ def main() -> int:
         "/zh/clackpaw/support/",
         "/clackpaw/privacy/",
         "/zh/clackpaw/privacy/",
+        "/pacepip/",
+        "/zh/pacepip/",
+        "/pacepip/support/",
+        "/zh/pacepip/support/",
+        "/pacepip/privacy/",
+        "/zh/pacepip/privacy/",
         "/tools/home-consumables-cost-calculator/",
         "/zh/tools/home-consumables-cost-calculator/",
         "/tools/year-schedule-planner/",
@@ -477,6 +538,7 @@ def main() -> int:
         "/assets/img/icon-oncehad.png",
         "/assets/img/icon-mistatlas.png",
         "/assets/img/icon-cabinreel.png",
+        "/assets/img/icon-pacepip.png",
     ]
     if indexnow_key:
         smoke_paths.append(f"/{indexnow_key}.txt")
