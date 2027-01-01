@@ -1,0 +1,870 @@
+<style>
+.dm-ics-tool {
+  --dm-bg: var(--bg, #FAF7F1);
+  --dm-bg-subtle: var(--bg-subtle, #F3EFE6);
+  --dm-surface: var(--surface, #FFFFFF);
+  --dm-text: var(--text, #1A1C20);
+  --dm-muted: var(--text-muted, #565B66);
+  --dm-border: var(--border, rgba(26, 28, 32, 0.10));
+  --dm-border-strong: var(--border-strong, rgba(26, 28, 32, 0.18));
+  --dm-accent: var(--accent, #D64A1C);
+  --dm-accent-hover: var(--accent-hover, #B83B12);
+  --dm-accent-soft: var(--accent-soft, rgba(214, 74, 28, 0.10));
+  --dm-green: var(--green, #1E7E4F);
+  --dm-radius-md: var(--radius-md, 14px);
+  --dm-radius-lg: var(--radius-lg, 20px);
+  --dm-font-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif);
+  --dm-font-mono: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  font-family: var(--dm-font-sans);
+  color: var(--dm-text);
+  background: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--dm-radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(26, 28, 32, 0.04), 0 4px 12px rgba(26, 28, 32, 0.04));
+  box-sizing: border-box;
+}
+.dm-ics-tool *, .dm-ics-tool *::before, .dm-ics-tool *::after { box-sizing: border-box; }
+.dm-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dm-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dm-muted);
+  margin-bottom: 6px;
+}
+.dm-select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--dm-border-strong);
+  border-radius: 10px;
+  background: var(--dm-bg);
+  color: var(--dm-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--dm-bg);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--dm-radius-md);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+.dm-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dm-toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.dm-btn-primary {
+  appearance: none;
+  border: 1px solid var(--dm-accent);
+  background: var(--dm-accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.dm-btn-primary:hover { background: var(--dm-accent-hover); }
+.dm-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.dm-kpi {
+  background: var(--dm-bg);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--dm-radius-md);
+  padding: 12px 15px;
+}
+.dm-kpi.highlight {
+  background: var(--dm-accent-soft);
+  border-color: rgba(214, 74, 28, 0.25);
+}
+.dm-kpi-label { font-size: 12px; color: var(--dm-muted); margin-bottom: 3px; }
+.dm-kpi-val { font-size: 20px; font-weight: 700; font-family: var(--dm-font-mono); }
+.dm-kpi.highlight .dm-kpi-val { color: var(--dm-accent); }
+.dm-year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.dm-month {
+  background: var(--dm-bg);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--dm-radius-md);
+  padding: 12px;
+}
+.dm-month-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dm-month-badge {
+  font-family: var(--dm-font-mono);
+  font-size: 11px;
+  color: var(--dm-accent);
+  background: var(--dm-accent-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.dm-cal-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--dm-font-mono);
+  font-size: 11px;
+}
+.dm-cal-tbl th {
+  color: var(--dm-muted);
+  font-weight: 600;
+  padding: 3px 0;
+  text-align: center;
+}
+.dm-cal-tbl td {
+  text-align: center;
+  padding: 3px 0;
+  border-radius: 5px;
+}
+.dm-cal-tbl td.dm-wk {
+  color: var(--dm-muted);
+  font-size: 10px;
+  opacity: 0.78;
+  border-right: 1px solid var(--dm-border);
+}
+.dm-cal-tbl td.dm-wknd {
+  color: var(--dm-muted);
+}
+.dm-cal-tbl td.dm-hol {
+  background: var(--dm-accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: help;
+}
+.dm-list-box {
+  background: var(--dm-bg);
+  border: 1px solid var(--dm-border);
+  border-radius: var(--dm-radius-md);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.dm-list-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.dm-hol-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+.dm-hol-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 9px;
+  background: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: 8px;
+}
+.dm-hol-date {
+  font-family: var(--dm-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dm-accent);
+  white-space: nowrap;
+}
+.dm-cta-strip {
+  padding: 16px 18px;
+  border-radius: var(--dm-radius-md);
+  background: var(--dm-bg-subtle);
+  border: 1px solid var(--dm-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dm-cta-copy { font-size: 14px; max-width: 620px; }
+.dm-cta-copy strong { color: var(--dm-accent); }
+.dm-cta-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--dm-text);
+  color: #FAF7F1;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dm-cta-link:hover { opacity: 0.9; text-decoration: none; }
+@media (max-width: 640px) {
+  .dm-kpis { grid-template-columns: 1fr; }
+}
+</style>
+
+<section id="datemap-holiday-ics-gen" data-lang="en" class="calc-panel dm-ics-tool" aria-label="International Holiday and ISO Week Calendar .ics Generator">
+  <div class="dm-controls">
+    <div class="dm-field">
+      <label for="dm-year" data-i18n="lblYear">Calendar Year</label>
+      <select id="dm-year" class="dm-select">
+        <option value="2026">2026</option>
+        <option value="2027" selected>2027</option>
+        <option value="2028">2028</option>
+      </select>
+    </div>
+    <div class="dm-field">
+      <label for="dm-country" data-i18n="lblCountry">Country / Region</label>
+      <select id="dm-country" class="dm-select">
+        <option value="US">US — United States</option>
+        <option value="UK">UK — United Kingdom</option>
+        <option value="CN">CN — China</option>
+        <option value="JP">JP — Japan</option>
+        <option value="DE">DE — Germany</option>
+        <option value="FR">FR — France</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="dm-bar">
+    <div class="dm-toggles">
+      <label>
+        <input type="checkbox" id="dm-iso-weeks" checked>
+        <span data-i18n="lblIso">Include ISO 8601 Week Markers (W01–W52/53)</span>
+      </label>
+      <label>
+        <input type="checkbox" id="dm-mon-start" checked>
+        <span data-i18n="lblMonStart">Week Starts on Monday</span>
+      </label>
+    </div>
+    <button type="button" class="dm-btn-primary" id="dm-export-ics" data-i18n="exportBtn">Download RFC 5545 .ics for Apple Calendar</button>
+  </div>
+
+  <div class="dm-kpis">
+    <div class="dm-kpi highlight">
+      <div class="dm-kpi-label" data-i18n="kpiHols">Public Holidays</div>
+      <div class="dm-kpi-val" id="dm-out-hols">0</div>
+    </div>
+    <div class="dm-kpi">
+      <div class="dm-kpi-label" data-i18n="kpiEvents">Total .ics Events</div>
+      <div class="dm-kpi-val" id="dm-out-events">0</div>
+    </div>
+    <div class="dm-kpi">
+      <div class="dm-kpi-label" data-i18n="kpiIso">ISO Weeks in Year</div>
+      <div class="dm-kpi-val" id="dm-out-iso">52</div>
+    </div>
+  </div>
+
+  <div class="dm-year-grid" id="dm-year-grid"></div>
+
+  <div class="dm-list-box">
+    <h3 class="dm-list-title" id="dm-list-title">Holiday Schedule</h3>
+    <ul class="dm-hol-list" id="dm-hol-list"></ul>
+  </div>
+
+  <div class="dm-cta-strip">
+    <div class="dm-cta-copy" data-i18n-html="ctaCopy">
+      Want a crisp year-at-a-glance and month-grid view on iPhone right on top of your Apple Calendar events? Try <strong>DateMap</strong>.
+    </div>
+    <a class="dm-cta-link" id="dm-cta-link" href="/datemap/" data-i18n="ctaBtn">Explore DateMap →</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('datemap-holiday-ics-gen');
+  if (!root) return;
+
+  var urlLang = '';
+  try { urlLang = new URLSearchParams(window.location.search).get('lang') || ''; } catch (e) {}
+  var lang = (urlLang === 'zh' || urlLang === 'en') ? urlLang : (root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en');
+  root.setAttribute('data-lang', lang);
+
+  var I18N = {
+    en: {
+      lblYear: 'Calendar Year',
+      lblCountry: 'Country / Region',
+      lblIso: 'Include ISO 8601 Week Markers (W01–W52/53)',
+      lblMonStart: 'Week Starts on Monday',
+      exportBtn: 'Download Standard .ics (Apple Calendar)',
+      kpiHols: 'Public Holidays',
+      kpiEvents: 'Total .ics Events',
+      kpiIso: 'ISO Weeks in Year',
+      listTitle: function (cc, yr) { return cc + ' Public Holidays (' + yr + ')'; },
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      dowMon: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+      dowSun: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      countries: {
+        US: 'US — United States',
+        UK: 'UK — United Kingdom',
+        CN: 'CN — China',
+        JP: 'JP — Japan',
+        DE: 'DE — Germany',
+        FR: 'FR — France'
+      },
+      holUnit: 'hols',
+      ctaCopy: 'View the entire year, holidays, and personal milestones in one high-density iPhone calendar synced with Apple Calendar. Meet <strong>DateMap</strong>.',
+      ctaBtn: 'Explore DateMap →',
+      ctaHref: '/datemap/'
+    },
+    zh: {
+      lblYear: '选择年份',
+      lblCountry: '选择国家 / 地区',
+      lblIso: '包含 ISO 8601 周数标记（W01–W52/53）',
+      lblMonStart: '每周从周一开始',
+      exportBtn: '一键导出标准 .ics（导入 Apple 日历）',
+      kpiHols: '法定节假日数',
+      kpiEvents: '导出 .ics 事件总数',
+      kpiIso: '全年 ISO 周数',
+      listTitle: function (cc, yr) { return yr + ' 年 ' + cc + ' 法定节假日明细'; },
+      months: ['1 月', '2 月', '3 月', '4 月', '5 月', '6 月', '7 月', '8 月', '9 月', '10 月', '11 月', '12 月'],
+      dowMon: ['一', '二', '三', '四', '五', '六', '日'],
+      dowSun: ['日', '一', '二', '三', '四', '五', '六'],
+      countries: {
+        US: 'US — 美国',
+        UK: 'UK — 英国',
+        CN: 'CN — 中国',
+        JP: 'JP — 日本',
+        DE: 'DE — 德国',
+        FR: 'FR — 法国'
+      },
+      holUnit: '天假日',
+      ctaCopy: '导入 Apple 日历后，想在 iPhone 上一屏俯瞰全年节假日、周数与重要排期节点？试试 <strong>月览日历 DateMap</strong>。',
+      ctaBtn: '了解 DateMap →',
+      ctaHref: '/zh/datemap/'
+    }
+  };
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  }
+
+  // Verified 2026–2028 public holiday datasets [date, enName, zhName]
+  var HOLIDAYS = {
+    US: {
+      2026: [
+        ['2026-01-01', "New Year's Day", '元旦'],
+        ['2026-01-19', 'Martin Luther King Jr. Day', '马丁·路德·金纪念日'],
+        ['2026-02-16', "Presidents' Day", '总统日'],
+        ['2026-05-25', 'Memorial Day', '阵亡将士纪念日'],
+        ['2026-06-19', 'Juneteenth National Independence Day', '六月节'],
+        ['2026-07-03', 'Independence Day (Observed)', '美国独立日（补休）'],
+        ['2026-09-07', 'Labor Day', '劳工节'],
+        ['2026-10-12', 'Columbus Day', '哥伦布日'],
+        ['2026-11-11', 'Veterans Day', '退伍军人节'],
+        ['2026-11-26', 'Thanksgiving Day', '感恩节'],
+        ['2026-12-25', 'Christmas Day', '圣诞节']
+      ],
+      2027: [
+        ['2027-01-01', "New Year's Day", '元旦'],
+        ['2027-01-18', 'Martin Luther King Jr. Day', '马丁·路德·金纪念日'],
+        ['2027-02-15', "Presidents' Day", '总统日'],
+        ['2027-05-31', 'Memorial Day', '阵亡将士纪念日'],
+        ['2027-06-18', 'Juneteenth (Observed)', '六月节（补休）'],
+        ['2027-07-05', 'Independence Day (Observed)', '美国独立日（补休）'],
+        ['2027-09-06', 'Labor Day', '劳工节'],
+        ['2027-10-11', 'Columbus Day', '哥伦布日'],
+        ['2027-11-11', 'Veterans Day', '退伍军人节'],
+        ['2027-11-25', 'Thanksgiving Day', '感恩节'],
+        ['2027-12-24', 'Christmas Day (Observed)', '圣诞节（补休）']
+      ],
+      2028: [
+        ['2028-01-01', "New Year's Day", '元旦'],
+        ['2028-01-17', 'Martin Luther King Jr. Day', '马丁·路德·金纪念日'],
+        ['2028-02-21', "Presidents' Day", '总统日'],
+        ['2028-05-29', 'Memorial Day', '阵亡将士纪念日'],
+        ['2028-06-19', 'Juneteenth National Independence Day', '六月节'],
+        ['2028-07-04', 'Independence Day', '美国独立日'],
+        ['2028-09-04', 'Labor Day', '劳工节'],
+        ['2028-10-09', 'Columbus Day', '哥伦布日'],
+        ['2028-11-10', 'Veterans Day (Observed)', '退伍军人节（补休）'],
+        ['2028-11-23', 'Thanksgiving Day', '感恩节'],
+        ['2028-12-25', 'Christmas Day', '圣诞节']
+      ]
+    },
+    UK: {
+      2026: [
+        ['2026-01-01', "New Year's Day", '元旦'],
+        ['2026-04-03', 'Good Friday', '耶稣受难日'],
+        ['2026-04-06', 'Easter Monday', '复活节星期一'],
+        ['2026-05-04', 'Early May Bank Holiday', '五月初银行假日'],
+        ['2026-05-25', 'Spring Bank Holiday', '春季银行假日'],
+        ['2026-08-31', 'Summer Bank Holiday', '夏季银行假日'],
+        ['2026-12-25', 'Christmas Day', '圣诞节'],
+        ['2026-12-28', 'Boxing Day (Substitute)', '节礼日（补休）']
+      ],
+      2027: [
+        ['2027-01-01', "New Year's Day", '元旦'],
+        ['2027-03-26', 'Good Friday', '耶稣受难日'],
+        ['2027-03-29', 'Easter Monday', '复活节星期一'],
+        ['2027-05-03', 'Early May Bank Holiday', '五月初银行假日'],
+        ['2027-05-31', 'Spring Bank Holiday', '春季银行假日'],
+        ['2027-08-30', 'Summer Bank Holiday', '夏季银行假日'],
+        ['2027-12-27', 'Christmas Day (Substitute)', '圣诞节（补休）'],
+        ['2027-12-28', 'Boxing Day (Substitute)', '节礼日（补休）']
+      ],
+      2028: [
+        ['2028-01-03', "New Year's Day (Substitute)", '元旦（补休）'],
+        ['2028-04-14', 'Good Friday', '耶稣受难日'],
+        ['2028-04-17', 'Easter Monday', '复活节星期一'],
+        ['2028-05-01', 'Early May Bank Holiday', '五月初银行假日'],
+        ['2028-05-29', 'Spring Bank Holiday', '春季银行假日'],
+        ['2028-08-28', 'Summer Bank Holiday', '夏季银行假日'],
+        ['2028-12-25', 'Christmas Day', '圣诞节'],
+        ['2028-12-26', 'Boxing Day', '节礼日']
+      ]
+    },
+    CN: {
+      2026: [
+        ['2026-01-01', "New Year's Day", '元旦'],
+        ['2026-02-17', 'Spring Festival (Day 1)', '春节（初一）'],
+        ['2026-02-18', 'Spring Festival (Day 2)', '春节（初二）'],
+        ['2026-02-19', 'Spring Festival (Day 3)', '春节（初三）'],
+        ['2026-04-05', 'Qingming Festival', '清明节'],
+        ['2026-05-01', 'Labour Day', '劳动节'],
+        ['2026-06-19', 'Dragon Boat Festival', '端午节'],
+        ['2026-09-25', 'Mid-Autumn Festival', '中秋节'],
+        ['2026-10-01', 'National Day (Day 1)', '国庆节（第一天）'],
+        ['2026-10-02', 'National Day (Day 2)', '国庆节（第二天）'],
+        ['2026-10-03', 'National Day (Day 3)', '国庆节（第三天）']
+      ],
+      2027: [
+        ['2027-01-01', "New Year's Day", '元旦'],
+        ['2027-02-06', 'Spring Festival (Day 1)', '春节（初一）'],
+        ['2027-02-07', 'Spring Festival (Day 2)', '春节（初二）'],
+        ['2027-02-08', 'Spring Festival (Day 3)', '春节（初三）'],
+        ['2027-04-05', 'Qingming Festival', '清明节'],
+        ['2027-05-01', 'Labour Day', '劳动节'],
+        ['2027-06-09', 'Dragon Boat Festival', '端午节'],
+        ['2027-09-15', 'Mid-Autumn Festival', '中秋节'],
+        ['2027-10-01', 'National Day (Day 1)', '国庆节（第一天）'],
+        ['2027-10-02', 'National Day (Day 2)', '国庆节（第二天）'],
+        ['2027-10-03', 'National Day (Day 3)', '国庆节（第三天）']
+      ],
+      2028: [
+        ['2028-01-01', "New Year's Day", '元旦'],
+        ['2028-01-26', 'Spring Festival (Day 1)', '春节（初一）'],
+        ['2028-01-27', 'Spring Festival (Day 2)', '春节（初二）'],
+        ['2028-01-28', 'Spring Festival (Day 3)', '春节（初三）'],
+        ['2028-04-04', 'Qingming Festival', '清明节'],
+        ['2028-05-01', 'Labour Day', '劳动节'],
+        ['2028-05-28', 'Dragon Boat Festival', '端午节'],
+        ['2028-10-01', 'National Day (Day 1)', '国庆节（第一天）'],
+        ['2028-10-02', 'National Day (Day 2)', '国庆节（第二天）'],
+        ['2028-10-03', 'National Day & Mid-Autumn Festival', '国庆节 / 中秋节']
+      ]
+    },
+    JP: {
+      2026: [
+        ['2026-01-01', "New Year's Day", '元旦'],
+        ['2026-01-12', 'Coming of Age Day', '成人之日'],
+        ['2026-02-11', 'National Foundation Day', '建国纪念之日'],
+        ['2026-02-23', "Emperor's Birthday", '天皇诞生日'],
+        ['2026-03-20', 'Vernal Equinox Day', '春分之日'],
+        ['2026-04-29', 'Showa Day', '昭和之日'],
+        ['2026-05-03', 'Constitution Memorial Day', '宪法纪念日'],
+        ['2026-05-04', 'Greenery Day', '绿之日'],
+        ['2026-05-05', "Children's Day", '儿童节'],
+        ['2026-07-20', 'Marine Day', '海之日'],
+        ['2026-08-11', 'Mountain Day', '山之日'],
+        ['2026-09-21', 'Respect for the Aged Day', '敬老之日'],
+        ['2026-09-23', 'Autumnal Equinox Day', '秋分之日'],
+        ['2026-10-12', 'Sports Day', '体育之日'],
+        ['2026-11-03', 'Culture Day', '文化之日'],
+        ['2026-11-23', 'Labor Thanksgiving Day', '勤劳感谢之日']
+      ],
+      2027: [
+        ['2027-01-01', "New Year's Day", '元旦'],
+        ['2027-01-11', 'Coming of Age Day', '成人之日'],
+        ['2027-02-11', 'National Foundation Day', '建国纪念之日'],
+        ['2027-02-23', "Emperor's Birthday", '天皇诞生日'],
+        ['2027-03-21', 'Vernal Equinox Day', '春分之日'],
+        ['2027-04-29', 'Showa Day', '昭和之日'],
+        ['2027-05-03', 'Constitution Memorial Day', '宪法纪念日'],
+        ['2027-05-04', 'Greenery Day', '绿之日'],
+        ['2027-05-05', "Children's Day", '儿童节'],
+        ['2027-07-19', 'Marine Day', '海之日'],
+        ['2027-08-11', 'Mountain Day', '山之日'],
+        ['2027-09-20', 'Respect for the Aged Day', '敬老之日'],
+        ['2027-09-23', 'Autumnal Equinox Day', '秋分之日'],
+        ['2027-10-11', 'Sports Day', '体育之日'],
+        ['2027-11-03', 'Culture Day', '文化之日'],
+        ['2027-11-23', 'Labor Thanksgiving Day', '勤劳感谢之日']
+      ],
+      2028: [
+        ['2028-01-01', "New Year's Day", '元旦'],
+        ['2028-01-10', 'Coming of Age Day', '成人之日'],
+        ['2028-02-11', 'National Foundation Day', '建国纪念之日'],
+        ['2028-02-23', "Emperor's Birthday", '天皇诞生日'],
+        ['2028-03-20', 'Vernal Equinox Day', '春分之日'],
+        ['2028-04-29', 'Showa Day', '昭和之日'],
+        ['2028-05-03', 'Constitution Memorial Day', '宪法纪念日'],
+        ['2028-05-04', 'Greenery Day', '绿之日'],
+        ['2028-05-05', "Children's Day", '儿童节'],
+        ['2028-07-17', 'Marine Day', '海之日'],
+        ['2028-08-11', 'Mountain Day', '山之日'],
+        ['2028-09-18', 'Respect for the Aged Day', '敬老之日'],
+        ['2028-09-22', 'Autumnal Equinox Day', '秋分之日'],
+        ['2028-10-09', 'Sports Day', '体育之日'],
+        ['2028-11-03', 'Culture Day', '文化之日'],
+        ['2028-11-23', 'Labor Thanksgiving Day', '勤劳感谢之日']
+      ]
+    },
+    DE: {
+      2026: [
+        ['2026-01-01', "New Year's Day (Neujahr)", '元旦'],
+        ['2026-04-03', 'Good Friday (Karfreitag)', '耶稣受难日'],
+        ['2026-04-06', 'Easter Monday (Ostermontag)', '复活节星期一'],
+        ['2026-05-01', 'Labour Day (Tag der Arbeit)', '劳动节'],
+        ['2026-05-14', 'Ascension Day (Christi Himmelfahrt)', '耶稣升天节'],
+        ['2026-05-25', 'Whit Monday (Pfingstmontag)', '圣灵降临节星期一'],
+        ['2026-10-03', 'German Unity Day (Tag der Deutschen Einheit)', '德国统一日'],
+        ['2026-12-25', 'Christmas Day (1. Weihnachtstag)', '圣诞节'],
+        ['2026-12-26', 'Second Christmas Day (2. Weihnachtstag)', '圣诞节次日']
+      ],
+      2027: [
+        ['2027-01-01', "New Year's Day (Neujahr)", '元旦'],
+        ['2027-03-26', 'Good Friday (Karfreitag)', '耶稣受难日'],
+        ['2027-03-29', 'Easter Monday (Ostermontag)', '复活节星期一'],
+        ['2027-05-01', 'Labour Day (Tag der Arbeit)', '劳动节'],
+        ['2027-05-06', 'Ascension Day (Christi Himmelfahrt)', '耶稣升天节'],
+        ['2027-05-17', 'Whit Monday (Pfingstmontag)', '圣灵降临节星期一'],
+        ['2027-10-03', 'German Unity Day (Tag der Deutschen Einheit)', '德国统一日'],
+        ['2027-12-25', 'Christmas Day (1. Weihnachtstag)', '圣诞节'],
+        ['2027-12-26', 'Second Christmas Day (2. Weihnachtstag)', '圣诞节次日']
+      ],
+      2028: [
+        ['2028-01-01', "New Year's Day (Neujahr)", '元旦'],
+        ['2028-04-14', 'Good Friday (Karfreitag)', '耶稣受难日'],
+        ['2028-04-17', 'Easter Monday (Ostermontag)', '复活节星期一'],
+        ['2028-05-01', 'Labour Day (Tag der Arbeit)', '劳动节'],
+        ['2028-05-25', 'Ascension Day (Christi Himmelfahrt)', '耶稣升天节'],
+        ['2028-06-05', 'Whit Monday (Pfingstmontag)', '圣灵降临节星期一'],
+        ['2028-10-03', 'German Unity Day (Tag der Deutschen Einheit)', '德国统一日'],
+        ['2028-12-25', 'Christmas Day (1. Weihnachtstag)', '圣诞节'],
+        ['2028-12-26', 'Second Christmas Day (2. Weihnachtstag)', '圣诞节次日']
+      ]
+    },
+    FR: {
+      2026: [
+        ['2026-01-01', "New Year's Day (Jour de l'An)", '元旦'],
+        ['2026-04-06', 'Easter Monday (Lundi de Pâques)', '复活节星期一'],
+        ['2026-05-01', 'Labour Day (Fête du Travail)', '劳动节'],
+        ['2026-05-08', 'Victory in Europe Day (Victoire 1945)', '二战胜利日'],
+        ['2026-05-14', 'Ascension Day (Ascension)', '耶稣升天节'],
+        ['2026-05-25', 'Whit Monday (Lundi de Pentecôte)', '圣灵降临节星期一'],
+        ['2026-07-14', 'Bastille Day (Fête Nationale)', '法国国庆日'],
+        ['2026-08-15', 'Assumption Day (Assomption)', '圣母升天节'],
+        ['2026-11-01', "All Saints' Day (Toussaint)", '万圣节'],
+        ['2026-11-11', 'Armistice Day (Armistice 1918)', '停战纪念日'],
+        ['2026-12-25', 'Christmas Day (Noël)', '圣诞节']
+      ],
+      2027: [
+        ['2027-01-01', "New Year's Day (Jour de l'An)", '元旦'],
+        ['2027-03-29', 'Easter Monday (Lundi de Pâques)', '复活节星期一'],
+        ['2027-05-01', 'Labour Day (Fête du Travail)', '劳动节'],
+        ['2027-05-08', 'Victory in Europe Day (Victoire 1945)', '二战胜利日'],
+        ['2027-05-06', 'Ascension Day (Ascension)', '耶稣升天节'],
+        ['2027-05-17', 'Whit Monday (Lundi de Pentecôte)', '圣灵降临节星期一'],
+        ['2027-07-14', 'Bastille Day (Fête Nationale)', '法国国庆日'],
+        ['2027-08-15', 'Assumption Day (Assomption)', '圣母升天节'],
+        ['2027-11-01', "All Saints' Day (Toussaint)", '万圣节'],
+        ['2027-11-11', 'Armistice Day (Armistice 1918)', '停战纪念日'],
+        ['2027-12-25', 'Christmas Day (Noël)', '圣诞节']
+      ],
+      2028: [
+        ['2028-01-01', "New Year's Day (Jour de l'An)", '元旦'],
+        ['2028-04-17', 'Easter Monday (Lundi de Pâques)', '复活节星期一'],
+        ['2028-05-01', 'Labour Day (Fête du Travail)', '劳动节'],
+        ['2028-05-08', 'Victory in Europe Day (Victoire 1945)', '二战胜利日'],
+        ['2028-05-25', 'Ascension Day (Ascension)', '耶稣升天节'],
+        ['2028-06-05', 'Whit Monday (Lundi de Pentecôte)', '圣灵降临节星期一'],
+        ['2028-07-14', 'Bastille Day (Fête Nationale)', '法国国庆日'],
+        ['2028-08-15', 'Assumption Day (Assomption)', '圣母升天节'],
+        ['2028-11-01', "All Saints' Day (Toussaint)", '万圣节'],
+        ['2028-11-11', 'Armistice Day (Armistice 1918)', '停战纪念日'],
+        ['2028-12-25', 'Christmas Day (Noël)', '圣诞节']
+      ]
+    }
+  };
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function ymd(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+
+  function getIsoWeek(dateUtc) {
+    var d = new Date(Date.UTC(dateUtc.getUTCFullYear(), dateUtc.getUTCMonth(), dateUtc.getUTCDate()));
+    var dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    var yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    var weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return { year: d.getUTCFullYear(), week: weekNo };
+  }
+
+  function getIsoWeeksForYear(year) {
+    var weeks = [];
+    // Find Monday of ISO week 1 of `year`
+    var jan4 = new Date(Date.UTC(year, 0, 4));
+    var jan4Dow = jan4.getUTCDay() || 7;
+    var cur = new Date(jan4.getTime() - (jan4Dow - 1) * 86400000);
+    while (true) {
+      var info = getIsoWeek(cur);
+      if (info.year > year) break;
+      if (info.year === year) {
+        weeks.push({
+          week: info.week,
+          date: ymd(cur.getUTCFullYear(), cur.getUTCMonth() + 1, cur.getUTCDate())
+        });
+      }
+      cur = new Date(cur.getTime() + 7 * 86400000);
+    }
+    return weeks;
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function applyI18n() {
+    var nodes = root.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    }
+    var htmlNodes = root.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmlNodes.length; j++) {
+      htmlNodes[j].innerHTML = t(htmlNodes[j].getAttribute('data-i18n-html'));
+    }
+    var cSel = document.getElementById('dm-country');
+    var cmap = t('countries');
+    for (var o = 0; o < cSel.options.length; o++) {
+      var code = cSel.options[o].value;
+      if (cmap[code]) cSel.options[o].textContent = cmap[code];
+    }
+    var ctaLink = document.getElementById('dm-cta-link');
+    if (ctaLink) ctaLink.setAttribute('href', t('ctaHref'));
+  }
+
+  function getSelectedHolidays(year, cc) {
+    var raw = (HOLIDAYS[cc] && HOLIDAYS[cc][year]) ? HOLIDAYS[cc][year] : [];
+    return raw.slice().sort(function (a, b) { return a[0].localeCompare(b[0]); });
+  }
+
+  function render() {
+    var year = parseInt(document.getElementById('dm-year').value, 10);
+    var cc = document.getElementById('dm-country').value;
+    var includeIso = document.getElementById('dm-iso-weeks').checked;
+    var monStart = document.getElementById('dm-mon-start').checked;
+
+    var hols = getSelectedHolidays(year, cc);
+    var isoWeeks = getIsoWeeksForYear(year);
+    var holMap = {};
+    hols.forEach(function (h) {
+      holMap[h[0]] = lang === 'zh' ? h[2] : h[1];
+    });
+
+    document.getElementById('dm-out-hols').textContent = String(hols.length);
+    document.getElementById('dm-out-iso').textContent = String(isoWeeks.length);
+    document.getElementById('dm-out-events').textContent = String(hols.length + (includeIso ? isoWeeks.length : 0));
+
+    var months = t('months');
+    var dows = monStart ? t('dowMon') : t('dowSun');
+    var gridHtml = '';
+
+    for (var m = 0; m < 12; m++) {
+      var daysInMonth = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+      var firstDowUtc = new Date(Date.UTC(year, m, 1)).getUTCDay(); // 0=Sun..6=Sat
+      var leadBlanks = monStart ? ((firstDowUtc + 6) % 7) : firstDowUtc;
+
+      var monthHolCount = 0;
+      for (var dCheck = 1; dCheck <= daysInMonth; dCheck++) {
+        if (holMap[ymd(year, m + 1, dCheck)]) monthHolCount++;
+      }
+
+      gridHtml += '<article class="dm-month"><div class="dm-month-title"><span>' + escapeHtml(months[m]) + '</span>';
+      if (monthHolCount > 0) gridHtml += '<span class="dm-month-badge">' + monthHolCount + ' ' + escapeHtml(t('holUnit')) + '</span>';
+      gridHtml += '</div><table class="dm-cal-tbl"><thead><tr>';
+      if (includeIso) gridHtml += '<th>W</th>';
+      for (var w = 0; w < 7; w++) gridHtml += '<th>' + dows[w] + '</th>';
+      gridHtml += '</tr></thead><tbody>';
+
+      var day = 1;
+      for (var row = 0; row < 6 && day <= daysInMonth; row++) {
+        var rowDateForIso = new Date(Date.UTC(year, m, Math.min(daysInMonth, day + (row === 0 ? Math.max(0, 3 - leadBlanks) : 0))));
+        var isoNum = getIsoWeek(rowDateForIso).week;
+        gridHtml += '<tr>';
+        if (includeIso) gridHtml += '<td class="dm-wk">W' + pad2(isoNum) + '</td>';
+        for (var col = 0; col < 7; col++) {
+          if ((row === 0 && col < leadBlanks) || day > daysInMonth) {
+            gridHtml += '<td></td>';
+          } else {
+            var key = ymd(year, m + 1, day);
+            var hName = holMap[key];
+            var curDow = new Date(Date.UTC(year, m, day)).getUTCDay();
+            var isWknd = (curDow === 0 || curDow === 6);
+            if (hName) {
+              gridHtml += '<td class="dm-hol" title="' + escapeHtml(key + ' · ' + hName) + '">' + day + '</td>';
+            } else {
+              gridHtml += '<td class="' + (isWknd ? 'dm-wknd' : '') + '">' + day + '</td>';
+            }
+            day++;
+          }
+        }
+        gridHtml += '</tr>';
+      }
+      gridHtml += '</tbody></table></article>';
+    }
+    document.getElementById('dm-year-grid').innerHTML = gridHtml;
+
+    document.getElementById('dm-list-title').textContent = t('listTitle')(cc, year);
+    document.getElementById('dm-hol-list').innerHTML = hols.map(function (h) {
+      return '<li><span class="dm-hol-date">' + h[0] + '</span><span>' + escapeHtml(lang === 'zh' ? (h[2] + ' (' + h[1] + ')') : h[1]) + '</span></li>';
+    }).join('');
+  }
+
+  function icsEscape(str) {
+    return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+
+  function foldIcsLine(line) {
+    // RFC 5545 line folding at 75 octets
+    var encoder = new TextEncoder();
+    if (encoder.encode(line).length <= 75) return line;
+    var out = '';
+    var cur = '';
+    var curBytes = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      var b = encoder.encode(ch).length;
+      if (curBytes + b > 75) {
+        out += cur + '\r\n ';
+        cur = ch;
+        curBytes = 1 + b;
+      } else {
+        cur += ch;
+        curBytes += b;
+      }
+    }
+    return out + cur;
+  }
+
+  function nextDayCompact(ymdStr) {
+    var parts = ymdStr.split('-');
+    var dt = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10) + 1));
+    return dt.getUTCFullYear() + pad2(dt.getUTCMonth() + 1) + pad2(dt.getUTCDate());
+  }
+
+  function buildIcs() {
+    var year = parseInt(document.getElementById('dm-year').value, 10);
+    var cc = document.getElementById('dm-country').value;
+    var includeIso = document.getElementById('dm-iso-weeks').checked;
+    var hols = getSelectedHolidays(year, cc);
+    var isoWeeks = includeIso ? getIsoWeeksForYear(year) : [];
+
+    var now = new Date();
+    var dtStamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + 'T' +
+                  pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
+    var calName = cc + ' Holidays ' + year + (includeIso ? ' + ISO Weeks' : '') + ' (DateMap)';
+
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//PHKA Lab//DateMap Holiday ICS Generator//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:' + icsEscape(calName)
+    ];
+
+    hols.forEach(function (h, idx) {
+      var startCompact = h[0].replace(/-/g, '');
+      var endCompact = nextDayCompact(h[0]);
+      var summary = lang === 'zh' ? h[2] : h[1];
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:datemap-' + cc.toLowerCase() + '-' + year + '-hol-' + idx + '@phkalab.com');
+      lines.push('DTSTAMP:' + dtStamp);
+      lines.push('DTSTART;VALUE=DATE:' + startCompact);
+      lines.push('DTEND;VALUE=DATE:' + endCompact);
+      lines.push('SUMMARY:' + icsEscape(summary));
+      lines.push('DESCRIPTION:' + icsEscape(cc + ' Public Holiday (' + h[1] + ') · Generated by DateMap (phkalab.com)'));
+      lines.push('TRANSP:TRANSPARENT');
+      lines.push('END:VEVENT');
+    });
+
+    isoWeeks.forEach(function (w) {
+      var startCompact = w.date.replace(/-/g, '');
+      var endCompact = nextDayCompact(w.date);
+      var wLabel = 'W' + pad2(w.week);
+      var summary = lang === 'zh' ? (year + ' 第 ' + w.week + ' 周 (' + wLabel + ')') : ('ISO Week ' + pad2(w.week) + ' (' + wLabel + ')');
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:datemap-iso-' + year + '-w' + pad2(w.week) + '@phkalab.com');
+      lines.push('DTSTAMP:' + dtStamp);
+      lines.push('DTSTART;VALUE=DATE:' + startCompact);
+      lines.push('DTEND;VALUE=DATE:' + endCompact);
+      lines.push('SUMMARY:' + icsEscape(summary));
+      lines.push('DESCRIPTION:' + icsEscape('ISO 8601 Week ' + w.week + ' of ' + year + ' · Generated by DateMap (phkalab.com)'));
+      lines.push('TRANSP:TRANSPARENT');
+      lines.push('END:VEVENT');
+    });
+
+    lines.push('END:VCALENDAR');
+    return lines.map(foldIcsLine).join('\r\n') + '\r\n';
+  }
+
+  document.getElementById('dm-year').addEventListener('change', render);
+  document.getElementById('dm-country').addEventListener('change', render);
+  document.getElementById('dm-iso-weeks').addEventListener('change', render);
+  document.getElementById('dm-mon-start').addEventListener('change', render);
+
+  document.getElementById('dm-export-ics').addEventListener('click', function () {
+    var year = document.getElementById('dm-year').value;
+    var cc = document.getElementById('dm-country').value;
+    var includeIso = document.getElementById('dm-iso-weeks').checked;
+    var content = buildIcs();
+    var blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'datemap-' + cc.toLowerCase() + '-' + year + (includeIso ? '-iso-weeks' : '') + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  applyI18n();
+  render();
+})();
+</script>

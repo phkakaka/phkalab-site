@@ -74,6 +74,46 @@ def json_ld_script(objs: list[dict[str, Any]]) -> str:
     return "\n  ".join(blocks)
 
 
+OSS_REPOS = {
+    "hub": {
+        "name": "phkakaka/offline-ios-utilities",
+        "url": "https://github.com/phkakaka/offline-ios-utilities",
+        "en_desc": "Curated index of privacy-first, offline-capable iOS utilities & zero-dependency companion scripts by PHKA Lab.",
+        "zh_desc": "PHKA Lab 隐私优先、本地运行 iOS 工具与零依赖配套脚本总览索引仓库。",
+    },
+    "oncehad": {
+        "name": "phkakaka/local-exif-phone-history",
+        "url": "https://github.com/phkakaka/local-exif-phone-history",
+        "en_desc": "Zero-dependency Python CLI + offline HTML viewer to reconstruct your owned phone history from local JPEG/TIFF EXIF headers.",
+        "zh_desc": "零依赖 Python CLI + 单文件离线 HTML 查看器，纯本机读取 JPEG/TIFF EXIF 生成历代手机时间线。",
+    },
+    "mistatlas": {
+        "name": "phkakaka/gpx-drift-cleaner",
+        "url": "https://github.com/phkakaka/gpx-drift-cleaner",
+        "en_desc": "Zero-dependency Python CLI to filter high-speed GPS drift spikes and compute clean Haversine distance before fog-map import.",
+        "zh_desc": "零依赖 Python CLI，基于速度与跳变阈值剔除 GPS 高速漂移尖刺点并输出干净 GPX 轨迹。",
+    },
+    "cabinreel": {
+        "name": "phkakaka/carplay-video-preflight",
+        "url": "https://github.com/phkakaka/carplay-video-preflight",
+        "en_desc": "Zero-dependency Python CLI wrapping ffprobe to audit MKV/MP4 codecs & subtitles for parked CarPlay playback and generate lossless remux commands.",
+        "zh_desc": "零依赖 Python CLI（封装 ffprobe），预检本地 MKV/MP4 编码与字幕轨道并生成无损重封装命令。",
+    },
+}
+
+EU_HREFLANG_ROUTES = {
+    "/",
+    "/dueswap/", "/dueswap/privacy/", "/dueswap/support/",
+    "/datemap/", "/datemap/privacy/", "/datemap/support/",
+    "/oncehad/", "/oncehad/privacy/", "/oncehad/support/",
+    "/mistatlas/", "/mistatlas/privacy/", "/mistatlas/support/",
+    "/cabinreel/", "/cabinreel/privacy/", "/cabinreel/support/",
+    "/pacepip/", "/pacepip/privacy/", "/pacepip/support/",
+    "/clackpaw/", "/clackpaw/privacy/", "/clackpaw/support/",
+    "/guides/",
+}
+
+
 def render_page(
     *,
     site: dict[str, Any],
@@ -97,6 +137,14 @@ def render_page(
     og_img_url = domain + og_image
     html_lang = "zh-Hans" if lang == "zh" else "en"
     og_locale = "zh_CN" if lang == "zh" else "en_US"
+
+    eu_hreflangs = ""
+    eu_switch_links = ""
+    if en_route in EU_HREFLANG_ROUTES:
+        for eul in ("de", "fr", "es"):
+            eu_route = f"/{eul}/" if en_route == "/" else f"/{eul}{en_route}"
+            eu_hreflangs += f'\n  <link rel="alternate" hreflang="{eul}" href="{esc(domain + eu_route)}">'
+            eu_switch_links += f'<a class="lang-switch" href="{eu_route}" title="{eul.upper()}" style="margin-left:4px;">{eul.upper()}</a>'
 
     if lang == "zh":
         nav_items = [
@@ -149,6 +197,10 @@ def render_page(
     t_explore_calc = "旅行探索面积计算器" if lang == "zh" else "Travel Exploration Calculator"
     t_cp_checker = "CarPlay 驻车视频自查工具" if lang == "zh" else "CarPlay Video Checker"
     t_shoe_calc = "跑鞋里程寿命计算器" if lang == "zh" else "Running Shoe Mileage Calculator"
+    t_exif_scan = "照片 EXIF 历代手机扫描器" if lang == "zh" else "Photo EXIF Phone Scanner"
+    t_gpx_prev = "GPX/KML 迷雾轨迹预览器" if lang == "zh" else "GPX/KML Fog Previewer"
+    t_clack_test = "机械键音在线试音器" if lang == "zh" else "Mechanical Key Sound Tester"
+    t_holiday_ics = "国际节假日 .ics 生成器" if lang == "zh" else "Holiday & ISO Week .ics Generator"
     t_guides = "全部指南库" if lang == "zh" else "All Guides"
     t_sitemap = "站点地图 (XML)" if lang == "zh" else "Sitemap (XML)"
 
@@ -163,7 +215,7 @@ def render_page(
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canonical)}">
   <link rel="alternate" hreflang="en" href="{esc(en_url)}">
-  <link rel="alternate" hreflang="zh-Hans" href="{esc(zh_url)}">
+  <link rel="alternate" hreflang="zh-Hans" href="{esc(zh_url)}">{eu_hreflangs}
   <link rel="alternate" hreflang="x-default" href="{esc(en_url)}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{esc(site['studio_name'])}">
@@ -190,7 +242,7 @@ def render_page(
       <button type="button" class="nav-toggle" aria-expanded="false" aria-label="{esc(menu_label)}">{esc(menu_label)}</button>
       <nav class="nav-links" aria-label="Main navigation">
         {nav_html}
-        <a class="lang-switch" href="{alt_route}" title="{esc(lang_btn_title)}">{esc(lang_btn_label)}</a>
+        <a class="lang-switch" href="{alt_route}" title="{esc(lang_btn_title)}">{esc(lang_btn_label)}</a>{eu_switch_links}
       </nav>
     </div>
   </header>
@@ -230,12 +282,18 @@ def render_page(
             <li><a href="{tools_prefix}/tools/travel-exploration-calculator/">{esc(t_explore_calc)}</a></li>
             <li><a href="{tools_prefix}/tools/carplay-parked-video-checker/">{esc(t_cp_checker)}</a></li>
             <li><a href="{tools_prefix}/tools/running-shoe-mileage-calculator/">{esc(t_shoe_calc)}</a></li>
+            <li><a href="{tools_prefix}/tools/oncehad-exif-scanner/">{esc(t_exif_scan)}</a></li>
+            <li><a href="{tools_prefix}/tools/mistatlas-gpx-previewer/">{esc(t_gpx_prev)}</a></li>
+            <li><a href="{tools_prefix}/tools/clackpaw-sound-tester/">{esc(t_clack_test)}</a></li>
+            <li><a href="{tools_prefix}/tools/datemap-holiday-ics-gen/">{esc(t_holiday_ics)}</a></li>
             <li><a href="{tools_prefix}/guides/">{esc(t_guides)}</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>{esc(footer_links)}</h4>
           <ul>
+            <li><a href="/de/">Deutsch (DE)</a> · <a href="/fr/">Français (FR)</a> · <a href="/es/">Español (ES)</a></li>
+            <li><a href="{OSS_REPOS['hub']['url']}" target="_blank" rel="noopener">GitHub Open-Source Utilities</a></li>
             <li><a href="/llms.txt">llms.txt</a></li>
             <li><a href="/llms-full.txt">llms-full.txt</a></li>
             <li><a href="/sitemap.xml">{esc(t_sitemap)}</a></li>
@@ -347,7 +405,7 @@ def app_cta_box(site: dict[str, Any], app_key: str, lang: str, extra_link: tuple
     """
 
 
-def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], cabinreel_guides: list[dict[str, Any]], pacepip_guides: list[dict[str, Any]], clackpaw_guides: list[dict[str, Any]], pillar_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
+def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]], dueswap_deep_guides: list[dict[str, Any]], datemap_guides: list[dict[str, Any]], oncehad_guides: list[dict[str, Any]], mistatlas_guides: list[dict[str, Any]], cabinreel_guides: list[dict[str, Any]], pacepip_guides: list[dict[str, Any]], clackpaw_guides: list[dict[str, Any]], pillar_guides: list[dict[str, Any]], sitemap_urls: list[str]) -> None:
     domain = site["domain"].rstrip("/")
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
@@ -359,9 +417,9 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             else "PHKA Lab — Local-First, Privacy-Focused Indie iOS Utilities"
         )
         desc = (
-            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad、迷雾图志 MistAtlas、驻车影院 CabinReel、步豆 PacePip 与咔哒爪 ClackPaw，附 5 款免费在线交互工具与实用指南库。"
+            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad、迷雾图志 MistAtlas、驻车影院 CabinReel、步豆 PacePip 与咔哒爪 ClackPaw，附 10 款免费在线交互工具、4 个开源工具仓与双语实用指南库。"
             if is_zh
-            else "PHKA Lab builds privacy-focused, ad-free iOS utilities: DueSwap, DateMap, OnceHad, MistAtlas, CabinReel, PacePip, and ClackPaw — plus 5 free interactive web tools and bilingual guides."
+            else "PHKA Lab builds privacy-focused, ad-free iOS utilities: DueSwap, DateMap, OnceHad, MistAtlas, CabinReel, PacePip, and ClackPaw — plus 10 free client-side web tools, 4 MIT open-source repos, and practical guides."
         )
 
         app_cards = []
@@ -437,7 +495,69 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             </a>
             """)
 
-        total_guides = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pacepip_guides) + len(clackpaw_guides) + len(pillar_guides)
+        total_guides = len(dueswap_guides) + len(dueswap_deep_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pacepip_guides) + len(clackpaw_guides) + len(pillar_guides)
+        oss_cards_html = "".join(
+            f'<article class="card"><span class="pill" style="align-self:flex-start;">MIT Open Source · GitHub</span>'
+            f'<h3 style="margin:0;font-size:17px;">{esc(r["name"])}</h3>'
+            f'<p style="margin:0;color:var(--text-muted);font-size:14px;">{esc(r["zh_desc" if is_zh else "en_desc"])}</p>'
+            f'<a class="btn btn-secondary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{r["url"]}" target="_blank" rel="noopener">{"查看 GitHub 仓库 →" if is_zh else "View on GitHub →"}</a></article>'
+            for r in (OSS_REPOS["hub"], OSS_REPOS["oncehad"], OSS_REPOS["mistatlas"], OSS_REPOS["cabinreel"])
+        )
+        matrix_html = (
+            """
+            <section class="section">
+              <div class="container">
+                <div class="section-head">
+                  <div>
+                    <h2>7 款 iOS 应用隐私架构与商业模式速览表</h2>
+                    <p class="section-sub">全部 7 款应用零广告、零账号、零开发者服务器收集，并均配备专属零上传浏览器小工具。</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="spec-table">
+                    <thead><tr><th>应用</th><th>数据与隐私架构</th><th>解锁模式</th><th>专属免费在线工具</th></tr></thead>
+                    <tbody>
+                      <tr><td><a href="/zh/dueswap/"><strong>换新记 DueSwap v1.4.0</strong></a></td><td>默认纯本机 · 可选个人 iCloud 私有同步 · Data Not Collected</td><td>免费基础版 + 一次性 Pro 买断</td><td><a href="/zh/tools/home-consumables-cost-calculator/">耗材年花费计算器</a></td></tr>
+                      <tr><td><a href="/zh/datemap/"><strong>月览日历 DateMap v1.36</strong></a></td><td>原生 EventKit 双向同步 · 端侧照片 OCR 零上传</td><td>免费基础版 + 一次性 Pro 买断</td><td><a href="/zh/tools/datemap-holiday-ics-gen/">国际节假日 .ics 生成器</a></td></tr>
+                      <tr><td><a href="/zh/oncehad/"><strong>数码收藏盒 OnceHad v1.2.0</strong></a></td><td>纯本机 EXIF 扫描零上传 · 可选 iCloud 私有文档备份</td><td>免费基础版 + 一次性 Pro 买断</td><td><a href="/zh/tools/oncehad-exif-scanner/">本地照片 EXIF 扫描器</a></td></tr>
+                      <tr><td><a href="/zh/mistatlas/"><strong>迷雾图志 MistAtlas v1.1</strong></a></td><td>本机足迹存储 · 可选个人 iCloud 同步 · OpenFreeMap 矢量底图</td><td>免费像素大陆 + Pro 试用订阅 / 终身买断</td><td><a href="/zh/tools/mistatlas-gpx-previewer/">GPX/KML 迷雾轨迹预览器</a></td></tr>
+                      <tr><td><a href="/zh/cabinreel/"><strong>驻车影院 CabinReel v1.2.0</strong></a></td><td>纯自有片源 BYOC · P 档驻车安全 · Keychain 本机加密凭据</td><td>免费本地播放 + Pro 试用订阅 / 终身买断</td><td><a href="/zh/tools/carplay-parked-video-checker/">CarPlay 驻车视频自查</a></td></tr>
+                      <tr><td><a href="/zh/pacepip/"><strong>步豆 PacePip v1.0</strong></a></td><td>纯本机只读 Apple 健康 · 不写 iCloud · Data Not Collected</td><td>免费经典草地 + 一次性 Pro 买断</td><td><a href="/zh/tools/running-shoe-mileage-calculator/">跑鞋里程寿命计算器</a></td></tr>
+                      <tr><td><a href="/zh/clackpaw/"><strong>咔哒爪 ClackPaw v1.0</strong></a></td><td>纯离线零联网请求 · 10 套本地 WAV 声包 · 约 32 MB 内存</td><td>一次性买断无订阅</td><td><a href="/zh/tools/clackpaw-sound-tester/">机械键音在线试音器</a></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+            """
+            if is_zh
+            else """
+            <section class="section">
+              <div class="container">
+                <div class="section-head">
+                  <div>
+                    <h2>7-App Privacy, Storage &amp; Pricing Matrix</h2>
+                    <p class="section-sub">Every PHKA Lab iOS app ships with zero ads, zero developer accounts, and a free client-side companion web tool.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="spec-table">
+                    <thead><tr><th>App</th><th>Storage &amp; Privacy Model</th><th>Unlock Model</th><th>Free Companion Tool</th></tr></thead>
+                    <tbody>
+                      <tr><td><a href="/dueswap/"><strong>DueSwap v1.4.0</strong></a></td><td>Local-first default · Opt-in Apple CloudKit private sync · Data Not Collected</td><td>Free core + One-time Pro unlock</td><td><a href="/tools/home-consumables-cost-calculator/">Consumables Cost Calculator</a></td></tr>
+                      <tr><td><a href="/datemap/"><strong>DateMap v1.36</strong></a></td><td>Two-way native EventKit sync · On-device photo OCR</td><td>Free core + One-time Pro unlock</td><td><a href="/tools/datemap-holiday-ics-gen/">Holiday &amp; ISO Week .ics Generator</a></td></tr>
+                      <tr><td><a href="/oncehad/"><strong>OnceHad v1.2.0</strong></a></td><td>On-device photo EXIF scan (zero uploads) · Opt-in private iCloud backup</td><td>Free core + One-time Pro unlock</td><td><a href="/tools/oncehad-exif-scanner/">Local EXIF Phone Scanner</a></td></tr>
+                      <tr><td><a href="/mistatlas/"><strong>MistAtlas v1.1</strong></a></td><td>On-device GPS footprints · Opt-in private iCloud sync · OpenFreeMap vector tiles</td><td>Free Pixel Realm + Trial Sub or Lifetime Pro</td><td><a href="/tools/mistatlas-gpx-previewer/">GPX/KML Fog Previewer</a></td></tr>
+                      <tr><td><a href="/cabinreel/"><strong>CabinReel v1.2.0</strong></a></td><td>Bring Your Own Content (BYOC) · Park-only CarPlay · iOS Keychain credentials</td><td>Free local playback + Trial Sub or Lifetime Pro</td><td><a href="/tools/carplay-parked-video-checker/">CarPlay Parked Video Checker</a></td></tr>
+                      <tr><td><a href="/pacepip/"><strong>PacePip v1.0</strong></a></td><td>100% on-device read-only Apple Health · Never written to iCloud · Data Not Collected</td><td>Free Classic Meadow + One-time Pro unlock</td><td><a href="/tools/running-shoe-mileage-calculator/">Running Shoe Mileage Calculator</a></td></tr>
+                      <tr><td><a href="/clackpaw/"><strong>ClackPaw v1.0</strong></a></td><td>100% offline, zero network requests · 10 bundled WAV packs · ~32 MB RAM</td><td>One-time purchase, no subscription</td><td><a href="/tools/clackpaw-sound-tester/">Mechanical Key Sound Tester</a></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+            """
+        )
         if is_zh:
             body = f"""
             <section class="hero">
@@ -447,7 +567,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <p class="hero-lead">我们把高频生活、探索与驻车场景做成打开即用的原生 iOS 工具，零账号、零广告、零开发者后台收集，提供透明的买断制方案。</p>
                 <div class="hero-actions">
                   <a class="btn btn-primary" href="#apps">浏览 7 款 iOS App</a>
-                  <a class="btn btn-secondary" href="/zh/tools/">打开 6 款免费在线工具</a>
+                  <a class="btn btn-secondary" href="/zh/tools/">打开 10 款免费在线工具</a>
                   <a class="btn btn-secondary" href="/zh/guides/">阅读 {total_guides} 篇实用指南</a>
                 </div>
                 <div class="principles">
@@ -475,10 +595,10 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>6 款免费在线实用工具</h2>
-                    <p class="section-sub">无需登录、纯浏览器本机运行：耗材年花费、全年视觉排期（.ics 导出）、数码日均成本、探索面积、CarPlay 驻车自查与跑鞋里程寿命计算器。</p>
+                    <h2>10 款免费在线实用工具（覆盖全部 7 款 App）</h2>
+                    <p class="section-sub">无需登录、纯浏览器本机运行零上传：耗材年花费、全年视觉排期、国际节假日 .ics、数码日均成本、照片 EXIF 手机扫描、探索面积、GPX 迷雾预览、CarPlay 驻车自查、跑鞋寿命与机械键音试音器。</p>
                   </div>
-                  <a class="btn btn-secondary btn-sm" href="/zh/tools/">查看全部工具 →</a>
+                  <a class="btn btn-secondary btn-sm" href="/zh/tools/">查看全部 10 款工具 →</a>
                 </div>
                 <div class="grid-2">
                   <div class="card">
@@ -517,7 +637,45 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                     <p style="margin:0;color:var(--text-muted);font-size:15px;">支持公里/英里切换，按跑鞋类型、周跑量、路面与已跑里程即时算出剩余寿命%、预计退役日期与单公里折旧。</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/running-shoe-mileage-calculator/">立即测算 →</a>
                   </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">数码收藏盒配套工具</span>
+                    <h3 style="margin:0;">本地照片 EXIF 历代手机历史扫描器</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">拖拽本地 JPEG/HEIC/TIFF 照片，零上传在浏览器内存中解析历代用过的手机型号与时间线。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/oncehad-exif-scanner/">开始本地扫描 →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">迷雾图志配套工具</span>
+                    <h3 style="margin:0;">本地 GPX / KML 迷雾轨迹预览与面积估算器</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">纯本机解析 GPX/KML 轨迹文件，估算点亮面积（km²）、总里程并识别异常 GPS 漂移尖刺点。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/mistatlas-gpx-previewer/">预览 GPX 轨迹 →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">咔哒爪配套工具</span>
+                    <h3 style="margin:0;">机械键音在线试音器 &amp; 48 MB 内存安全指南</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">浏览器内置 Web Audio 合成器实时试听多种机械轴体敲击音，并直观拆解 iOS 第三方键盘 48 MB 内存红线。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/clackpaw-sound-tester/">在线试音 →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">月览日历配套工具</span>
+                    <h3 style="margin:0;">国际节假日与 ISO 周数全年 .ics 日历生成器</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">一键勾选欧美及多国法定节假日与 ISO 周数，离线生成标准 .ics 文件直接导入 iPhone 日历与月览日历。</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/zh/tools/datemap-holiday-ics-gen/">生成 .ics 文件 →</a>
+                  </div>
                 </div>
+              </div>
+            </section>
+
+            {matrix_html}
+
+            <section class="section">
+              <div class="container">
+                <div class="section-head">
+                  <div>
+                    <h2>开源离线工具仓库（GitHub · MIT 协议）</h2>
+                    <p class="section-sub">全部零第三方 Python 依赖、纯本地运行，可配合 PHKA Lab 原生 iOS 工具或独立在终端使用。</p>
+                  </div>
+                </div>
+                <div class="grid-2">{oss_cards_html}</div>
               </div>
             </section>
 
@@ -526,7 +684,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <div class="section-head">
                   <div>
                     <h2>精选权威指南库</h2>
-                    <p class="section-sub">涵盖 {len(dueswap_guides)} 篇耗材指南、{len(datemap_guides)} 篇月历指南、{len(oncehad_guides)} 篇数码指南、{len(mistatlas_guides)} 篇迷雾探索指南与 {len(cabinreel_guides)} 篇 CarPlay 驻车影院指南。</p>
+                    <p class="section-sub">涵盖 {len(dueswap_guides) + len(dueswap_deep_guides)} 篇耗材指南、{len(datemap_guides)} 篇月历指南、{len(oncehad_guides)} 篇数码指南、{len(mistatlas_guides)} 篇迷雾探索指南、{len(cabinreel_guides)} 篇 CarPlay 指南、{len(pacepip_guides)} 篇计步跑鞋指南与 {len(clackpaw_guides)} 篇离线键盘指南。</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/zh/guides/">浏览全部 {total_guides} 篇指南 →</a>
                 </div>
@@ -543,7 +701,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <p class="hero-lead">We craft calm, tactile native iOS utilities that keep your data on your iPhone, respect your attention with zero ad trackers, and offer transparent lifetime unlock options.</p>
                 <div class="hero-actions">
                   <a class="btn btn-primary" href="#apps">Explore Our 7 Apps</a>
-                  <a class="btn btn-secondary" href="/tools/">Try 6 Free Web Tools</a>
+                  <a class="btn btn-secondary" href="/tools/">Try 10 Free Web Tools</a>
                   <a class="btn btn-secondary" href="/guides/">Read {total_guides} Practical Guides</a>
                 </div>
                 <div class="principles">
@@ -571,10 +729,10 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>6 Free Interactive Web Tools</h2>
-                    <p class="section-sub">Client-side, private, zero login. Estimate consumable spend, plan a year with .ics export, compute device cost per day, calculate fog area, check CarPlay video, or track running shoe mileage.</p>
+                    <h2>10 Free Interactive Web Tools (Every App Covered)</h2>
+                    <p class="section-sub">100% client-side, zero uploads, zero sign-up. Covers consumables spend, .ics planners &amp; holidays, device cost &amp; EXIF scanning, fog &amp; GPX previewing, CarPlay checks, running shoe mileage, and mechanical key sound testing.</p>
                   </div>
-                  <a class="btn btn-secondary btn-sm" href="/tools/">All Tools →</a>
+                  <a class="btn btn-secondary btn-sm" href="/tools/">All 10 Tools →</a>
                 </div>
                 <div class="grid-2">
                   <div class="card">
@@ -609,11 +767,49 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                   </div>
                   <div class="card">
                     <span class="pill pill-accent" style="align-self:flex-start;">PacePip Companion</span>
-                    <h3 style="margin:0;">Running Shoe Mileage & Retirement Calculator</h3>
-                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Switch miles or km, pick shoe type, surface, weekly mileage & current distance to estimate remaining %, retirement date, and cost per mile/km.</p>
+                    <h3 style="margin:0;">Running Shoe Mileage &amp; Retirement Calculator</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Switch miles or km, pick shoe type, surface, weekly mileage &amp; current distance to estimate remaining %, retirement date, and cost per mile/km.</p>
                     <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/running-shoe-mileage-calculator/">Open Calculator →</a>
                   </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">OnceHad Companion</span>
+                    <h3 style="margin:0;">Local Photo EXIF Phone History Scanner</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Drop local JPEG, HEIC, or TIFF photos to inspect EXIF Make, Model, and DateTimeOriginal directly in browser memory — zero bytes uploaded.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/oncehad-exif-scanner/">Scan Local Photos →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">MistAtlas Companion</span>
+                    <h3 style="margin:0;">Local GPX / KML Fog Previewer &amp; Footprint Estimator</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Parse local GPX/KML tracks privately in your browser to preview cleared fog footprints (km²), total distance, and GPS drift spike diagnostics.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/mistatlas-gpx-previewer/">Preview GPX Track →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">ClackPaw Companion</span>
+                    <h3 style="margin:0;">Mechanical Key Sound Tester &amp; 48 MB iOS Safety Guide</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Audition tactile mechanical key acoustics via Web Audio with zero audio CDN downloads, plus an interactive breakdown of iOS keyboard RAM safety.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/clackpaw-sound-tester/">Test Key Sounds →</a>
+                  </div>
+                  <div class="card">
+                    <span class="pill pill-accent" style="align-self:flex-start;">DateMap Companion</span>
+                    <h3 style="margin:0;">International Holiday &amp; ISO Week .ics Generator</h3>
+                    <p style="margin:0;color:var(--text-muted);font-size:15px;">Generate clean, offline-built .ics calendars for US/EU/global public holidays and ISO week numbers ready for one-tap Apple Calendar &amp; DateMap import.</p>
+                    <a class="btn btn-dark btn-sm" style="align-self:flex-start;margin-top:auto;" href="/tools/datemap-holiday-ics-gen/">Generate .ics →</a>
+                  </div>
                 </div>
+              </div>
+            </section>
+
+            {matrix_html}
+
+            <section class="section">
+              <div class="container">
+                <div class="section-head">
+                  <div>
+                    <h2>Open-Source Companion Repositories (MIT · GitHub)</h2>
+                    <p class="section-sub">Zero-dependency Python CLIs &amp; offline HTML utilities you can audit and run locally alongside PHKA Lab iOS apps.</p>
+                  </div>
+                </div>
+                <div class="grid-2">{oss_cards_html}</div>
               </div>
             </section>
 
@@ -622,7 +818,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <div class="section-head">
                   <div>
                     <h2>Featured Reference Guides</h2>
-                    <p class="section-sub">{len(dueswap_guides)} swap guides, {len(datemap_guides)} calendar guides, {len(oncehad_guides)} device archive guides, {len(mistatlas_guides)} fog exploration guides, and {len(cabinreel_guides)} CarPlay video guides.</p>
+                    <p class="section-sub">{len(dueswap_guides) + len(dueswap_deep_guides)} swap guides, {len(datemap_guides)} calendar guides, {len(oncehad_guides)} device archive guides, {len(mistatlas_guides)} fog exploration guides, {len(cabinreel_guides)} CarPlay guides, {len(pacepip_guides)} step/shoe guides, and {len(clackpaw_guides)} offline keyboard guides.</p>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="/guides/">Browse All {total_guides} Guides →</a>
                 </div>
@@ -639,6 +835,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 "url": domain + "/",
                 "email": site["contact_email"],
                 "founder": {"@type": "Person", "name": site["founder"]},
+                "sameAs": [
+                    OSS_REPOS["hub"]["url"],
+                    OSS_REPOS["oncehad"]["url"],
+                    OSS_REPOS["mistatlas"]["url"],
+                    OSS_REPOS["cabinreel"]["url"],
+                ],
             },
             {
                 "@context": "https://schema.org",
@@ -666,6 +868,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
 def build_app_pages(
     site: dict[str, Any],
     dueswap_guides: list[dict[str, Any]],
+    dueswap_deep_guides: list[dict[str, Any]],
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
@@ -678,7 +881,7 @@ def build_app_pages(
     domain = site["domain"].rstrip("/")
     pillar_by_app = {pg["app_key"]: pg for pg in pillar_guides}
     guides_map = {
-        "dueswap": dueswap_guides[:6],
+        "dueswap": dueswap_deep_guides[:3] + dueswap_guides[:3],
         "datemap": datemap_guides[:6],
         "oncehad": oncehad_guides[:6],
         "mistatlas": mistatlas_guides[:6],
@@ -687,12 +890,22 @@ def build_app_pages(
         "clackpaw": clackpaw_guides[:6],
     }
     tool_links = {
-        "dueswap": ("全屋耗材年花费计算器", "Home Consumables Calculator", "/tools/home-consumables-cost-calculator/"),
-        "datemap": ("全年视觉月历排期规划器", "Year Visual Schedule Planner", "/tools/year-schedule-planner/"),
-        "oncehad": ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
-        "mistatlas": ("旅行探索面积计算器", "Travel Exploration Calculator", "/tools/travel-exploration-calculator/"),
-        "cabinreel": ("CarPlay 驻车视频自查工具", "CarPlay Video Checker", "/tools/carplay-parked-video-checker/"),
-        "pacepip": ("跑鞋里程寿命计算器", "Running Shoe Mileage Calculator", "/tools/running-shoe-mileage-calculator/"),
+        "dueswap": [("全屋耗材年花费计算器", "Home Consumables Calculator", "/tools/home-consumables-cost-calculator/")],
+        "datemap": [
+            ("国际节假日 .ics 生成器", "Holiday & ISO Week .ics Generator", "/tools/datemap-holiday-ics-gen/"),
+            ("全年视觉月历排期规划器", "Year Visual Schedule Planner", "/tools/year-schedule-planner/"),
+        ],
+        "oncehad": [
+            ("本地照片 EXIF 手机扫描器", "Local Photo EXIF Phone Scanner", "/tools/oncehad-exif-scanner/"),
+            ("数码产品日均成本计算器", "Device Cost-Per-Day Calculator", "/tools/device-cost-per-day-calculator/"),
+        ],
+        "mistatlas": [
+            ("GPX/KML 迷雾轨迹预览器", "GPX/KML Fog Previewer", "/tools/mistatlas-gpx-previewer/"),
+            ("旅行探索面积计算器", "Travel Exploration Calculator", "/tools/travel-exploration-calculator/"),
+        ],
+        "cabinreel": [("CarPlay 驻车视频自查工具", "CarPlay Video Checker", "/tools/carplay-parked-video-checker/")],
+        "pacepip": [("跑鞋里程寿命计算器", "Running Shoe Mileage Calculator", "/tools/running-shoe-mileage-calculator/")],
+        "clackpaw": [("机械键音在线试音器", "Mechanical Key Sound Tester", "/tools/clackpaw-sound-tester/")],
     }
 
     for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip", "clackpaw"):
@@ -734,13 +947,31 @@ def build_app_pages(
 
             tool_btn = ""
             if app_key in tool_links:
-                zh_l, en_l, t_path = tool_links[app_key]
-                tool_btn = f'<a class="btn btn-secondary" href="{prefix}{t_path}">{esc(zh_l if is_zh else en_l)}</a>'
+                tool_btn = "".join(
+                    f'<a class="btn btn-secondary" href="{prefix}{t_path}">{esc(zh_l if is_zh else en_l)}</a>'
+                    for zh_l, en_l, t_path in tool_links[app_key]
+                )
+
+            oss_box_html = ""
+            if app_key in OSS_REPOS:
+                repo = OSS_REPOS[app_key]
+                oss_box_html = f"""
+              <section class="section">
+                <div class="card">
+                  <span class="pill pill-accent" style="align-self:flex-start;">{'MIT 开源配套命令行工具 · GitHub' if is_zh else 'MIT OPEN-SOURCE COMPANION CLI · GITHUB'}</span>
+                  <h2 style="margin:8px 0 6px;font-size:20px;">{esc(repo['name'])}</h2>
+                  <p style="margin:0 0 14px;color:var(--text-muted);font-size:15px;">{esc(repo['zh_desc' if is_zh else 'en_desc'])}</p>
+                  <div class="hero-actions" style="margin:0;">
+                    <a class="btn btn-dark btn-sm" href="{repo['url']}" target="_blank" rel="noopener">{'查看 GitHub 开源仓 →' if is_zh else 'View Repository on GitHub →'}</a>
+                    <a class="btn btn-secondary btn-sm" href="{OSS_REPOS['hub']['url']}" target="_blank" rel="noopener">{'全部 PHKA Lab 开源工具' if is_zh else 'All PHKA Lab Open-Source Utilities'}</a>
+                  </div>
+                </div>
+              </section>"""
 
             if app_key == "cabinreel":
                 eyebrow_text = "iOS 26.4+ · P 档驻车安全 · 纯自有片源 BYOC" if is_zh else "iOS 26.4+ · PARK-ONLY CARPLAY · BYOC"
             elif app_key == "mistatlas":
-                eyebrow_text = "iOS 1.0 · 本机足迹存储 · 灵活 Pro（订阅或终身买断）" if is_zh else "iOS 1.0 · ON-DEVICE FOOTPRINTS · FLEXIBLE PRO (SUBSCRIPTION OR LIFETIME)"
+                eyebrow_text = "iOS 1.1 · 本机足迹与可选 iCloud 同步 · 灵活 Pro" if is_zh else "iOS 1.1 · ON-DEVICE FOOTPRINTS & OPT-IN iCLOUD · FLEXIBLE PRO"
             elif app_key == "dueswap":
                 eyebrow_text = "iOS 1.4.0 · 默认纯本机 · 可选 iCloud 私有同步" if is_zh else "iOS 1.4.0 · LOCAL-FIRST · OPT-IN iCLOUD PRIVATE SYNC"
             elif app_key == "pacepip":
@@ -801,7 +1032,7 @@ def build_app_pages(
                 </div>
                 <div class="shot-grid">{shots_html}</div>
               </section>
-
+              {oss_box_html}
               <section class="section">
                 {faq_block}
               </section>
@@ -839,6 +1070,8 @@ def build_app_pages(
                 soft_ld["sameAs"] = [app["app_store_url"], f"{domain}/{app_key}/"]
             else:
                 soft_ld["sameAs"] = [f"{domain}/{app_key}/"]
+            if app_key in OSS_REPOS:
+                soft_ld["sameAs"].append(OSS_REPOS[app_key]["url"])
 
             html_out = render_page(
                 site=site,
@@ -2007,19 +2240,19 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
         bc_html, bc_ld = breadcrumb_html_and_ld(
             domain, [("首页" if is_zh else "Home", f"{prefix}/"), ("免费工具" if is_zh else "Free Tools", f"{prefix}/tools/")]
         )
-        title = "免费实用在线工具 — 5 款零登录本机计算与自查工具 | PHKA Lab" if is_zh else "5 Free Offline-Style Web Tools & Checkers | PHKA Lab"
+        title = "免费实用在线工具 — 10 款零登录本机计算与自查工具 | PHKA Lab" if is_zh else "10 Free Offline-Style Web Tools & Checkers | PHKA Lab"
         desc = (
-            "纯前端、免登录、零追踪的 5 款免费在线工具：全屋耗材年花费计算器、全年视觉月历排期规划器（.ics 导出）、数码日均成本计算器、旅行探索面积计算器与 CarPlay 驻车视频兼容性自查工具。"
+            "纯前端、免登录、零上传的 10 款免费在线工具，覆盖 PHKA Lab 全部 7 款 iOS 应用：全屋耗材年花费、全年视觉排期、国际节假日 .ics、数码日均成本、照片 EXIF 手机扫描、探索面积、GPX 迷雾预览、CarPlay 驻车自查、跑鞋寿命与机械键音试音器。"
             if is_zh
-            else "5 free client-side web tools with zero sign-up: Home Consumables Cost Calculator, Year Visual Schedule Planner (.ics export), Device Cost-Per-Day Calculator, Travel Exploration Calculator, and CarPlay Parked Video Checker."
+            else "10 free client-side web tools with zero sign-up and zero uploads covering all 7 PHKA Lab iOS apps: consumables cost, year & holiday .ics planners, device cost & EXIF scanner, fog & GPX previewer, CarPlay checker, running shoe mileage, and mechanical key sound tester."
         )
         body = f"""
         <div class="container">
           {bc_html}
           <section class="hero" style="padding-top:16px;">
-            <span class="hero-eyebrow">{'免费工具 · 纯浏览器本机运算' if is_zh else 'FREE TOOLS · 100% CLIENT-SIDE'}</span>
-            <h1>{'6 款免费实用在线工具' if is_zh else '6 Free Interactive Web Tools'}</h1>
-            <p class="hero-lead">{'所有计算、排期与兼容自查均在你的浏览器本地完成，不上传任何个人数据。支持复制摘要或一键导出标准 .ics 日历文件，并可搭配 PHKA Lab 原生 iOS 工具长期使用。' if is_zh else 'Every calculation, export, and compatibility check runs locally in your browser with zero server uploads. Pair them with our native iOS apps anytime.'}</p>
+            <span class="hero-eyebrow">{'免费工具 · 纯浏览器本机运算 · 7/7 App 全覆盖' if is_zh else 'FREE TOOLS · 100% CLIENT-SIDE · ALL 7 APPS COVERED'}</span>
+            <h1>{'10 款免费实用在线工具' if is_zh else '10 Free Interactive Web Tools'}</h1>
+            <p class="hero-lead">{'所有计算、EXIF 扫描、GPX 预览、键音试听与 .ics 导出均在你的浏览器本地完成，绝不上传任何个人文件或数据，可独立使用或搭配 PHKA Lab 原生 iOS 工具。' if is_zh else 'Every calculation, EXIF scan, GPX preview, key-sound audition, and .ics export runs locally in your browser with zero server uploads. Pair them with our native iOS apps anytime.'}</p>
             <div class="grid-2" style="margin-top:24px;">
               <article class="card">
                 <span class="pill pill-accent" style="align-self:flex-start;">{'换新记 DueSwap 配套' if is_zh else 'DueSwap Companion'}</span>
@@ -2056,6 +2289,30 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
                 <h2 style="margin:0;font-size:20px;">{'跑鞋里程寿命与退役日期计算器' if is_zh else 'Running Shoe Mileage & Retirement Calculator'}</h2>
                 <p style="margin:0;color:var(--text-muted);font-size:15px;">{'支持公里/英里实时切换，按跑鞋类型、周跑量、跑步路面、当前已跑里程与入手价即时算出剩余寿命%、预计退役日期与单公里/英里折旧。' if is_zh else 'Switch between miles and km, choose shoe type, surface, weekly volume, current mileage, and price to compute remaining lifespan %, estimated retirement date, and cost per mile/km.'}</p>
                 <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/running-shoe-mileage-calculator/">{'打开跑鞋计算器 →' if is_zh else 'Open Shoe Calculator →'}</a>
+              </article>
+              <article class="card">
+                <span class="pill pill-accent" style="align-self:flex-start;">{'数码收藏盒 OnceHad 配套' if is_zh else 'OnceHad Companion'}</span>
+                <h2 style="margin:0;font-size:20px;">{'本地照片 EXIF 历代手机历史扫描器' if is_zh else 'Local Photo EXIF Phone History Scanner'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'拖拽本地 JPEG/HEIC/TIFF 照片，零上传在浏览器内存中解析 EXIF 机型与拍摄时间，自动生成历代手机时间线。' if is_zh else 'Drop local JPEG, HEIC, or TIFF photos to parse EXIF Make, Model, and DateTimeOriginal right in browser memory with zero uploads.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/oncehad-exif-scanner/">{'打开 EXIF 扫描器 →' if is_zh else 'Open EXIF Scanner →'}</a>
+              </article>
+              <article class="card">
+                <span class="pill pill-accent" style="align-self:flex-start;">{'迷雾图志 MistAtlas 配套' if is_zh else 'MistAtlas Companion'}</span>
+                <h2 style="margin:0;font-size:20px;">{'本地 GPX / KML 迷雾轨迹预览与面积估算器' if is_zh else 'Local GPX / KML Fog Previewer & Footprint Estimator'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'零上传解析本地 GPX/KML 轨迹文件，估算点亮面积（km²）、总里程并快速筛查异常 GPS 漂移尖刺点。' if is_zh else 'Parse local GPX/KML tracks directly in your browser to preview cleared fog footprints (km²), Haversine distance, and GPS drift spike counts.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/mistatlas-gpx-previewer/">{'打开 GPX 预览器 →' if is_zh else 'Open GPX Previewer →'}</a>
+              </article>
+              <article class="card">
+                <span class="pill pill-accent" style="align-self:flex-start;">{'咔哒爪 ClackPaw 配套' if is_zh else 'ClackPaw Companion'}</span>
+                <h2 style="margin:0;font-size:20px;">{'机械键音在线试音器 &amp; 48 MB 内存安全指南' if is_zh else 'Mechanical Key Sound Tester &amp; 48 MB iOS Safety Guide'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'零外部音频下载，内置 Web Audio 机械轴体试音器，直观体验离线键盘音效与 iOS 48 MB 扩展内存安全机制。' if is_zh else 'Audition tactile mechanical key sounds synthesized locally via Web Audio with zero external audio downloads, plus an interactive 48 MB iOS keyboard RAM safety breakdown.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/clackpaw-sound-tester/">{'打开在线试音器 →' if is_zh else 'Open Key Sound Tester →'}</a>
+              </article>
+              <article class="card">
+                <span class="pill pill-accent" style="align-self:flex-start;">{'月览日历 DateMap 配套' if is_zh else 'DateMap Companion'}</span>
+                <h2 style="margin:0;font-size:20px;">{'国际节假日与 ISO 周数全年 .ics 日历生成器' if is_zh else 'International Holiday &amp; ISO Week .ics Generator'}</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;">{'按国家/地区与年份一键生成法定节假日与 ISO 周数标准 .ics 文件，免订阅直接导入 Apple 日历与月览日历。' if is_zh else 'Build clean, offline-generated .ics calendars for multi-country public holidays and ISO week numbers ready for direct Apple Calendar &amp; DateMap import.'}</p>
+                <a class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:auto;" href="{prefix}/tools/datemap-holiday-ics-gen/">{'打开 .ics 生成器 →' if is_zh else 'Open .ics Generator →'}</a>
               </article>
             </div>
           </section>
@@ -2672,6 +2929,13 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
             </div>
           </section>
 
+          <section class="card" style="margin:24px 0;">
+            <span class="pill pill-accent" style="align-self:flex-start;">{'MIT 开源命令行预检工具 · GitHub' if is_zh else 'MIT OPEN-SOURCE CLI PREFLIGHT · GITHUB'}</span>
+            <h2 style="margin:8px 0 6px;font-size:19px;">{esc(OSS_REPOS['cabinreel']['name'])}</h2>
+            <p style="margin:0 0 12px;color:var(--text-muted);font-size:15px;">{esc(OSS_REPOS['cabinreel']['zh_desc' if is_zh else 'en_desc'])}</p>
+            <a class="btn btn-secondary btn-sm" style="align-self:flex-start;" href="{OSS_REPOS['cabinreel']['url']}" target="_blank" rel="noopener">{'查看 GitHub 开源仓 →' if is_zh else 'View on GitHub →'}</a>
+          </section>
+
           {app_cta_box(site, "cabinreel", lang, ("阅读 CarPlay 驻车与 NAS 指南" if is_zh else "Read CarPlay & NAS Guides", f"{prefix}/guides/"))}
         </div>
         """
@@ -2856,10 +3120,91 @@ def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
         write_text("zh/tools/running-shoe-mileage-calculator/index.html" if is_zh else "tools/running-shoe-mileage-calculator/index.html", html_out)
         sitemap_urls.append(domain + f"{prefix}{en_path}")
 
+    # 8-11. 4-Pack Client-Side Zero-Upload Interactive Tools (OnceHad, MistAtlas, ClackPaw, DateMap)
+    tools_4_dir = DATA_DIR / "tools_4_pack"
+    if tools_4_dir.exists():
+        for slug in (
+            "oncehad-exif-scanner",
+            "mistatlas-gpx-previewer",
+            "clackpaw-sound-tester",
+            "datemap-holiday-ics-gen",
+        ):
+            mod_dir = tools_4_dir / slug
+            manifest_path = mod_dir / "manifest.json"
+            snippet_path = mod_dir / "tool.html"
+            if not (manifest_path.exists() and snippet_path.exists()):
+                continue
+            manifest = load_json(manifest_path)
+            raw_snippet = snippet_path.read_text(encoding="utf-8")
+            app_key = manifest["app_key"]
+            en_path = manifest["en_path"]
+            og_img = site["apps"][app_key]["header_image"]
+            for lang in ("en", "zh"):
+                is_zh = lang == "zh"
+                prefix = "/zh" if is_zh else ""
+                loc = manifest[lang]
+                bc_html, bc_ld = breadcrumb_html_and_ld(
+                    domain,
+                    [
+                        ("首页" if is_zh else "Home", f"{prefix}/"),
+                        ("免费工具" if is_zh else "Free Tools", f"{prefix}/tools/"),
+                        (loc["short_name"], f"{prefix}{en_path}"),
+                    ],
+                )
+                faq_block, faq_ld = faq_html_and_ld(loc["faqs"], "常见问题" if is_zh else "Frequently Asked Questions")
+                snippet_html = raw_snippet.replace('data-lang="en"', f'data-lang="{lang}"', 1)
+                oss_snippet = ""
+                if app_key in OSS_REPOS:
+                    repo = OSS_REPOS[app_key]
+                    oss_snippet = f"""
+          <section class="card" style="margin:24px 0;">
+            <span class="pill pill-accent" style="align-self:flex-start;">{'MIT 开源配套命令行工具 · GitHub' if is_zh else 'MIT OPEN-SOURCE COMPANION CLI · GITHUB'}</span>
+            <h2 style="margin:8px 0 6px;font-size:19px;">{esc(repo['name'])}</h2>
+            <p style="margin:0 0 12px;color:var(--text-muted);font-size:15px;">{esc(repo['zh_desc' if is_zh else 'en_desc'])}</p>
+            <a class="btn btn-secondary btn-sm" style="align-self:flex-start;" href="{repo['url']}" target="_blank" rel="noopener">{'查看 GitHub 开源仓 →' if is_zh else 'View on GitHub →'}</a>
+          </section>"""
+                body = f"""
+        <div class="container">
+          {bc_html}
+          <section class="article-header">
+            <span class="hero-eyebrow">{esc(loc['eyebrow'])}</span>
+            <h1>{esc(loc['h1'])}</h1>
+            <p class="hero-lead" style="margin-bottom:0;">{esc(loc['lead'])}</p>
+          </section>
+
+          {snippet_html}
+
+          {oss_snippet}
+
+          {faq_block}
+
+          {app_cta_box(site, app_key, lang, (loc['cta_guide_label'], loc['cta_guide_url']))}
+        </div>
+        """
+                app_ld = {
+                    "@context": "https://schema.org",
+                    "@type": "WebApplication",
+                    "name": loc["name"],
+                    "url": domain + f"{prefix}{en_path}",
+                    "applicationCategory": "UtilitiesApplication",
+                    "operatingSystem": "Any",
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                }
+                html_out = render_page(
+                    site=site, lang=lang, en_path=en_path,
+                    title=loc["seo_title"], description=loc["seo_description"],
+                    body_html=body, active_nav="tools", json_ld=[app_ld, faq_ld, bc_ld],
+                    og_image=og_img,
+                )
+                rel = f"zh/tools/{slug}/index.html" if is_zh else f"tools/{slug}/index.html"
+                write_text(rel, html_out)
+                sitemap_urls.append(domain + f"{prefix}{en_path}")
+
 
 def build_guides_index(
     site: dict[str, Any],
     dueswap_guides: list[dict[str, Any]],
+    dueswap_deep_guides: list[dict[str, Any]],
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
@@ -2870,7 +3215,8 @@ def build_guides_index(
     sitemap_urls: list[str],
 ) -> None:
     domain = site["domain"].rstrip("/")
-    total = len(dueswap_guides) + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pacepip_guides) + len(clackpaw_guides) + len(pillar_guides)
+    total_dueswap = len(dueswap_guides) + len(dueswap_deep_guides)
+    total = total_dueswap + len(datemap_guides) + len(oncehad_guides) + len(mistatlas_guides) + len(cabinreel_guides) + len(pacepip_guides) + len(clackpaw_guides) + len(pillar_guides)
 
     for lang in ("en", "zh"):
         is_zh = lang == "zh"
@@ -2893,6 +3239,15 @@ def build_guides_index(
                 f'<span class="pill pill-accent" style="margin-bottom:6px;display:inline-block;">{esc(gl["badge"])}</span>'
                 f'<strong>{esc(gl["title"])}</strong>'
                 f'<span>{esc(gl["tldr"][:96])}…</span>'
+                f'</a>'
+            )
+        for g in dueswap_deep_guides:
+            gl = g[lang]
+            cards.append(
+                f'<a class="related-card" data-guide-cat="dueswap" href="{prefix}/guides/dueswap/{g["slug"]}/">'
+                f'<span class="pill" style="margin-bottom:6px;display:inline-block;">{esc(site["apps"]["dueswap"][lang]["name"])}</span>'
+                f'<strong>{esc(gl["title"])}</strong>'
+                f'<span>{esc(gl["tldr"][:90])}…</span>'
                 f'</a>'
             )
         for g in dueswap_guides:
@@ -2971,7 +3326,7 @@ def build_guides_index(
 
           <div class="filter-bar" role="tablist">
             <button type="button" class="filter-tab active" data-filter="all">{f'全部 ({total})' if is_zh else f'All ({total})'}</button>
-            <button type="button" class="filter-tab" data-filter="dueswap">{f'耗材换新 ({len(dueswap_guides)})' if is_zh else f'DueSwap ({len(dueswap_guides)})'}</button>
+            <button type="button" class="filter-tab" data-filter="dueswap">{f'耗材换新 ({total_dueswap})' if is_zh else f'DueSwap ({total_dueswap})'}</button>
             <button type="button" class="filter-tab" data-filter="datemap">{f'月历排期 ({len(datemap_guides)})' if is_zh else f'DateMap ({len(datemap_guides)})'}</button>
             <button type="button" class="filter-tab" data-filter="oncehad">{f'数码档案 ({len(oncehad_guides)})' if is_zh else f'OnceHad ({len(oncehad_guides)})'}</button>
             <button type="button" class="filter-tab" data-filter="mistatlas">{f'迷雾探索 ({len(mistatlas_guides)})' if is_zh else f'MistAtlas ({len(mistatlas_guides)})'}</button>
@@ -3191,6 +3546,16 @@ def build_editorial_guides(
                     "打开跑鞋里程寿命计算器" if is_zh else "Open Shoe Mileage Calculator",
                     f"{prefix}/tools/running-shoe-mileage-calculator/",
                 )
+            elif app_key == "clackpaw":
+                extra_cta = (
+                    "打开机械键音在线试音器" if is_zh else "Open Mechanical Key Sound Tester",
+                    f"{prefix}/tools/clackpaw-sound-tester/",
+                )
+            elif app_key == "dueswap":
+                extra_cta = (
+                    "打开耗材年花费计算器" if is_zh else "Open Consumables Calculator",
+                    f"{prefix}/tools/home-consumables-cost-calculator/",
+                )
 
             body = f"""
             <div class="container-narrow">
@@ -3399,9 +3764,546 @@ def build_pillar_guides(
             sitemap_urls.append(domain + f"{prefix}{en_path}")
 
 
+def render_eu_page(
+    *,
+    site: dict[str, Any],
+    eu_lang: str,
+    ui: dict[str, str],
+    en_path: str,
+    cur_route: str,
+    title: str,
+    description: str,
+    body_html: str,
+    active_nav: str,
+    json_ld: list[dict[str, Any]],
+    og_image: str = "/assets/img/dueswap-header.jpg",
+    is_localized_guide: bool = False,
+) -> str:
+    domain = site["domain"].rstrip("/")
+    canonical = domain + cur_route
+    en_route, zh_route = route_pair(en_path)
+    en_url = domain + en_route
+    zh_url = domain + zh_route
+    og_locale_map = {"de": "de_DE", "fr": "fr_FR", "es": "es_ES"}
+    og_locale = og_locale_map.get(eu_lang, "en_US")
+    html_lang = ui.get("html_lang", eu_lang)
+
+    if is_localized_guide:
+        hreflang_block = (
+            f'  <link rel="alternate" hreflang="{eu_lang}" href="{esc(canonical)}">\n'
+            f'  <link rel="alternate" hreflang="en" href="{esc(domain + "/guides/")}">\n'
+            f'  <link rel="alternate" hreflang="zh-Hans" href="{esc(domain + "/zh/guides/")}">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{esc(domain + "/guides/")}">'
+        )
+        lang_links = (
+            f'<a class="lang-switch" href="/guides/">EN</a>'
+            f'<a class="lang-switch" href="/zh/guides/" style="margin-left:4px;">中文</a>'
+            f'<a class="lang-switch" href="/de/guides/" style="margin-left:4px;">DE</a>'
+            f'<a class="lang-switch" href="/fr/guides/" style="margin-left:4px;">FR</a>'
+            f'<a class="lang-switch" href="/es/guides/" style="margin-left:4px;">ES</a>'
+        )
+    else:
+        eu_alts = [
+            f'  <link rel="alternate" hreflang="en" href="{esc(en_url)}">',
+            f'  <link rel="alternate" hreflang="zh-Hans" href="{esc(zh_url)}">',
+        ]
+        sw = [
+            f'<a class="lang-switch" href="{en_route}">EN</a>',
+            f'<a class="lang-switch" href="{zh_route}" style="margin-left:4px;">中文</a>',
+        ]
+        for code in ("de", "fr", "es"):
+            r = f"/{code}/" if en_route == "/" else f"/{code}{en_route}"
+            eu_alts.append(f'  <link rel="alternate" hreflang="{code}" href="{esc(domain + r)}">')
+            cls = "lang-switch active" if code == eu_lang else "lang-switch"
+            sw.append(f'<a class="{cls}" href="{r}" style="margin-left:4px;">{code.upper()}</a>')
+        eu_alts.append(f'  <link rel="alternate" hreflang="x-default" href="{esc(en_url)}">')
+        hreflang_block = "\n".join(eu_alts)
+        lang_links = "".join(sw)
+
+    nav_items = [
+        ("home", f"/{eu_lang}/", ui["nav_home"]),
+        ("dueswap", f"/{eu_lang}/dueswap/", "DueSwap"),
+        ("datemap", f"/{eu_lang}/datemap/", "DateMap"),
+        ("oncehad", f"/{eu_lang}/oncehad/", "OnceHad"),
+        ("mistatlas", f"/{eu_lang}/mistatlas/", "MistAtlas"),
+        ("cabinreel", f"/{eu_lang}/cabinreel/", "CabinReel"),
+        ("guides", f"/{eu_lang}/guides/", ui["nav_guides"]),
+    ]
+    nav_html = "".join(
+        f'<a href="{href}" class="{"active" if key == active_nav else ""}">{esc(label)}</a>'
+        for key, href, label in nav_items
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="{esc(html_lang)}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <link rel="canonical" href="{esc(canonical)}">
+{hreflang_block}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{esc(site['studio_name'])}">
+  <meta property="og:locale" content="{og_locale}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:image" content="{esc(domain + og_image)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(description)}">
+  <meta name="twitter:image" content="{esc(domain + og_image)}">
+  <link rel="icon" type="image/png" href="/assets/img/icon-dueswap.png?v=20261231">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261231">
+  {json_ld_script(json_ld)}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/{eu_lang}/">
+        <span class="brand-mark">P</span>
+        <span>PHKA Lab</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Menu">Menu</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        {nav_html}
+        {lang_links}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {body_html}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/{eu_lang}/">
+            <span class="brand-mark">P</span>
+            <span>PHKA Lab</span>
+          </a>
+          <p style="margin:12px 0 0;max-width:340px;">{esc(ui['footer_privacy_summary'])}</p>
+        </div>
+        <div class="footer-col">
+          <h4>{esc(ui['nav_apps'])}</h4>
+          <ul>
+            <li><a href="/{eu_lang}/dueswap/">DueSwap</a> · <a href="/{eu_lang}/dueswap/support/">{esc(ui['nav_support'])}</a> / <a href="/{eu_lang}/dueswap/privacy/">{esc(ui['nav_privacy'])}</a></li>
+            <li><a href="/{eu_lang}/datemap/">DateMap</a> · <a href="/{eu_lang}/datemap/support/">{esc(ui['nav_support'])}</a> / <a href="/{eu_lang}/datemap/privacy/">{esc(ui['nav_privacy'])}</a></li>
+            <li><a href="/{eu_lang}/oncehad/">OnceHad</a> · <a href="/{eu_lang}/oncehad/support/">{esc(ui['nav_support'])}</a> / <a href="/{eu_lang}/oncehad/privacy/">{esc(ui['nav_privacy'])}</a></li>
+            <li><a href="/{eu_lang}/mistatlas/">MistAtlas</a> · <a href="/{eu_lang}/mistatlas/support/">{esc(ui['nav_support'])}</a> / <a href="/{eu_lang}/mistatlas/privacy/">{esc(ui['nav_privacy'])}</a></li>
+            <li><a href="/{eu_lang}/cabinreel/">CabinReel</a> · <a href="/{eu_lang}/cabinreel/support/">{esc(ui['nav_support'])}</a> / <a href="/{eu_lang}/cabinreel/privacy/">{esc(ui['nav_privacy'])}</a></li>
+            <li><a href="/{eu_lang}/pacepip/">PacePip</a> · <a href="/{eu_lang}/pacepip/support/">{esc(ui['nav_support'])}</a> / <a href="/{eu_lang}/pacepip/privacy/">{esc(ui['nav_privacy'])}</a></li>
+            <li><a href="/{eu_lang}/clackpaw/">ClackPaw</a> · <a href="/{eu_lang}/clackpaw/support/">{esc(ui['nav_support'])}</a> / <a href="/{eu_lang}/clackpaw/privacy/">{esc(ui['nav_privacy'])}</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>{esc(ui['nav_guides'])}</h4>
+          <ul>
+            <li><a href="/{eu_lang}/guides/">{esc(ui['cta_all_guides'])}</a></li>
+            <li><a href="/tools/">10 Free Web Tools (EN)</a></li>
+            <li><a href="{OSS_REPOS['hub']['url']}" target="_blank" rel="noopener">GitHub Open-Source Utilities</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Languages</h4>
+          <ul>
+            <li><a href="/">English (EN)</a> · <a href="/zh/">中文 (ZH)</a></li>
+            <li><a href="/de/">Deutsch (DE)</a> · <a href="/fr/">Français (FR)</a> · <a href="/es/">Español (ES)</a></li>
+            <li><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
+            <li><a href="mailto:{esc(ui['footer_support_email'])}">{esc(ui['footer_support_email'])}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>{esc(ui['footer_rights'])}</span>
+        <a href="/">English</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/tools.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build_eu_i18n_pages(site: dict[str, Any], i18n_data: dict[str, Any], sitemap_urls: list[str]) -> None:
+    domain = site["domain"].rstrip("/")
+    lastmod = site["lastmod"]
+    app_order = ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip", "clackpaw")
+
+    for eu_lang in ("de", "fr", "es"):
+        pack = i18n_data[eu_lang]
+        ui = pack["ui"]
+        home = pack["home"]
+        apps_loc = pack["apps"]
+        guides = pack["guides"]
+
+        # 1. Home page /{eu_lang}/
+        badges_html = "".join(f'<span class="pill">{esc(b)}</span>' for b in home["trust_badges"])
+        app_cards = []
+        for idx, app_key in enumerate(app_order):
+            app_meta = site["apps"][app_key]
+            al = apps_loc[app_key]["landing"]
+            gauge = gauge_bar_html([17, 14, 19, 12, 15, 16, 18][idx], ["green", "amber", "green", "amber", "green", "green", "green"][idx])
+            store_btn = (
+                f'<a class="btn btn-primary btn-sm" href="{app_meta["app_store_url"]}" target="_blank" rel="noopener">{esc(ui["cta_app_store"])}</a>'
+                if app_meta.get("app_store_url")
+                else f'<a class="btn btn-primary btn-sm" href="/{eu_lang}/{app_key}/">{esc(ui["cta_learn_more"])}</a>'
+            )
+            app_cards.append(f"""
+            <article class="card">
+              <div class="app-card-head">
+                <img class="app-icon" src="{app_meta['icon']}" alt="{esc(site['apps'][app_key]['en']['name'])} icon" width="58" height="58">
+                <div>
+                  <h3 class="app-name">{esc(site['apps'][app_key]['en']['name'])}</h3>
+                  <p class="app-tagline">{esc(al['tagline'])}</p>
+                </div>
+              </div>
+              {gauge}
+              <p style="margin:0;color:var(--text-muted);font-size:15px;">{esc(al['short_desc'])}</p>
+              <div class="hero-actions" style="margin-top:auto;padding-top:6px;">
+                {store_btn}
+                <a class="btn btn-secondary btn-sm" href="/{eu_lang}/{app_key}/">{esc(ui['cta_learn_more'])}</a>
+              </div>
+            </article>
+            """)
+
+        featured_guides_html = "".join(
+            f'<a class="related-card" href="/{eu_lang}/guides/{g["slug"]}/">'
+            f'<span class="pill" style="margin-bottom:6px;display:inline-block;">{esc(site["apps"][g["app"]]["en"]["name"])}</span>'
+            f'<strong>{esc(g["h1"])}</strong>'
+            f'<span>{esc(g["meta_desc"][:100])}…</span></a>'
+            for g in guides[:7]
+        )
+
+        home_body = f"""
+        <section class="hero">
+          <div class="container">
+            <span class="hero-eyebrow">PHKA LAB · {esc(ui['lang_name'].upper())}</span>
+            <h1>{esc(home['hero_h1'])}</h1>
+            <p class="hero-lead">{esc(home['hero_sub'])}</p>
+            <div class="pill-list" style="margin-bottom:20px;">{badges_html}</div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#apps">{esc(ui['nav_apps'])}</a>
+              <a class="btn btn-secondary" href="/{eu_lang}/guides/">{esc(ui['cta_all_guides'])} ({len(guides)})</a>
+              <a class="btn btn-secondary" href="/tools/">10 Free Web Tools</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="apps" class="section">
+          <div class="container">
+            <div class="section-head">
+              <h2>{esc(ui['nav_apps'])}</h2>
+            </div>
+            <div class="grid-2">{"".join(app_cards)}</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <h2>{esc(ui['section_related_guides'])}</h2>
+              <a class="btn btn-secondary btn-sm" href="/{eu_lang}/guides/">{esc(ui['cta_all_guides'])} →</a>
+            </div>
+            <div class="related-grid">{featured_guides_html}</div>
+          </div>
+        </section>
+        """
+        home_ld = [
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": site["studio_name"],
+                "url": domain + f"/{eu_lang}/",
+                "email": site["contact_email"],
+                "sameAs": [OSS_REPOS["hub"]["url"]],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": site["studio_name"],
+                "url": domain + f"/{eu_lang}/",
+                "inLanguage": ui["html_lang"],
+            },
+        ]
+        write_text(
+            f"{eu_lang}/index.html",
+            render_eu_page(
+                site=site, eu_lang=eu_lang, ui=ui, en_path="/", cur_route=f"/{eu_lang}/",
+                title=home["title"], description=home["meta_desc"], body_html=home_body,
+                active_nav="home", json_ld=home_ld,
+            ),
+        )
+        sitemap_urls.append(domain + f"/{eu_lang}/")
+
+        # 2. Guides Index /{eu_lang}/guides/
+        bc_html, bc_ld = breadcrumb_html_and_ld(
+            domain, [(ui["nav_home"], f"/{eu_lang}/"), (ui["nav_guides"], f"/{eu_lang}/guides/")]
+        )
+        all_g_cards = "".join(
+            f'<a class="related-card" href="/{eu_lang}/guides/{g["slug"]}/">'
+            f'<span class="pill" style="margin-bottom:6px;display:inline-block;">{esc(site["apps"][g["app"]]["en"]["name"])}</span>'
+            f'<strong>{esc(g["h1"])}</strong>'
+            f'<span>{esc(g["meta_desc"][:110])}…</span></a>'
+            for g in guides
+        )
+        g_idx_body = f"""
+        <div class="container">
+          {bc_html}
+          <section class="article-header">
+            <span class="hero-eyebrow">PHKA LAB · {esc(ui['lang_name'].upper())} · {len(guides)} GUIDES</span>
+            <h1>{esc(ui['nav_guides'])} — PHKA Lab</h1>
+            <p class="hero-lead" style="margin-bottom:0;">{esc(home['meta_desc'])}</p>
+          </section>
+          <div class="guide-list-grid">{all_g_cards}</div>
+        </div>
+        """
+        write_text(
+            f"{eu_lang}/guides/index.html",
+            render_eu_page(
+                site=site, eu_lang=eu_lang, ui=ui, en_path="/guides/", cur_route=f"/{eu_lang}/guides/",
+                title=f"{ui['nav_guides']} ({ui['lang_name']}) | PHKA Lab", description=home["meta_desc"],
+                body_html=g_idx_body, active_nav="guides", json_ld=[bc_ld],
+            ),
+        )
+        sitemap_urls.append(domain + f"/{eu_lang}/guides/")
+
+        # 3. 7 Apps: Landing, Privacy, Support (21 pages per language)
+        for app_key in app_order:
+            app_meta = site["apps"][app_key]
+            app_name = app_meta["en"]["name"]
+            al = apps_loc[app_key]["landing"]
+            ap = apps_loc[app_key]["privacy"]
+            asup = apps_loc[app_key]["support"]
+            app_guides = [g for g in guides if g["app"] == app_key]
+
+            # 3a. Landing
+            bc_html, bc_ld = breadcrumb_html_and_ld(
+                domain, [(ui["nav_home"], f"/{eu_lang}/"), (app_name, f"/{eu_lang}/{app_key}/")]
+            )
+            faq_block, faq_ld = faq_html_and_ld(al["faqs"], ui["section_faq"])
+            hl_li = "".join(f"<li>{esc(h)}</li>" for h in al["highlights"])
+            store_btn = (
+                f'<a class="btn btn-primary" href="{app_meta["app_store_url"]}" target="_blank" rel="noopener">{esc(ui["cta_app_store"])}</a>'
+                if app_meta.get("app_store_url")
+                else ""
+            )
+            rel_g_html = "".join(
+                f'<a class="related-card" href="/{eu_lang}/guides/{g["slug"]}/"><strong>{esc(g["h1"])}</strong><span>{esc(g["meta_desc"][:95])}…</span></a>'
+                for g in app_guides
+            )
+            land_body = f"""
+            <div class="container">
+              {bc_html}
+              <section class="hero" style="padding-top:20px;">
+                <div class="app-card-head" style="margin-bottom:18px;">
+                  <img class="app-icon app-icon-lg" src="{app_meta['icon']}" alt="{esc(app_name)} icon" width="76" height="76">
+                  <div>
+                    <span class="hero-eyebrow" style="margin-bottom:6px;">iOS · {esc(ui['badge_local_first'])}</span>
+                    <h1 style="margin:0;">{esc(al['h1'])}</h1>
+                  </div>
+                </div>
+                <p class="hero-lead">{esc(al['hero_desc'])}</p>
+                <p style="font-size:14px;color:var(--text-light);margin:-12px 0 24px;">{esc(al['version_note'])}</p>
+                <div class="hero-actions">
+                  {store_btn}
+                  <a class="btn btn-secondary btn-sm" href="/{eu_lang}/{app_key}/support/">{esc(ui['nav_support'])}</a>
+                  <a class="btn btn-secondary btn-sm" href="/{eu_lang}/{app_key}/privacy/">{esc(ui['nav_privacy'])}</a>
+                </div>
+              </section>
+              <section class="section">
+                <div class="section-head"><h2>{esc(ui['section_highlights'])}</h2></div>
+                <div class="card prose"><ul style="margin:0;">{hl_li}</ul></div>
+              </section>
+              <section class="section">{faq_block}</section>
+              <section class="section">
+                <div class="section-head"><h2>{esc(ui['section_related_guides'])}</h2></div>
+                <div class="related-grid">{rel_g_html}</div>
+              </section>
+            </div>
+            """
+            app_cat = "UtilitiesApplication"
+            if app_key == "mistatlas":
+                app_cat = "TravelApplication"
+            elif app_key == "cabinreel":
+                app_cat = "EntertainmentApplication"
+            elif app_key == "pacepip":
+                app_cat = "HealthAndFitnessApplication"
+            soft_ld: dict[str, Any] = {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": app_name,
+                "softwareVersion": app_meta.get("software_version", "1.0"),
+                "operatingSystem": "iOS",
+                "applicationCategory": app_cat,
+                "inLanguage": ui["html_lang"],
+                "url": domain + f"/{eu_lang}/{app_key}/",
+                "description": al["short_desc"],
+                "author": {"@type": "Organization", "name": site["studio_name"]},
+            }
+            if app_meta.get("app_store_url"):
+                soft_ld["downloadUrl"] = app_meta["app_store_url"]
+            write_text(
+                f"{eu_lang}/{app_key}/index.html",
+                render_eu_page(
+                    site=site, eu_lang=eu_lang, ui=ui, en_path=f"/{app_key}/", cur_route=f"/{eu_lang}/{app_key}/",
+                    title=al["title"], description=al["meta_desc"], body_html=land_body,
+                    active_nav=app_key, json_ld=[soft_ld, faq_ld, bc_ld], og_image=app_meta["header_image"],
+                ),
+            )
+            sitemap_urls.append(domain + f"/{eu_lang}/{app_key}/")
+
+            # 3b. Privacy
+            bc_html, bc_ld = breadcrumb_html_and_ld(
+                domain,
+                [(ui["nav_home"], f"/{eu_lang}/"), (app_name, f"/{eu_lang}/{app_key}/"), (ui["nav_privacy"], f"/{eu_lang}/{app_key}/privacy/")],
+            )
+            pts_li = "".join(f"<li>{esc(pt)}</li>" for pt in ap["points"])
+            priv_body = f"""
+            <div class="container-narrow">
+              {bc_html}
+              <article class="prose">
+                <span class="hero-eyebrow">{esc(ui['section_privacy'])}</span>
+                <h1>{esc(ap['h1'])}</h1>
+                <p class="hero-lead">{esc(ap['summary'])}</p>
+                <div class="card" style="margin:18px 0;">
+                  <p style="margin:0 0 8px;"><strong>{esc(ap['data_not_collected_badge'])}</strong></p>
+                  <p style="margin:0;color:var(--text-muted);font-size:15px;">{esc(ap['permissions_note'])}</p>
+                </div>
+                <ul>{pts_li}</ul>
+                <p>{esc(ui['footer_contact_label'])} <a href="mailto:{esc(ap['contact_email'])}">{esc(ap['contact_email'])}</a></p>
+              </article>
+            </div>
+            """
+            write_text(
+                f"{eu_lang}/{app_key}/privacy/index.html",
+                render_eu_page(
+                    site=site, eu_lang=eu_lang, ui=ui, en_path=f"/{app_key}/privacy/", cur_route=f"/{eu_lang}/{app_key}/privacy/",
+                    title=ap["title"], description=ap["meta_desc"], body_html=priv_body,
+                    active_nav=app_key, json_ld=[bc_ld], og_image=app_meta["header_image"],
+                ),
+            )
+            sitemap_urls.append(domain + f"/{eu_lang}/{app_key}/privacy/")
+
+            # 3c. Support
+            bc_html, bc_ld = breadcrumb_html_and_ld(
+                domain,
+                [(ui["nav_home"], f"/{eu_lang}/"), (app_name, f"/{eu_lang}/{app_key}/"), (ui["nav_support"], f"/{eu_lang}/{app_key}/support/")],
+            )
+            sup_faq_block, sup_faq_ld = faq_html_and_ld(asup["faqs"], ui["section_faq"])
+            tips_li = "".join(f"<li>{esc(t)}</li>" for t in asup["troubleshooting_tips"])
+            sup_body = f"""
+            <div class="container-narrow">
+              {bc_html}
+              <article class="prose">
+                <span class="hero-eyebrow">{esc(ui['section_support'])}</span>
+                <h1>{esc(asup['h1'])}</h1>
+                <p class="hero-lead">{esc(asup['intro'])}</p>
+                <div class="card" style="margin:18px 0;">
+                  <ul style="margin:0;">{tips_li}</ul>
+                </div>
+                {sup_faq_block}
+                <div class="card" style="margin-top:24px;">
+                  <p style="margin:0;">{esc(asup['response_note'])} · <a href="mailto:{esc(asup['contact_email'])}">{esc(asup['contact_email'])}</a></p>
+                </div>
+              </article>
+            </div>
+            """
+            write_text(
+                f"{eu_lang}/{app_key}/support/index.html",
+                render_eu_page(
+                    site=site, eu_lang=eu_lang, ui=ui, en_path=f"/{app_key}/support/", cur_route=f"/{eu_lang}/{app_key}/support/",
+                    title=asup["title"], description=asup["meta_desc"], body_html=sup_body,
+                    active_nav=app_key, json_ld=[sup_faq_ld, bc_ld], og_image=app_meta["header_image"],
+                ),
+            )
+            sitemap_urls.append(domain + f"/{eu_lang}/{app_key}/support/")
+
+        # 4. 21 Native Guides /{eu_lang}/guides/{slug}/
+        for g in guides:
+            app_key = g["app"]
+            app_meta = site["apps"][app_key]
+            app_name = app_meta["en"]["name"]
+            cur_route = f"/{eu_lang}/guides/{g['slug']}/"
+            bc_html, bc_ld = breadcrumb_html_and_ld(
+                domain,
+                [(ui["nav_home"], f"/{eu_lang}/"), (ui["nav_guides"], f"/{eu_lang}/guides/"), (g["h1"][:34], cur_route)],
+            )
+            faq_block, faq_ld = faq_html_and_ld(g["faqs"], ui["section_faq"])
+            sec_blocks = []
+            for sec in g["sections"]:
+                sec_blocks.append(f'<h2>{esc(sec["heading"])}</h2>')
+                if sec.get("body"):
+                    sec_blocks.append(f'<p>{esc(sec["body"])}</p>')
+                if sec.get("bullets"):
+                    sec_blocks.append("<ul>" + "".join(f"<li>{esc(b)}</li>" for b in sec["bullets"]) + "</ul>")
+            cta = g["cta"]
+            peers = [p for p in guides if p["app"] == app_key and p["slug"] != g["slug"]]
+            peer_cards = "".join(
+                f'<a class="related-card" href="/{eu_lang}/guides/{p["slug"]}/"><strong>{esc(p["h1"])}</strong><span>{esc(p["meta_desc"][:90])}…</span></a>'
+                for p in peers
+            )
+            g_body = f"""
+            <div class="container-narrow">
+              {bc_html}
+              <article>
+                <header class="article-header">
+                  <span class="pill pill-accent">{esc(app_name)}</span>
+                  <h1>{esc(g['h1'])}</h1>
+                  <div class="article-meta"><span>{lastmod}</span><span>PHKA Lab · {esc(ui['lang_name'])}</span></div>
+                </header>
+                <div class="prose">
+                  <p class="hero-lead">{esc(g['intro'])}</p>
+                  {"".join(sec_blocks)}
+                </div>
+                {faq_block}
+                <section class="card" style="margin:28px 0;">
+                  <h2 style="margin:0 0 8px;font-size:20px;">{esc(cta['heading'])}</h2>
+                  <p style="margin:0 0 14px;color:var(--text-muted);">{esc(cta['body'])}</p>
+                  <div class="hero-actions" style="margin:0;">
+                    <a class="btn btn-primary btn-sm" href="/{eu_lang}/{app_key}/">{esc(cta['button_label'])}</a>
+                    <a class="btn btn-secondary btn-sm" href="/{eu_lang}/guides/">{esc(ui['cta_all_guides'])}</a>
+                  </div>
+                </section>
+                <section>
+                  <h2>{esc(ui['section_related_guides'])}</h2>
+                  <div class="related-grid">{peer_cards}</div>
+                </section>
+              </article>
+            </div>
+            """
+            art_ld = {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": g["h1"],
+                "description": g["meta_desc"],
+                "datePublished": lastmod,
+                "dateModified": lastmod,
+                "inLanguage": ui["html_lang"],
+                "author": {"@type": "Organization", "name": site["studio_name"]},
+                "publisher": {"@type": "Organization", "name": site["studio_name"]},
+                "mainEntityOfPage": domain + cur_route,
+            }
+            write_text(
+                f"{eu_lang}/guides/{g['slug']}/index.html",
+                render_eu_page(
+                    site=site, eu_lang=eu_lang, ui=ui, en_path="/guides/", cur_route=cur_route,
+                    title=g["title"], description=g["meta_desc"], body_html=g_body,
+                    active_nav="guides", json_ld=[art_ld, faq_ld, bc_ld], og_image=app_meta["header_image"],
+                    is_localized_guide=True,
+                ),
+            )
+            sitemap_urls.append(domain + cur_route)
+
+
 def build_infra_files(
     site: dict[str, Any],
     dueswap_guides: list[dict[str, Any]],
+    dueswap_deep_guides: list[dict[str, Any]],
     datemap_guides: list[dict[str, Any]],
     oncehad_guides: list[dict[str, Any]],
     mistatlas_guides: list[dict[str, Any]],
@@ -3527,6 +4429,21 @@ Sitemap: {domain}/sitemap.xml
         f"- [Travel Exploration Area & Fog Coverage Calculator]({domain}/tools/travel-exploration-calculator/) ([中文]({domain}/zh/tools/travel-exploration-calculator/))",
         f"- [CarPlay Parked Video Compatibility & NAS Checklist]({domain}/tools/carplay-parked-video-checker/) ([中文]({domain}/zh/tools/carplay-parked-video-checker/))",
         f"- [Running Shoe Mileage & Retirement Calculator (Miles / km)]({domain}/tools/running-shoe-mileage-calculator/) ([中文]({domain}/zh/tools/running-shoe-mileage-calculator/))",
+        f"- [Local Photo EXIF Phone History Scanner (Zero Upload)]({domain}/tools/oncehad-exif-scanner/) ([中文]({domain}/zh/tools/oncehad-exif-scanner/))",
+        f"- [Local GPX / KML Fog Previewer & Footprint Estimator]({domain}/tools/mistatlas-gpx-previewer/) ([中文]({domain}/zh/tools/mistatlas-gpx-previewer/))",
+        f"- [Mechanical Key Sound Tester & 48 MB iOS Keyboard Safety Guide]({domain}/tools/clackpaw-sound-tester/) ([中文]({domain}/zh/tools/clackpaw-sound-tester/))",
+        f"- [International Holiday & ISO Week .ics Generator]({domain}/tools/datemap-holiday-ics-gen/) ([中文]({domain}/zh/tools/datemap-holiday-ics-gen/))",
+        "",
+        "## Open-Source Companion Repositories (MIT, Zero-Dependency)",
+        f"- [{OSS_REPOS['hub']['name']}]({OSS_REPOS['hub']['url']}): {OSS_REPOS['hub']['en_desc']}",
+        f"- [{OSS_REPOS['oncehad']['name']}]({OSS_REPOS['oncehad']['url']}): {OSS_REPOS['oncehad']['en_desc']}",
+        f"- [{OSS_REPOS['mistatlas']['name']}]({OSS_REPOS['mistatlas']['url']}): {OSS_REPOS['mistatlas']['en_desc']}",
+        f"- [{OSS_REPOS['cabinreel']['name']}]({OSS_REPOS['cabinreel']['url']}): {OSS_REPOS['cabinreel']['en_desc']}",
+        "",
+        "## European Language Editions (DE / FR / ES)",
+        f"- Deutsch (DE): {domain}/de/ | {domain}/de/guides/",
+        f"- Français (FR): {domain}/fr/ | {domain}/fr/guides/",
+        f"- Español (ES): {domain}/es/ | {domain}/es/guides/",
         "",
         "## Bilingual Reference Guides",
         f"- [All Guides Directory (EN)]({domain}/guides/) | [中文指南库]({domain}/zh/guides/)",
@@ -3565,7 +4482,12 @@ Sitemap: {domain}/sitemap.xml
         full_lines.append(f"  - TL;DR (EN): {pg['en']['tldr']}")
         full_lines.append(f"  - 结论摘要 (ZH): {pg['zh']['tldr']}")
     full_lines.append("")
-    full_lines.append(f"## DueSwap Consumable Replacement Guides ({len(dueswap_guides)} Topics, EN + ZH)")
+    full_lines.append(f"## DueSwap Consumable Replacement Guides ({len(dueswap_guides) + len(dueswap_deep_guides)} Topics, EN + ZH)")
+    for g in dueswap_deep_guides:
+        en_u = f"{domain}/guides/dueswap/{g['slug']}/"
+        zh_u = f"{domain}/zh/guides/dueswap/{g['slug']}/"
+        full_lines.append(f"- **{g['en']['title']}** | EN: {en_u} | ZH: {zh_u}")
+        full_lines.append(f"  - Summary (EN): {g['en']['tldr']}")
     for g in dueswap_guides:
         en_u = f"{domain}/guides/dueswap/{g['slug']}/"
         zh_u = f"{domain}/zh/guides/dueswap/{g['slug']}/"
@@ -3626,13 +4548,17 @@ def main() -> None:
         + load_json(DATA_DIR / "dueswap_guides_part3.json")
         + load_json(DATA_DIR / "dueswap_guides_part4.json")
     )
-    datemap_guides = load_json(DATA_DIR / "datemap_guides.json") + load_json(DATA_DIR / "datemap_guides_part2.json")
-    oncehad_guides = load_json(DATA_DIR / "oncehad_guides.json") + load_json(DATA_DIR / "oncehad_guides_part2.json")
-    mistatlas_guides = load_json(DATA_DIR / "mistatlas_guides.json")
-    cabinreel_guides = load_json(DATA_DIR / "cabinreel_guides.json")
-    pacepip_guides = load_json(DATA_DIR / "pacepip_guides.json")
-    clackpaw_guides = load_json(DATA_DIR / "clackpaw_guides.json")
+    deep_b1 = load_json(DATA_DIR / "guides_en_deep_batch1.json")
+    deep_b2 = load_json(DATA_DIR / "guides_en_deep_batch2.json")
+    dueswap_deep_guides = deep_b1["dueswap"]
+    datemap_guides = load_json(DATA_DIR / "datemap_guides.json") + load_json(DATA_DIR / "datemap_guides_part2.json") + deep_b2["datemap"]
+    oncehad_guides = load_json(DATA_DIR / "oncehad_guides.json") + load_json(DATA_DIR / "oncehad_guides_part2.json") + deep_b2["oncehad"]
+    mistatlas_guides = load_json(DATA_DIR / "mistatlas_guides.json") + deep_b1["mistatlas"]
+    cabinreel_guides = load_json(DATA_DIR / "cabinreel_guides.json") + deep_b1["cabinreel"]
+    pacepip_guides = load_json(DATA_DIR / "pacepip_guides.json") + deep_b2["pacepip"]
+    clackpaw_guides = load_json(DATA_DIR / "clackpaw_guides.json") + deep_b2["clackpaw"]
     pillar_guides = load_json(DATA_DIR / "pillar_guides.json")
+    i18n_data = load_json(DATA_DIR / "i18n_de_fr_es.json")
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
@@ -3640,26 +4566,28 @@ def main() -> None:
     shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
 
     sitemap_urls: list[str] = []
-    build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
-    build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
+    build_home_pages(site, dueswap_guides, dueswap_deep_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
+    build_app_pages(site, dueswap_guides, dueswap_deep_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
     build_support_and_privacy_pages(site, sitemap_urls)
     build_tool_pages(site, sitemap_urls)
-    build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
+    build_guides_index(site, dueswap_guides, dueswap_deep_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
     build_pillar_guides(site, pillar_guides, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, sitemap_urls)
     build_dueswap_guides(site, dueswap_guides, sitemap_urls)
+    build_editorial_guides(site, "dueswap", dueswap_deep_guides, sitemap_urls)
     build_editorial_guides(site, "datemap", datemap_guides, sitemap_urls)
     build_editorial_guides(site, "oncehad", oncehad_guides, sitemap_urls)
     build_editorial_guides(site, "mistatlas", mistatlas_guides, sitemap_urls)
     build_editorial_guides(site, "cabinreel", cabinreel_guides, sitemap_urls)
     build_editorial_guides(site, "pacepip", pacepip_guides, sitemap_urls)
     build_editorial_guides(site, "clackpaw", clackpaw_guides, sitemap_urls)
-    build_infra_files(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
+    build_eu_i18n_pages(site, i18n_data, sitemap_urls)
+    build_infra_files(site, dueswap_guides, dueswap_deep_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pacepip_guides, clackpaw_guides, pillar_guides, sitemap_urls)
 
     elapsed = time.perf_counter() - t0
     html_count = len(list(DIST_DIR.rglob("*.html")))
     print(f"Built PHKA Lab static site -> {DIST_DIR}")
     print(f"  HTML pages: {html_count} (sitemap URLs: {len(set(sitemap_urls))})")
-    print(f"  Guides: Pillar={len(pillar_guides)}x2, DueSwap={len(dueswap_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2, CabinReel={len(cabinreel_guides)}x2, PacePip={len(pacepip_guides)}x2, ClackPaw={len(clackpaw_guides)}x2")
+    print(f"  Guides: Pillar={len(pillar_guides)}x2, DueSwap={len(dueswap_guides)+len(dueswap_deep_guides)}x2, DateMap={len(datemap_guides)}x2, OnceHad={len(oncehad_guides)}x2, MistAtlas={len(mistatlas_guides)}x2, CabinReel={len(cabinreel_guides)}x2, PacePip={len(pacepip_guides)}x2, ClackPaw={len(clackpaw_guides)}x2, EU(DE/FR/ES)=63")
     print(f"  Elapsed: {elapsed:.2f}s")
 
 

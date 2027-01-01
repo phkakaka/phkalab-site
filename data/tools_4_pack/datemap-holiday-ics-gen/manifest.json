@@ -1,0 +1,70 @@
+{
+  "slug": "datemap-holiday-ics-gen",
+  "app_key": "datemap",
+  "mount_id": "datemap-holiday-ics-gen",
+  "en_path": "/tools/datemap-holiday-ics-gen/",
+  "zh_path": "/zh/tools/datemap-holiday-ics-gen/",
+  "version": "1.0.0",
+  "en": {
+    "name": "International Holiday & ISO Week Calendar .ics Generator",
+    "short_name": "Holiday & ISO Week .ics",
+    "eyebrow": "FREE CALENDAR TOOL · 2026–2028 RFC 5545 .ICS EXPORT",
+    "h1": "International Holiday & ISO Week Year Calendar .ics Generator",
+    "lead": "Choose a year (2026–2028) and country/region (US, UK, CN, JP, DE, FR), optionally include ISO 8601 week-number markers, preview the full 12-month grid, and export a standard RFC 5545 .ics file ready for Apple Calendar.",
+    "seo_title": "Free 2026–2028 Holiday & ISO Week Calendar .ics Generator (US/UK/CN/JP/DE/FR) | PHKA Lab",
+    "seo_description": "Preview 2026, 2027, and 2028 public holidays for US, UK, CN, JP, DE, and FR alongside ISO 8601 week numbers, then download a standards-compliant RFC 5545 .ics file for Apple Calendar.",
+    "cta_label": "Explore DateMap",
+    "cta_app_url": "/datemap/",
+    "cta_guide_label": "Read Calendar & Planning Guides",
+    "cta_guide_url": "/guides/",
+    "faqs": [
+      {
+        "q": "How do I import the generated .ics file into Apple Calendar?",
+        "a": "On macOS, double-click the downloaded .ics file and choose a target calendar. On iPhone or iPad, tap the downloaded .ics file in Safari or Files and tap Add All to import into Apple Calendar."
+      },
+      {
+        "q": "Does the exported .ics file follow RFC 5545 standards?",
+        "a": "Yes. It uses CRLF line endings, 75-octet line folding, proper all-day DATE values (with exclusive next-day DTEND), unique UIDs, and TRANSP:TRANSPARENT so holidays do not block your free/busy status."
+      },
+      {
+        "q": "What are ISO 8601 week numbers (W01–W52/W53)?",
+        "a": "ISO 8601 weeks always start on Monday, and Week 1 is the week containing the first Thursday of the year. Enabling the ISO week toggle adds Monday all-day week markers (e.g., W01, W02) to the preview and .ics export."
+      },
+      {
+        "q": "How can I view the entire year with holidays and milestones at a glance on iPhone?",
+        "a": "DateMap gives you a clean, high-density year-at-a-glance and month-grid calendar on iPhone that syncs seamlessly with your existing Apple Calendar events."
+      }
+    ]
+  },
+  "zh": {
+    "name": "跨国节假日与 ISO 周数年历 .ics 生成器",
+    "short_name": "节假日与周数 .ics 生成器",
+    "eyebrow": "免费日历工具 · 2026–2028 标准 RFC 5545 .ICS 导出",
+    "h1": "跨国节假日与 ISO 周数年历 .ics 生成器",
+    "lead": "选择年份（2026 / 2027 / 2028）与国家/地区（美国 US / 英国 UK / 中国 CN / 日本 JP / 德国 DE / 法国 FR），可选勾选 ISO 8601 周数标记，实时预览全年 12 个月网格并一键导出标准 RFC 5545 .ics 文件导入 Apple 日历。",
+    "seo_title": "免费 2026–2028 跨国节假日与 ISO 周数 .ics 日历生成器 | PHKA Lab",
+    "seo_description": "在线预览 2026/2027/2028 年美/英/中/日/德/法法定节假日与 ISO 周数年历，一键生成符合 RFC 5545 标准的 .ics 文件导入 Apple 日历，全程浏览器本地运行。",
+    "cta_label": "了解月览日历 DateMap",
+    "cta_app_url": "/zh/datemap/",
+    "cta_guide_label": "阅读月历与排期指南",
+    "cta_guide_url": "/zh/guides/",
+    "faqs": [
+      {
+        "q": "生成的 .ics 文件如何导入 Apple 日历？",
+        "a": "在 Mac 上双击下载的 .ics 文件并选择目标日历即可导入；在 iPhone / iPad 的 Safari 或「文件」App 中轻点 .ics 文件，点击「全部添加」即可直接写入 Apple 日历。"
+      },
+      {
+        "q": "导出的 .ics 文件符合标准日历规范吗？",
+        "a": "符合。文件严格采用 RFC 5545 规范，包含 CRLF 换行、75 字节折行、全天事件 DATE 格式（含次日 DTEND）、唯一 UID 以及 TRANSP:TRANSPARENT 属性，不会占用你的忙闲状态。"
+      },
+      {
+        "q": "勾选 ISO 周数标记会在日历里添加什么？",
+        "a": "ISO 8601 规定每周从周一开始、包含当年首个周四的那一周为第 1 周（W01）。勾选后会在预览网格与 .ics 文件中为每周一添加全天周数标签（如 W01–W52/W53），方便跨国协作对齐周次。"
+      },
+      {
+        "q": "如何在 iPhone 上一屏俯瞰全年节假日与个人排期？",
+        "a": "月览日历（DateMap）提供清晰直观的全年/月度视觉网格视图，可直接读取你导入 Apple 日历的节假日与日程，轻松规划全年节奏。"
+      }
+    ]
+  }
+}

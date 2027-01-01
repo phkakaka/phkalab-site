@@ -1,0 +1,70 @@
+{
+  "slug": "clackpaw-sound-tester",
+  "app_key": "clackpaw",
+  "mount_id": "clackpaw-sound-tester",
+  "en_path": "/tools/clackpaw-sound-tester/",
+  "zh_path": "/zh/tools/clackpaw-sound-tester/",
+  "version": "1.0.0",
+  "en": {
+    "name": "Mechanical Key Sound Tester & iOS Keyboard Sandbox Guide",
+    "short_name": "Key Sound Tester",
+    "eyebrow": "FREE WEB AUDIO TOOL · 3 ACOUSTIC PROFILES + SANDBOX GUIDE",
+    "h1": "Online Mechanical Key Sound Tester & iOS Keyboard Safety Guide",
+    "lead": "Audition 3 synthesized mechanical key sound profiles (Mahjong Thock, Blue Clicky, Soft Purr) via Web Audio API with a tactile Cream/Dark Roast mini keycap board, live rhythm paw animations, and a transparent 48 MB iOS extension & Full Access comparison table.",
+    "seo_title": "Free Online Mechanical Key Sound Tester & iOS Keyboard Privacy Guide | PHKA Lab",
+    "seo_description": "Test 3 synthesized mechanical typing sound profiles (Mahjong Thock, Blue Clicky, Soft Purr) directly in your browser with physical keyboard support, paw animations, and an iOS 48 MB keyboard extension safety breakdown.",
+    "cta_label": "Explore ClackPaw",
+    "cta_app_url": "/clackpaw/",
+    "cta_guide_label": "Read Keyboard & Sound Guides",
+    "cta_guide_url": "/guides/",
+    "faqs": [
+      {
+        "q": "How are the 3 key sound profiles generated without external audio files?",
+        "a": "All three profiles (Mahjong Thock, Blue Clicky, and Soft Purr) are synthesized in real time using the browser's built-in Web Audio API (oscillators, filtered noise bursts, and envelopes) with zero network downloads."
+      },
+      {
+        "q": "Can I type on my physical keyboard to test the sounds?",
+        "a": "Yes. Click anywhere inside the tester panel or press any letter, space, Enter, or Backspace key on your physical keyboard to trigger live keycap depression, sound synthesis, and paw animation."
+      },
+      {
+        "q": "What is the 48 MB memory limit for iOS third-party keyboard extensions?",
+        "a": "iOS enforces a strict memory ceiling (~48 MB) on custom keyboard extensions so they stay lightweight across apps. Keeping sound assets compact and avoiding heavy background SDKs helps prevent unexpected keyboard resets."
+      },
+      {
+        "q": "Why does Allow Full Access matter on an iOS custom keyboard?",
+        "a": "When Allow Full Access is turned off, iOS isolates the keyboard extension inside a strict sandbox with no network access and no shared container writes. ClackPaw is designed to work cleanly with transparent, local-only audio feedback."
+      }
+    ]
+  },
+  "zh": {
+    "name": "在线机械键声试听与 iOS 键盘扩展安全科普器",
+    "short_name": "机械键声试听器",
+    "eyebrow": "免费本地音效工具 · 3 档合成键音 + 48MB 沙盒科普",
+    "h1": "在线机械键声试听与键盘扩展内存安全科普器",
+    "lead": "纯浏览器 Web Audio API 实时合成 3 档可调机械键音（麻将闷响 / 清脆机械 / 软萌呼噜），配备可点击与实体键盘联动敲击的奶油/深烘复古迷你键帽区、实时节拍猫爪动效，以及 48MB iOS 键盘扩展与「允许完全访问」透明对比表。",
+    "seo_title": "在线机械键声试听与 iOS 键盘扩展安全科普（零外链）| PHKA Lab",
+    "seo_description": "纯前端 Web Audio API 合成麻将闷响、清脆机械与软萌呼噜 3 档键音，支持实体键盘敲击、双主题复古键帽与猫爪节拍动效，并附 iOS 48MB 内存限制与允许完全访问透明对比。",
+    "cta_label": "了解哒哒猫爪键盘 ClackPaw",
+    "cta_app_url": "/zh/clackpaw/",
+    "cta_guide_label": "阅读键盘与手感科普指南",
+    "cta_guide_url": "/zh/guides/",
+    "faqs": [
+      {
+        "q": "这 3 档机械键音需要联网下载音频素材吗？",
+        "a": "不需要。麻将闷响、清脆机械与软萌呼噜全部由浏览器原生 Web Audio API 实时声学合成，不依赖任何外部 CDN 或音频文件。"
+      },
+      {
+        "q": "支持直接敲击电脑的实体键盘试听吗？",
+        "a": "支持。在页面内直接敲击实体键盘的字母键、空格、回车或退格键，即可同步触发对应键帽下压、实时音色发声与猫爪节拍拍打动效。"
+      },
+      {
+        "q": "iOS 第三方键盘扩展的 48MB 内存上限是什么意思？",
+        "a": "iOS 系统为第三方自定义键盘扩展设定了约 48 MB 的严格运行内存上限，超出时系统会直接回收键盘进程导致切回系统默认键盘。因此精简音效体积与无冗余常驻模块非常关键。"
+      },
+      {
+        "q": "iOS 键盘设置里的「允许完全访问」开关有什么区别？",
+        "a": "关闭「允许完全访问」时，iOS 系统沙盒会从底层阻断键盘扩展的网络访问与跨容器读写，输入内容无法离开本地；开启后才允许联网或访问共享容器。哒哒猫爪键盘（ClackPaw）注重本地轻量与透明权限边界。"
+      }
+    ]
+  }
+}

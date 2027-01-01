@@ -1,0 +1,776 @@
+<style>
+.cp-sound-tool {
+  --cp-bg: var(--bg, #FAF7F1);
+  --cp-bg-subtle: var(--bg-subtle, #F3EFE6);
+  --cp-surface: var(--surface, #FFFFFF);
+  --cp-text: var(--text, #1A1C20);
+  --cp-muted: var(--text-muted, #565B66);
+  --cp-border: var(--border, rgba(26, 28, 32, 0.10));
+  --cp-border-strong: var(--border-strong, rgba(26, 28, 32, 0.18));
+  --cp-accent: var(--accent, #D64A1C);
+  --cp-accent-hover: var(--accent-hover, #B83B12);
+  --cp-accent-soft: var(--accent-soft, rgba(214, 74, 28, 0.10));
+  --cp-green: var(--green, #1E7E4F);
+  --cp-radius-md: var(--radius-md, 14px);
+  --cp-radius-lg: var(--radius-lg, 20px);
+  --cp-font-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif);
+  --cp-font-mono: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  font-family: var(--cp-font-sans);
+  color: var(--cp-text);
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(26, 28, 32, 0.04), 0 4px 12px rgba(26, 28, 32, 0.04));
+  box-sizing: border-box;
+}
+.cp-sound-tool *, .cp-sound-tool *::before, .cp-sound-tool *::after { box-sizing: border-box; }
+.cp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.cp-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cp-pill-btn {
+  appearance: none;
+  border: 1px solid var(--cp-border-strong);
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cp-pill-btn.active {
+  background: var(--cp-accent);
+  border-color: var(--cp-accent);
+  color: #FFFFFF;
+}
+.cp-theme-seg {
+  display: inline-flex;
+  border: 1px solid var(--cp-border-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--cp-bg);
+}
+.cp-theme-seg button {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cp-muted);
+  cursor: pointer;
+}
+.cp-theme-seg button.active {
+  background: var(--cp-text);
+  color: #FAF7F1;
+}
+.cp-sliders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-md);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.cp-slider-item label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.cp-slider-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--cp-accent);
+}
+.cp-stage {
+  border-radius: var(--cp-radius-lg);
+  padding: 20px 18px 18px;
+  margin-bottom: 20px;
+  transition: background 0.2s, border-color 0.2s;
+  border: 1px solid var(--cp-border-strong);
+}
+.cp-stage[data-theme="cream"] {
+  background: linear-gradient(180deg, #F4ECDC 0%, #E7DCC6 100%);
+  color: #2B241E;
+}
+.cp-stage[data-theme="roast"] {
+  background: linear-gradient(180deg, #27221E 0%, #1B1715 100%);
+  color: #F3EAE0;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.cp-paw-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.10);
+}
+.cp-paws {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cp-paw {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  transform: translateY(0) scale(1);
+  transition: transform 0.08s ease;
+}
+.cp-stage[data-theme="roast"] .cp-paw {
+  background: rgba(255, 245, 235, 0.12);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.cp-paw.tap {
+  transform: translateY(5px) scale(0.92);
+}
+.cp-meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+}
+.cp-meter span {
+  width: 5px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--cp-accent);
+  transition: height 0.09s ease;
+}
+.cp-live-stats {
+  font-family: var(--cp-font-mono);
+  font-size: 12px;
+  text-align: right;
+  opacity: 0.9;
+}
+.cp-kbd {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  user-select: none;
+}
+.cp-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.cp-key {
+  min-width: 40px;
+  height: 42px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-family: var(--cp-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.cp-stage[data-theme="cream"] .cp-key {
+  background: #FFFDF8;
+  color: #2B241E;
+  box-shadow: 0 4px 0 #C7B99F, 0 5px 8px rgba(43, 36, 30, 0.12);
+}
+.cp-stage[data-theme="cream"] .cp-key.mod {
+  background: #E2D5BE;
+}
+.cp-stage[data-theme="cream"] .cp-key.accent-key {
+  background: #D64A1C;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 #9B300E;
+}
+.cp-stage[data-theme="roast"] .cp-key {
+  background: #3A322C;
+  color: #F6EFE7;
+  box-shadow: 0 4px 0 #14110F, 0 5px 8px rgba(0, 0, 0, 0.35);
+}
+.cp-stage[data-theme="roast"] .cp-key.mod {
+  background: #2E2722;
+  color: #D7C7B7;
+}
+.cp-stage[data-theme="roast"] .cp-key.accent-key {
+  background: #D64A1C;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 #8F2C0C;
+}
+.cp-key.is-down {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35) !important;
+}
+.cp-key.wide { min-width: 72px; font-size: 11px; }
+.cp-key.space { min-width: 210px; font-size: 11px; }
+.cp-type-hint {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.cp-edu-box {
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-md);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.cp-edu-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.cp-edu-sub {
+  font-size: 13px;
+  color: var(--cp-muted);
+  margin: 0 0 12px;
+}
+.cp-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--cp-surface);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--cp-border);
+}
+.cp-compare-table th, .cp-compare-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cp-border);
+  text-align: left;
+  vertical-align: top;
+}
+.cp-compare-table th {
+  background: var(--cp-bg-subtle);
+  font-size: 12px;
+  color: var(--cp-muted);
+  font-weight: 700;
+}
+.cp-tag-ok {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(30, 126, 79, 0.12);
+  color: var(--cp-green);
+}
+.cp-tag-warn {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(201, 125, 16, 0.14);
+  color: #9A5E08;
+}
+.cp-cta-strip {
+  padding: 16px 18px;
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-bg-subtle);
+  border: 1px solid var(--cp-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cp-cta-copy { font-size: 14px; max-width: 620px; }
+.cp-cta-copy strong { color: var(--cp-accent); }
+.cp-cta-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--cp-text);
+  color: #FAF7F1;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cp-cta-link:hover { opacity: 0.9; text-decoration: none; }
+@media (max-width: 720px) {
+  .cp-sliders { grid-template-columns: 1fr; }
+  .cp-key { min-width: 26px; height: 36px; font-size: 11px; padding: 0 4px; }
+  .cp-key.wide { min-width: 48px; }
+  .cp-key.space { min-width: 130px; }
+}
+</style>
+
+<section id="clackpaw-sound-tester" data-lang="en" class="calc-panel cp-sound-tool" aria-label="Mechanical Key Sound Tester and iOS Keyboard Extension Guide">
+  <div class="cp-top">
+    <div class="cp-profiles" role="group" aria-label="Sound Profile">
+      <button type="button" class="cp-pill-btn active" data-profile="thock" data-i18n="profThock">Mahjong Thock</button>
+      <button type="button" class="cp-pill-btn" data-profile="clicky" data-i18n="profClicky">Blue Clicky</button>
+      <button type="button" class="cp-pill-btn" data-profile="purr" data-i18n="profPurr">Soft Purr</button>
+    </div>
+    <div class="cp-theme-seg" role="group" aria-label="Keycap Theme">
+      <button type="button" class="active" data-theme-btn="cream" data-i18n="themeCream">Cream Retro</button>
+      <button type="button" data-theme-btn="roast" data-i18n="themeRoast">Dark Roast</button>
+    </div>
+  </div>
+
+  <div class="cp-sliders">
+    <div class="cp-slider-item">
+      <label for="cp-vol"><span data-i18n="lblVol">Volume</span><span id="cp-vol-val" class="mono">75%</span></label>
+      <input id="cp-vol" type="range" min="10" max="100" value="75">
+    </div>
+    <div class="cp-slider-item">
+      <label for="cp-pitch"><span data-i18n="lblPitch">Pitch Tuning</span><span id="cp-pitch-val" class="mono">1.00x</span></label>
+      <input id="cp-pitch" type="range" min="80" max="125" value="100">
+    </div>
+    <div class="cp-slider-item" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <label style="margin:0;cursor:pointer;display:flex;align-items:center;gap:8px;">
+        <input id="cp-upstroke" type="checkbox" checked>
+        <span data-i18n="lblUpstroke">Key-up return sound</span>
+      </label>
+      <button type="button" class="cp-pill-btn" id="cp-demo-beat" style="padding:5px 11px;font-size:12px;" data-i18n="demoBeat">Play Rhythm Demo</button>
+    </div>
+  </div>
+
+  <div class="cp-stage" id="cp-stage" data-theme="cream">
+    <div class="cp-paw-stage">
+      <div class="cp-paws" aria-hidden="true">
+        <div class="cp-paw" id="cp-paw-l" title="Left Paw">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <ellipse cx="16" cy="20" rx="8" ry="6.5" fill="#D64A1C"/>
+            <circle cx="8.5" cy="11.5" r="3" fill="#D64A1C"/>
+            <circle cx="13.5" cy="8.5" r="3.1" fill="#D64A1C"/>
+            <circle cx="18.8" cy="8.5" r="3.1" fill="#D64A1C"/>
+            <circle cx="23.5" cy="11.5" r="3" fill="#D64A1C"/>
+          </svg>
+        </div>
+        <div class="cp-paw" id="cp-paw-r" title="Right Paw">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <ellipse cx="16" cy="20" rx="8" ry="6.5" fill="#D64A1C"/>
+            <circle cx="8.5" cy="11.5" r="3" fill="#D64A1C"/>
+            <circle cx="13.5" cy="8.5" r="3.1" fill="#D64A1C"/>
+            <circle cx="18.8" cy="8.5" r="3.1" fill="#D64A1C"/>
+            <circle cx="23.5" cy="11.5" r="3" fill="#D64A1C"/>
+          </svg>
+        </div>
+      </div>
+      <div class="cp-meter" id="cp-meter" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="cp-live-stats">
+        <div><span data-i18n="lblKeys">Keystrokes</span>: <strong id="cp-count">0</strong></div>
+        <div><span data-i18n="lblLast">Last Key</span>: <strong id="cp-last">—</strong></div>
+      </div>
+    </div>
+
+    <div class="cp-kbd" id="cp-kbd">
+      <div class="cp-row">
+        <button type="button" class="cp-key" data-k="q" data-hand="L">Q</button>
+        <button type="button" class="cp-key" data-k="w" data-hand="L">W</button>
+        <button type="button" class="cp-key" data-k="e" data-hand="L">E</button>
+        <button type="button" class="cp-key" data-k="r" data-hand="L">R</button>
+        <button type="button" class="cp-key" data-k="t" data-hand="L">T</button>
+        <button type="button" class="cp-key" data-k="y" data-hand="R">Y</button>
+        <button type="button" class="cp-key" data-k="u" data-hand="R">U</button>
+        <button type="button" class="cp-key" data-k="i" data-hand="R">I</button>
+        <button type="button" class="cp-key" data-k="o" data-hand="R">O</button>
+        <button type="button" class="cp-key" data-k="p" data-hand="R">P</button>
+        <button type="button" class="cp-key mod wide" data-k="backspace" data-hand="R">DEL</button>
+      </div>
+      <div class="cp-row">
+        <button type="button" class="cp-key" data-k="a" data-hand="L">A</button>
+        <button type="button" class="cp-key" data-k="s" data-hand="L">S</button>
+        <button type="button" class="cp-key" data-k="d" data-hand="L">D</button>
+        <button type="button" class="cp-key" data-k="f" data-hand="L">F</button>
+        <button type="button" class="cp-key" data-k="g" data-hand="L">G</button>
+        <button type="button" class="cp-key" data-k="h" data-hand="R">H</button>
+        <button type="button" class="cp-key" data-k="j" data-hand="R">J</button>
+        <button type="button" class="cp-key" data-k="k" data-hand="R">K</button>
+        <button type="button" class="cp-key" data-k="l" data-hand="R">L</button>
+        <button type="button" class="cp-key accent-key wide" data-k="enter" data-hand="R">RET</button>
+      </div>
+      <div class="cp-row">
+        <button type="button" class="cp-key" data-k="z" data-hand="L">Z</button>
+        <button type="button" class="cp-key" data-k="x" data-hand="L">X</button>
+        <button type="button" class="cp-key" data-k="c" data-hand="L">C</button>
+        <button type="button" class="cp-key" data-k="v" data-hand="L">V</button>
+        <button type="button" class="cp-key" data-k="b" data-hand="L">B</button>
+        <button type="button" class="cp-key" data-k="n" data-hand="R">N</button>
+        <button type="button" class="cp-key" data-k="m" data-hand="R">M</button>
+      </div>
+      <div class="cp-row">
+        <button type="button" class="cp-key mod space" data-k=" " data-hand="B">SPACE</button>
+      </div>
+    </div>
+    <div class="cp-type-hint" data-i18n="typeHint">Click keycaps or type directly on your physical keyboard (synthesized locally via Web Audio API).</div>
+  </div>
+
+  <div class="cp-edu-box">
+    <h3 class="cp-edu-title" data-i18n="eduTitle">48 MB iOS Keyboard Extension Limit &amp; Allow Full Access Comparison</h3>
+    <p class="cp-edu-sub" data-i18n="eduSub">iOS enforces a strict ~48 MB memory ceiling and sandbox isolation on third-party keyboard extensions. Here is what changes when Allow Full Access is OFF vs ON:</p>
+    <div style="overflow-x:auto;">
+      <table class="cp-compare-table">
+        <thead>
+          <tr>
+            <th data-i18n="colCap">System Boundary</th>
+            <th data-i18n="colOff">Allow Full Access: OFF</th>
+            <th data-i18n="colOn">Allow Full Access: ON</th>
+          </tr>
+        </thead>
+        <tbody id="cp-compare-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cp-cta-strip">
+    <div class="cp-cta-copy" data-i18n-html="ctaCopy">
+      Want crisp mechanical typing sounds, retro keycap themes, and a lightweight 48 MB-friendly iOS keyboard with transparent local behavior? Try <strong>ClackPaw</strong>.
+    </div>
+    <a class="cp-cta-link" id="cp-cta-link" href="/clackpaw/" data-i18n="ctaBtn">Explore ClackPaw →</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('clackpaw-sound-tester');
+  if (!root) return;
+
+  var urlLang = '';
+  try { urlLang = new URLSearchParams(window.location.search).get('lang') || ''; } catch (e) {}
+  var lang = (urlLang === 'zh' || urlLang === 'en') ? urlLang : (root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en');
+  root.setAttribute('data-lang', lang);
+
+  var I18N = {
+    en: {
+      profThock: 'Mahjong Thock',
+      profClicky: 'Blue Clicky',
+      profPurr: 'Soft Purr',
+      themeCream: 'Cream Retro',
+      themeRoast: 'Dark Roast',
+      lblVol: 'Volume',
+      lblPitch: 'Pitch Tuning',
+      lblUpstroke: 'Key-up return sound',
+      demoBeat: 'Play Rhythm Demo',
+      lblKeys: 'Keystrokes',
+      lblLast: 'Last Key',
+      typeHint: 'Click keycaps or type directly on your physical keyboard (100% browser Web Audio API synthesis).',
+      eduTitle: '48 MB iOS Keyboard Extension Memory & Allow Full Access Comparison',
+      eduSub: 'iOS enforces an ~48 MB RAM ceiling on custom keyboard extensions. Understanding the sandbox boundary helps you pick a transparent keyboard:',
+      colCap: 'System Capability',
+      colOff: 'Allow Full Access: OFF (Strict Sandbox)',
+      colOn: 'Allow Full Access: ON (Expanded Access)',
+      rows: [
+        ['Network Access', '<span class="cp-tag-ok">Blocked by iOS</span> Cannot transmit keystrokes over the network.', '<span class="cp-tag-warn">Permitted</span> Extension can make network requests if the app chooses to.'],
+        ['48 MB RAM Ceiling', '<span class="cp-tag-ok">Enforced (~48 MB)</span> Compact audio & lightweight UI prevent iOS jetsam resets.', '<span class="cp-tag-warn">Enforced (~48 MB)</span> Heavy cloud/SDK layers increase risk of keyboard crashes.'],
+        ['Local Key Sound & Haptics', '<span class="cp-tag-ok">Local Sandbox</span> Basic typing works; iOS limits system haptic/audio bridges.', '<span class="cp-tag-ok">Full Local Audio</span> Unlocks custom audio feedback & shared settings container.'],
+        ['Clipboard & Container', '<span class="cp-tag-ok">Isolated</span> No shared app-group write access.', '<span class="cp-tag-warn">Shared Container</span> Allows reading settings synced from the host app.']
+      ],
+      ctaCopy: 'Bring tactile mechanical key sounds and cream/dark-roast retro keycaps to iPhone within iOS 48 MB discipline. Meet <strong>ClackPaw</strong>.',
+      ctaBtn: 'Explore ClackPaw →',
+      ctaHref: '/clackpaw/'
+    },
+    zh: {
+      profThock: '麻将闷响 Thock',
+      profClicky: '清脆机械 Clicky',
+      profPurr: '软萌呼噜 Purr',
+      themeCream: '奶油复古',
+      themeRoast: '深烘咖啡',
+      lblVol: '音量',
+      lblPitch: '音高微调',
+      lblUpstroke: '按键回弹声',
+      demoBeat: '试听节拍连击',
+      lblKeys: '敲击次数',
+      lblLast: '当前按键',
+      typeHint: '支持点击屏幕键帽或直接敲击电脑实体键盘（纯浏览器 Web Audio API 实时合成，无外部音频）。',
+      eduTitle: 'iOS 48MB 键盘扩展内存限制与「允许完全访问」透明对比',
+      eduSub: 'iOS 对第三方键盘扩展强制施加约 48 MB 内存红线与系统沙盒。看懂「关闭 vs 开启允许完全访问」的真实边界：',
+      colCap: '系统边界维度',
+      colOff: '未开启允许完全访问（默认沙盒）',
+      colOn: '开启允许完全访问（扩展能力）',
+      rows: [
+        ['网络访问权限', '<span class="cp-tag-ok">系统底层阻断</span> 扩展进程无法发起任何联网请求。', '<span class="cp-tag-warn">系统放行</span> 扩展进程具备联网能力，需关注应用自身隐私承诺。'],
+        ['48MB 内存红线', '<span class="cp-tag-ok">约 48 MB 硬上限</span> 精简音频与轻量化布局可避免系统强制回收重启。', '<span class="cp-tag-warn">约 48 MB 硬上限</span> 若叠加云端词库或重型组件，极易触发闪退切回默认键盘。'],
+        ['本地音效与震动反馈', '<span class="cp-tag-ok">基础沙盒输入</span> iOS 会限制部分自定义音频与触觉引擎调用。', '<span class="cp-tag-ok">完整本地反馈</span> 可调用自定义本地音频与读取主 App 同步的主题设置。'],
+        ['共享容器与剪贴板', '<span class="cp-tag-ok">严格隔离</span> 无法写入主 App 共享容器。', '<span class="cp-tag-warn">支持共享容器</span> 用于同步本地主题、音色档位等配置。']
+      ],
+      ctaCopy: '把麻将闷响、奶油/深烘复古键帽与 48MB 严苛内存克制带到 iPhone 输入体验中——了解 <strong>哒哒猫爪键盘 ClackPaw</strong>。',
+      ctaBtn: '了解 ClackPaw →',
+      ctaHref: '/zh/clackpaw/'
+    }
+  };
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  }
+
+  function applyI18n() {
+    var nodes = root.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    }
+    var htmlNodes = root.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmlNodes.length; j++) {
+      htmlNodes[j].innerHTML = t(htmlNodes[j].getAttribute('data-i18n-html'));
+    }
+    var tbody = document.getElementById('cp-compare-body');
+    var rows = t('rows');
+    tbody.innerHTML = rows.map(function (r) {
+      return '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+    }).join('');
+    var ctaLink = document.getElementById('cp-cta-link');
+    if (ctaLink) ctaLink.setAttribute('href', t('ctaHref'));
+  }
+
+  var state = {
+    profile: 'thock',
+    volume: 0.75,
+    pitch: 1.0,
+    upstroke: true,
+    count: 0
+  };
+
+  var audioCtx = null;
+  var noiseBuffer = null;
+
+  function ensureAudio() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) {
+      audioCtx = new Ctx();
+      var len = Math.floor(audioCtx.sampleRate * 0.12);
+      noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = noiseBuffer.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(function () {});
+    }
+    return audioCtx;
+  }
+
+  function playKeySound(isSpace, isUpstroke) {
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    var vol = state.volume * (isUpstroke ? 0.36 : 1.0);
+    var p = state.pitch * (isSpace ? 0.84 : (0.96 + Math.random() * 0.08));
+
+    var master = ctx.createGain();
+    master.gain.setValueAtTime(vol, now);
+    master.connect(ctx.destination);
+
+    if (state.profile === 'thock') {
+      // Mahjong Thock: warm low body resonance + damped PBT knock
+      var osc = ctx.createOscillator();
+      var oscGain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime((isUpstroke ? 210 : 175) * p, now);
+      osc.frequency.exponentialRampToValueAtTime(68 * p, now + 0.055);
+      oscGain.gain.setValueAtTime(0.65, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.062);
+      osc.connect(oscGain);
+      oscGain.connect(master);
+      osc.start(now);
+      osc.stop(now + 0.065);
+
+      var noise = ctx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      var filt = ctx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.frequency.setValueAtTime((isUpstroke ? 680 : 460) * p, now);
+      filt.Q.setValueAtTime(2.6, now);
+      var nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.55, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+      noise.connect(filt);
+      filt.connect(nGain);
+      nGain.connect(master);
+      noise.start(now);
+      noise.stop(now + 0.035);
+    } else if (state.profile === 'clicky') {
+      // Blue Clicky: crisp high tactile snap + bottom-out ping
+      var n1 = ctx.createBufferSource();
+      n1.buffer = noiseBuffer;
+      var hp = ctx.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.setValueAtTime((isUpstroke ? 2400 : 3400) * p, now);
+      hp.Q.setValueAtTime(3.2, now);
+      var g1 = ctx.createGain();
+      g1.gain.setValueAtTime(0.8, now);
+      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
+      n1.connect(hp); hp.connect(g1); g1.connect(master);
+      n1.start(now); n1.stop(now + 0.018);
+
+      if (!isUpstroke) {
+        var osc2 = ctx.createOscillator();
+        var g2 = ctx.createGain();
+        osc2.type = 'square';
+        osc2.frequency.setValueAtTime(980 * p, now + 0.009);
+        osc2.frequency.exponentialRampToValueAtTime(260 * p, now + 0.038);
+        g2.gain.setValueAtTime(0.24, now + 0.009);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+        osc2.connect(g2); g2.connect(master);
+        osc2.start(now + 0.009); osc2.stop(now + 0.045);
+      }
+    } else {
+      // Soft Purr: silky muted tap + gentle modulated purr tail
+      var osc3 = ctx.createOscillator();
+      var g3 = ctx.createGain();
+      osc3.type = 'sine';
+      osc3.frequency.setValueAtTime((isUpstroke ? 185 : 135) * p, now);
+      osc3.frequency.exponentialRampToValueAtTime(88 * p, now + 0.075);
+      g3.gain.setValueAtTime(0.42, now);
+      g3.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+      osc3.connect(g3); g3.connect(master);
+      osc3.start(now); osc3.stop(now + 0.09);
+
+      var n2 = ctx.createBufferSource();
+      n2.buffer = noiseBuffer;
+      var lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(340 * p, now);
+      var g4 = ctx.createGain();
+      g4.gain.setValueAtTime(0.32, now);
+      g4.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      n2.connect(lp); lp.connect(g4); g4.connect(master);
+      n2.start(now); n2.stop(now + 0.05);
+    }
+  }
+
+  var meterBars = root.querySelectorAll('#cp-meter span');
+  var meterTimer = null;
+  function pulseMeter() {
+    for (var i = 0; i < meterBars.length; i++) {
+      meterBars[i].style.height = (8 + Math.floor(Math.random() * 20)) + 'px';
+    }
+    clearTimeout(meterTimer);
+    meterTimer = setTimeout(function () {
+      for (var j = 0; j < meterBars.length; j++) meterBars[j].style.height = '6px';
+    }, 140);
+  }
+
+  function animatePaw(hand) {
+    var pawL = document.getElementById('cp-paw-l');
+    var pawR = document.getElementById('cp-paw-r');
+    if (hand === 'L' || hand === 'B') {
+      pawL.classList.add('tap');
+      setTimeout(function () { pawL.classList.remove('tap'); }, 110);
+    }
+    if (hand === 'R' || hand === 'B') {
+      pawR.classList.add('tap');
+      setTimeout(function () { pawR.classList.remove('tap'); }, 110);
+    }
+  }
+
+  function triggerKey(keyChar, keyEl) {
+    var k = String(keyChar || '').toLowerCase();
+    var el = keyEl || root.querySelector('.cp-key[data-k="' + (k === ' ' ? ' ' : k.replace(/"/g, '')) + '"]');
+    var hand = el ? el.getAttribute('data-hand') : 'R';
+    if (el) {
+      el.classList.add('is-down');
+      setTimeout(function () {
+        el.classList.remove('is-down');
+        if (state.upstroke) playKeySound(k === ' ', true);
+      }, 95);
+    }
+    playKeySound(k === ' ', false);
+    animatePaw(hand);
+    pulseMeter();
+    state.count++;
+    document.getElementById('cp-count').textContent = String(state.count);
+    document.getElementById('cp-last').textContent = k === ' ' ? 'SPACE' : k.toUpperCase();
+  }
+
+  // Profile buttons
+  var profBtns = root.querySelectorAll('[data-profile]');
+  for (var pIdx = 0; pIdx < profBtns.length; pIdx++) {
+    profBtns[pIdx].addEventListener('click', function () {
+      state.profile = this.getAttribute('data-profile');
+      for (var j = 0; j < profBtns.length; j++) profBtns[j].classList.toggle('active', profBtns[j] === this);
+      playKeySound(false, false);
+    });
+  }
+
+  // Theme buttons
+  var themeBtns = root.querySelectorAll('[data-theme-btn]');
+  var stage = document.getElementById('cp-stage');
+  for (var thIdx = 0; thIdx < themeBtns.length; thIdx++) {
+    themeBtns[thIdx].addEventListener('click', function () {
+      var th = this.getAttribute('data-theme-btn');
+      stage.setAttribute('data-theme', th);
+      for (var j = 0; j < themeBtns.length; j++) themeBtns[j].classList.toggle('active', themeBtns[j] === this);
+    });
+  }
+
+  // Sliders
+  document.getElementById('cp-vol').addEventListener('input', function () {
+    state.volume = parseInt(this.value, 10) / 100;
+    document.getElementById('cp-vol-val').textContent = this.value + '%';
+  });
+  document.getElementById('cp-pitch').addEventListener('input', function () {
+    state.pitch = parseInt(this.value, 10) / 100;
+    document.getElementById('cp-pitch-val').textContent = state.pitch.toFixed(2) + 'x';
+  });
+  document.getElementById('cp-upstroke').addEventListener('change', function () {
+    state.upstroke = this.checked;
+  });
+
+  // Keycap pointer clicks
+  var keyEls = root.querySelectorAll('.cp-key');
+  for (var kIdx = 0; kIdx < keyEls.length; kIdx++) {
+    keyEls[kIdx].addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      triggerKey(this.getAttribute('data-k'), this);
+    });
+  }
+
+  // Physical keyboard support (avoid intercepting when typing in unrelated form inputs)
+  window.addEventListener('keydown', function (e) {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    var k = e.key.toLowerCase();
+    var match = root.querySelector('.cp-key[data-k="' + (k === ' ' ? ' ' : k.replace(/"/g, '')) + '"]');
+    if (match) {
+      if (k === ' ') e.preventDefault();
+      triggerKey(k, match);
+    }
+  });
+
+  // Rhythm demo sequence
+  var demoRunning = false;
+  document.getElementById('cp-demo-beat').addEventListener('click', function () {
+    if (demoRunning) return;
+    demoRunning = true;
+    var seq = ['c', 'l', 'a', 'c', 'k', ' ', 'p', 'a', 'w', 'enter'];
+    seq.forEach(function (ch, idx) {
+      setTimeout(function () {
+        triggerKey(ch, null);
+        if (idx === seq.length - 1) demoRunning = false;
+      }, idx * 125);
+    });
+  });
+
+  applyI18n();
+})();
+</script>

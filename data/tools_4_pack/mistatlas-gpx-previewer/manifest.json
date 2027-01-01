@@ -1,0 +1,70 @@
+{
+  "slug": "mistatlas-gpx-previewer",
+  "app_key": "mistatlas",
+  "mount_id": "mistatlas-gpx-previewer",
+  "en_path": "/tools/mistatlas-gpx-previewer/",
+  "zh_path": "/zh/tools/mistatlas-gpx-previewer/",
+  "version": "1.0.0",
+  "en": {
+    "name": "Local GPX / KML Fog Previewer & Footprint Estimator",
+    "short_name": "GPX/KML Fog Previewer",
+    "eyebrow": "FREE LOCAL TOOL · GPX & KML FOG RENDERER",
+    "h1": "Local GPX / KML Footprint Area & Fog Previewer",
+    "lead": "Drop local .gpx or .kml track files (or load the built-in sample) to render a pixel-style fog reveal preview on Canvas, calculate total distance in km/mi, bounding span, estimated explored area in km², and GPS drift spikes — entirely in your browser.",
+    "seo_title": "Free Local GPX & KML Fog Previewer and Explored Area Calculator | PHKA Lab",
+    "seo_description": "Inspect local GPX and KML tracks right in your browser: render a pixel-style fog reveal canvas, compute distance (km/mi), bounding span, estimated explored km², and detect GPS drift spikes with zero uploads.",
+    "cta_label": "Explore MistAtlas",
+    "cta_app_url": "/mistatlas/",
+    "cta_guide_label": "Read Fog Exploration Guides",
+    "cta_guide_url": "/guides/",
+    "faqs": [
+      {
+        "q": "Does this GPX/KML previewer upload my location tracks?",
+        "a": "No. XML parsing, distance math, drift detection, and Canvas rendering all run locally in your browser with zero network requests."
+      },
+      {
+        "q": "How is the rough explored area (km²) estimated?",
+        "a": "Valid track points are projected onto a uniform 150 m exploration grid (radius ~75 m around each path point), and unique revealed grid cells are summed to estimate explored area in km²."
+      },
+      {
+        "q": "What counts as a GPS drift spike?",
+        "a": "Consecutive points within a track segment that imply an unrealistic jump (over 320 km/h implied speed or a sudden jump exceeding 15 km between adjacent samples) are flagged so you can toggle filtering and compare clean distance."
+      },
+      {
+        "q": "How can I import GPX/KML tracks and keep clearing the map on iPhone?",
+        "a": "MistAtlas lets you import your GPX/KML travel archives on iPhone, visualize your explored footprint with pixel-art map themes, and track city-by-city exploration progress."
+      }
+    ]
+  },
+  "zh": {
+    "name": "本地 GPX / KML 足迹面积与轨迹预览器",
+    "short_name": "GPX/KML 轨迹预览器",
+    "eyebrow": "免费本地工具 · GPX / KML 迷雾破雾预览",
+    "h1": "本地 GPX / KML 足迹面积与轨迹预览器",
+    "lead": "拖入本地 .gpx 或 .kml 轨迹文件（也可一键加载内置演示轨迹），纯前端解析经纬度并绘制像素风迷雾破雾预览图，实时统计总里程（km/mi）、东西南北跨度、粗略探索面积（km²）与异常漂移点。",
+    "seo_title": "免费本地 GPX / KML 轨迹预览与探索面积估算器（零上传）| PHKA Lab",
+    "seo_description": "浏览器本地解析 GPX 与 KML 轨迹文件：Canvas 渲染像素风迷雾破雾效果，计算总里程、跨度范围、粗略探索面积（km²）并识别异常 GPS 漂移点，全程零上传。",
+    "cta_label": "了解迷雾图志 MistAtlas",
+    "cta_app_url": "/zh/mistatlas/",
+    "cta_guide_label": "阅读迷雾探索指南",
+    "cta_guide_url": "/zh/guides/",
+    "faqs": [
+      {
+        "q": "导入的 GPX / KML 轨迹文件会上传到云端吗？",
+        "a": "不会。XML 解析、Haversine 里程计算、漂移点检测与 Canvas 像素迷雾绘制全部在你的浏览器本机执行，不向任何服务器发送坐标数据。"
+      },
+      {
+        "q": "粗略探索面积（km²）是如何估算的？",
+        "a": "工具将过滤后的有效轨迹点映射到约 150 米边长的探索网格中并去重计数，再将唯一点亮网格面积累加，得出可供参考的探索面积（km²）。"
+      },
+      {
+        "q": "什么是异常 GPS 漂移点？",
+        "a": "在连续轨迹段中，如果相邻两点的瞬时推算速度超过 320 km/h，或单步跳变距离超过 15 km，工具会将其标记为疑似 GPS 漂移点，并支持一键开关过滤查看对比。"
+      },
+      {
+        "q": "想在 iPhone 上长期沉淀个人足迹并导入历史 GPX/KML 怎么办？",
+        "a": "迷雾图志（MistAtlas）支持导入个人 GPX/KML 历史轨迹，以复古像素风格可视化你的探索足迹，并按城市与区域统计破雾进度。"
+      }
+    ]
+  }
+}

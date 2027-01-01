@@ -30,6 +30,7 @@ FORBIDDEN_TERMS = [
     "braun",
     "brita",
     "dyson",
+    "hoover",
     "monthglance",
     "supercalendar",
     "倒数日",
@@ -280,8 +281,8 @@ def main() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     content_html = [p for p in html_files if p.name != "404.html"]
 
-    if len(content_html) < 440:
-        errors.append(f"Expected >= 440 content HTML pages, found {len(content_html)}")
+    if len(content_html) < 780:
+        errors.append(f"Expected >= 780 content HTML pages, found {len(content_html)}")
 
     # Check required infra files
     for req in ("sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html", "_headers"):
@@ -379,6 +380,13 @@ def main() -> int:
         ("zh/pacepip/privacy/index.html", ("Data Not Collected", "HKQuantityTypeIdentifierStepCount", "HKQuantityTypeIdentifierDistanceWalkingRunning", "UNUserNotificationCenter", "2027-01-01", "phkakaka7@gmail.com")),
         ("pacepip/support/index.html", ("stepCount", "600 km", "phkakaka7@gmail.com", "/pacepip/privacy/")),
         ("zh/pacepip/support/index.html", ("stepCount", "600 km", "phkakaka7@gmail.com", "/zh/pacepip/privacy/")),
+        ("index.html", ("https://github.com/phkakaka/offline-ios-utilities", "https://github.com/phkakaka/local-exif-phone-history", "https://github.com/phkakaka/gpx-drift-cleaner", "https://github.com/phkakaka/carplay-video-preflight")),
+        ("oncehad/index.html", ("https://github.com/phkakaka/local-exif-phone-history", "/tools/oncehad-exif-scanner/")),
+        ("mistatlas/index.html", ("https://github.com/phkakaka/gpx-drift-cleaner", "/tools/mistatlas-gpx-previewer/")),
+        ("cabinreel/index.html", ("https://github.com/phkakaka/carplay-video-preflight", "/tools/carplay-parked-video-checker/")),
+        ("clackpaw/index.html", ("/tools/clackpaw-sound-tester/",)),
+        ("datemap/index.html", ("/tools/datemap-holiday-ics-gen/",)),
+        ("llms.txt", ("https://github.com/phkakaka/offline-ios-utilities", "https://github.com/phkakaka/local-exif-phone-history", "https://github.com/phkakaka/gpx-drift-cleaner", "https://github.com/phkakaka/carplay-video-preflight", "/de/", "/fr/", "/es/")),
     ):
         priv_path = DIST / priv_rel
         if priv_path.exists():
@@ -396,6 +404,19 @@ def main() -> int:
                     for term in MISTATLAS_COMPLIANCE_FORBIDDEN:
                         if term in low_l:
                             errors.append(f"{llm_name}: MistAtlas line contains forbidden term '{term}'")
+
+    # Zero-CDN assertion on the 4 new client-side interactive tools (EN + ZH)
+    ext_script_re = re.compile(r'<script\b[^>]*src="https?://', re.IGNORECASE)
+    ext_style_re = re.compile(r'<link\b[^>]*rel="(?:stylesheet|preload|modulepreload)"[^>]*href="https?://', re.IGNORECASE)
+    for tslug in ("oncehad-exif-scanner", "mistatlas-gpx-previewer", "clackpaw-sound-tester", "datemap-holiday-ics-gen"):
+        for prefix_dir in ("", "zh/"):
+            tp = DIST / f"{prefix_dir}tools/{tslug}/index.html"
+            if not tp.exists():
+                errors.append(f"Missing new tool page: {prefix_dir}tools/{tslug}/index.html")
+            else:
+                ttxt = tp.read_text(encoding="utf-8")
+                if ext_script_re.search(ttxt) or ext_style_re.search(ttxt):
+                    errors.append(f"External CDN asset detected in {prefix_dir}tools/{tslug}/index.html")
 
     href_re = re.compile(r'(?:href|src)="([^"]+)"')
     ld_re = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.DOTALL)
@@ -474,6 +495,12 @@ def main() -> int:
             for hl in ('hreflang="en"', 'hreflang="zh-Hans"', 'hreflang="x-default"'):
                 if hl not in txt:
                     errors.append(f"Missing {hl} in {rel}")
+            for eul in ("de", "fr", "es"):
+                if rel.startswith(f"{eul}/"):
+                    if f'hreflang="{eul}"' not in txt:
+                        errors.append(f"Missing hreflang={eul} in {rel}")
+                    if f'<html lang="{eul}' not in txt:
+                        errors.append(f"Missing html lang={eul} in {rel}")
             if not ld_re.search(txt):
                 errors.append(f"Missing JSON-LD in {rel}")
 
@@ -551,6 +578,29 @@ def main() -> int:
         "/zh/tools/carplay-parked-video-checker/",
         "/tools/running-shoe-mileage-calculator/",
         "/zh/tools/running-shoe-mileage-calculator/",
+        "/tools/oncehad-exif-scanner/",
+        "/zh/tools/oncehad-exif-scanner/",
+        "/tools/mistatlas-gpx-previewer/",
+        "/zh/tools/mistatlas-gpx-previewer/",
+        "/tools/clackpaw-sound-tester/",
+        "/zh/tools/clackpaw-sound-tester/",
+        "/tools/datemap-holiday-ics-gen/",
+        "/zh/tools/datemap-holiday-ics-gen/",
+        "/de/",
+        "/fr/",
+        "/es/",
+        "/de/dueswap/",
+        "/fr/cabinreel/",
+        "/es/mistatlas/",
+        "/de/guides/",
+        "/fr/guides/",
+        "/es/guides/",
+        "/de/guides/haushalt-wartungsplan-filterwechsel-checkliste/",
+        "/fr/guides/calendrier-entretien-maison-filtres-detartrage-checklist/",
+        "/es/guides/calendario-mantenimiento-hogar-filtros-y-consumibles/",
+        "/guides/cabinreel/best-offline-carplay-video-player-official-ios-guide/",
+        "/guides/oncehad/reconstruct-iphone-history-on-device-exif-scan/",
+        "/guides/dueswap/printable-shareable-household-restock-receipt-list/",
         "/guides/",
         "/zh/guides/",
         "/guides/best-ios-26-4-carplay-video-apps-parked-nas/",

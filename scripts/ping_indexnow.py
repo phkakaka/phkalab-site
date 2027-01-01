@@ -83,46 +83,52 @@ def main() -> int:
         print("ERROR: No URLs selected to push.", file=sys.stderr)
         return 1
 
-    payload = {
-        "host": HOST,
-        "key": key,
-        "keyLocation": f"https://{HOST}/{key}.txt",
-        "urlList": url_list,
-    }
-
     if args.dry_run:
-        print(f"[DRY RUN] keyLocation={payload['keyLocation']} | urls={len(url_list)}")
+        print(f"[DRY RUN] keyLocation=https://{HOST}/{key}.txt | urls={len(url_list)}")
         return 0
 
-    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    req = urllib.request.Request(
-        ENDPOINT,
-        data=data,
-        headers={
-            "Content-Type": "application/json; charset=utf-8",
-            "User-Agent": "PHKA-Lab-IndexNow/1.0",
-        },
-        method="POST",
-    )
+    batch_size = 5000
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    try:
-        with opener.open(req, timeout=20) as resp:
-            status = resp.status
-            body = resp.read().decode("utf-8", errors="replace").strip()
-    except urllib.error.HTTPError as exc:
-        status = exc.code
-        body = exc.read().decode("utf-8", errors="replace").strip()
-    except Exception as exc:
-        print(f"ERROR: IndexNow request failed: {exc}", file=sys.stderr)
-        return 1
+    total_submitted = 0
+    for start in range(0, len(url_list), batch_size):
+        batch = url_list[start : start + batch_size]
+        payload = {
+            "host": HOST,
+            "key": key,
+            "keyLocation": f"https://{HOST}/{key}.txt",
+            "urlList": batch,
+        }
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            ENDPOINT,
+            data=data,
+            headers={
+                "Content-Type": "application/json; charset=utf-8",
+                "User-Agent": "PHKA-Lab-IndexNow/1.0",
+            },
+            method="POST",
+        )
+        try:
+            with opener.open(req, timeout=20) as resp:
+                status = resp.status
+                body = resp.read().decode("utf-8", errors="replace").strip()
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+            body = exc.read().decode("utf-8", errors="replace").strip()
+        except Exception as exc:
+            print(f"ERROR: IndexNow request failed: {exc}", file=sys.stderr)
+            return 1
 
-    print(f"IndexNow POST -> {ENDPOINT}")
-    print(f"  keyLocation: {payload['keyLocation']}")
-    print(f"  URLs submitted: {len(url_list)}")
-    print(f"  HTTP status: {status}")
-    if body:
-        print(f"  Response: {body[:300]}")
-    return 0 if status in (200, 202) else 1
+        total_submitted += len(batch)
+        print(f"IndexNow POST -> {ENDPOINT} (batch {start // batch_size + 1})")
+        print(f"  keyLocation: {payload['keyLocation']}")
+        print(f"  URLs submitted: {len(batch)} (cumulative: {total_submitted}/{len(url_list)})")
+        print(f"  HTTP status: {status}")
+        if body:
+            print(f"  Response: {body[:300]}")
+        if status not in (200, 202):
+            return 1
+    return 0
 
 
 if __name__ == "__main__":

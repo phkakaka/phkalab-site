@@ -1,0 +1,70 @@
+{
+  "slug": "oncehad-exif-scanner",
+  "app_key": "oncehad",
+  "mount_id": "oncehad-exif-scanner",
+  "en_path": "/tools/oncehad-exif-scanner/",
+  "zh_path": "/zh/tools/oncehad-exif-scanner/",
+  "version": "1.0.0",
+  "en": {
+    "name": "Local Photo EXIF Phone History Scanner",
+    "short_name": "EXIF Phone Scanner",
+    "eyebrow": "FREE LOCAL TOOL · ZERO UPLOAD EXIF INSPECTOR",
+    "h1": "Local Photo EXIF Phone History Scanner",
+    "lead": "Drop local JPEG, HEIC, or TIFF photos to inspect EXIF Make, Model, DateTimeOriginal, and LensModel directly in your browser. Zero bytes are ever uploaded.",
+    "seo_title": "Free Local Photo EXIF Phone History Scanner (Zero Upload) | PHKA Lab",
+    "seo_description": "Scan local JPEG, HEIC, and TIFF photos right in your browser to uncover every phone model you have used, grouped by model with an instant ownership timeline — zero uploads.",
+    "cta_label": "Explore OnceHad 1.2.0",
+    "cta_app_url": "/oncehad/",
+    "cta_guide_label": "Read Device Archive Guides",
+    "cta_guide_url": "/guides/",
+    "faqs": [
+      {
+        "q": "Are my photos uploaded to any server during EXIF scanning?",
+        "a": "No. All binary EXIF header parsing happens strictly inside your browser's local memory via FileReader and DataView. Nothing is sent over the network."
+      },
+      {
+        "q": "Which photo formats are supported by this scanner?",
+        "a": "It parses standard EXIF metadata embedded in JPEG (.jpg/.jpeg), HEIC/HEIF (.heic/.heif), and TIFF (.tif/.tiff) files, extracting Make, Model, DateTimeOriginal, and LensModel."
+      },
+      {
+        "q": "Why do some downloaded or chat-saved photos show no EXIF data?",
+        "a": "Messaging apps and social platforms often strip EXIF headers when compressing images. Original photos exported from your phone library retain full device and date metadata."
+      },
+      {
+        "q": "How can I organize my past phones and track daily ownership cost on iPhone?",
+        "a": "OnceHad 1.2.0 scans your on-device photo library locally to help you reconstruct past phones, earbuds, and smartwatches into a structured timeline with real cost-per-day cards."
+      }
+    ]
+  },
+  "zh": {
+    "name": "本地照片 EXIF 历代手机探测器",
+    "short_name": "EXIF 手机探测器",
+    "eyebrow": "免费本地工具 · 零上传 EXIF 解析",
+    "h1": "本地照片 EXIF 历代手机探测器",
+    "lead": "拖入或选择本地 JPEG、HEIC 或 TIFF 照片，纯浏览器内存解析 EXIF 厂商、机型、拍摄时间与镜头参数，自动生成按型号分组卡片与历代换机时间线——绝不上传任何字节。",
+    "seo_title": "免费本地照片 EXIF 历代手机探测器（零上传）| PHKA Lab",
+    "seo_description": "在浏览器本机解析 JPEG/HEIC/TIFF 照片的 EXIF Make、Model、DateTimeOriginal 与 LensModel，一键统计你用过的历代手机型号与时间跨度，全程零网络上传。",
+    "cta_label": "了解数码收藏盒 OnceHad 1.2.0",
+    "cta_app_url": "/zh/oncehad/",
+    "cta_guide_label": "阅读数码归档指南",
+    "cta_guide_url": "/zh/guides/",
+    "faqs": [
+      {
+        "q": "扫描照片 EXIF 时，我的照片会上传到服务器吗？",
+        "a": "不会。所有二进制 EXIF 头部解析均在你的浏览器内存中完成，不发起任何网络上传请求，照片文件始终留在你的本地设备。"
+      },
+      {
+        "q": "支持哪些格式的照片文件？",
+        "a": "支持包含标准 EXIF 元数据的 JPEG（.jpg/.jpeg）、HEIC/HEIF（.heic/.heif）以及 TIFF（.tif/.tiff）格式，可读取厂商、机型、原始拍摄时间与镜头信息。"
+      },
+      {
+        "q": "为什么部分照片读不出手机型号？",
+        "a": "经过社交软件转发或二次压缩保存的图片通常会被抹除 EXIF 信息。直接从手机相册导出的原图一般保留完整的设备与拍摄日期元数据。"
+      },
+      {
+        "q": "如何在 iPhone 上自动回溯历代手机并记录日均持有成本？",
+        "a": "数码收藏盒 OnceHad 1.2.0 支持在 iPhone 本地只读扫描相册元数据，帮你快速找回用过的手机、无线耳机与智能手表，并生成清晰的服役时间轴与日均持有成本卡片。"
+      }
+    ]
+  }
+}

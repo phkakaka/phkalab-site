@@ -1,0 +1,889 @@
+<style>
+.oh-exif-tool {
+  --oh-bg: var(--bg, #FAF7F1);
+  --oh-bg-subtle: var(--bg-subtle, #F3EFE6);
+  --oh-surface: var(--surface, #FFFFFF);
+  --oh-text: var(--text, #1A1C20);
+  --oh-muted: var(--text-muted, #565B66);
+  --oh-border: var(--border, rgba(26, 28, 32, 0.10));
+  --oh-border-strong: var(--border-strong, rgba(26, 28, 32, 0.18));
+  --oh-accent: var(--accent, #D64A1C);
+  --oh-accent-hover: var(--accent-hover, #B83B12);
+  --oh-accent-soft: var(--accent-soft, rgba(214, 74, 28, 0.10));
+  --oh-green: var(--green, #1E7E4F);
+  --oh-radius-md: var(--radius-md, 14px);
+  --oh-radius-lg: var(--radius-lg, 20px);
+  --oh-font-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif);
+  --oh-font-mono: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  font-family: var(--oh-font-sans);
+  color: var(--oh-text);
+  background: var(--oh-surface);
+  border: 1px solid var(--oh-border);
+  border-radius: var(--oh-radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(26, 28, 32, 0.04), 0 4px 12px rgba(26, 28, 32, 0.04));
+  box-sizing: border-box;
+}
+.oh-exif-tool *, .oh-exif-tool *::before, .oh-exif-tool *::after { box-sizing: border-box; }
+.oh-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.oh-privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--oh-green);
+  background: rgba(30, 126, 79, 0.09);
+  border: 1px solid rgba(30, 126, 79, 0.22);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+.oh-privacy-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--oh-green);
+  flex-shrink: 0;
+}
+.oh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.oh-btn {
+  appearance: none;
+  border: 1px solid var(--oh-border-strong);
+  background: var(--oh-bg);
+  color: var(--oh-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.oh-btn:hover { background: var(--oh-bg-subtle); border-color: var(--oh-text); }
+.oh-btn:active { transform: scale(0.98); }
+.oh-btn-primary {
+  background: var(--oh-accent);
+  border-color: var(--oh-accent);
+  color: #FFFFFF;
+}
+.oh-btn-primary:hover {
+  background: var(--oh-accent-hover);
+  border-color: var(--oh-accent-hover);
+}
+.oh-dropzone {
+  border: 2px dashed var(--oh-border-strong);
+  border-radius: var(--oh-radius-md);
+  background: var(--oh-bg);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  margin-bottom: 18px;
+}
+.oh-dropzone.is-dragover {
+  border-color: var(--oh-accent);
+  background: var(--oh-accent-soft);
+}
+.oh-drop-icon {
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.oh-drop-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.oh-drop-sub {
+  font-size: 13px;
+  color: var(--oh-muted);
+  margin: 0 0 14px;
+}
+.oh-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.oh-kpi {
+  background: var(--oh-bg);
+  border: 1px solid var(--oh-border);
+  border-radius: var(--oh-radius-md);
+  padding: 13px 15px;
+}
+.oh-kpi.highlight {
+  background: var(--oh-accent-soft);
+  border-color: rgba(214, 74, 28, 0.25);
+}
+.oh-kpi-label {
+  font-size: 12px;
+  color: var(--oh-muted);
+  margin-bottom: 4px;
+}
+.oh-kpi-val {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--oh-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.oh-kpi.highlight .oh-kpi-val { color: var(--oh-accent); }
+.oh-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--oh-border);
+  padding-bottom: 10px;
+}
+.oh-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--oh-muted);
+  cursor: pointer;
+}
+.oh-tab.active {
+  background: var(--oh-text);
+  color: #FAF7F1;
+}
+.oh-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.oh-model-card {
+  background: var(--oh-bg);
+  border: 1px solid var(--oh-border);
+  border-radius: var(--oh-radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.oh-model-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.oh-model-make {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--oh-muted);
+  font-weight: 700;
+}
+.oh-model-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.oh-count-badge {
+  font-family: var(--oh-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--oh-accent-soft);
+  color: var(--oh-accent);
+  white-space: nowrap;
+}
+.oh-meta-row {
+  font-size: 13px;
+  color: var(--oh-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.oh-meta-row strong {
+  color: var(--oh-text);
+  font-family: var(--oh-font-mono);
+  font-weight: 600;
+}
+.oh-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--oh-bg-subtle);
+  overflow: hidden;
+  border: 1px solid var(--oh-border);
+}
+.oh-bar-fill {
+  height: 100%;
+  background: var(--oh-accent);
+  border-radius: 999px;
+}
+.oh-lens-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+.oh-lens-tag {
+  font-size: 11px;
+  font-family: var(--oh-font-mono);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--oh-surface);
+  border: 1px solid var(--oh-border);
+  color: var(--oh-muted);
+}
+.oh-timeline {
+  position: relative;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.oh-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--oh-border-strong);
+}
+.oh-tl-item {
+  position: relative;
+  background: var(--oh-bg);
+  border: 1px solid var(--oh-border);
+  border-radius: var(--oh-radius-md);
+  padding: 12px 14px;
+}
+.oh-tl-item::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--oh-accent);
+  border: 2px solid var(--oh-surface);
+}
+.oh-tl-date {
+  font-family: var(--oh-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--oh-accent);
+}
+.oh-tl-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 2px 0;
+}
+.oh-tl-sub {
+  font-size: 13px;
+  color: var(--oh-muted);
+}
+.oh-empty {
+  text-align: center;
+  padding: 22px 12px;
+  color: var(--oh-muted);
+  font-size: 14px;
+}
+.oh-cta-strip {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: var(--oh-radius-md);
+  background: var(--oh-bg-subtle);
+  border: 1px solid var(--oh-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.oh-cta-copy {
+  font-size: 14px;
+  color: var(--oh-text);
+  max-width: 620px;
+}
+.oh-cta-copy strong { color: var(--oh-accent); }
+.oh-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--oh-text);
+  color: #FAF7F1;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.oh-cta-link:hover { opacity: 0.9; text-decoration: none; }
+@media (max-width: 720px) {
+  .oh-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+
+<section id="oncehad-exif-scanner" data-lang="en" class="calc-panel oh-exif-tool" aria-label="Local Photo EXIF Phone History Scanner">
+  <div class="oh-top-bar">
+    <span class="oh-privacy-pill"><span class="oh-privacy-dot"></span><span data-i18n="privacyBadge">100% Local Memory · Zero Bytes Uploaded</span></span>
+    <div class="oh-actions">
+      <button type="button" class="oh-btn" id="oh-demo-btn" data-i18n="demoBtn">Load Sample Photos (4)</button>
+      <button type="button" class="oh-btn" id="oh-clear-btn" data-i18n="clearBtn">Clear</button>
+    </div>
+  </div>
+
+  <div class="oh-dropzone" id="oh-dropzone" role="button" tabindex="0">
+    <div class="oh-drop-icon" aria-hidden="true">📱</div>
+    <p class="oh-drop-title" data-i18n="dropTitle">Drop local JPEG, HEIC, or TIFF photos here</p>
+    <p class="oh-drop-sub" data-i18n="dropSub">Or click to select multiple photos at once. Only EXIF header tags (Make, Model, DateTimeOriginal, LensModel) are read locally.</p>
+    <button type="button" class="oh-btn oh-btn-primary" id="oh-pick-btn" data-i18n="pickBtn">Select Local Photos</button>
+    <input type="file" id="oh-file-input" multiple accept=".jpg,.jpeg,.heic,.heif,.tif,.tiff,image/jpeg,image/heic,image/heif,image/tiff" style="display:none;">
+  </div>
+
+  <div class="oh-kpis">
+    <div class="oh-kpi highlight">
+      <div class="oh-kpi-label" data-i18n="kpiModels">Phone Models Found</div>
+      <div class="oh-kpi-val" id="oh-stat-models">0</div>
+    </div>
+    <div class="oh-kpi">
+      <div class="oh-kpi-label" data-i18n="kpiPhotos">Photos Scanned</div>
+      <div class="oh-kpi-val" id="oh-stat-photos">0</div>
+    </div>
+    <div class="oh-kpi">
+      <div class="oh-kpi-label" data-i18n="kpiSpan">Timeline Span</div>
+      <div class="oh-kpi-val" id="oh-stat-span">—</div>
+    </div>
+    <div class="oh-kpi">
+      <div class="oh-kpi-label" data-i18n="kpiRate">EXIF Match Rate</div>
+      <div class="oh-kpi-val" id="oh-stat-rate">—</div>
+    </div>
+  </div>
+
+  <div class="oh-tabs" role="tablist">
+    <button type="button" class="oh-tab active" data-view="groups" role="tab" aria-selected="true" data-i18n="tabGroups">Grouped by Model</button>
+    <button type="button" class="oh-tab" data-view="timeline" role="tab" aria-selected="false" data-i18n="tabTimeline">Device Timeline</button>
+    <button type="button" class="oh-tab" data-view="files" role="tab" aria-selected="false" data-i18n="tabFiles">File Details</button>
+  </div>
+
+  <div id="oh-output"></div>
+
+  <div class="oh-cta-strip">
+    <div class="oh-cta-copy" data-i18n-html="ctaCopy">
+      Want to scan your entire iPhone photo library locally and turn past phones, earbuds, and smartwatches into real cost-per-day cards? Try <strong>OnceHad 1.2.0</strong>.
+    </div>
+    <a class="oh-cta-link" id="oh-cta-link" href="/oncehad/" data-i18n="ctaBtn">Explore OnceHad 1.2.0 →</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('oncehad-exif-scanner');
+  if (!root) return;
+
+  var urlLang = '';
+  try {
+    urlLang = new URLSearchParams(window.location.search).get('lang') || '';
+  } catch (e) {}
+  var lang = (urlLang === 'zh' || urlLang === 'en') ? urlLang : (root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en');
+  root.setAttribute('data-lang', lang);
+
+  var I18N = {
+    en: {
+      privacyBadge: 'Local Browser Memory Only · Zero Bytes Uploaded',
+      demoBtn: 'Load Sample EXIF Pack (4)',
+      clearBtn: 'Clear',
+      dropTitle: 'Drop local JPEG, HEIC, or TIFF photos here',
+      dropSub: 'Select multiple photos at once. Only EXIF headers (Make, Model, DateTimeOriginal, LensModel) are read in memory.',
+      pickBtn: 'Choose Local Photos',
+      kpiModels: 'Device Models Found',
+      kpiPhotos: 'Photos Scanned',
+      kpiSpan: 'Timeline Span',
+      kpiRate: 'EXIF Match Rate',
+      tabGroups: 'Grouped by Model',
+      tabTimeline: 'Chronological Timeline',
+      tabFiles: 'Parsed File List',
+      emptyPrompt: 'Drop local photos above or click "Load Sample EXIF Pack (4)" to test pure in-browser binary EXIF parsing.',
+      noExifModel: 'No EXIF Device Metadata',
+      unknownMake: 'Unknown Maker',
+      photosUnit: 'photos',
+      firstSeen: 'First Seen',
+      lastSeen: 'Last Seen',
+      activeSpan: 'Observed Span',
+      daysUnit: 'days',
+      shareLabel: 'Share',
+      lensNone: 'No LensModel tag',
+      fileCol: 'File',
+      modelCol: 'Device Model',
+      dateCol: 'DateTimeOriginal',
+      lensCol: 'LensModel',
+      ctaCopy: 'Want to scan your entire iPhone photo library locally and turn past phones, earbuds, and smartwatches into cost-per-day archive cards? Try <strong>OnceHad 1.2.0</strong>.',
+      ctaBtn: 'Explore OnceHad 1.2.0 →',
+      ctaHref: '/oncehad/'
+    },
+    zh: {
+      privacyBadge: '纯浏览器内存解析 · 绝不上传任何字节',
+      demoBtn: '加载演示 EXIF 样本 (4 张)',
+      clearBtn: '清空',
+      dropTitle: '拖入本地 JPEG、HEIC 或 TIFF 照片到此处',
+      dropSub: '支持一次多选几十张照片。仅在浏览器内存读取 EXIF 头部（Make / Model / DateTimeOriginal / LensModel）。',
+      pickBtn: '选择本地照片',
+      kpiModels: '探测到设备型号',
+      kpiPhotos: '已扫描照片数',
+      kpiSpan: '拍摄年份跨度',
+      kpiRate: '含 EXIF 比例',
+      tabGroups: '按型号分组卡片',
+      tabTimeline: '历代设备时间线',
+      tabFiles: '单文件解析明细',
+      emptyPrompt: '请拖入本地照片，或点击右上角「加载演示 EXIF 样本」即时体验纯前端二进制 EXIF 解析。',
+      noExifModel: '未包含 EXIF 设备信息',
+      unknownMake: '未知厂商',
+      photosUnit: '张',
+      firstSeen: '最早记录',
+      lastSeen: '最晚记录',
+      activeSpan: '记录跨度',
+      daysUnit: '天',
+      shareLabel: '占比',
+      lensNone: '无 LensModel 标签',
+      fileCol: '文件名',
+      modelCol: '识别型号',
+      dateCol: '拍摄时间',
+      lensCol: '镜头标签',
+      ctaCopy: '想在 iPhone 本地直接回溯相册里所有用过的手机、无线耳机与电子手表，并自动计算日均持有成本？试试 <strong>数码收藏盒 OnceHad 1.2.0</strong>。',
+      ctaBtn: '了解 OnceHad 1.2.0 →',
+      ctaHref: '/zh/oncehad/'
+    }
+  };
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  }
+
+  function applyI18n() {
+    var nodes = root.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    }
+    var htmlNodes = root.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmlNodes.length; j++) {
+      htmlNodes[j].innerHTML = t(htmlNodes[j].getAttribute('data-i18n-html'));
+    }
+    var ctaLink = document.getElementById('oh-cta-link');
+    if (ctaLink) ctaLink.setAttribute('href', t('ctaHref'));
+  }
+
+  function readAscii(view, offset, length) {
+    var out = '';
+    var max = Math.min(view.byteLength, offset + length);
+    for (var i = offset; i < max; i++) {
+      var code = view.getUint8(i);
+      if (code === 0) break;
+      if (code >= 32 && code <= 126) out += String.fromCharCode(code);
+    }
+    return out.trim();
+  }
+
+  function parseTiffBlock(view, tiffStart) {
+    if (tiffStart + 8 > view.byteLength) return null;
+    var b0 = view.getUint8(tiffStart);
+    var b1 = view.getUint8(tiffStart + 1);
+    var little;
+    if (b0 === 0x49 && b1 === 0x49) little = true;
+    else if (b0 === 0x4D && b1 === 0x4D) little = false;
+    else return null;
+
+    if (view.getUint16(tiffStart + 2, little) !== 0x002A) return null;
+    var ifd0Offset = view.getUint32(tiffStart + 4, little);
+    var result = { make: '', model: '', dateTime: '', dateTimeOriginal: '', lensModel: '' };
+
+    function readIfd(offset, mapTags) {
+      var dirStart = tiffStart + offset;
+      if (dirStart + 2 > view.byteLength) return 0;
+      var entries = view.getUint16(dirStart, little);
+      var exifPtr = 0;
+      for (var i = 0; i < entries; i++) {
+        var entry = dirStart + 2 + i * 12;
+        if (entry + 12 > view.byteLength) break;
+        var tag = view.getUint16(entry, little);
+        var type = view.getUint16(entry + 2, little);
+        var count = view.getUint32(entry + 4, little);
+        if (tag === 0x8769) {
+          exifPtr = view.getUint32(entry + 8, little);
+        } else if (mapTags[tag] && type === 2 && count > 0) {
+          var valOffset = count <= 4 ? (entry + 8) : (tiffStart + view.getUint32(entry + 8, little));
+          if (valOffset >= 0 && valOffset < view.byteLength) {
+            result[mapTags[tag]] = readAscii(view, valOffset, count);
+          }
+        }
+      }
+      return exifPtr;
+    }
+
+    var exifOffset = readIfd(ifd0Offset, {
+      0x010F: 'make',
+      0x0110: 'model',
+      0x0132: 'dateTime'
+    });
+    if (exifOffset > 0) {
+      readIfd(exifOffset, {
+        0x9003: 'dateTimeOriginal',
+        0x9004: 'dateTime',
+        0xA434: 'lensModel'
+      });
+    }
+    return result;
+  }
+
+  function parseExifBuffer(buffer) {
+    var view = new DataView(buffer);
+    if (view.byteLength < 12) return null;
+
+    // 1. Direct TIFF header (II* or MM*)
+    if ((view.getUint8(0) === 0x49 && view.getUint8(1) === 0x49) ||
+        (view.getUint8(0) === 0x4D && view.getUint8(1) === 0x4D)) {
+      return parseTiffBlock(view, 0);
+    }
+
+    // 2. Standard JPEG APP1 Exif segment
+    if (view.getUint16(0, false) === 0xFFD8) {
+      var pos = 2;
+      while (pos + 4 < view.byteLength) {
+        if (view.getUint8(pos) !== 0xFF) break;
+        var marker = view.getUint8(pos + 1);
+        if (marker === 0xDA || marker === 0xD9) break;
+        var segLen = view.getUint16(pos + 2, false);
+        if (segLen < 2) break;
+        if (marker === 0xE1 && pos + 10 < view.byteLength) {
+          if (readAscii(view, pos + 4, 4) === 'Exif') {
+            return parseTiffBlock(view, pos + 10);
+          }
+        }
+        pos += 2 + segLen;
+      }
+    }
+
+    // 3. HEIC/HEIF or embedded Exif\0\0 scan (bounded to first 512 KB for speed)
+    var scanLimit = Math.min(view.byteLength - 14, 524288);
+    for (var i = 0; i < scanLimit; i++) {
+      if (view.getUint8(i) === 0x45 && view.getUint8(i + 1) === 0x78 &&
+          view.getUint8(i + 2) === 0x69 && view.getUint8(i + 3) === 0x66 &&
+          view.getUint8(i + 4) === 0x00 && view.getUint8(i + 5) === 0x00) {
+        var parsed = parseTiffBlock(view, i + 6);
+        if (parsed && (parsed.make || parsed.model || parsed.dateTimeOriginal)) {
+          return parsed;
+        }
+      }
+    }
+    return null;
+  }
+
+  function buildSyntheticJpegExif(make, model, dateStr, lens) {
+    // Build a genuine binary JPEG with APP1 Exif TIFF/IFD0 + ExifIFD so demo uses the real parser
+    var encoder = new TextEncoder();
+    function zBytes(s) {
+      var arr = encoder.encode(s);
+      var out = new Uint8Array(arr.length + 1);
+      out.set(arr);
+      return out;
+    }
+    var bMake = zBytes(make);
+    var bModel = zBytes(model);
+    var bDate = zBytes(dateStr);
+    var bLens = zBytes(lens);
+
+    var ifd0Start = 8;
+    var ifd0Count = 3; // Make, Model, ExifIFDPtr
+    var ifd0Size = 2 + ifd0Count * 12 + 4;
+    var exifIfdStart = ifd0Start + ifd0Size;
+    var exifCount = 2; // DateTimeOriginal, LensModel
+    var exifIfdSize = 2 + exifCount * 12 + 4;
+    var dataCursor = exifIfdStart + exifIfdSize;
+
+    var offMake = dataCursor; dataCursor += bMake.length;
+    var offModel = dataCursor; dataCursor += bModel.length;
+    var offDate = dataCursor; dataCursor += bDate.length;
+    var offLens = dataCursor; dataCursor += bLens.length;
+
+    var tiffLen = dataCursor;
+    var app1Len = 2 + 6 + tiffLen;
+    var buf = new ArrayBuffer(2 + 2 + app1Len + 2);
+    var dv = new DataView(buf);
+    var u8 = new Uint8Array(buf);
+
+    dv.setUint16(0, 0xFFD8, false);
+    dv.setUint16(2, 0xFFE1, false);
+    dv.setUint16(4, app1Len, false);
+    u8.set([0x45, 0x78, 0x69, 0x66, 0x00, 0x00], 6);
+
+    var t0 = 12;
+    u8[t0] = 0x49; u8[t0 + 1] = 0x49; // Little-endian 'II'
+    dv.setUint16(t0 + 2, 0x002A, true);
+    dv.setUint32(t0 + 4, ifd0Start, true);
+
+    function writeEntry(pos, tag, type, count, valOrOff) {
+      dv.setUint16(pos, tag, true);
+      dv.setUint16(pos + 2, type, true);
+      dv.setUint32(pos + 4, count, true);
+      dv.setUint32(pos + 8, valOrOff, true);
+    }
+
+    var p = t0 + ifd0Start;
+    dv.setUint16(p, ifd0Count, true); p += 2;
+    writeEntry(p, 0x010F, 2, bMake.length, offMake); p += 12;
+    writeEntry(p, 0x0110, 2, bModel.length, offModel); p += 12;
+    writeEntry(p, 0x8769, 4, 1, exifIfdStart); p += 12;
+    dv.setUint32(p, 0, true);
+
+    p = t0 + exifIfdStart;
+    dv.setUint16(p, exifCount, true); p += 2;
+    writeEntry(p, 0x9003, 2, bDate.length, offDate); p += 12;
+    writeEntry(p, 0xA434, 2, bLens.length, offLens); p += 12;
+    dv.setUint32(p, 0, true);
+
+    u8.set(bMake, t0 + offMake);
+    u8.set(bModel, t0 + offModel);
+    u8.set(bDate, t0 + offDate);
+    u8.set(bLens, t0 + offLens);
+    dv.setUint16(buf.byteLength - 2, 0xFFD9, false);
+    return buf;
+  }
+
+  function normalizeDate(raw) {
+    if (!raw) return null;
+    var m = raw.match(/^(\d{4})[:\-](\d{2})[:\-](\d{2})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?/);
+    if (!m) return null;
+    var iso = m[1] + '-' + m[2] + '-' + m[3];
+    var ts = Date.parse(iso + 'T' + (m[4] || '12') + ':' + (m[5] || '00') + ':' + (m[6] || '00') + 'Z');
+    return isNaN(ts) ? null : { iso: iso, ts: ts, year: parseInt(m[1], 10) };
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  var records = [];
+  var activeView = 'groups';
+
+  function render() {
+    var total = records.length;
+    var withExif = 0;
+    var modelMap = {};
+    var minTs = Infinity;
+    var maxTs = -Infinity;
+    var minYear = Infinity;
+    var maxYear = -Infinity;
+
+    for (var i = 0; i < records.length; i++) {
+      var r = records[i];
+      if (r.hasExif) withExif++;
+      var key = r.model || t('noExifModel');
+      if (!modelMap[key]) {
+        modelMap[key] = {
+          make: r.make || t('unknownMake'),
+          model: key,
+          hasExif: r.hasExif,
+          count: 0,
+          minDate: null,
+          maxDate: null,
+          lenses: {}
+        };
+      }
+      var g = modelMap[key];
+      g.count++;
+      if (r.lensModel) g.lenses[r.lensModel] = (g.lenses[r.lensModel] || 0) + 1;
+      if (r.dateObj) {
+        if (!g.minDate || r.dateObj.ts < g.minDate.ts) g.minDate = r.dateObj;
+        if (!g.maxDate || r.dateObj.ts > g.maxDate.ts) g.maxDate = r.dateObj;
+        if (r.dateObj.ts < minTs) { minTs = r.dateObj.ts; minYear = r.dateObj.year; }
+        if (r.dateObj.ts > maxTs) { maxTs = r.dateObj.ts; maxYear = r.dateObj.year; }
+      }
+    }
+
+    var groups = Object.keys(modelMap).map(function (k) { return modelMap[k]; });
+    var detectedModels = groups.filter(function (g) { return g.hasExif; });
+    groups.sort(function (a, b) {
+      if (a.hasExif !== b.hasExif) return a.hasExif ? -1 : 1;
+      return b.count - a.count;
+    });
+
+    document.getElementById('oh-stat-models').textContent = String(detectedModels.length);
+    document.getElementById('oh-stat-photos').textContent = String(total);
+    document.getElementById('oh-stat-span').textContent = minYear <= maxYear ? (minYear === maxYear ? String(minYear) : (minYear + '–' + maxYear)) : '—';
+    document.getElementById('oh-stat-rate').textContent = total > 0 ? (Math.round((withExif / total) * 100) + '%') : '—';
+
+    var out = document.getElementById('oh-output');
+    if (total === 0) {
+      out.innerHTML = '<div class="oh-empty">' + escapeHtml(t('emptyPrompt')) + '</div>';
+      return;
+    }
+
+    if (activeView === 'groups') {
+      var html = '<div class="oh-group-grid">';
+      for (var j = 0; j < groups.length; j++) {
+        var grp = groups[j];
+        var pct = Math.round((grp.count / total) * 100);
+        var spanDays = (grp.minDate && grp.maxDate) ? Math.max(1, Math.round((grp.maxDate.ts - grp.minDate.ts) / 86400000) + 1) : 0;
+        var lensList = Object.keys(grp.lenses).slice(0, 3);
+        html += '<article class="oh-model-card">';
+        html += '<div class="oh-model-head"><div><div class="oh-model-make">' + escapeHtml(grp.make) + '</div><div class="oh-model-name">' + escapeHtml(grp.model) + '</div></div><span class="oh-count-badge">' + grp.count + ' ' + escapeHtml(t('photosUnit')) + '</span></div>';
+        html += '<div class="oh-bar-track"><div class="oh-bar-fill" style="width:' + pct + '%"></div></div>';
+        html += '<div class="oh-meta-row"><span>' + escapeHtml(t('firstSeen')) + '</span><strong>' + (grp.minDate ? grp.minDate.iso : '—') + '</strong></div>';
+        html += '<div class="oh-meta-row"><span>' + escapeHtml(t('lastSeen')) + '</span><strong>' + (grp.maxDate ? grp.maxDate.iso : '—') + '</strong></div>';
+        html += '<div class="oh-meta-row"><span>' + escapeHtml(t('activeSpan')) + '</span><strong>' + (spanDays > 0 ? (spanDays + ' ' + escapeHtml(t('daysUnit'))) : '—') + ' · ' + pct + '%</strong></div>';
+        html += '<div class="oh-lens-tags">' + (lensList.length ? lensList.map(function (l) { return '<span class="oh-lens-tag">' + escapeHtml(l) + '</span>'; }).join('') : '<span class="oh-lens-tag">' + escapeHtml(t('lensNone')) + '</span>') + '</div>';
+        html += '</article>';
+      }
+      html += '</div>';
+      out.innerHTML = html;
+    } else if (activeView === 'timeline') {
+      var tl = detectedModels.slice().sort(function (a, b) {
+        var ta = a.minDate ? a.minDate.ts : Infinity;
+        var tb = b.minDate ? b.minDate.ts : Infinity;
+        return ta - tb;
+      });
+      if (!tl.length) {
+        out.innerHTML = '<div class="oh-empty">' + escapeHtml(t('noExifModel')) + '</div>';
+        return;
+      }
+      var tlHtml = '<div class="oh-timeline">';
+      for (var k = 0; k < tl.length; k++) {
+        var item = tl[k];
+        var rangeText = item.minDate ? (item.minDate.iso + (item.maxDate && item.maxDate.iso !== item.minDate.iso ? (' → ' + item.maxDate.iso) : '')) : '—';
+        tlHtml += '<div class="oh-tl-item">';
+        tlHtml += '<div class="oh-tl-date">' + escapeHtml(rangeText) + '</div>';
+        tlHtml += '<div class="oh-tl-title">' + escapeHtml(item.make + ' · ' + item.model) + '</div>';
+        tlHtml += '<div class="oh-tl-sub">' + item.count + ' ' + escapeHtml(t('photosUnit')) + (Object.keys(item.lenses).length ? (' · ' + escapeHtml(Object.keys(item.lenses)[0])) : '') + '</div>';
+        tlHtml += '</div>';
+      }
+      tlHtml += '</div>';
+      out.innerHTML = tlHtml;
+    } else {
+      var tbl = '<div style="overflow-x:auto;"><table class="calc-table" style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr>';
+      tbl += '<th>' + escapeHtml(t('fileCol')) + '</th><th>' + escapeHtml(t('modelCol')) + '</th><th>' + escapeHtml(t('dateCol')) + '</th><th>' + escapeHtml(t('lensCol')) + '</th>';
+      tbl += '</tr></thead><tbody>';
+      for (var m = 0; m < records.length; m++) {
+        var rec = records[m];
+        tbl += '<tr><td>' + escapeHtml(rec.fileName) + '</td><td><strong>' + escapeHtml(rec.model || t('noExifModel')) + '</strong></td><td class="mono">' + escapeHtml(rec.dateObj ? rec.dateObj.iso : '—') + '</td><td>' + escapeHtml(rec.lensModel || '—') + '</td></tr>';
+      }
+      tbl += '</tbody></table></div>';
+      out.innerHTML = tbl;
+    }
+  }
+
+  function processFiles(fileList) {
+    if (!fileList || !fileList.length) return;
+    var files = Array.prototype.slice.call(fileList);
+    var pending = files.length;
+    files.forEach(function (file) {
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var exif = parseExifBuffer(ev.target.result);
+        var hasExif = Boolean(exif && (exif.model || exif.make));
+        records.push({
+          fileName: file.name,
+          make: exif ? exif.make : '',
+          model: exif ? exif.model : '',
+          lensModel: exif ? exif.lensModel : '',
+          dateObj: exif ? normalizeDate(exif.dateTimeOriginal || exif.dateTime) : null,
+          hasExif: hasExif
+        });
+        pending--;
+        if (pending === 0) render();
+      };
+      reader.onerror = function () {
+        pending--;
+        if (pending === 0) render();
+      };
+      // Read first 512 KB which always covers JPEG/TIFF/HEIC EXIF metadata headers
+      reader.readAsArrayBuffer(file.slice(0, 524288));
+    });
+  }
+
+  function loadDemoSamples() {
+    var samples = [
+      { name: 'IMG_2019_tokyo.jpg', make: 'Apple', model: 'iPhone 11 Pro', date: '2019:11:14 17:42:10', lens: '26mm f/1.8 Wide' },
+      { name: 'IMG_2022_kyoto.jpg', make: 'Apple', model: 'iPhone 13 mini', date: '2022:04:06 09:18:22', lens: '26mm f/1.6 Main' },
+      { name: 'IMG_2024_seoul.jpg', make: 'Apple', model: 'iPhone 15 Pro', date: '2024:08:21 19:05:44', lens: '24mm f/1.78 Fusion' },
+      { name: 'IMG_2026_lisbon.jpg', make: 'Apple', model: 'iPhone 16 Pro', date: '2026:10:03 14:27:09', lens: '48mm f/1.78 2x Tele' }
+    ];
+    records = [];
+    samples.forEach(function (s) {
+      var buf = buildSyntheticJpegExif(s.make, s.model, s.date, s.lens);
+      var exif = parseExifBuffer(buf);
+      records.push({
+        fileName: s.name,
+        make: exif ? exif.make : '',
+        model: exif ? exif.model : '',
+        lensModel: exif ? exif.lensModel : '',
+        dateObj: exif ? normalizeDate(exif.dateTimeOriginal || exif.dateTime) : null,
+        hasExif: Boolean(exif && (exif.model || exif.make))
+      });
+    });
+    render();
+  }
+
+  var dropzone = document.getElementById('oh-dropzone');
+  var fileInput = document.getElementById('oh-file-input');
+  var pickBtn = document.getElementById('oh-pick-btn');
+  var demoBtn = document.getElementById('oh-demo-btn');
+  var clearBtn = document.getElementById('oh-clear-btn');
+
+  pickBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    fileInput.click();
+  });
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+  });
+  dropzone.addEventListener('dragover', function (e) {
+    e.preventDefault();
+    dropzone.classList.add('is-dragover');
+  });
+  dropzone.addEventListener('dragleave', function () {
+    dropzone.classList.remove('is-dragover');
+  });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault();
+    dropzone.classList.remove('is-dragover');
+    if (e.dataTransfer && e.dataTransfer.files) processFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files && fileInput.files.length) processFiles(fileInput.files);
+    fileInput.value = '';
+  });
+  demoBtn.addEventListener('click', loadDemoSamples);
+  clearBtn.addEventListener('click', function () {
+    records = [];
+    render();
+  });
+
+  var tabs = root.querySelectorAll('.oh-tab');
+  for (var idx = 0; idx < tabs.length; idx++) {
+    tabs[idx].addEventListener('click', function () {
+      activeView = this.getAttribute('data-view');
+      for (var tIdx = 0; tIdx < tabs.length; tIdx++) {
+        var isAct = tabs[tIdx] === this;
+        tabs[tIdx].classList.toggle('active', isAct);
+        tabs[tIdx].setAttribute('aria-selected', isAct ? 'true' : 'false');
+      }
+      render();
+    });
+  }
+
+  applyI18n();
+  render();
+})();
+</script>

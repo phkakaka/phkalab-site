@@ -1,0 +1,777 @@
+<style>
+.ma-gpx-tool {
+  --ma-bg: var(--bg, #FAF7F1);
+  --ma-bg-subtle: var(--bg-subtle, #F3EFE6);
+  --ma-surface: var(--surface, #FFFFFF);
+  --ma-text: var(--text, #1A1C20);
+  --ma-muted: var(--text-muted, #565B66);
+  --ma-border: var(--border, rgba(26, 28, 32, 0.10));
+  --ma-border-strong: var(--border-strong, rgba(26, 28, 32, 0.18));
+  --ma-accent: var(--accent, #D64A1C);
+  --ma-accent-hover: var(--accent-hover, #B83B12);
+  --ma-accent-soft: var(--accent-soft, rgba(214, 74, 28, 0.10));
+  --ma-green: var(--green, #1E7E4F);
+  --ma-amber: var(--amber, #C97D10);
+  --ma-radius-md: var(--radius-md, 14px);
+  --ma-radius-lg: var(--radius-lg, 20px);
+  --ma-font-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif);
+  --ma-font-mono: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  font-family: var(--ma-font-sans);
+  color: var(--ma-text);
+  background: var(--ma-surface);
+  border: 1px solid var(--ma-border);
+  border-radius: var(--ma-radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(26, 28, 32, 0.04), 0 4px 12px rgba(26, 28, 32, 0.04));
+  box-sizing: border-box;
+}
+.ma-gpx-tool *, .ma-gpx-tool *::before, .ma-gpx-tool *::after { box-sizing: border-box; }
+.ma-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ma-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ma-green);
+  background: rgba(30, 126, 79, 0.09);
+  border: 1px solid rgba(30, 126, 79, 0.22);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+.ma-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ma-green); }
+.ma-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ma-btn {
+  appearance: none;
+  border: 1px solid var(--ma-border-strong);
+  background: var(--ma-bg);
+  color: var(--ma-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ma-btn:hover { background: var(--ma-bg-subtle); border-color: var(--ma-text); }
+.ma-btn-primary {
+  background: var(--ma-accent);
+  border-color: var(--ma-accent);
+  color: #FFFFFF;
+}
+.ma-btn-primary:hover { background: var(--ma-accent-hover); border-color: var(--ma-accent-hover); }
+.ma-dropzone {
+  border: 2px dashed var(--ma-border-strong);
+  border-radius: var(--ma-radius-md);
+  background: var(--ma-bg);
+  padding: 22px 18px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ma-dropzone.is-dragover {
+  border-color: var(--ma-accent);
+  background: var(--ma-accent-soft);
+}
+.ma-drop-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.ma-drop-sub { font-size: 13px; color: var(--ma-muted); margin: 0 0 12px; }
+.ma-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ma-bg);
+  border: 1px solid var(--ma-border);
+  border-radius: var(--ma-radius-md);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.ma-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.ma-seg {
+  display: inline-flex;
+  border: 1px solid var(--ma-border-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ma-surface);
+}
+.ma-seg button {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ma-muted);
+  cursor: pointer;
+}
+.ma-seg button.active {
+  background: var(--ma-text);
+  color: #FAF7F1;
+}
+.ma-canvas-wrap {
+  position: relative;
+  border-radius: var(--ma-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--ma-border-strong);
+  background: #14191F;
+  margin-bottom: 16px;
+}
+.ma-canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+  image-rendering: pixelated;
+}
+.ma-canvas-hud {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--ma-font-mono);
+  font-size: 11px;
+  color: rgba(244, 241, 232, 0.85);
+  pointer-events: none;
+}
+.ma-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ma-kpi {
+  background: var(--ma-bg);
+  border: 1px solid var(--ma-border);
+  border-radius: var(--ma-radius-md);
+  padding: 13px 15px;
+}
+.ma-kpi.highlight {
+  background: var(--ma-accent-soft);
+  border-color: rgba(214, 74, 28, 0.25);
+}
+.ma-kpi-label { font-size: 12px; color: var(--ma-muted); margin-bottom: 4px; }
+.ma-kpi-val {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--ma-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.ma-kpi.highlight .ma-kpi-val { color: var(--ma-accent); }
+.ma-note {
+  font-size: 13px;
+  color: var(--ma-muted);
+  margin: 0 0 16px;
+}
+.ma-cta-strip {
+  padding: 16px 18px;
+  border-radius: var(--ma-radius-md);
+  background: var(--ma-bg-subtle);
+  border: 1px solid var(--ma-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ma-cta-copy { font-size: 14px; max-width: 620px; }
+.ma-cta-copy strong { color: var(--ma-accent); }
+.ma-cta-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--ma-text);
+  color: #FAF7F1;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ma-cta-link:hover { opacity: 0.9; text-decoration: none; }
+@media (max-width: 720px) {
+  .ma-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ma-canvas { height: 250px; }
+}
+</style>
+
+<section id="mistatlas-gpx-previewer" data-lang="en" class="calc-panel ma-gpx-tool" aria-label="Local GPX and KML Fog Previewer">
+  <div class="ma-toolbar">
+    <span class="ma-badge"><span class="ma-dot"></span><span data-i18n="localBadge">Runs Locally in Your Browser · Zero Uploads</span></span>
+    <div class="ma-btn-row">
+      <button type="button" class="ma-btn ma-btn-primary" id="ma-demo-btn" data-i18n="demoBtn">Try Built-in Sample Track</button>
+      <button type="button" class="ma-btn" id="ma-export-btn" data-i18n="exportBtn">Save Preview PNG</button>
+      <button type="button" class="ma-btn" id="ma-clear-btn" data-i18n="clearBtn">Clear</button>
+    </div>
+  </div>
+
+  <div class="ma-dropzone" id="ma-dropzone" role="button" tabindex="0">
+    <p class="ma-drop-title" data-i18n="dropTitle">Drop local .gpx or .kml files here</p>
+    <p class="ma-drop-sub" data-i18n="dropSub">Supports multi-file merge, pixel-style fog reveal preview, explored area (km²), and GPS drift spike detection.</p>
+    <button type="button" class="ma-btn" id="ma-pick-btn" data-i18n="pickBtn">Select GPX / KML Files</button>
+    <input type="file" id="ma-file-input" multiple accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml,text/xml,application/xml" style="display:none;">
+  </div>
+
+  <div class="ma-controls">
+    <label class="ma-check">
+      <input type="checkbox" id="ma-filter-drift" checked>
+      <span data-i18n="filterLabel">Filter GPS drift spikes (&gt;320 km/h or &gt;15 km jump)</span>
+    </label>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="color:var(--ma-muted);font-weight:600;" data-i18n="unitLabel">Distance Unit:</span>
+      <div class="ma-seg" role="group">
+        <button type="button" class="active" data-unit="km">km</button>
+        <button type="button" data-unit="mi">mi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ma-canvas-wrap">
+    <canvas id="ma-canvas" class="ma-canvas" width="960" height="400"></canvas>
+    <div class="ma-canvas-hud">
+      <span id="ma-hud-left">FOG PREVIEW READY</span>
+      <span id="ma-hud-right">PIXEL GRID · 150m REVEAL</span>
+    </div>
+  </div>
+
+  <div class="ma-kpis">
+    <div class="ma-kpi highlight">
+      <div class="ma-kpi-label" data-i18n="kpiDist">Total Distance</div>
+      <div class="ma-kpi-val" id="ma-out-dist">—</div>
+    </div>
+    <div class="ma-kpi">
+      <div class="ma-kpi-label" data-i18n="kpiArea">Est. Explored Area</div>
+      <div class="ma-kpi-val" id="ma-out-area">—</div>
+    </div>
+    <div class="ma-kpi">
+      <div class="ma-kpi-label" data-i18n="kpiSpan">Bounding Span (E-W × N-S)</div>
+      <div class="ma-kpi-val" id="ma-out-span">—</div>
+    </div>
+    <div class="ma-kpi">
+      <div class="ma-kpi-label" data-i18n="kpiDrift">Drift Spikes / Points</div>
+      <div class="ma-kpi-val" id="ma-out-drift">—</div>
+    </div>
+  </div>
+
+  <p class="ma-note" id="ma-note"></p>
+
+  <div class="ma-cta-strip">
+    <div class="ma-cta-copy" data-i18n-html="ctaCopy">
+      Ready to import your GPX/KML travel archives on iPhone and uncover cities with retro pixel-art fog maps? Try <strong>MistAtlas</strong>.
+    </div>
+    <a class="ma-cta-link" id="ma-cta-link" href="/mistatlas/" data-i18n="ctaBtn">Explore MistAtlas →</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('mistatlas-gpx-previewer');
+  if (!root) return;
+
+  var urlLang = '';
+  try { urlLang = new URLSearchParams(window.location.search).get('lang') || ''; } catch (e) {}
+  var lang = (urlLang === 'zh' || urlLang === 'en') ? urlLang : (root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en');
+  root.setAttribute('data-lang', lang);
+
+  var I18N = {
+    en: {
+      localBadge: 'Runs Locally in Browser · Zero Uploads',
+      demoBtn: 'Try Built-in Sample Track',
+      exportBtn: 'Save Preview PNG',
+      clearBtn: 'Clear',
+      dropTitle: 'Drop local .gpx or .kml files here',
+      dropSub: 'Supports multi-file merge, pixel-style fog reveal preview, explored area (km²), and GPS drift spike detection.',
+      pickBtn: 'Select GPX / KML Files',
+      filterLabel: 'Auto-filter GPS drift spikes (>320 km/h or >15 km jump)',
+      unitLabel: 'Distance Unit:',
+      kpiDist: 'Total Distance',
+      kpiArea: 'Est. Explored Area (km²)',
+      kpiSpan: 'Bounding Span (E-W × N-S)',
+      kpiDrift: 'Drift Spikes / Points',
+      emptyNote: 'Drop a .gpx or .kml file above, or click "Try Built-in Sample Track" to see pixel fog clearing and drift filtering in action.',
+      hudEmpty: 'DROP GPX / KML OR LOAD SAMPLE',
+      hudGrid: 'PIXEL FOG · 150m CELL GRID',
+      parsedNote: function (files, pts, spikes, filtered) {
+        return 'Parsed ' + files + ' file(s), ' + pts + ' coordinates. Detected ' + spikes + ' suspicious GPS drift spike(s)' +
+          (filtered && spikes > 0 ? ' (filtered out from distance & fog reveal).' : ' (currently shown on canvas in amber/red).') +
+          ' Explored area is estimated using unique 150 m × 150 m revealed grid cells (km²).';
+      },
+      ctaCopy: 'Ready to import your GPX/KML archives on iPhone and uncover your travels with retro pixel-art fog maps? Try <strong>MistAtlas</strong>.',
+      ctaBtn: 'Explore MistAtlas →',
+      ctaHref: '/mistatlas/'
+    },
+    zh: {
+      localBadge: '浏览器本地解析 · 绝不上传坐标',
+      demoBtn: '一键体验演示轨迹',
+      exportBtn: '导出预览图 PNG',
+      clearBtn: '清空',
+      dropTitle: '拖入本地 .gpx 或 .kml 轨迹文件到此处',
+      dropSub: '支持多文件合并解析，Canvas 绘制像素风迷雾破雾图，自动统计里程、跨度、粗略探索面积（km²）与异常漂移点。',
+      pickBtn: '选择本地 GPX / KML 文件',
+      filterLabel: '自动过滤异常 GPS 漂移点（>320 km/h 或单跳 >15 km）',
+      unitLabel: '里程单位：',
+      kpiDist: '总里程',
+      kpiArea: '粗略探索面积 (km²)',
+      kpiSpan: '跨度范围 (东西 × 南北)',
+      kpiDrift: '异常漂移点 / 总点数',
+      emptyNote: '拖入本地 .gpx / .kml 文件，或点击「一键体验演示轨迹」查看像素风迷雾破雾预览与漂移点检测效果。',
+      hudEmpty: '拖入 GPX / KML 或点击体验演示轨迹',
+      hudGrid: '像素迷雾预览 · 150m 破雾网格',
+      parsedNote: function (files, pts, spikes, filtered) {
+        return '已本地解析 ' + files + ' 个文件、共 ' + pts + ' 个轨迹点，检出 ' + spikes + ' 个疑似 GPS 漂移点' +
+          (filtered && spikes > 0 ? '（已自动剔除出里程与破雾面积）。' : '（当前在画布以高亮红点标出）。') +
+          '粗略探索面积按 150m × 150m 唯一点亮网格估算（单位 km²）。';
+      },
+      ctaCopy: '想在 iPhone 上导入历史 GPX / KML 足迹，用复古像素风迷雾地图记录走过的每座城市？试试 <strong>迷雾图志 MistAtlas</strong>。',
+      ctaBtn: '了解 MistAtlas →',
+      ctaHref: '/zh/mistatlas/'
+    }
+  };
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  }
+
+  function applyI18n() {
+    var nodes = root.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    }
+    var htmlNodes = root.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmlNodes.length; j++) {
+      htmlNodes[j].innerHTML = t(htmlNodes[j].getAttribute('data-i18n-html'));
+    }
+    var ctaLink = document.getElementById('ma-cta-link');
+    if (ctaLink) ctaLink.setAttribute('href', t('ctaHref'));
+  }
+
+  var state = {
+    filesCount: 0,
+    segments: [], // Array of Array<{lat, lon, ts}>
+    unit: 'km',
+    filterDrift: true
+  };
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    var R = 6371.0088;
+    var toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad;
+    var dLon = (lon2 - lon1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function parseXmlTrack(xmlText) {
+    var parser = new DOMParser();
+    var doc = parser.parseFromString(xmlText, 'application/xml');
+    var segs = [];
+
+    // GPX: <trkseg> -> <trkpt>
+    var trksegs = doc.getElementsByTagName('trkseg');
+    if (trksegs.length > 0) {
+      for (var i = 0; i < trksegs.length; i++) {
+        var pts = [];
+        var trkpts = trksegs[i].getElementsByTagName('trkpt');
+        for (var j = 0; j < trkpts.length; j++) {
+          var lat = parseFloat(trkpts[j].getAttribute('lat'));
+          var lon = parseFloat(trkpts[j].getAttribute('lon'));
+          if (!isNaN(lat) && !isNaN(lon)) {
+            var timeEl = trkpts[j].getElementsByTagName('time')[0];
+            var ts = timeEl ? Date.parse(timeEl.textContent.trim()) : NaN;
+            pts.push({ lat: lat, lon: lon, ts: isNaN(ts) ? null : ts });
+          }
+        }
+        if (pts.length) segs.push(pts);
+      }
+    }
+
+    // GPX fallback: <rtept> or <wpt>
+    if (!segs.length) {
+      var rtepts = doc.getElementsByTagName('rtept');
+      if (!rtepts.length) rtepts = doc.getElementsByTagName('wpt');
+      if (rtepts.length) {
+        var wPts = [];
+        for (var w = 0; w < rtepts.length; w++) {
+          var wLat = parseFloat(rtepts[w].getAttribute('lat'));
+          var wLon = parseFloat(rtepts[w].getAttribute('lon'));
+          if (!isNaN(wLat) && !isNaN(wLon)) wPts.push({ lat: wLat, lon: wLon, ts: null });
+        }
+        if (wPts.length) segs.push(wPts);
+      }
+    }
+
+    // KML: <coordinates> (lon,lat[,alt])
+    if (!segs.length) {
+      var coordNodes = doc.getElementsByTagName('coordinates');
+      for (var c = 0; c < coordNodes.length; c++) {
+        var raw = (coordNodes[c].textContent || '').trim().split(/\s+/);
+        var kPts = [];
+        for (var r = 0; r < raw.length; r++) {
+          var parts = raw[r].split(',');
+          if (parts.length >= 2) {
+            var kLon = parseFloat(parts[0]);
+            var kLat = parseFloat(parts[1]);
+            if (!isNaN(kLat) && !isNaN(kLon)) kPts.push({ lat: kLat, lon: kLon, ts: null });
+          }
+        }
+        if (kPts.length) segs.push(kPts);
+      }
+    }
+
+    return segs;
+  }
+
+  function analyzeTracks() {
+    var totalPts = 0;
+    var driftCount = 0;
+    var totalKm = 0;
+    var validPoints = [];
+    var driftPoints = [];
+    var cleanSegs = [];
+
+    for (var s = 0; s < state.segments.length; s++) {
+      var seg = state.segments[s];
+      var outSeg = [];
+      var prev = null;
+      for (var i = 0; i < seg.length; i++) {
+        var pt = seg[i];
+        totalPts++;
+        var isDrift = false;
+        if (prev) {
+          var dKm = haversineKm(prev.lat, prev.lon, pt.lat, pt.lon);
+          var speedKmh = 0;
+          if (prev.ts && pt.ts && pt.ts > prev.ts) {
+            speedKmh = dKm / ((pt.ts - prev.ts) / 3600000);
+          }
+          if (dKm > 15 || speedKmh > 320) {
+            isDrift = true;
+            driftCount++;
+            driftPoints.push(pt);
+          }
+        }
+        if (isDrift && state.filterDrift) {
+          continue;
+        }
+        if (prev) {
+          totalKm += haversineKm(prev.lat, prev.lon, pt.lat, pt.lon);
+        }
+        outSeg.push(pt);
+        validPoints.push(pt);
+        prev = pt;
+      }
+      if (outSeg.length) cleanSegs.push(outSeg);
+    }
+
+    var minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+    var cellSet = {};
+    var cellSizeKm = 0.15; // 150m grid cell
+    var cellAreaKm2 = cellSizeKm * cellSizeKm;
+
+    for (var p = 0; p < validPoints.length; p++) {
+      var v = validPoints[p];
+      if (v.lat < minLat) minLat = v.lat;
+      if (v.lat > maxLat) maxLat = v.lat;
+      if (v.lon < minLon) minLon = v.lon;
+      if (v.lon > maxLon) maxLon = v.lon;
+
+      var latCell = Math.floor((v.lat * 111.32) / cellSizeKm);
+      var cosLat = Math.max(0.15, Math.cos(v.lat * Math.PI / 180));
+      var lonCell = Math.floor((v.lon * 111.32 * cosLat) / cellSizeKm);
+      cellSet[latCell + ':' + lonCell] = 1;
+    }
+
+    var midLat = validPoints.length ? (minLat + maxLat) / 2 : 0;
+    var spanEW = validPoints.length ? haversineKm(midLat, minLon, midLat, maxLon) : 0;
+    var spanNS = validPoints.length ? haversineKm(minLat, minLon, maxLat, minLon) : 0;
+    var exploredKm2 = Object.keys(cellSet).length * cellAreaKm2;
+
+    return {
+      totalPts: totalPts,
+      driftCount: driftCount,
+      totalKm: totalKm,
+      exploredKm2: exploredKm2,
+      spanEW: spanEW,
+      spanNS: spanNS,
+      bounds: { minLat: minLat, maxLat: maxLat, minLon: minLon, maxLon: maxLon },
+      cleanSegs: cleanSegs,
+      driftPoints: driftPoints,
+      validCount: validPoints.length
+    };
+  }
+
+  function drawFogCanvas(stats) {
+    var canvas = document.getElementById('ma-canvas');
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width;
+    var H = canvas.height;
+
+    // 1. Dark pixel fog background
+    ctx.fillStyle = '#12181F';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle pixel fog tiles
+    var tile = 16;
+    for (var y = 0; y < H; y += tile) {
+      for (var x = 0; x < W; x += tile) {
+        var checker = ((x / tile + y / tile) % 2 === 0);
+        ctx.fillStyle = checker ? '#161E27' : '#131A22';
+        ctx.fillRect(x, y, tile, tile);
+      }
+    }
+
+    // Coordinate grid lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1;
+    for (var gx = 0; gx < W; gx += 64) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (var gy = 0; gy < H; gy += 64) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    if (!stats.validCount) {
+      ctx.fillStyle = 'rgba(250, 247, 241, 0.55)';
+      ctx.font = '600 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(t('hudEmpty'), W / 2, H / 2);
+      return;
+    }
+
+    var pad = 42;
+    var b = stats.bounds;
+    var latSpan = Math.max(0.002, b.maxLat - b.minLat);
+    var lonSpan = Math.max(0.002, b.maxLon - b.minLon);
+    var cosMid = Math.max(0.2, Math.cos(((b.minLat + b.maxLat) / 2) * Math.PI / 180));
+    var geoW = lonSpan * cosMid;
+    var geoH = latSpan;
+    var scale = Math.min((W - pad * 2) / geoW, (H - pad * 2) / geoH);
+    var offsetX = (W - geoW * scale) / 2;
+    var offsetY = (H - geoH * scale) / 2;
+
+    function proj(pt) {
+      return {
+        x: offsetX + (pt.lon - b.minLon) * cosMid * scale,
+        y: H - (offsetY + (pt.lat - b.minLat) * scale)
+      };
+    }
+
+    // 2. Revealed pixel fog blocks along track
+    var pxSize = 10;
+    var revealed = {};
+    for (var s = 0; s < stats.cleanSegs.length; s++) {
+      var seg = stats.cleanSegs[s];
+      for (var i = 0; i < seg.length; i++) {
+        var p1 = proj(seg[i]);
+        var cx = Math.floor(p1.x / pxSize);
+        var cy = Math.floor(p1.y / pxSize);
+        for (var dx = -2; dx <= 2; dx++) {
+          for (var dy = -2; dy <= 2; dy++) {
+            var distSq = dx * dx + dy * dy;
+            if (distSq <= 5) {
+              var key = (cx + dx) + ',' + (cy + dy);
+              var strength = distSq <= 1 ? 2 : 1;
+              if (!revealed[key] || revealed[key] < strength) revealed[key] = strength;
+            }
+          }
+        }
+      }
+    }
+
+    var keys = Object.keys(revealed);
+    for (var k = 0; k < keys.length; k++) {
+      var parts = keys[k].split(',');
+      var rx = parseInt(parts[0], 10) * pxSize;
+      var ry = parseInt(parts[1], 10) * pxSize;
+      ctx.fillStyle = revealed[keys[k]] === 2 ? '#2B4C3F' : '#1E342D';
+      ctx.fillRect(rx, ry, pxSize - 1, pxSize - 1);
+    }
+
+    // 3. Crisp pixel track path
+    ctx.strokeStyle = '#F59E0B';
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    for (var s2 = 0; s2 < stats.cleanSegs.length; s2++) {
+      var seg2 = stats.cleanSegs[s2];
+      if (seg2.length < 2) continue;
+      ctx.beginPath();
+      var start = proj(seg2[0]);
+      ctx.moveTo(start.x, start.y);
+      for (var j = 1; j < seg2.length; j++) {
+        var next = proj(seg2[j]);
+        ctx.lineTo(next.x, next.y);
+      }
+      ctx.stroke();
+    }
+
+    // 4. Start & end beacons
+    var firstSeg = stats.cleanSegs[0];
+    var lastSeg = stats.cleanSegs[stats.cleanSegs.length - 1];
+    if (firstSeg && firstSeg.length) {
+      var sp = proj(firstSeg[0]);
+      ctx.fillStyle = '#34D399';
+      ctx.fillRect(sp.x - 4, sp.y - 4, 8, 8);
+    }
+    if (lastSeg && lastSeg.length) {
+      var ep = proj(lastSeg[lastSeg.length - 1]);
+      ctx.fillStyle = '#D64A1C';
+      ctx.fillRect(ep.x - 4, ep.y - 4, 8, 8);
+    }
+
+    // 5. Drift markers when unfiltered
+    if (!state.filterDrift && stats.driftPoints.length) {
+      ctx.fillStyle = '#EF4444';
+      for (var d = 0; d < stats.driftPoints.length; d++) {
+        var dp = proj(stats.driftPoints[d]);
+        ctx.fillRect(dp.x - 4, dp.y - 4, 8, 8);
+      }
+    }
+  }
+
+  function render() {
+    var stats = analyzeTracks();
+    drawFogCanvas(stats);
+
+    var isMi = state.unit === 'mi';
+    var factor = isMi ? 0.621371 : 1;
+    var uLabel = isMi ? 'mi' : 'km';
+
+    if (!stats.totalPts) {
+      document.getElementById('ma-out-dist').textContent = '—';
+      document.getElementById('ma-out-area').textContent = '—';
+      document.getElementById('ma-out-span').textContent = '—';
+      document.getElementById('ma-out-drift').textContent = '—';
+      document.getElementById('ma-hud-left').textContent = t('hudEmpty');
+      document.getElementById('ma-hud-right').textContent = t('hudGrid');
+      document.getElementById('ma-note').textContent = t('emptyNote');
+      return;
+    }
+
+    document.getElementById('ma-out-dist').textContent = (stats.totalKm * factor).toFixed(2) + ' ' + uLabel;
+    document.getElementById('ma-out-area').textContent = stats.exploredKm2.toFixed(2) + ' km²';
+    document.getElementById('ma-out-span').textContent = (stats.spanEW * factor).toFixed(1) + ' × ' + (stats.spanNS * factor).toFixed(1) + ' ' + uLabel;
+    document.getElementById('ma-out-drift').textContent = stats.driftCount + ' / ' + stats.totalPts;
+    document.getElementById('ma-hud-left').textContent = stats.bounds.minLat.toFixed(4) + ', ' + stats.bounds.minLon.toFixed(4);
+    document.getElementById('ma-hud-right').textContent = t('hudGrid');
+    document.getElementById('ma-note').textContent = t('parsedNote')(state.filesCount, stats.totalPts, stats.driftCount, state.filterDrift);
+  }
+
+  function loadSampleGpx() {
+    // Built-in scenic city walk GPX with 1 intentional GPS drift spike to showcase spike detection
+    var sampleGpx = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<gpx version="1.1" creator="MistAtlas Demo"><trk><name>Kyoto River &amp; Park Walk</name><trkseg>',
+      '<trkpt lat="35.0036" lon="135.7705"><time>2026-10-12T08:00:00Z</time></trkpt>',
+      '<trkpt lat="35.0052" lon="135.7712"><time>2026-10-12T08:04:00Z</time></trkpt>',
+      '<trkpt lat="35.0074" lon="135.7718"><time>2026-10-12T08:09:00Z</time></trkpt>',
+      '<trkpt lat="35.0098" lon="135.7731"><time>2026-10-12T08:15:00Z</time></trkpt>',
+      '<trkpt lat="35.0121" lon="135.7755"><time>2026-10-12T08:21:00Z</time></trkpt>',
+      '<trkpt lat="35.2200" lon="135.9800"><time>2026-10-12T08:22:00Z</time></trkpt>',
+      '<trkpt lat="35.0143" lon="135.7782"><time>2026-10-12T08:28:00Z</time></trkpt>',
+      '<trkpt lat="35.0168" lon="135.7810"><time>2026-10-12T08:35:00Z</time></trkpt>',
+      '<trkpt lat="35.0190" lon="135.7839"><time>2026-10-12T08:42:00Z</time></trkpt>',
+      '<trkpt lat="35.0214" lon="135.7824"><time>2026-10-12T08:49:00Z</time></trkpt>',
+      '<trkpt lat="35.0235" lon="135.7791"><time>2026-10-12T08:56:00Z</time></trkpt>',
+      '<trkpt lat="35.0251" lon="135.7752"><time>2026-10-12T09:03:00Z</time></trkpt>',
+      '<trkpt lat="35.0232" lon="135.7714"><time>2026-10-12T09:11:00Z</time></trkpt>',
+      '<trkpt lat="35.0196" lon="135.7689"><time>2026-10-12T09:19:00Z</time></trkpt>',
+      '<trkpt lat="35.0155" lon="135.7676"><time>2026-10-12T09:27:00Z</time></trkpt>',
+      '<trkpt lat="35.0112" lon="135.7683"><time>2026-10-12T09:35:00Z</time></trkpt>',
+      '<trkpt lat="35.0071" lon="135.7695"><time>2026-10-12T09:42:00Z</time></trkpt>',
+      '</trkseg></trk></gpx>'
+    ].join('');
+    state.filesCount = 1;
+    state.segments = parseXmlTrack(sampleGpx);
+    render();
+  }
+
+  function handleFiles(fileList) {
+    if (!fileList || !fileList.length) return;
+    var files = Array.prototype.slice.call(fileList);
+    var pending = files.length;
+    files.forEach(function (file) {
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var parsed = parseXmlTrack(String(ev.target.result || ''));
+        if (parsed.length) {
+          state.filesCount++;
+          state.segments = state.segments.concat(parsed);
+        }
+        pending--;
+        if (pending === 0) render();
+      };
+      reader.onerror = function () {
+        pending--;
+        if (pending === 0) render();
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  var dropzone = document.getElementById('ma-dropzone');
+  var fileInput = document.getElementById('ma-file-input');
+  document.getElementById('ma-pick-btn').addEventListener('click', function (e) { e.stopPropagation(); fileInput.click(); });
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('is-dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('is-dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault();
+    dropzone.classList.remove('is-dragover');
+    if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files && fileInput.files.length) handleFiles(fileInput.files);
+    fileInput.value = '';
+  });
+
+  document.getElementById('ma-demo-btn').addEventListener('click', loadSampleGpx);
+  document.getElementById('ma-clear-btn').addEventListener('click', function () {
+    state.filesCount = 0;
+    state.segments = [];
+    render();
+  });
+  document.getElementById('ma-export-btn').addEventListener('click', function () {
+    var canvas = document.getElementById('ma-canvas');
+    var a = document.createElement('a');
+    a.download = 'mistatlas-fog-preview.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+  document.getElementById('ma-filter-drift').addEventListener('change', function () {
+    state.filterDrift = this.checked;
+    render();
+  });
+
+  var unitBtns = root.querySelectorAll('.ma-seg button');
+  for (var u = 0; u < unitBtns.length; u++) {
+    unitBtns[u].addEventListener('click', function () {
+      state.unit = this.getAttribute('data-unit');
+      for (var k = 0; k < unitBtns.length; k++) {
+        unitBtns[k].classList.toggle('active', unitBtns[k] === this);
+      }
+      render();
+    });
+  }
+
+  applyI18n();
+  render();
+})();
+</script>
