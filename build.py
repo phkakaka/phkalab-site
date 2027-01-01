@@ -217,6 +217,7 @@ def render_page(
             <li><a href="{tools_prefix}/mistatlas/">{esc(site['apps']['mistatlas'][lang]['name'])}</a> · <a href="{tools_prefix}/mistatlas/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/mistatlas/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
             <li><a href="{tools_prefix}/cabinreel/">{esc(site['apps']['cabinreel'][lang]['name'])}</a> · <a href="{tools_prefix}/cabinreel/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/cabinreel/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
             <li><a href="{tools_prefix}/pacepip/">{esc(site['apps']['pacepip'][lang]['name'])}</a> · <a href="{tools_prefix}/pacepip/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/pacepip/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
+            <li><a href="{tools_prefix}/clackpaw/">{esc(site['apps']['clackpaw'][lang]['name'])}</a> · <a href="{tools_prefix}/clackpaw/support/">{'支持' if lang == 'zh' else 'Support'}</a> / <a href="{tools_prefix}/clackpaw/privacy/">{'隐私' if lang == 'zh' else 'Privacy'}</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -356,16 +357,16 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             else "PHKA Lab — Local-First, Privacy-Focused Indie iOS Utilities"
         )
         desc = (
-            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad、迷雾图志 MistAtlas、驻车影院 CabinReel 与步豆 PacePip，附 5 款免费在线交互工具与实用指南库。"
+            "PHKA Lab 独立 iOS 工具工作室官网：换新记 DueSwap、月览日历 DateMap、数码收藏盒 OnceHad、迷雾图志 MistAtlas、驻车影院 CabinReel、步豆 PacePip 与咔哒爪 ClackPaw，附 5 款免费在线交互工具与实用指南库。"
             if is_zh
-            else "PHKA Lab builds privacy-focused, ad-free iOS utilities: DueSwap, DateMap, OnceHad, MistAtlas, CabinReel, and PacePip — plus 5 free interactive web tools and bilingual guides."
+            else "PHKA Lab builds privacy-focused, ad-free iOS utilities: DueSwap, DateMap, OnceHad, MistAtlas, CabinReel, PacePip, and ClackPaw — plus 5 free interactive web tools and bilingual guides."
         )
 
         app_cards = []
-        for idx, key in enumerate(("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip")):
+        for idx, key in enumerate(("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip", "clackpaw")):
             app = site["apps"][key]
             loc = app[lang]
-            gauge = gauge_bar_html([17, 14, 19, 12, 15, 16][idx], ["green", "amber", "green", "amber", "green", "green"][idx])
+            gauge = gauge_bar_html([17, 14, 19, 12, 15, 16, 18][idx], ["green", "amber", "green", "amber", "green", "green", "green"][idx])
             pricing_pill = (
                 ("试用订阅 / 终身买断" if is_zh else "Trial Sub / Lifetime")
                 if key in ("mistatlas", "cabinreel")
@@ -379,6 +380,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 privacy_pill = "默认纯本机 · 可选 iCloud" if is_zh else "Local-First · Opt-In iCloud"
             elif key == "pacepip":
                 privacy_pill = "纯本机 · 健康只读" if is_zh else "100% On-Device"
+            elif key == "clackpaw":
+                privacy_pill = "纯离线 · 无网络请求" if is_zh else "100% Offline · No Network"
             else:
                 privacy_pill = "纯本机离线" if is_zh else "100% Offline"
             app_cards.append(f"""
@@ -441,7 +444,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <h1>本地优先、克制耐用的日常 iPhone 精密工具</h1>
                 <p class="hero-lead">我们把高频生活、探索与驻车场景做成打开即用的原生 iOS 工具，零账号、零广告、零开发者后台收集，提供透明的买断制方案。</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#apps">浏览 6 款 iOS App</a>
+                  <a class="btn btn-primary" href="#apps">浏览 7 款 iOS App</a>
                   <a class="btn btn-secondary" href="/zh/tools/">打开 5 款免费在线工具</a>
                   <a class="btn btn-secondary" href="/zh/guides/">阅读 {total_guides} 篇实用指南</a>
                 </div>
@@ -458,8 +461,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>6 款独立 iOS 应用</h2>
-                    <p class="section-sub">覆盖全屋耗材寿命、整月日程网格、个人数码档案、迷雾探索地图、P 档驻车自有片源影院与复古像素计步小宠。</p>
+                    <h2>7 款独立 iOS 应用</h2>
+                    <p class="section-sub">覆盖全屋耗材寿命、整月日程网格、个人数码档案、迷雾探索地图、P 档驻车影院、复古像素计步小宠与奶油机械风像素猫键盘。</p>
                   </div>
                 </div>
                 <div class="grid-2">{"".join(app_cards)}</div>
@@ -531,7 +534,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                 <h1>Local-first iPhone instruments built to last — with zero ads.</h1>
                 <p class="hero-lead">We craft calm, tactile native iOS utilities that keep your data on your iPhone, respect your attention with zero ad trackers, and offer transparent lifetime unlock options.</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#apps">Explore Our 6 Apps</a>
+                  <a class="btn btn-primary" href="#apps">Explore Our 7 Apps</a>
                   <a class="btn btn-secondary" href="/tools/">Try 5 Free Web Tools</a>
                   <a class="btn btn-secondary" href="/guides/">Read {total_guides} Practical Guides</a>
                 </div>
@@ -548,8 +551,8 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               <div class="container">
                 <div class="section-head">
                   <div>
-                    <h2>Six Focused iOS Utilities</h2>
-                    <p class="section-sub">Household consumables, whole-month calendar widgets, personal device archives, fog exploration maps, parked CarPlay BYOC video, and retro pixel step companions.</p>
+                    <h2>Seven Focused iOS Utilities</h2>
+                    <p class="section-sub">Household consumables, whole-month calendar widgets, personal device archives, fog exploration maps, parked CarPlay BYOC video, retro pixel step companions, and offline pixel-cat keyboards.</p>
                   </div>
                 </div>
                 <div class="grid-2">{"".join(app_cards)}</div>
@@ -673,7 +676,7 @@ def build_app_pages(
         "cabinreel": ("CarPlay 驻车视频自查工具", "CarPlay Video Checker", "/tools/carplay-parked-video-checker/"),
     }
 
-    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip"):
+    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip", "clackpaw"):
         app = site["apps"][app_key]
         for lang in ("en", "zh"):
             is_zh = lang == "zh"
@@ -723,6 +726,8 @@ def build_app_pages(
                 eyebrow_text = "iOS 1.4.0 · 默认纯本机 · 可选 iCloud 私有同步" if is_zh else "iOS 1.4.0 · LOCAL-FIRST · OPT-IN iCLOUD PRIVATE SYNC"
             elif app_key == "pacepip":
                 eyebrow_text = "iOS 17+ · 纯本机离线 · 交互式像素宠小组件" if is_zh else "iOS 17+ · 100% ON-DEVICE · INTERACTIVE PIXEL PET WIDGET"
+            elif app_key == "clackpaw":
+                eyebrow_text = "iOS · 纯离线 · 无网络请求 · 像素猫机械风键盘" if is_zh else "iOS · 100% OFFLINE · NO NETWORK REQUESTS · PIXEL CAT KEYBOARD"
             elif app.get("coming_soon"):
                 eyebrow_text = "iOS · 即将上线 · 本地优先" if is_zh else "iOS · COMING SOON · LOCAL-FIRST"
             else:
@@ -870,6 +875,10 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
             "en": "Only after you explicitly grant permission, PacePip requests strictly read-only Apple Health (HealthKit) access on your iPhone for Step Count (stepCount), running Workouts, and optional Walking + Running Distance (distanceWalkingRunning). Optional local reminder notifications request system notification permission only if you manually enable reminders. All data stays 100% on-device inside your iPhone's local App Group container (shared solely between PacePip and its own Home Screen widgets) — zero accounts, zero cloud servers, never written to iCloud or CloudKit, zero third-party SDKs or ad trackers, never sold or shared (App Store Privacy Label: Data Not Collected), and uninstalling PacePip permanently erases all local app data.",
             "zh": "仅在你主动明确授权后，步豆（PacePip）会在你的 iPhone 本机申请严格只读的 Apple 健康（HealthKit）权限：步数（stepCount）、跑步体能训练（running Workouts）及可选只读步行/跑步距离（distanceWalkingRunning）。可选的本地提醒通知仅在你手动开启提醒时才向系统申请通知权限。全部数据 100% 纯本机处理并留存在 iPhone 本地 App Group 容器（仅在步豆主 App 与步豆自有桌面小组件间本机共享），零账号、零云端服务器、绝不写入 iCloud / CloudKit、零第三方统计或广告追踪 SDK、不出售或共享数据（App Store 隐私标签：Data Not Collected），卸载 App 即彻底清空本机全部应用数据。",
         },
+        "clackpaw": {
+            "en": "ClackPaw operates 100% Offline with No Network Requests (App Store Privacy Label: Data Not Collected). Pixel tabby cat animations, Cream Desk themes, local dictionary suggestions, quick phrases/kaomoji, and standard iOS key clicks work without enabling Allow Full Access. Enabling optional Allow Full Access is required solely by iOS so the keyboard extension can play its 3 locally bundled WAV sound files (Mahjong Thock, Blue Clicky, Soft Purr) — even with Allow Full Access enabled, ClackPaw makes zero network connections, logs zero keystrokes, and stores preferences strictly inside local on-device UserDefaults / App Group.",
+            "zh": "咔哒爪（ClackPaw）严格坚持「纯离线 · 无网络请求」（App Store 隐私标签：Data Not Collected）。像素橘猫动画、Cream Desk 主题、本地词典联想、常用短语/颜文字与系统键音无需开启「允许完全访问」即可完整使用；可选开启完全访问仅用于让 iOS 允许键盘扩展播放本机内置的 3 档 WAV 音效（麻将红轴 / 机械青轴 / 猫呼噜），开启后依然零联网、零击键记录、零上传、零追踪，所有偏好仅保存于本机 UserDefaults / App Group 容器中。",
+        },
     }
 
     support_faqs = {
@@ -959,11 +968,27 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                 {"q": "换新 iPhone 后如何恢复已买断的终身 Pro？", "a": "使用原先购买时所用的同一个 Apple 账户登录 App Store，打开步豆 → 设置（或 Pro 升级弹窗）点击「恢复购买」即可免费恢复，无需再次付费，也绝无自动续订。"},
             ],
         },
+        "clackpaw": {
+            "en": [
+                {"q": "How do I enable ClackPaw on my iPhone?", "a": "Open iPhone Settings → General → Keyboard → Keyboards → Add New Keyboard → select ClackPaw. Then tap the globe icon in any app to switch to ClackPaw."},
+                {"q": "Why does iOS ask about Allow Full Access for custom WAV sounds?", "a": "Pixel cat animations, Cream Desk themes, local dictionary suggestions, and standard iOS key clicks work without Allow Full Access. iOS requires optional Allow Full Access solely to let a third-party keyboard play its locally bundled WAV sound files (Mahjong Thock, Blue Clicky, Soft Purr). ClackPaw remains 100% Offline · No Network Requests either way."},
+                {"q": "How do I switch between the 3 sound profiles while typing?", "a": "Tap the top-left capsule button directly on the ClackPaw keyboard to cycle cleanly through Mahjong Thock, Blue Clicky, and Soft Purr without leaving your current app."},
+                {"q": "How do I keep the keyboard fast and responsive without iOS switching back?", "a": "ClackPaw is engineered around a lean ~32 MB memory footprint to resist iOS keyboard jetsam limits. If a system update ever resets third-party keyboards, simply tap the globe icon once to switch back."},
+                {"q": "How do I restore my one-time purchase on a new iPhone?", "a": "Sign into the App Store with the same Apple Account used for your original purchase and re-download ClackPaw (or tap Restore Purchases in the companion app). No subscription or repeat charge."},
+            ],
+            "zh": [
+                {"q": "如何在 iPhone 上启用咔哒爪键盘？", "a": "前往 iPhone「设置 → 通用 → 键盘 → 键盘 → 添加新键盘」，选择「咔哒爪 / ClackPaw」；之后在任意输入框轻点左下角地球键即可切换使用。"},
+                {"q": "为什么播放 3 档本地 WAV 音效需要可选开启「允许完全访问」？", "a": "像素橘猫动画、Cream Desk 双主题、本地词典联想与系统键音无需开启完全访问即可完整使用；可选开启完全访问仅因 iOS 系统限制，用于允许键盘扩展播放本机内置的 3 档 WAV 音效（麻将红轴 / 机械青轴 / 猫呼噜）。开启后依然坚持纯离线 · 无网络请求，零上传、零追踪。"},
+                {"q": "打字时怎么快速切换 3 档音效？", "a": "直接轻点键盘左上角的音效胶囊即可在麻将红轴（Mahjong Thock）、机械青轴（Blue Clicky）与猫呼噜（Soft Purr）之间一键切换，无需离开当前聊天或笔记应用。"},
+                {"q": "如何避免第三方键盘在 iOS 上闪退回系统键盘？", "a": "咔哒爪专门将键盘扩展内存控制在约 32 MB 轻快水位以防止被系统强杀；若系统升级后偶发切回默认键盘，轻点地球键切回即可。"},
+                {"q": "换新 iPhone 后如何恢复已购买的咔哒爪？", "a": "使用原购买时的同一个 Apple 账户登录 App Store 重新下载即可免费恢复，一次性买断、无订阅无二次收费。"},
+            ],
+        },
     }
 
-    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip"):
+    for app_key in ("dueswap", "datemap", "oncehad", "mistatlas", "cabinreel", "pacepip", "clackpaw"):
         app = site["apps"][app_key]
-        app_effective_date = "2027-01-01" if app_key == "pacepip" else effective_date
+        app_effective_date = "2027-01-01" if app_key in ("pacepip", "clackpaw") else effective_date
         tool_entry = tool_links.get(app_key)
         zh_t, en_t, t_path = tool_entry if tool_entry else ("浏览免费工具", "Free Web Tools", "/tools/")
 
@@ -1104,6 +1129,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     summary_tldr_zh = f"{esc(loc['name'])} 默认纯本机存储、零账号注册、零广告、零第三方追踪 SDK（符合 App Store <strong>Data Not Collected</strong> 口径）：Apple 原生 iCloud 私有同步<strong>默认关闭</strong>且关闭状态下零任何网络访问；仅在你手动开启后经 <strong>Apple CloudKit Private Database</strong> 加密存于个人 iCloud 私有空间，<strong>开发者无法读取、收集、访问、分析或共享任何用户数据</strong>。"
                 elif app_key == "pacepip":
                     summary_tldr_zh = f"{esc(loc['name'])} 采用 100% 纯本机离线架构（App Store 隐私标签：<strong>Data Not Collected</strong>）：仅在授权后本机只读 Apple 健康步数（<code>stepCount</code>）、跑步训练与可选步行/跑步距离（<code>distanceWalkingRunning</code>），<strong>绝不上传、不写入 iCloud / CloudKit、不出售或共享</strong>任何个人与健康数据，零账号、零广告、零第三方 SDK。"
+                elif app_key == "clackpaw":
+                    summary_tldr_zh = f"{esc(loc['name'])} 严格坚持 <strong>纯离线 · 无网络请求</strong>（App Store 隐私标签：<strong>Data Not Collected</strong>）：像素猫动画、本地词典联想与系统键音无需开启完全访问即可完整使用；可选开启完全访问仅用于让 iOS 播放本地内置 WAV 音效，依然<strong>零联网、零击键记录、零上传、零追踪</strong>。"
                 else:
                     summary_tldr_zh = f"{esc(loc['name'])} 采用纯本机离线架构：<strong>不收集、不上传、不出售</strong>你的任何个人数据，零账号注册、零广告、零第三方统计或广告追踪 SDK。"
                 if app_key == "mistatlas":
@@ -1148,10 +1175,19 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                         <li>步豆绝不申请写入 Apple 健康权限，健康数据仅留存本机 App Group（供主 App 与步豆桌面/锁屏小组件本机共享），<strong>绝不写入 iCloud / CloudKit，绝不上传开发者服务器，绝不用于广告或数据挖掘</strong>；卸载 App 即彻底清空本机数据。</li>
                       </ul>
                     """
+                elif app_key == "clackpaw":
+                    extra_tile_sec_zh = """
+                      <h2>3. 纯离线 · 无网络请求与「允许完全访问」透明说明</h2>
+                      <ul>
+                        <li><strong>无需完全访问即可完整使用核心体验</strong>：像素橘猫动画、Cream Desk 浅/深双主题、本地词典联想、短语/颜文字快捷条与系统键音均无需开启「允许完全访问」。</li>
+                        <li><strong>可选开启完全访问的唯一用途</strong>：仅因 iOS 系统架构要求，用于允许键盘扩展播放本机内置的 3 档 WAV 音效（麻将红轴 Mahjong Thock / 机械青轴 Blue Clicky / 猫呼噜 Soft Purr）。</li>
+                        <li><strong>零联网与零击键记录</strong>：无论是否开启完全访问，咔哒爪均不发起任何网络请求、不记录也不上传任何输入文本、不集成任何第三方统计或广告 SDK；主题与短语设置仅保存在本机 <code>UserDefaults</code> / App Group 容器中，卸载即清空。</li>
+                      </ul>
+                    """
                 else:
                     extra_tile_sec_zh = ""
-                iap_num_zh = "4" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip") else "3"
-                contact_num_zh = "5" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip") else "4"
+                iap_num_zh = "4" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip", "clackpaw") else "3"
+                contact_num_zh = "5" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip", "clackpaw") else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -1211,6 +1247,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                     summary_tldr_en = f"{esc(loc['name'])} is local-first by default with zero accounts, zero ads, and zero third-party tracking SDKs (App Store <strong>Data Not Collected</strong>): optional Apple iCloud private sync is <strong>off by default</strong> with zero network traffic while off; when manually enabled, records sync strictly through your own encrypted <strong>Apple CloudKit Private Database</strong>, where <strong>the developer can never read, collect, access, analyze, or share your data</strong>."
                 elif app_key == "pacepip":
                     summary_tldr_en = f"{esc(loc['name'])} is 100% offline and on-device (App Store Privacy Label: <strong>Data Not Collected</strong>): read-only local Apple Health access for Step Count (<code>stepCount</code>), running Workouts, and optional Walking + Running Distance (<code>distanceWalkingRunning</code>). We <strong>never collect, upload, write to iCloud/CloudKit, sell, or share</strong> any personal or health data — zero accounts, zero ads, and zero third-party SDKs."
+                elif app_key == "clackpaw":
+                    summary_tldr_en = f"{esc(loc['name'])} is <strong>100% Offline · No Network Requests</strong> (App Store Privacy Label: <strong>Data Not Collected</strong>): pixel cat animations, local dictionary suggestions, and system key clicks work without Allow Full Access; optional Allow Full Access is used solely so iOS allows playback of locally bundled WAV sounds — still <strong>zero network requests, zero keystroke logging, zero uploads, and zero tracking</strong>."
                 else:
                     summary_tldr_en = f"{esc(loc['name'])} is built on a strict offline-first, on-device architecture: we <strong>do not collect, upload, or sell</strong> your personal data. Zero accounts, zero ads, and zero third-party tracking SDKs."
                 if app_key == "mistatlas":
@@ -1255,10 +1293,19 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
                         <li>PacePip never requests write permission to Apple Health. All readings remain inside your iPhone's local App Group container (shared solely between PacePip and its own Home Screen / Lock Screen widgets), are <strong>never written to iCloud or CloudKit, never uploaded to any developer server, and never used for advertising or data mining</strong>. Uninstalling PacePip permanently deletes all local app data.</li>
                       </ul>
                     """
+                elif app_key == "clackpaw":
+                    extra_tile_sec_en = """
+                      <h2>3. 100% Offline · No Network Requests &amp; Allow Full Access Transparency</h2>
+                      <ul>
+                        <li><strong>Works Without Allow Full Access</strong>: pixel tabby cat animations, Cream Desk light &amp; dark themes, local dictionary suggestions, quick phrases/kaomoji, and standard iOS key clicks all work without turning on Allow Full Access.</li>
+                        <li><strong>Sole Purpose of Optional Allow Full Access</strong>: required only by iOS so the keyboard extension can play its 3 locally bundled WAV sound profiles (Mahjong Thock, Blue Clicky, Soft Purr).</li>
+                        <li><strong>Zero Network Calls &amp; Zero Keystroke Logging</strong>: whether Allow Full Access is off or on, ClackPaw makes zero network requests, never logs or uploads what you type, and embeds zero analytics or ad SDKs. Preferences stay strictly in local <code>UserDefaults</code> / App Group storage and are removed when uninstalled.</li>
+                      </ul>
+                    """
                 else:
                     extra_tile_sec_en = ""
-                iap_num_en = "4" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip") else "3"
-                contact_num_en = "5" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip") else "4"
+                iap_num_en = "4" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip", "clackpaw") else "3"
+                contact_num_en = "5" if app_key in ("mistatlas", "cabinreel", "dueswap", "pacepip", "clackpaw") else "4"
                 priv_body = f"""
                 <div class="container-narrow">
                   {bc_p_html}
@@ -3011,6 +3058,8 @@ def build_pillar_guides(
         "oncehad": ("打开日均成本计算器", "Open Cost-Per-Day Calculator"),
         "mistatlas": ("打开旅行探索面积计算器", "Open Exploration Calculator"),
         "cabinreel": ("打开 CarPlay 驻车视频自查", "Open CarPlay Video Checker"),
+        "pacepip": ("浏览全部免费在线工具", "Browse All Free Web Tools"),
+        "clackpaw": ("浏览全部免费在线工具", "Browse All Free Web Tools"),
     }
 
     for pg in pillar_guides:
@@ -3062,6 +3111,14 @@ def build_pillar_guides(
             zh_t, en_t = tool_labels[app_key]
             extra_cta = (zh_t if is_zh else en_t, f"{prefix}{pg['tool_path']}")
 
+            related_sec_html = ""
+            if rel_cards:
+                related_sec_html = f"""
+                <section>
+                  <h2>{'相关专题指南' if is_zh else 'Related Deep-Dive Guides'}</h2>
+                  <div class="related-grid">{rel_cards}</div>
+                </section>"""
+
             body = f"""
             <div class="container-narrow">
               {bc_html}
@@ -3088,11 +3145,7 @@ def build_pillar_guides(
                 {faq_block}
 
                 {app_cta_box(site, app_key, lang, extra_cta)}
-
-                <section>
-                  <h2>{'相关专题指南' if is_zh else 'Related Deep-Dive Guides'}</h2>
-                  <div class="related-grid">{rel_cards}</div>
-                </section>
+                {related_sec_html}
               </article>
             </div>
             """
@@ -3229,10 +3282,10 @@ Sitemap: {domain}/sitemap.xml
         "## Official Apps",
         f"- [DueSwap / 换新记 (v1.4.0)]({domain}/dueswap/): Local-first home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), optional Apple native iCloud private sync (Pro, off by default via Apple CloudKit Private Database — zero developer access, App Store Data Not Collected) + .dueswap ZIP photo-archive backup (100% compatible with legacy JSON), warm-paper industrial shopping receipt long-image export, usage-count (+1 mapped to 20-segment gauge) & one-time fixed expiry dates, 30-second scene starter packs, instant home search & sorting, undoable one-tap device-group batch swap, 3-step NFC sticker tap-to-swap guide, long-press notification actions with same-day bundling & weekend follow-ups, Room & Member tags, Seasonal Pause / Hibernation switch, 1–2 on-device part photos + direct refill URLs & swap notes, adaptive cycle hints from last 3 swaps, 12-month Stats ledger (actual paid price & notes + OLED total + 90-day mechanical cashflow ruler), Siri & Shortcuts voice logging, 4 industrial finishes, interactive Home & Lock Screen widgets. One-time Pro unlock, no subscription.",
         f"- [DateMap / 月览日历 (v1.34)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, lunar dates & public holiday/workday badges, on-device two-way Apple Calendar & Reminders sync via EventKit, per-event strong alarm toggle. One-time Pro unlock, no subscription.",
-        f"- [OnceHad / 数码收藏盒 (v1.0.3)]({domain}/oncehad/): Offline personal archive & timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,400+ offline model spec catalog, real daily ownership cost analytics, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore. One-time Pro unlock, no subscription.",
+        f"- [OnceHad / 数码收藏盒 (v1.1.0)]({domain}/oncehad/): Offline personal archive & automatic cost-per-day timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). 3,600+ offline model spec catalog, automatic daily ownership cost timelines, watermark-free HD timeline posters, Home Screen widgets, 100% local backup & restore. One-time Pro unlock, no subscription.",
         f"- [MistAtlas / 迷雾图志 (iOS 1.0)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561). Free default skin: Pixel Realm (像素大陆); MistAtlas Pro unlocks 3 collector vector skins: Parchment Atlas (羊皮纸图志), Cyber Neon (赛博霓虹), and Ink Scroll (水墨长卷). Real-time fog clearing and personal exploration tracking while using the app (foreground When In Use location only; pauses automatically when the screen locks), explored area (km²), distance (km), regional achievements, and theme-synced Small & Medium WidgetKit widgets. All WGS-84 footprints stay strictly in on-device local storage with zero accounts/developer servers/ads; base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: Free with Pixel Realm; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing.",
-        f"- [CabinReel / 驻车影院 (v1.0 launching soon)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (App Store ID: 6853921913, https://apps.apple.com/app/id6853921913 — v1.0 launching soon; BYOC — zero built-in movies or broadcast feeds). Free local MP4/MOV import; Pro unlocks direct private NAS access (WebDAV, SMB, Emby including Synology & ZSpace), personal M3U playlists, and resume memory via subscription with free trial or one-time lifetime unlock (see App Store for local pricing). Automatically falls back to CarPlay audio-only Now Playing when driving or on audio-only head units; NAS credentials stay strictly inside iOS Keychain.",
-        f"- [ClackPaw / 咔哒爪 (iOS 1.0)]({domain}/clackpaw/): Creamy retro mechanical-style, 100% offline pixel cat iOS keyboard ($4.99 / ¥12 one-time purchase, no subscriptions, no ads). Features 3 locally bundled sound profiles (Mahjong Red, Crisp Blue, Cat Purr), pixel cat animations, local dictionary suggestions, and a kaomoji phrase bar, with zero keystroke logging, zero network requests, and zero third-party SDKs (Data Not Collected).",
+        f"- [CabinReel / 驻车影院 (v1.2.0)]({domain}/cabinreel/): Official iOS 26.4+ CarPlay parked (P gear) video player for your own media (App Store ID: 6853921913, https://apps.apple.com/app/id6853921913; BYOC — zero built-in movies or broadcast feeds, plus a built-in 15s test clip). Direct Plex, Emby, WebDAV & SMB private NAS access (Synology & ZSpace), cinema-grade 4K/HDR & multi-season poster walls, Wi-Fi QR browser drag-and-drop MKV transfer & USB drive offline caching, anti-glare car subtitles (±0.5s sync, aspect fill, vocal boost, nap timer), encrypted cross-device backup, and automatic CarPlay audio-only Now Playing fallback when driving or on audio-only head units; credentials stay strictly inside iOS Keychain.",
+        f"- [ClackPaw / 咔哒爪 (iOS 1.0)]({domain}/clackpaw/): Creamy retro mechanical-style, 100% Offline · No Network Requests pixel tabby cat iOS keyboard (App Store ID: 6854959968, https://apps.apple.com/app/id6854959968; one-time purchase, no subscriptions, no ads — see App Store for local pricing). Cream Desk light & dark sculpted keycaps, real-time paw-tapping orange tabby cat with combo hearts & music notes, top-left capsule switching 3 locally bundled WAV profiles (Mahjong Thock, Blue Clicky, Soft Purr), quick phrase & kaomoji bar, lean 32 MB memory footprint. Pixel cat animations, local dictionary suggestions, and system key clicks work without Allow Full Access; optional Allow Full Access is used solely for local WAV playback with zero network requests and zero keystroke logging (Data Not Collected).",
         f"- [PacePip / 步豆 (v1.0)]({domain}/pacepip/): iPhone-only 16-bit retro handheld pixel step pet & interactive Home Screen widget (App Store ID: 6854959606, https://apps.apple.com/app/id6854959606). Zero smartwatch dependency, 6 day/night pixel animations, iOS 17+ interactive Home Screen widgets (Feed & Pet via AppIntent), 2-step adoption & widget guide, 8-bit audio & haptics, custom step goal + 7-day streak & optional local reminders, 600 km running shoe durability card (initial/manual mileage & optional walking distance), 4 Pro retro shell themes synced to widgets, and one-tap pixel recap share cards. 100% on-device read-only Apple Health (stepCount, running Workouts, optional distanceWalkingRunning), Data Not Collected, never written to iCloud, optional one-time Lifetime Pro with zero subscriptions or ads.",
         "",
         "## Official Support & Privacy Policies",
@@ -3350,7 +3403,6 @@ def main() -> None:
     build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
     build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
     build_support_and_privacy_pages(site, sitemap_urls)
-    build_clackpaw_legal_pages(site, sitemap_urls)
     build_tool_pages(site, sitemap_urls)
     build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
     build_pillar_guides(site, pillar_guides, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)

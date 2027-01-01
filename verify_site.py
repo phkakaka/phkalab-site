@@ -189,6 +189,30 @@ PACEPIP_COMPLIANCE_FORBIDDEN = [
     "同步到 icloud",
 ]
 
+CLACKPAW_COMPLIANCE_FORBIDDEN = [
+    # Third-party switch / peripheral trademarks
+    "cherry mx",
+    "gateron",
+    "kailh",
+    "holy panda",
+    "topre",
+    "hhkb",
+    "logitech",
+    "apple magic keyboard",
+    "magic keyboard",
+    # Forbidden permission phrasing
+    "zero permissions",
+    "零权限",
+    # Absolute claims & hardcoded prices
+    "$4.99",
+    "¥18",
+    "¥12",
+    "最安全",
+    "第一",
+    "限时特惠",
+    "永久免费",
+]
+
 
 def check_forbidden(text: str, rel_path: str) -> list[str]:
     low = text.lower()
@@ -210,7 +234,7 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         for term in NON_MISTATLAS_PRICE_FORBIDDEN:
             if term.lower() in low:
                 hits.append(f"{rel_path}: forbidden promo price '{term}'")
-    if "oncehad" in rel_path.lower() or "device-cost-per-day" in rel_path.lower():
+    if "oncehad" in rel_path.lower() or "device-cost-per-day" in rel_path.lower() or "best-cost-per-day-gadget-tracker-ios" in rel_path.lower():
         for term in ONCEHAD_SCOPE_FORBIDDEN:
             if term.lower() in low:
                 hits.append(f"{rel_path}: OnceHad scope forbidden term '{term}'")
@@ -225,10 +249,14 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         for term in ("offline-first", "离线优先", "zero subscriptions", "零订阅"):
             if term in low:
                 hits.append(f"{rel_path}: CabinReel pillar forbidden term '{term}'")
-    if "pacepip" in rel_path.lower():
+    if "pacepip" in rel_path.lower() or "best-iphone-step-pet-shoe-tracker-apps" in rel_path.lower():
         for term in PACEPIP_COMPLIANCE_FORBIDDEN:
             if term in low:
                 hits.append(f"{rel_path}: PacePip compliance forbidden term '{term}'")
+    if "clackpaw" in rel_path.lower() or "best-offline-mechanical-keyboard-apps-ios" in rel_path.lower():
+        for term in CLACKPAW_COMPLIANCE_FORBIDDEN:
+            if term in low:
+                hits.append(f"{rel_path}: ClackPaw compliance forbidden term '{term}'")
     return hits
 
 
@@ -275,6 +303,7 @@ def main() -> int:
         "icon-mistatlas.png",
         "icon-cabinreel.png",
         "icon-pacepip.png",
+        "icon-clackpaw.png",
     ):
         icon_p = DIST / "assets" / "img" / icon_name
         if not icon_p.exists():
@@ -345,12 +374,12 @@ def main() -> int:
     for priv_rel, reqs in (
         ("cabinreel/privacy/index.html", ("BYOC", "Keychain")),
         ("zh/cabinreel/privacy/index.html", ("BYOC", "钥匙串")),
-        ("clackpaw/index.html", ("$4.99", "Data Not Collected", "/clackpaw/privacy/", "/clackpaw/support/")),
-        ("zh/clackpaw/index.html", ("¥12", "Data Not Collected", "/zh/clackpaw/privacy/", "/zh/clackpaw/support/")),
-        ("clackpaw/privacy/index.html", ("Data Not Collected", "Allow Full Access", "UserDefaults", "phkakaka7@gmail.com")),
-        ("zh/clackpaw/privacy/index.html", ("Data Not Collected", "允许完全访问", "UserDefaults", "phkakaka7@gmail.com")),
-        ("clackpaw/support/index.html", ("$4.99", "Allow Full Access", "phkakaka7@gmail.com", "/clackpaw/privacy/")),
-        ("zh/clackpaw/support/index.html", ("¥12", "允许完全访问", "phkakaka7@gmail.com", "/zh/clackpaw/privacy/")),
+        ("clackpaw/index.html", ("100% Offline", "Mahjong Thock", "32 MB", "Data Not Collected", "/clackpaw/privacy/", "/clackpaw/support/")),
+        ("zh/clackpaw/index.html", ("纯离线", "麻将红轴", "32 MB", "Data Not Collected", "/zh/clackpaw/privacy/", "/zh/clackpaw/support/")),
+        ("clackpaw/privacy/index.html", ("100% Offline", "No Network Requests", "Data Not Collected", "Allow Full Access", "UserDefaults", "2027-01-01", "phkakaka7@gmail.com")),
+        ("zh/clackpaw/privacy/index.html", ("纯离线", "无网络请求", "Data Not Collected", "允许完全访问", "UserDefaults", "2027-01-01", "phkakaka7@gmail.com")),
+        ("clackpaw/support/index.html", ("Allow Full Access", "Mahjong Thock", "32 MB", "phkakaka7@gmail.com", "/clackpaw/privacy/")),
+        ("zh/clackpaw/support/index.html", ("允许完全访问", "麻将红轴", "32 MB", "phkakaka7@gmail.com", "/zh/clackpaw/privacy/")),
         ("pacepip/index.html", ("600 km", "AppIntent", "/pacepip/privacy/", "/pacepip/support/")),
         ("zh/pacepip/index.html", ("600 km", "AppIntent", "/zh/pacepip/privacy/", "/zh/pacepip/support/")),
         ("pacepip/privacy/index.html", ("Data Not Collected", "HKQuantityTypeIdentifierStepCount", "HKQuantityTypeIdentifierDistanceWalkingRunning", "UNUserNotificationCenter", "2027-01-01", "phkakaka7@gmail.com")),
@@ -410,12 +439,25 @@ def main() -> int:
                     same_as = parsed.get("sameAs", [])
                     if "https://apps.apple.com/app/id6853920561" not in same_as or "https://phkalab.com/mistatlas/" not in same_as:
                         errors.append(f"{rel}: MistAtlas SoftwareApplication sameAs missing required URLs")
+                if rel in ("oncehad/index.html", "zh/oncehad/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("softwareVersion") != "1.1.0":
+                        errors.append(f"{rel}: expected OnceHad softwareVersion 1.1.0, got {parsed.get('softwareVersion')}")
                 if rel in ("cabinreel/index.html", "zh/cabinreel/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("softwareVersion") != "1.2.0":
+                        errors.append(f"{rel}: expected CabinReel softwareVersion 1.2.0, got {parsed.get('softwareVersion')}")
                     if parsed.get("downloadUrl") != "https://apps.apple.com/app/id6853921913":
                         errors.append(f"{rel}: expected CabinReel downloadUrl id6853921913")
                     same_as = parsed.get("sameAs", [])
                     if "https://apps.apple.com/app/id6853921913" not in same_as or "https://phkalab.com/cabinreel/" not in same_as:
                         errors.append(f"{rel}: CabinReel SoftwareApplication sameAs missing required URLs")
+                if rel in ("clackpaw/index.html", "zh/clackpaw/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("softwareVersion") != "1.0":
+                        errors.append(f"{rel}: expected ClackPaw softwareVersion 1.0, got {parsed.get('softwareVersion')}")
+                    if parsed.get("downloadUrl") != "https://apps.apple.com/app/id6854959968":
+                        errors.append(f"{rel}: expected ClackPaw downloadUrl id6854959968")
+                    same_as = parsed.get("sameAs", [])
+                    if "https://apps.apple.com/app/id6854959968" not in same_as or "https://phkalab.com/clackpaw/" not in same_as:
+                        errors.append(f"{rel}: ClackPaw SoftwareApplication sameAs missing required URLs")
                 if rel in ("pacepip/index.html", "zh/pacepip/index.html") and parsed.get("@type") == "SoftwareApplication":
                     if parsed.get("softwareVersion") != "1.0":
                         errors.append(f"{rel}: expected PacePip softwareVersion 1.0, got {parsed.get('softwareVersion')}")
@@ -517,6 +559,12 @@ def main() -> int:
         "/zh/guides/best-fog-of-war-exploration-map-apps-ios/",
         "/guides/home-consumables-replacement-schedule-tracker-guide/",
         "/zh/guides/home-consumables-replacement-schedule-tracker-guide/",
+        "/guides/best-cost-per-day-gadget-tracker-ios/",
+        "/zh/guides/best-cost-per-day-gadget-tracker-ios/",
+        "/guides/best-iphone-step-pet-shoe-tracker-apps/",
+        "/zh/guides/best-iphone-step-pet-shoe-tracker-apps/",
+        "/guides/best-offline-mechanical-keyboard-apps-ios/",
+        "/zh/guides/best-offline-mechanical-keyboard-apps-ios/",
         "/guides/mistatlas/four-original-game-inspired-map-themes/",
         "/zh/guides/mistatlas/citywalk-route-planning-and-fog-clearing/",
         "/guides/cabinreel/ev-charging-wait-parked-carplay-video-guide/",
@@ -539,6 +587,7 @@ def main() -> int:
         "/assets/img/icon-mistatlas.png",
         "/assets/img/icon-cabinreel.png",
         "/assets/img/icon-pacepip.png",
+        "/assets/img/icon-clackpaw.png",
     ]
     if indexnow_key:
         smoke_paths.append(f"/{indexnow_key}.txt")

@@ -375,5 +375,320 @@
         {"q": "换新记是买断制还是订阅制？数据会上传云端吗？", "a": "核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显为准）；默认纯本机存储、关闭态零网络访问，支持 .dueswap 含照片打包备份及可选 Apple 原生 iCloud 私有同步（默认关闭，仅存个人私有空间，开发者无法读取），零账号零广告。"}
       ]
     }
+  },
+  {
+    "slug": "best-cost-per-day-gadget-tracker-ios",
+    "app_key": "oncehad",
+    "tool_path": "/tools/device-cost-per-day-calculator/",
+    "en": {
+      "badge": "Pillar Comparison · Cost-Per-Day Tech Archive",
+      "title": "Best Cost-Per-Day & Tech Inventory Apps for iPhone (2027 Guide)",
+      "description": "Objective 2027 comparison of Notion templates, spreadsheets, generic inventory lists, and OnceHad for tracking phones, earbuds, and smartwatches with automatic daily ownership cost and 3,600+ offline specs.",
+      "tldr": "Tracking the real cost per day of your phones, earbuds, and smartwatches reveals which upgrades deliver true long-term value. While spreadsheets and Notion templates require manual formula maintenance and spec entry, an offline-first iOS archive like OnceHad pairs 3,600+ built-in device specs with automatic daily cost timelines, resale recovery math, Home Screen widgets, and watermark-free HD timeline posters — with zero accounts or subscriptions.",
+      "kpis": [
+        {"label": "Core Formula", "value": "(Price − Resale) ÷ Active Days"},
+        {"label": "Built-In Catalog", "value": "3,600+ Phones, Earbuds & Watches"},
+        {"label": "Privacy & Export", "value": "100% Offline · Watermark-Free HD"}
+      ],
+      "sections": [
+        {
+          "h2": "Comparing 4 Ways to Track Personal Tech & Cost Per Day on iPhone",
+          "p": "Tech enthusiasts and intentional buyers who track every phone, pair of earbuds, and smartwatch they have owned usually choose among four workflows. Below is an objective comparison by approach type:",
+          "table": {
+            "headers": ["Dimension", "1. Spreadsheets (Numbers / Excel)", "2. Notion Templates", "3. Generic Home Inventory Lists", "4. Dedicated Offline Archive (OnceHad)"],
+            "rows": [
+              ["Automatic Cost Per Day", "Manual date & resale formulas", "Requires custom rollups & formulas", "Rarely calculates daily depreciation", "Automatic live cost-per-day timeline with optional resale recovery"],
+              ["Built-In Device Spec Catalog", "None (manual typing)", "None (manual typing)", "None (generic fields)", "3,600+ built-in offline phone, earbud & smartwatch models"],
+              ["Visual Timeline & Sharing", "Plain grid rows", "Database gallery view only", "Basic text list", "Watermark-free 1080×2700 HD timeline posters & Device Spec Cards"],
+              ["iPhone Home Screen Widgets", "Not native for active days", "Limited widget views", "Basic counter only", "Native WidgetKit widgets showing active gear & service days"],
+              ["Offline Privacy & Pricing", "Local or cloud file", "Cloud account required", "Often subscription paywalled", "100% offline on-device + local backup; one-time Pro, no subscription"]
+            ]
+          }
+        },
+        {
+          "h2": "Why Cost Per Day Beats Sticker Price When Upgrading",
+          "p": "A $999 flagship phone kept for 1,200 days and resold for $280 costs roughly $0.60/day, whereas a $599 midrange phone replaced after 400 days with $150 resale costs $1.12/day. Seeing live daily ownership cost across your phones, earbuds, and smartwatches prevents impulse upgrades and highlights which form factors genuinely earn their keep.",
+          "bullets": [
+            "Include trade-in or secondhand resale recovery so retired gear reflects true net ownership cost rather than raw purchase price.",
+            "Compare service lifespans across generations: most smartphones reach their sweet spot around 900–1,400 active days, earbuds around 500–900 days, and smartwatches around 800–1,200 days.",
+            "Use our free browser-based Phone, Earbuds & Smartwatch Cost-Per-Day Calculator to test your own numbers before logging your full timeline."
+          ]
+        },
+        {
+          "h2": "Privacy Boundaries & Local Archiving",
+          "bullets": [
+            "Personal purchase prices, serial notes, and upgrade history belong on your own device — not inside an ad-supported cloud workspace.",
+            "OnceHad stores every record 100% locally on your iPhone with portable local backup export/restore when switching phones, zero user accounts, and zero subscriptions."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "How do you calculate true cost per day for a phone or pair of earbuds?", "a": "Subtract optional resale or trade-in value from your purchase price, then divide by total active days in service: (Purchase Price − Resale Value) ÷ Active Days."},
+        {"q": "Which devices are supported in OnceHad's 3,600+ offline catalog?", "a": "OnceHad focuses specifically on phones, earbuds/headphones, and smartwatches, with automatic spec matching across 3,600+ built-in models plus custom entry for rare classics."},
+        {"q": "Why choose OnceHad over a Notion template or spreadsheet?", "a": "OnceHad removes manual formula setup and spec entry, displays live service days on native iPhone Home Screen widgets, exports watermark-free 1080×2700 timeline posters, and works 100% offline with no cloud account."},
+        {"q": "Are exported timeline posters watermark-free?", "a": "Yes. OnceHad exports crisp high-resolution timeline posters and spec cards without intrusive watermarks."},
+        {"q": "Is OnceHad a subscription app?", "a": "No. OnceHad offers a free core experience and a single one-time Pro unlock with zero subscriptions and zero ads (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "badge": "王牌对比指南 · 数码日均成本档案",
+      "title": "2027 iPhone 个人数码档案与日均持有成本工具对比：表格、Notion 与数码收藏盒（OnceHad）",
+      "description": "客观对比电子表格、Notion 模板、通用清单与数码收藏盒（OnceHad）在记录历代手机、耳机与电子手表、自动核算日均持有成本与导出无水印时间线海报上的差异。",
+      "tldr": "算清每一台手机、耳机与电子手表的真实日均持有成本，是告别冲动换机的最佳方法。相比需要手写公式与手工录入参数的电子表格或 Notion 模板，纯本机离线的数码收藏盒（OnceHad）内置 3,600+ 款机型参数库，自动生成日均持有成本时间线、桌面服役天数小组件与无水印高清海报，零账号、无订阅。",
+      "kpis": [
+        {"label": "核心公式", "value": "(入手价 − 残值) ÷ 服役天数"},
+        {"label": "内置机型库", "value": "3,600+ 手机 / 耳机 / 手表"},
+        {"label": "隐私与导出", "value": "纯本机离线 · 无水印高清海报"}
+      ],
+      "sections": [
+        {
+          "h2": "四类个人数码与日均成本记录方案横向对比",
+          "p": "想把用过的手机、耳机和电子手表整理成清晰的换机时间线并算出真实日均成本，常见方案各有取舍：",
+          "table": {
+            "headers": ["对比维度", "1. 电子表格（Numbers / Excel）", "2. Notion 模板", "3. 通用物品清单 App", "4. 专属离线数码档案（数码收藏盒 OnceHad）"],
+            "rows": [
+              ["自动日均持有成本", "需手写日期与折旧公式", "需自建公式与 Rollup 视图", "极少内置二手残值折算", "自动实时核算日均持有成本时间线与残值回血"],
+              ["内置机型参数库", "无（逐条手工查参数）", "无（手工录入）", "无（仅通用备注栏）", "内置 3,600+ 款手机、耳机与电子手表离线参数自动匹配"],
+              ["换机时间线海报", "纯表格行，难以直出分享", "仅看板视图，截图不精致", "基础文字清单", "一键导出 1080×2700 高清无水印时间线海报与参数卡"],
+              ["iPhone 桌面小组件", "无原生服役天数小组件", "组件样式有限", "基础计数卡片", "原生桌面小组件实时展示现役设备与服役天数"],
+              ["隐私与付费模式", "本地或云盘文件", "需云端账号登录", "多为订阅付费墙", "纯本机离线 + 本地文件备份；核心免费，一次性买断无订阅"]
+            ]
+          }
+        },
+        {
+          "h2": "为什么看「日均持有成本」比看首发标价更理性",
+          "p": "一台 7,999 元的旗舰手机稳定服役 1,200 天后二手回血 2,200 元，真实日均仅约 4.8 元；而一台 3,999 元的中端机用满 400 天就换掉且残值 1,000 元，日均高达 7.5 元。把入手价、服役天数与二手残值连成时间线，哪台设备最值一目了然。",
+          "bullets": [
+            "退役设备务必填上实际二手出掉或官方折抵价格，才能还原真实的净持有成本。",
+            "横向对比不同品类的常见回本周期：主力手机通常在 900–1,400 天进入高性价比区间，蓝牙耳机约 500–900 天，电子手表约 800–1,200 天。",
+            "可以先用本站免费的「手机 / 耳机 / 手表日均持有成本计算器」在线试算你当前主力机的日均开销。"
+          ]
+        },
+        {
+          "h2": "纯本机离线隐私边界",
+          "bullets": [
+            "购买价格、换机年份与个人备注属于敏感消费档案，无需上传到云端或登录第三方账号。",
+            "数码收藏盒 100% 运行在你的 iPhone 本机，支持本地备份文件导出与换机恢复，无广告、无订阅。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "手机、耳机和电子手表的真实日均持有成本怎么算？", "a": "公式为：（入手价 − 可选二手残值）÷ 实际服役天数。仍在使用的现役设备按入手至今的天数动态递减。"},
+        {"q": "数码收藏盒内置的 3,600+ 机型库覆盖哪些设备？", "a": "专注覆盖手机、耳机与电子手表三类随身数码设备，选定型号即可自动匹配核心规格，也支持自定义录入经典老机型。"},
+        {"q": "相比 Notion 模板或电子表格，数码收藏盒的核心优势是什么？", "a": "免去手写公式与手工查参数，支持原生 iPhone 桌面服役天数小组件、无水印 1080×2700 换机海报一键导出，且纯本机离线无需账号。"},
+        {"q": "导出的换机时间线海报会有水印吗？", "a": "不会，支持高清无水印导出时间线海报与设备规格卡片。"},
+        {"q": "数码收藏盒是订阅制还是买断制？", "a": "核心功能免费体验，一次性买断、无订阅、无广告（以 App Store 当地页面实显为准）。"}
+      ]
+    }
+  },
+  {
+    "slug": "best-iphone-step-pet-shoe-tracker-apps",
+    "app_key": "pacepip",
+    "tool_path": "/tools/",
+    "en": {
+      "badge": "Pillar Comparison · iPhone Step Pet & Shoe Mileage",
+      "title": "Best iPhone Step Pet & Running Shoe Mileage Apps Without a Smartwatch (2027 Guide)",
+      "description": "Objective 2027 comparison of built-in iOS Health, subscription gamified step trackers, running-shoe log apps, and PacePip — covering zero smartwatch dependency, interactive iOS 17+ Home Screen widgets, 600 km shoe cards, and offline HealthKit privacy.",
+      "tldr": "You do not need a smartwatch or a recurring subscription to turn daily walking into a joyful habit while tracking running shoe mileage. Compared with plain step counters or cloud-heavy social step games, PacePip runs 100% on-device via read-only Apple Health, lets you feed and pat a 16-bit retro pixel pet directly on iOS 17+ interactive Home Screen widgets, and includes a 600 km running shoe durability card with a one-time Lifetime Pro option.",
+      "kpis": [
+        {"label": "Hardware Needed", "value": "iPhone Only · Zero Smartwatch"},
+        {"label": "Widget Interaction", "value": "iOS 17+ Feed & Pet on Home Screen"},
+        {"label": "Privacy Standard", "value": "Read-Only HealthKit · Data Not Collected"}
+      ],
+      "sections": [
+        {
+          "h2": "Comparing 4 iPhone Step Motivation & Running Shoe Mileage Setups",
+          "p": "Walkers and everyday runners who carry only an iPhone generally evaluate four app categories. Below is a clear, objective breakdown:",
+          "table": {
+            "headers": ["Dimension", "1. Built-In Apple Health", "2. Subscription Social Step Games", "3. Dedicated Running Log Apps", "4. Retro Pixel Step Pet + Shoe Card (PacePip)"],
+            "rows": [
+              ["No Smartwatch Needed", "Yes (iPhone motion sensor)", "Yes", "Often tuned for GPS watches", "Yes — 100% iPhone-only via read-only Apple Health"],
+              ["Interactive Home Screen Widget", "No pet interaction", "Usually static counters", "Basic distance widget", "iOS 17+ AppIntent widget: tap Feed & Pet right on Home Screen"],
+              ["Running Shoe Mileage Card", "Not supported", "Not supported", "Manual or account-synced", "Built-in 600 km durability card (initial/manual mileage + optional walking distance)"],
+              ["Visual & Tactile Feedback", "Standard charts", "Heavy 3D / ad-driven UI", "Data-dense tables", "16-bit retro handheld pet, 6 day/night moods, 8-bit audio & haptics, 4 Pro shells"],
+              ["Health Data Privacy & Pricing", "On-device / iCloud, free", "Cloud account + monthly sub / ads", "Account + recurring Pro fee", "100% on-device, never written to iCloud, Data Not Collected; one-time Lifetime Pro"]
+            ]
+          }
+        },
+        {
+          "h2": "How iPhone-Only Step Pets & 600 km Shoe Tracking Work Together",
+          "p": "Most step counters sit forgotten in a folder after week two, while most running logs ignore daily walking wear on your everyday trainers. Combining a tactile pocket pet with a clean 600 km durability bar keeps both habits effortless:",
+          "bullets": [
+            "Interactive Home Screen presence: feeding and patting your 16-bit pixel companion right from the Home Screen creates a 2-second daily check-in loop without opening an app.",
+            "Custom daily step goals (3,000–20,000 steps) and a 7-day pixel streak bar adapt to commuting days, rest days, and active weekends.",
+            "Flexible 600 km shoe tracking: auto-captures running workouts from Apple Health while letting you enter starting mileage for already-worn pairs, add manual adjustments, or optionally include daily walking distance."
+          ]
+        },
+        {
+          "h2": "HealthKit Privacy Boundaries (Data Not Collected)",
+          "bullets": [
+            "PacePip requests strictly read-only Apple Health access (Step Count, Running Workouts, and optional Walking + Running Distance) and never asks for write permissions.",
+            "All readings stay strictly on your iPhone inside a local App Group container — zero accounts, zero cloud servers, never written to iCloud, and zero ad or analytics SDKs."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can I track daily steps and raise a pixel pet with only an iPhone?", "a": "Yes. PacePip reads your iPhone's built-in Apple Health step count locally with zero smartwatch required."},
+        {"q": "Can I interact with the pixel pet directly on my iPhone Home Screen?", "a": "Yes. On iOS 17+, PacePip's interactive AppIntent Home Screen widgets let you tap Feed or Pet directly on the Small or Medium widget without launching the app."},
+        {"q": "How do I track mileage on a pair of running shoes I already wore before installing?", "a": "Open the Shoes tab, tap Edit on your pair, and enter its initial mileage. You can also add manual runs or toggle optional walking distance inclusion alongside automatic Apple Health workout capture."},
+        {"q": "Does PacePip upload my Apple Health data or sync it to iCloud?", "a": "Never. PacePip processes all HealthKit readings 100% on-device with zero developer servers, never writes to iCloud, and declares Data Not Collected on the App Store."},
+        {"q": "Is PacePip a subscription app?", "a": "No. PacePip has zero subscriptions and zero ads, with an optional one-time Lifetime Pro unlock (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "badge": "王牌对比指南 · 纯 iPhone 计步宠物与跑鞋里程",
+      "title": "2027 无需智能手表的 iPhone 计步宠物与跑鞋里程 App 对比指南",
+      "description": "客观对比系统健康、订阅制社交计步游戏、专业跑步日志与步豆（PacePip）：零智能手表依赖、iOS 17+ 主屏幕交互小组件一键喂豆摸头、600 km 跑鞋耐久副卡与纯本机健康隐私。",
+      "tldr": "不想戴智能手表、也不想被按月订阅和社交排行榜绑架？相比纯数字计步器或云端账号制计步游戏，步豆（PacePip）纯本机只读 Apple 健康步数，支持在 iOS 17+ 主屏幕交互小组件直接喂豆摸头养 16-bit 复古掌机像素宠，并内置 600 km 跑鞋耐久副卡，不上传云端、不入 iCloud、一次性终身买断无订阅。",
+      "kpis": [
+        {"label": "硬件门槛", "value": "纯 iPhone · 零智能手表依赖"},
+        {"label": "桌面交互", "value": "iOS 17+ 桌面一键喂豆摸头"},
+        {"label": "健康隐私", "value": "只读 HealthKit · Data Not Collected"}
+      ],
+      "sections": [
+        {
+          "h2": "四类 iPhone 计步激励与跑鞋里程方案横向对比",
+          "p": "只带 iPhone 日常散步或慢跑的用户，通常会在以下四类工具之间做选择：",
+          "table": {
+            "headers": ["对比维度", "1. 系统自带 Apple 健康", "2. 订阅制社交计步游戏", "3. 专业跑步数据日志", "4. 复古像素计步宠 + 跑鞋副卡（步豆 PacePip）"],
+            "rows": [
+              ["零智能手表依赖", "支持（iPhone 本机计步）", "支持", "偏重外接运动手表", "完全支持，纯 iPhone 本机只读 Apple 健康"],
+              ["主屏幕交互小组件", "无宠物互动", "多为静态数字展示", "基础里程卡片", "iOS 17+ AppIntent 交互组件：桌面直接点喂豆与摸头"],
+              ["跑鞋里程耐久卡", "不支持", "不支持", "需登账号或手动维护", "内置 600 km 耐久副卡（支持初始里程、手补与可选步行距离）"],
+              ["手感与反馈设计", "标准统计图表", "偏重弹窗与广告激励", "密集专业数据表", "16-bit 复古掌机、昼夜 6 态动效、8-bit 音效触感与 4 款 Pro 外壳"],
+              ["健康隐私与付费", "本机 / iCloud，免费", "需注册账号 + 订阅/广告", "需云端账号 + 年费会员", "100% 纯本机、不入 iCloud、Data Not Collected；一次性终身买断"]
+            ]
+          }
+        },
+        {
+          "h2": "为什么「桌面交互像素宠 + 600 km 跑鞋副卡」更容易长期坚持",
+          "p": "大多数计步 App 两周后就被遗忘在文件夹里，而专业跑步软件又往往忽略日常通勤鞋的步行消耗。把 2 秒桌面互动和跑鞋里程合二为一，日常走路立刻有了轻量正反馈：",
+          "bullets": [
+            "无需打开 App：在主屏幕小号或中号组件上点一下「喂豆」或「摸头」，即可完成每日轻互动。",
+            "自定义每日步数目标（3,000–20,000 步）与 7 天像素连击灯带，兼顾通勤日与周末户外节奏。",
+            "600 km 跑鞋耐久副卡自动捕获 Apple 健康跑步训练，同时支持给旧鞋填初始里程、手补距离或按需勾选计入日常步行距离。"
+          ]
+        },
+        {
+          "h2": "Apple 健康隐私边界（Data Not Collected）",
+          "bullets": [
+            "步豆仅在用户主动授权后于本机只读步数（stepCount）、跑步体能训练与可选步行/跑步距离（distanceWalkingRunning），绝不申请写入权限。",
+            "所有健康数据仅留存在你的 iPhone 本机 App Group 容器内，零账号、零开发者服务器、不写入 iCloud / CloudKit、零广告与追踪 SDK。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "没有智能手表，只用 iPhone 能养像素步数宠吗？", "a": "完全可以。步豆直接通过只读 Apple 健康获取 iPhone 本机步数，零智能手表依赖。"},
+        {"q": "桌面小组件真的不用打开 App 就能喂豆和摸头吗？", "a": "是的。依托 iOS 17+ AppIntent 交互式小组件，在主屏幕小号或中号组件上直接轻点即可互动。"},
+        {"q": "已经穿了一段时间的旧跑鞋怎么记录初始里程？", "a": "进入「跑鞋」页点击编辑即可填入初始已跑里程、调整寿命上限、手动补录距离，或按需开启计入日常步行距离。"},
+        {"q": "步豆会把我的健康数据上传云端或写入 iCloud 吗？", "a": "绝不会。所有健康读取均 100% 在本机完成，零开发者服务器、不写入 iCloud，App Store 隐私标签为 Data Not Collected。"},
+        {"q": "步豆是买断制还是订阅制？", "a": "核心功能免费体验，可选一次性终身买断 Pro，无订阅、无广告（以 App Store 当地页面实显为准）。"}
+      ]
+    }
+  },
+  {
+    "slug": "best-offline-mechanical-keyboard-apps-ios",
+    "app_key": "clackpaw",
+    "tool_path": "/tools/",
+    "en": {
+      "badge": "Pillar Comparison · Offline Mechanical Keyboard for iOS",
+      "title": "Best Offline Mechanical Keyboard Apps for iPhone: Tactile Sound, Memory Stability & Privacy Guide (2027)",
+      "description": "Objective 2027 guide comparing standard iOS keyboards, cloud-backed theme keyboards, and offline retro mechanical keyboards like ClackPaw — covering Allow Full Access transparency, 32 MB memory stability, local WAV sound profiles, and Data Not Collected privacy.",
+      "tldr": "Most third-party iPhone theme keyboards suffer from two hidden flaws: cloud keystroke telemetry and frequent iOS memory crashes (jetsam) that snap you back to the default keyboard. An offline-first retro mechanical keyboard like ClackPaw stays around a lean 32 MB memory footprint, runs 100% Offline with No Network Requests (Data Not Collected), offers Cream Desk light/dark sculpted keycaps plus a live paw-tapping pixel tabby cat, and switches 3 locally bundled WAV sound profiles via a top-left capsule.",
+      "kpis": [
+        {"label": "Network Footprint", "value": "100% Offline · No Network Requests"},
+        {"label": "Memory Budget", "value": "~32 MB Anti-Jetsam Design"},
+        {"label": "Sound Profiles", "value": "3 Local WAVs (Thock / Clicky / Purr)"}
+      ],
+      "sections": [
+        {
+          "h2": "Comparing 3 iPhone Keyboard Approaches (2027)",
+          "p": "If you love tactile mechanical typing sound and visual warmth on iPhone without sacrificing typing reliability or privacy, compare the three main options:",
+          "table": {
+            "headers": ["Dimension", "1. Standard Built-In iOS Keyboard", "2. Cloud / Ad-Supported Theme Keyboards", "3. 100% Offline Retro Keyboard (ClackPaw)"],
+            "rows": [
+              ["Tactile Sound Profiles", "Single system click only", "Often downloads packs from remote servers", "Top-left capsule switches 3 locally bundled WAVs (Mahjong Thock, Blue Clicky, Soft Purr)"],
+              ["Visual & Companion Polish", "Minimal flat keys", "Busy ads, popups & subscription skins", "Cream Desk light/dark sculpted keycaps + live pixel tabby cat with combo hearts & music notes"],
+              ["Memory Stability (Anti-Jetsam)", "System-managed", "Heavy SDKs frequently trigger iOS termination", "Lean ~32 MB keyboard extension engineered to stay fast and stable"],
+              ["Allow Full Access Clarity", "N/A", "Often required for cloud tracking & ad networks", "Core typing, pixel cat & dictionary work without it; optional toggle used solely for local WAV playback"],
+              ["Privacy & Pricing", "Built-in, free", "Subscriptions, ad trackers & cloud telemetry", "100% Offline · No Network Requests (Data Not Collected); one-time purchase, no ads"]
+            ]
+          }
+        },
+        {
+          "h2": "Why iOS Asks About 'Allow Full Access' — And What Truly Matters",
+          "p": "iOS displays the exact same generic warning dialog whenever any keyboard requests Allow Full Access, whether it is an ad-heavy cloud keyboard or a purely offline sound keyboard. Understanding the technical boundary helps you evaluate any keyboard safely:",
+          "bullets": [
+            "Without Allow Full Access, iOS blocks third-party keyboard extensions from playing custom bundled WAV audio buffers, even when those files sit 100% offline inside the app bundle.",
+            "In ClackPaw, pixel tabby cat animations, Cream Desk light/dark themes, local dictionary suggestions, quick phrases/kaomoji, and standard iOS key clicks all work with Allow Full Access turned OFF.",
+            "If you optionally enable Allow Full Access to enjoy the 3 locally bundled WAV sound profiles (Mahjong Thock, Blue Clicky, Soft Purr), ClackPaw still makes zero network requests, logs zero keystrokes, and declares Data Not Collected on the App Store."
+          ]
+        },
+        {
+          "h2": "Why a ~32 MB Memory Footprint Prevents Keyboard Crashes",
+          "bullets": [
+            "iOS enforces a strict RAM ceiling on third-party keyboard extensions. Keyboards that load heavy web views, remote theme loaders, or third-party ad SDKs frequently exceed that ceiling and crash back to the default keyboard mid-sentence.",
+            "ClackPaw keeps its sprite sheet, Cream Desk assets, and local WAV buffers lean around 32 MB so everyday messaging and note-taking stay crisp and uninterrupted."
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Do I have to turn on Allow Full Access to use ClackPaw?", "a": "No. Pixel cat animations, Cream Desk light & dark themes, local dictionary suggestions, quick phrases/kaomoji, and standard iOS key clicks all work without Allow Full Access. Turning it on is optional and used solely so iOS allows playback of the 3 locally bundled WAV sound files."},
+        {"q": "Does ClackPaw make any network requests if Allow Full Access is turned on?", "a": "Never. ClackPaw is 100% Offline · No Network Requests (App Store Data Not Collected) — zero accounts, zero servers, zero analytics, and zero keystroke logging."},
+        {"q": "What sound profiles are bundled inside ClackPaw?", "a": "Three locally bundled WAV profiles selectable from the top-left keyboard capsule: Mahjong Thock, Blue Clicky, and Soft Purr."},
+        {"q": "Why do some third-party iPhone keyboards randomly disappear while typing?", "a": "iOS terminates keyboard extensions that exceed strict memory limits. ClackPaw's lean ~32 MB architecture avoids heavy SDK bloat to stay stable."},
+        {"q": "Is ClackPaw a subscription or ad-supported keyboard?", "a": "No. ClackPaw is a one-time purchase with zero subscriptions and zero ads (see App Store for local pricing)."}
+      ]
+    },
+    "zh": {
+      "badge": "王牌对比指南 · iOS 纯离线机械风键盘",
+      "title": "2027 iPhone 纯离线机械风键盘对比指南：本地音效、32 MB 防强杀与完全访问隐私拆解",
+      "description": "客观对比系统原生键盘、云端皮肤键盘与纯离线奶油机械风像素猫键盘（咔哒爪 ClackPaw）：透彻拆解「允许完全访问」技术边界、32 MB 轻快防强杀与 3 档本地 WAV 音效。",
+      "tldr": "大多数 iPhone 第三方皮肤键盘存在两大痛点：后台联网采集击键数据，以及内存臃肿导致被 iOS 强杀闪退回默认键盘。纯离线 · 无网络请求的咔哒爪（ClackPaw）将内存压低至约 32 MB，提供 Cream Desk 浅/深立体键帽与实时拍爪像素橘猫，键盘左上胶囊一键切换 3 档本地 WAV 音效，一次性买断无订阅无广告。",
+      "kpis": [
+        {"label": "网络与隐私", "value": "纯离线 · 无网络请求"},
+        {"label": "内存水位", "value": "约 32 MB 轻快防强杀"},
+        {"label": "本地音效", "value": "麻将红轴 / 机械青轴 / 猫呼噜"}
+      ],
+      "sections": [
+        {
+          "h2": "三类 iPhone 键盘方案横向对比（2027）",
+          "p": "想在 iPhone 上获得温润解压的机械敲击声与复古桌搭氛围，同时守住隐私与打字稳定性，可以按方案类型横向对比：",
+          "table": {
+            "headers": ["对比维度", "1. 系统自带原生键盘", "2. 云端联网皮肤键盘", "3. 纯离线复古机械风键盘（咔哒爪 ClackPaw）"],
+            "rows": [
+              ["敲击音效体验", "仅单一系统默认键音", "常需联网下载音效包", "键盘左上胶囊一键切换 3 档本地 WAV（麻将红轴 / 机械青轴 / 猫呼噜）"],
+              ["视觉与趣味陪伴", "极简扁平键帽", "广告弹窗多、订阅皮肤贵", "Cream Desk 浅/深立体键帽 + 实时左右拍爪像素橘猫（连击冒爱心与音符）"],
+              ["内存稳定防强杀", "系统原生托管", "集成广告/云端 SDK 易触发强杀闪退", "约 32 MB 轻快内存占用设计，连续打字流畅稳定"],
+              ["「完全访问」透明度", "不涉及", "常捆绑云端词库与广告追踪", "核心动画/词典/系统键音无需开启；可选开启仅用于让 iOS 播放本地 WAV 音效"],
+              ["隐私与付费模式", "系统自带免费", "订阅制 + 广告追踪 SDK", "纯离线 · 无网络请求（Data Not Collected）；一次性买断无订阅无广告"]
+            ]
+          }
+        },
+        {
+          "h2": "透明拆解：为什么 iOS 播放本地自定义 WAV 音效会提示「允许完全访问」？",
+          "p": "只要第三方键盘需要开启完全访问，iOS 都会弹出同一段通用系统提示——无论它是联网广告键盘还是纯离线音效键盘。看清技术边界，才能放心选择：",
+          "bullets": [
+            "在未开启「允许完全访问」时，iOS 系统沙盒会限制第三方键盘扩展播放应用包内自带的自定义 WAV 音频文件。",
+            "在咔哒爪中，像素橘猫动画、Cream Desk 浅/深双主题、本地词典联想、常用短语/颜文字快捷条与系统键音，在关闭「允许完全访问」时依然可以完整使用。",
+            "仅当你希望体验键盘左上胶囊里的 3 档本地内置 WAV 音效（麻将红轴 / 机械青轴 / 猫呼噜）时，才按需可选开启完全访问；开启后咔哒爪依然零联网、零击键记录、零上传（App Store 隐私标签：Data Not Collected）。"
+          ]
+        },
+        {
+          "h2": "为什么约 32 MB 轻快内存是 iOS 第三方键盘不闪退的关键",
+          "bullets": [
+            "iOS 对第三方键盘扩展施加严格的内存上限，一旦塞入广告 SDK、在线字体或重型资源，打字中途就会被系统强杀弹回原生键盘。",
+            "咔哒爪精简了像素精灵帧与本地 WAV 缓冲，将键盘扩展控制在约 32 MB，兼顾灵动交互与长时稳定输入。"
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "不开启「允许完全访问」能用咔哒爪吗？", "a": "可以。像素橘猫动画、Cream Desk 浅/深双主题、本地词典联想、常用短语/颜文字与系统键音均无需开启完全访问；可选开启仅用于让 iOS 播放本地内置的 3 档 WAV 音效。"},
+        {"q": "开启完全访问后，咔哒爪会联网或记录我的输入内容吗？", "a": "绝不会。咔哒爪严格坚持「纯离线 · 无网络请求」（Data Not Collected），零账号、零服务器、零追踪、零击键上传。"},
+        {"q": "咔哒爪内置哪 3 档本地 WAV 音效？", "a": "键盘左上角胶囊支持一键切换麻将红轴（Mahjong Thock）、机械青轴（Blue Clicky）与猫呼噜（Soft Purr）三档本地音效。"},
+        {"q": "为什么很多第三方键盘在 iPhone 上用着用着会闪退回系统键盘？", "a": "因为超出了 iOS 键盘扩展的严格内存上限。咔哒爪采用约 32 MB 轻快架构，专门避免内存超限被强杀。"},
+        {"q": "咔哒爪是买断制还是订阅制？", "a": "一次性买断，无订阅、无广告（以 App Store 当地页面实显价格为准）。"}
+      ]
+    }
   }
 ]
