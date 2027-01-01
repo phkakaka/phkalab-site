@@ -1226,6 +1226,416 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
             sitemap_urls.append(domain + f"{prefix}{priv_en_path}")
 
 
+def build_clackpaw_legal_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
+    """Build bilingual Support and Privacy Policy pages for ClackPaw (咔哒爪)."""
+    domain = site["domain"].rstrip("/")
+    effective_date = site["lastmod"]
+    support_email = site.get("support_email", site["contact_email"])
+
+    clackpaw_faqs = {
+        "en": [
+            {
+                "q": "Why does iOS Settings show an \"Allow Full Access\" toggle for ClackPaw?",
+                "a": "iOS displays this system toggle for all third-party keyboards, and it is OFF by default. Without enabling Allow Full Access, you can still use 100% of ClackPaw's typing, pixel cat animations, local dictionary suggestions, kaomoji phrase bar, and standard iOS key click sounds. Turning it on is strictly optional and only required by iOS keyboard extension sandbox rules so ClackPaw can play its locally bundled custom mechanical / cat purr WAV sound effects and haptic feedback. Even when enabled, ClackPaw remains 100% offline with zero network requests and zero keystroke logging.",
+            },
+            {
+                "q": "How do I switch between the 3 sound profiles (Mahjong Red / Crisp Blue / Cat Purr) and the kaomoji phrase bar?",
+                "a": "Use the quick sound button on the ClackPaw keyboard toolbar (or open the ClackPaw app) to cycle between Mahjong Red, Crisp Blue, and Cat Purr sound profiles. Tap the kaomoji / phrase bar toggle on the top bar of the keyboard to browse and insert preset kaomoji and quick phrases in one tap.",
+            },
+            {
+                "q": "My keyboard has no sound — how do I troubleshoot?",
+                "a": "Please check four quick settings: (1) Make sure your iPhone Ring/Silent switch (or Silent Mode) is not muted; (2) Raise your iPhone media and ringer volume; (3) Open iPhone Settings → Sounds & Haptics → Keyboard Feedback and confirm Sound is enabled for system key clicks; (4) If you want to hear the custom locally bundled WAV sounds (Mahjong Red / Crisp Blue / Cat Purr), confirm Allow Full Access is turned on under Settings → ClackPaw → Keyboards and that sound is enabled inside ClackPaw.",
+            },
+        ],
+        "zh": [
+            {
+                "q": "为什么系统设置里会有「允许完全访问」开关？不开能正常用吗？",
+                "a": "这是 iOS 对所有第三方键盘统一展示的系统开关，默认关闭。不开启也能 100% 正常使用全部核心功能：打字输入、像素小猫实时动画、本地词典联想、颜文字短语条与系统按键声。可选开启仅因 iOS 键盘扩展沙盒机制限制，用于播放应用内本地打包的自定义机械轴 / 猫呼噜 WAV 音效与精细触感反馈。即便开启，咔哒爪也依然 100% 纯离线、绝不发起任何网络请求、绝不记录任何击键内容。",
+            },
+            {
+                "q": "如何在键盘上切换 3 档音效（麻将红轴 / 机械青轴 / 猫呼噜）与颜文字短语条？",
+                "a": "点击键盘顶部工具栏的音效切换按钮（或打开咔哒爪主 App 设置），即可在「麻将红轴」「机械青轴」「猫呼噜」三档本地音效之间一键切换；点击顶部栏的颜文字短语条入口，即可展开并一键输入常用颜文字与快捷短语。",
+            },
+            {
+                "q": "遇到键盘无声如何排查？",
+                "a": "请按以下 4 项依次检查：① 确认 iPhone 侧边静音拨片（或静音模式）未开启静音；② 调高手机媒体音量与铃声音量；③ 前往 iPhone「设置 → 声音与触感 → 键盘反馈」，确认已开启「声音」（用于系统按键声）；④ 如需播放本地自定义 WAV 机械/猫呼噜音效，请确认已在「设置 → 咔哒爪（ClackPaw）→ 键盘」中打开可选的「允许完全访问」，且 App 内音效开关未处于静音状态。",
+            },
+        ],
+    }
+
+    for lang in ("en", "zh"):
+        is_zh = lang == "zh"
+        prefix = "/zh" if is_zh else ""
+        app_name = "咔哒爪（ClackPaw）" if is_zh else "ClackPaw"
+        short_name = "咔哒爪" if is_zh else "ClackPaw"
+
+        # --- 1. Support Page ---
+        sup_en_path = "/clackpaw/support/"
+        bc_s_html, bc_s_ld = breadcrumb_html_and_ld(
+            domain,
+            [
+                ("首页" if is_zh else "Home", f"{prefix}/"),
+                (f"{app_name} 技术支持" if is_zh else "ClackPaw Support", f"{prefix}{sup_en_path}"),
+            ],
+        )
+        faq_block, faq_ld = faq_html_and_ld(
+            clackpaw_faqs[lang],
+            "常见问题与排查 · FAQ" if is_zh else "Frequently Asked Questions",
+        )
+        sup_title = (
+            "咔哒爪（ClackPaw）官方支持与使用指南 | PHKA Lab"
+            if is_zh
+            else "ClackPaw Support & Setup Guide | PHKA Lab"
+        )
+        sup_desc = (
+            f"咔哒爪（ClackPaw）奶油复古机械风纯离线像素小猫 iOS 键盘官方支持页：3 步开启键盘指引、允许完全访问说明、3 档音效与颜文字切换、无声排查及支持邮箱 {support_email}。"
+            if is_zh
+            else f"Official support for ClackPaw — creamy retro mechanical-style 100% offline pixel cat iOS keyboard ($4.99 / ¥12 one-time). 3-step setup guide, Allow Full Access FAQ, sound profiles, troubleshooting, and direct email {support_email}."
+        )
+
+        if is_zh:
+            setup_steps_html = """
+            <section style="margin:28px 0;">
+              <h2 style="font-size:22px;margin:0 0 12px;">3 步开启咔哒爪键盘</h2>
+              <p style="margin:0 0 16px;color:var(--text-muted);">安装完成后，只需 30 秒即可在全系统任意输入框中启用咔哒爪（ClackPaw）。</p>
+              <div class="grid-3">
+                <div class="card card-compact">
+                  <span class="pill pill-accent" style="width:fit-content;">STEP 1 · 添加键盘</span>
+                  <h3 style="margin:4px 0 0;font-size:16px;">在系统设置中启用</h3>
+                  <p style="margin:0;color:var(--text-muted);font-size:14px;">打开 iPhone <strong>设置 → 咔哒爪（ClackPaw）→ 键盘 → 开启 ClackPaw</strong>（或前往 设置 → 通用 → 键盘 → 键盘 → 添加新键盘 → ClackPaw）。</p>
+                </div>
+                <div class="card card-compact">
+                  <span class="pill" style="width:fit-content;">STEP 2 · 可选音效开关</span>
+                  <h3 style="margin:4px 0 0;font-size:16px;">按需开启本地 WAV 音效</h3>
+                  <p style="margin:0;color:var(--text-muted);font-size:14px;">默认关闭即可 100% 正常打字与看像素小猫动画；如需播放应用内本地打包的自定义机械/猫呼噜 WAV 音效与触感，可按需打开<strong>允许完全访问</strong>（依然纯离线无网络）。</p>
+                </div>
+                <div class="card card-compact">
+                  <span class="pill" style="width:fit-content;">STEP 3 · 切换使用</span>
+                  <h3 style="margin:4px 0 0;font-size:16px;">点按地球图标切换</h3>
+                  <p style="margin:0;color:var(--text-muted);font-size:14px;">打开信息、备忘录或任意输入界面，轻点或长按键盘左下角的<strong>地球图标 🌐</strong>，选择 <strong>ClackPaw</strong> 即可开始体验奶油复古机械敲击感。</p>
+                </div>
+              </div>
+            </section>
+            """
+            sup_body = f"""
+            <div class="container-narrow">
+              {bc_s_html}
+              <article>
+                <header class="article-header">
+                  <div class="app-card-head" style="margin-bottom:14px;">
+                    <div class="brand-mark" style="width:54px;height:54px;border-radius:14px;font-size:20px;" aria-hidden="true">CP</div>
+                    <div>
+                      <span class="pill pill-accent">官方技术支持 · SUPPORT</span>
+                      <h1 style="margin:6px 0 0;font-size:clamp(24px,3.6vw,34px);">咔哒爪（ClackPaw）官方支持中心</h1>
+                    </div>
+                  </div>
+                  <p class="hero-lead" style="margin:0;">奶油复古机械风纯离线像素小猫 iOS 键盘 —— <strong>¥12 / $4.99 一次性买断，无订阅、无广告、零击键记录</strong>。下方提供 3 步启用指引、常见排查与开发者直连支持。</p>
+                </header>
+
+                <section class="summary-box">
+                  <div class="summary-box-title">快速支持入口 · QUICK CONTACT</div>
+                  <p class="summary-tldr">官方支持邮箱：<a href="mailto:{esc(support_email)}"><strong>{esc(support_email)}</strong></a></p>
+                  <div class="kpi-grid">
+                    <div class="kpi-cell">
+                      <div class="kpi-label">买断定价</div>
+                      <div class="kpi-value">¥12 / $4.99 一次买断</div>
+                    </div>
+                    <div class="kpi-cell">
+                      <div class="kpi-label">隐私与联网</div>
+                      <div class="kpi-value">纯离线 · Data Not Collected</div>
+                    </div>
+                    <div class="kpi-cell">
+                      <div class="kpi-label">隐私政策</div>
+                      <div class="kpi-value"><a href="/zh/clackpaw/privacy/">查看隐私政策 →</a></div>
+                    </div>
+                  </div>
+                </section>
+
+                {setup_steps_html}
+
+                {faq_block}
+
+                <section class="card" style="margin:24px 0;">
+                  <h2 style="margin:0;font-size:20px;">联系开发者与隐私政策</h2>
+                  <p style="margin:0;color:var(--text-muted);">如遇到任何使用问题或功能建议，欢迎直接邮件联系独立开发者，并在邮件中附上你的 iOS 版本号以便更快定位。</p>
+                  <div class="hero-actions">
+                    <a class="btn btn-primary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw%20Support">发送支持邮件</a>
+                    <a class="btn btn-secondary btn-sm" href="/zh/clackpaw/privacy/">查看咔哒爪隐私政策</a>
+                    <a class="btn btn-secondary btn-sm" href="/zh/">返回 PHKA Lab 首页</a>
+                  </div>
+                </section>
+              </article>
+            </div>
+            """
+        else:
+            setup_steps_html = """
+            <section style="margin:28px 0;">
+              <h2 style="font-size:22px;margin:0 0 12px;">3-Step Keyboard Setup Guide</h2>
+              <p style="margin:0 0 16px;color:var(--text-muted);">Enable ClackPaw across every app on your iPhone in under 30 seconds.</p>
+              <div class="grid-3">
+                <div class="card card-compact">
+                  <span class="pill pill-accent" style="width:fit-content;">STEP 1 · ADD KEYBOARD</span>
+                  <h3 style="margin:4px 0 0;font-size:16px;">Enable in iOS Settings</h3>
+                  <p style="margin:0;color:var(--text-muted);font-size:14px;">Open iPhone <strong>Settings → ClackPaw → Keyboards → Add ClackPaw</strong> (or go to Settings → General → Keyboard → Keyboards → Add New Keyboard → ClackPaw).</p>
+                </div>
+                <div class="card card-compact">
+                  <span class="pill" style="width:fit-content;">STEP 2 · OPTIONAL AUDIO</span>
+                  <h3 style="margin:4px 0 0;font-size:16px;">Optional Custom WAV Sounds</h3>
+                  <p style="margin:0;color:var(--text-muted);font-size:14px;">Leave <strong>Allow Full Access</strong> OFF to enjoy 100% of typing, pixel cat animations, local suggestions, and system clicks; turn it ON optionally only for locally bundled mechanical / cat purr WAV sounds and haptics (still 100% offline).</p>
+                </div>
+                <div class="card card-compact">
+                  <span class="pill" style="width:fit-content;">STEP 3 · SWITCH &amp; TYPE</span>
+                  <h3 style="margin:4px 0 0;font-size:16px;">Tap the Globe Icon</h3>
+                  <p style="margin:0;color:var(--text-muted);font-size:14px;">Open Messages, Notes, Mail, or any text field, tap or hold the <strong>Globe icon (🌐)</strong> in the bottom-left corner, and select <strong>ClackPaw</strong>.</p>
+                </div>
+              </div>
+            </section>
+            """
+            sup_body = f"""
+            <div class="container-narrow">
+              {bc_s_html}
+              <article>
+                <header class="article-header">
+                  <div class="app-card-head" style="margin-bottom:14px;">
+                    <div class="brand-mark" style="width:54px;height:54px;border-radius:14px;font-size:20px;" aria-hidden="true">CP</div>
+                    <div>
+                      <span class="pill pill-accent">OFFICIAL SUPPORT</span>
+                      <h1 style="margin:6px 0 0;font-size:clamp(24px,3.6vw,34px);">ClackPaw Support Center</h1>
+                    </div>
+                  </div>
+                  <p class="hero-lead" style="margin:0;">Creamy retro mechanical-style, 100% offline pixel cat iOS keyboard — <strong>$4.99 / ¥12 one-time purchase, no subscriptions, no ads, zero keystroke logging</strong>. Follow the 3-step setup guide below or email the developer directly.</p>
+                </header>
+
+                <section class="summary-box">
+                  <div class="summary-box-title">DIRECT DEVELOPER CONTACT</div>
+                  <p class="summary-tldr">Official Support Email: <a href="mailto:{esc(support_email)}"><strong>{esc(support_email)}</strong></a></p>
+                  <div class="kpi-grid">
+                    <div class="kpi-cell">
+                      <div class="kpi-label">Pricing</div>
+                      <div class="kpi-value">$4.99 / ¥12 One-Time</div>
+                    </div>
+                    <div class="kpi-cell">
+                      <div class="kpi-label">Privacy</div>
+                      <div class="kpi-value">100% Offline · Data Not Collected</div>
+                    </div>
+                    <div class="kpi-cell">
+                      <div class="kpi-label">Privacy Policy</div>
+                      <div class="kpi-value"><a href="/clackpaw/privacy/">Read Privacy Policy →</a></div>
+                    </div>
+                  </div>
+                </section>
+
+                {setup_steps_html}
+
+                {faq_block}
+
+                <section class="card" style="margin:24px 0;">
+                  <h2 style="margin:0;font-size:20px;">Contact &amp; Privacy Policy</h2>
+                  <p style="margin:0;color:var(--text-muted);">Need help or have a feature suggestion? Email the independent developer directly and include your iOS version for faster troubleshooting.</p>
+                  <div class="hero-actions">
+                    <a class="btn btn-primary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw%20Support">Email Support</a>
+                    <a class="btn btn-secondary btn-sm" href="/clackpaw/privacy/">ClackPaw Privacy Policy</a>
+                    <a class="btn btn-secondary btn-sm" href="/">Back to PHKA Lab</a>
+                  </div>
+                </section>
+              </article>
+            </div>
+            """
+
+        sup_ld = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": sup_title,
+            "url": domain + f"{prefix}{sup_en_path}",
+            "description": sup_desc,
+            "inLanguage": "zh-Hans" if is_zh else "en",
+        }
+        write_text(
+            "zh/clackpaw/support/index.html" if is_zh else "clackpaw/support/index.html",
+            render_page(
+                site=site,
+                lang=lang,
+                en_path=sup_en_path,
+                title=sup_title,
+                description=sup_desc,
+                body_html=sup_body,
+                active_nav="",
+                json_ld=[sup_ld, faq_ld, bc_s_ld],
+            ),
+        )
+        sitemap_urls.append(domain + f"{prefix}{sup_en_path}")
+
+        # --- 2. Privacy Policy Page ---
+        priv_en_path = "/clackpaw/privacy/"
+        bc_p_html, bc_p_ld = breadcrumb_html_and_ld(
+            domain,
+            [
+                ("首页" if is_zh else "Home", f"{prefix}/"),
+                (f"{short_name} 支持" if is_zh else "ClackPaw Support", f"{prefix}{sup_en_path}"),
+                ("隐私政策" if is_zh else "Privacy Policy", f"{prefix}{priv_en_path}"),
+            ],
+        )
+        priv_title = (
+            "咔哒爪（ClackPaw）隐私政策 | PHKA Lab"
+            if is_zh
+            else "ClackPaw Privacy Policy | PHKA Lab"
+        )
+        priv_desc = (
+            f"咔哒爪（ClackPaw）官方隐私政策：零击键记录、纯本机离线无网络请求、零第三方 SDK（App Store 隐私标签 Data Not Collected），以及可选「允许完全访问」透明说明。生效日期 {effective_date}。"
+            if is_zh
+            else f"Official Privacy Policy for ClackPaw: zero keystroke logging, 100% offline with no network requests and zero third-party SDKs (App Store Data Not Collected), plus transparent optional Allow Full Access disclosure. Effective {effective_date}."
+        )
+
+        if is_zh:
+            priv_body = f"""
+            <div class="container-narrow">
+              {bc_p_html}
+              <article>
+                <header class="article-header">
+                  <span class="pill pill-accent">咔哒爪（ClackPaw）· 隐私政策</span>
+                  <h1>咔哒爪（ClackPaw）— 隐私政策</h1>
+                  <div class="article-meta">
+                    <span>生效日期：{effective_date}</span>
+                    <span>开发者：{esc(site['studio_name'])}（{esc(site['founder'])}）</span>
+                  </div>
+                </header>
+
+                <section class="summary-box">
+                  <div class="summary-box-title">核心隐私承诺 · PRIVACY SUMMARY</div>
+                  <p class="summary-tldr">咔哒爪（ClackPaw）是一款纯本机离线 iOS 键盘：<strong>零击键记录、不连接互联网、零第三方 SDK</strong>（严格对应 App Store 隐私标签 <code>Data Not Collected</code>）。你的输入内容与个人偏好绝不离开你的 iPhone。</p>
+                  <div class="kpi-grid">
+                    <div class="kpi-cell"><div class="kpi-label">击键与文本记录</div><div class="kpi-value">零记录 · 不缓存</div></div>
+                    <div class="kpi-cell"><div class="kpi-label">App Store 隐私标签</div><div class="kpi-value">Data Not Collected</div></div>
+                    <div class="kpi-cell"><div class="kpi-label">生效日期</div><div class="kpi-value mono">{effective_date}</div></div>
+                  </div>
+                </section>
+
+                <div class="prose">
+                  <h2>1. 零击键记录（Zero Keystroke Logging）</h2>
+                  <p>咔哒爪（ClackPaw）<strong>绝不记录、不缓存、不分析、不上传</strong>用户的任何击键记录、输入文本、剪贴板内容或个人信息。你在键盘上敲击的每一个字符仅由 iOS 系统直接送入当前应用输入框，咔哒爪不会保存任何历史输入日志。</p>
+
+                  <h2>2. 纯离线运行、无网络请求、零第三方 SDK</h2>
+                  <p>咔哒爪的主 App 与键盘扩展均 100% 在本机离线运行，<strong>不连接互联网、不发起任何网络请求</strong>。</p>
+                  <ul>
+                    <li>不设有任何开发者后台服务器，无账号注册、无云端同步。</li>
+                    <li>不集成任何广告网络、数据分析、崩溃遥测或第三方追踪 SDK。</li>
+                    <li>严格对应 Apple App Store 隐私标签：<strong>Data Not Collected（不收集任何数据）</strong>。</li>
+                  </ul>
+
+                  <h2>3. 可选「允许完全访问（Allow Full Access）」专项说明</h2>
+                  <p>iOS 系统会在所有第三方键盘设置中统一显示「允许完全访问」开关，咔哒爪对该开关的设计与边界如下：</p>
+                  <ul>
+                    <li><strong>默认关闭，不开也能 100% 使用</strong>：该开关默认处于关闭状态；即使保持关闭，你依然可以完整使用打字输入、像素小猫实时动画、本地词典联想、颜文字短语条以及系统自带按键声。</li>
+                    <li><strong>可选开启的唯一技术原因</strong>：受 iOS 键盘扩展沙盒机制限制，播放应用内本地打包的自定义机械轴 / 猫呼噜 WAV 音效与精细触感反馈，需要通过该开关访问本地音频与触感资源。</li>
+                    <li><strong>开启后依然绝不联网</strong>：<strong>即便你主动开启「允许完全访问」，咔哒爪也绝不发起任何网络请求，绝不读取剪贴板，绝不将任何数据传输离开你的设备</strong>。你随时可以在 iPhone「设置 → 咔哒爪（ClackPaw）→ 键盘」中关闭此开关。</li>
+                  </ul>
+
+                  <h2>4. 仅本地存储与彻底清除</h2>
+                  <p>你的轴体音效偏好（麻将红轴 / 机械青轴 / 猫呼噜）、音量与外观设置等数据仅保存在当前设备本地（iOS <code>UserDefaults</code>）。卸载咔哒爪应用即可彻底、永久清除全部本地存储数据。</p>
+
+                  <h2>5. 儿童隐私保护</h2>
+                  <p>咔哒爪不收集、不存储、不处理任何年龄段用户（包括 13 岁以下儿童）的任何个人数据。</p>
+
+                  <h2>6. 政策更新与有效支持联系方式</h2>
+                  <p>若未来因功能或合规要求更新本隐私政策，我们将在本页面同步公布并更新顶部生效日期。如对隐私保护或产品使用有任何疑问，欢迎随时联系开发者支持邮箱：<a href="mailto:{esc(support_email)}">{esc(support_email)}</a>，或访问 <a href="/zh/clackpaw/support/">咔哒爪官方支持中心</a>。</p>
+                </div>
+
+                <div class="hero-actions" style="margin-top:28px;">
+                  <a class="btn btn-primary btn-sm" href="/zh/clackpaw/support/">前往咔哒爪官方支持中心</a>
+                  <a class="btn btn-secondary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw%20Privacy">邮件联系开发者</a>
+                  <a class="btn btn-secondary btn-sm" href="/zh/">返回 PHKA Lab 首页</a>
+                </div>
+              </article>
+            </div>
+            """
+        else:
+            priv_body = f"""
+            <div class="container-narrow">
+              {bc_p_html}
+              <article>
+                <header class="article-header">
+                  <span class="pill pill-accent">CLACKPAW · PRIVACY POLICY</span>
+                  <h1>ClackPaw — Privacy Policy</h1>
+                  <div class="article-meta">
+                    <span>Effective Date: {effective_date}</span>
+                    <span>Developer: {esc(site['studio_name'])} ({esc(site['founder'])})</span>
+                  </div>
+                </header>
+
+                <section class="summary-box">
+                  <div class="summary-box-title">PRIVACY AT A GLANCE</div>
+                  <p class="summary-tldr">ClackPaw is a 100% offline iOS keyboard built with <strong>zero keystroke logging, zero network requests, and zero third-party SDKs</strong> (App Store Privacy Label: <code>Data Not Collected</code>). Everything you type stays strictly on your iPhone.</p>
+                  <div class="kpi-grid">
+                    <div class="kpi-cell"><div class="kpi-label">Keystroke Logging</div><div class="kpi-value">Zero Logging · Never Cached</div></div>
+                    <div class="kpi-cell"><div class="kpi-label">App Store Privacy Label</div><div class="kpi-value">Data Not Collected</div></div>
+                    <div class="kpi-cell"><div class="kpi-label">Effective Date</div><div class="kpi-value mono">{effective_date}</div></div>
+                  </div>
+                </section>
+
+                <div class="prose">
+                  <h2>1. Zero Keystroke Logging</h2>
+                  <p>ClackPaw does <strong>not</strong> record, cache, analyze, or upload any keystrokes, typed text, clipboard contents, or personal information. Every character you type is passed directly to iOS and the active text field — ClackPaw never retains or inspects your typing history.</p>
+
+                  <h2>2. 100% Offline · No Network Requests &amp; Zero Third-Party SDKs</h2>
+                  <p>Both the ClackPaw host app and the ClackPaw keyboard extension operate 100% offline and <strong>never connect to the internet</strong>.</p>
+                  <ul>
+                    <li>We operate zero developer servers, require no account registration, and perform no cloud sync.</li>
+                    <li>No advertising networks, analytics, telemetry, or third-party tracking SDKs are integrated anywhere in the app or keyboard extension.</li>
+                    <li>This corresponds directly to Apple's App Store Privacy Label: <strong>Data Not Collected</strong>.</li>
+                  </ul>
+
+                  <h2>3. Optional &ldquo;Allow Full Access&rdquo; Disclosure</h2>
+                  <p>iOS displays an &ldquo;Allow Full Access&rdquo; switch for every third-party keyboard. Here is exactly how ClackPaw treats it:</p>
+                  <ul>
+                    <li><strong>OFF by default — 100% usable without it:</strong> Allow Full Access is turned off by default. Even with it disabled, you can use 100% of core features: typing, pixel cat animations, local dictionary suggestions, the kaomoji phrase bar, and standard iOS key click sounds.</li>
+                    <li><strong>Why optional activation exists:</strong> Due to iOS keyboard extension sandbox restrictions, playing locally bundled custom mechanical / cat purr WAV audio files and custom haptic feedback requires Allow Full Access to access local audio and haptic resources.</li>
+                    <li><strong>Zero network requests even when enabled:</strong> <strong>Even if you choose to enable Allow Full Access, ClackPaw never initiates any network requests, never reads your clipboard, and never transmits any data off your device.</strong> You can turn it off at any time in iPhone Settings → ClackPaw → Keyboards.</li>
+                  </ul>
+
+                  <h2>4. Local-Only Storage &amp; Complete Removal</h2>
+                  <p>App preferences — such as your chosen switch sound profile (Mahjong Red / Crisp Blue / Cat Purr) and display settings — are stored strictly locally on your device using standard iOS <code>UserDefaults</code>. Uninstalling ClackPaw permanently and completely removes all local data from your iPhone.</p>
+
+                  <h2>5. Children&rsquo;s Privacy</h2>
+                  <p>ClackPaw does not collect, store, or process personal data from users of any age, including children under 13 years of age.</p>
+
+                  <h2>6. Support &amp; Contact</h2>
+                  <p>If this Privacy Policy is updated in the future, the revised version and effective date will be published on this page. For privacy inquiries or technical support, contact the developer at <a href="mailto:{esc(support_email)}">{esc(support_email)}</a> or visit the <a href="/clackpaw/support/">ClackPaw Support Center</a>.</p>
+                </div>
+
+                <div class="hero-actions" style="margin-top:28px;">
+                  <a class="btn btn-primary btn-sm" href="/clackpaw/support/">ClackPaw Support Center</a>
+                  <a class="btn btn-secondary btn-sm" href="mailto:{esc(support_email)}?subject=ClackPaw%20Privacy">Email Developer</a>
+                  <a class="btn btn-secondary btn-sm" href="/">Back to PHKA Lab</a>
+                </div>
+              </article>
+            </div>
+            """
+
+        priv_ld = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": priv_title,
+            "url": domain + f"{prefix}{priv_en_path}",
+            "description": priv_desc,
+            "dateModified": effective_date,
+            "inLanguage": "zh-Hans" if is_zh else "en",
+        }
+        write_text(
+            "zh/clackpaw/privacy/index.html" if is_zh else "clackpaw/privacy/index.html",
+            render_page(
+                site=site,
+                lang=lang,
+                en_path=priv_en_path,
+                title=priv_title,
+                description=priv_desc,
+                body_html=priv_body,
+                active_nav="",
+                json_ld=[priv_ld, bc_p_ld],
+            ),
+        )
+        sitemap_urls.append(domain + f"{prefix}{priv_en_path}")
+
+
 def build_tool_pages(site: dict[str, Any], sitemap_urls: list[str]) -> None:
     domain = site["domain"].rstrip("/")
 
@@ -2535,6 +2945,7 @@ Sitemap: {domain}/sitemap.xml
         f"- OnceHad: [Support (EN)]({domain}/oncehad/support/) | [支持 (ZH)]({domain}/zh/oncehad/support/) | [Privacy (EN)]({domain}/oncehad/privacy/) | [隐私政策 (ZH)]({domain}/zh/oncehad/privacy/)",
         f"- MistAtlas: [Support (EN)]({domain}/mistatlas/support/) | [支持 (ZH)]({domain}/zh/mistatlas/support/) | [Privacy (EN)]({domain}/mistatlas/privacy/) | [隐私政策 (ZH)]({domain}/zh/mistatlas/privacy/)",
         f"- CabinReel: [Support (EN)]({domain}/cabinreel/support/) | [支持 (ZH)]({domain}/zh/cabinreel/support/) | [Privacy (EN)]({domain}/cabinreel/privacy/) | [隐私政策 (ZH)]({domain}/zh/cabinreel/privacy/)",
+        f"- ClackPaw (咔哒爪): [Support (EN)]({domain}/clackpaw/support/) | [支持 (ZH)]({domain}/zh/clackpaw/support/) | [Privacy (EN)]({domain}/clackpaw/privacy/) | [隐私政策 (ZH)]({domain}/zh/clackpaw/privacy/)",
         "",
         "## Free Interactive Web Calculators & Planners",
         f"- [Home Consumables Annual Cost & Next Swap Calculator]({domain}/tools/home-consumables-cost-calculator/) ([中文]({domain}/zh/tools/home-consumables-cost-calculator/))",
@@ -2642,6 +3053,7 @@ def main() -> None:
     build_home_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
     build_app_pages(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
     build_support_and_privacy_pages(site, sitemap_urls)
+    build_clackpaw_legal_pages(site, sitemap_urls)
     build_tool_pages(site, sitemap_urls)
     build_guides_index(site, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, pillar_guides, sitemap_urls)
     build_pillar_guides(site, pillar_guides, dueswap_guides, datemap_guides, oncehad_guides, mistatlas_guides, cabinreel_guides, sitemap_urls)

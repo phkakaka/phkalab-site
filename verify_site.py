@@ -91,6 +91,13 @@ FORBIDDEN_TERMS = [
     "微信",
     "持物",
     "有数",
+    # ClackPaw trademark & compliance redlines
+    "cherry mx",
+    "gateron",
+    "kailh",
+    "topre",
+    "zero permissions",
+    "零权限",
     # Placeholder SVG icons must never remain
     "icon-mistatlas.svg",
     "icon-cabinreel.svg",
@@ -295,6 +302,10 @@ def main() -> int:
     for priv_rel, reqs in (
         ("cabinreel/privacy/index.html", ("BYOC", "Keychain")),
         ("zh/cabinreel/privacy/index.html", ("BYOC", "钥匙串")),
+        ("clackpaw/privacy/index.html", ("Data Not Collected", "Allow Full Access", "UserDefaults", "phkakaka7@gmail.com")),
+        ("zh/clackpaw/privacy/index.html", ("Data Not Collected", "允许完全访问", "UserDefaults", "phkakaka7@gmail.com")),
+        ("clackpaw/support/index.html", ("$4.99", "Allow Full Access", "phkakaka7@gmail.com", "/clackpaw/privacy/")),
+        ("zh/clackpaw/support/index.html", ("¥12", "允许完全访问", "phkakaka7@gmail.com", "/zh/clackpaw/privacy/")),
     ):
         priv_path = DIST / priv_rel
         if priv_path.exists():
@@ -415,6 +426,10 @@ def main() -> int:
         "/zh/cabinreel/support/",
         "/cabinreel/privacy/",
         "/zh/cabinreel/privacy/",
+        "/clackpaw/support/",
+        "/zh/clackpaw/support/",
+        "/clackpaw/privacy/",
+        "/zh/clackpaw/privacy/",
         "/tools/home-consumables-cost-calculator/",
         "/zh/tools/home-consumables-cost-calculator/",
         "/tools/year-schedule-planner/",
