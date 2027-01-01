@@ -504,8 +504,8 @@
             "rows": [
               ["No Smartwatch Needed", "Yes (iPhone motion sensor)", "Yes", "Often tuned for GPS watches", "Yes — 100% iPhone-only via read-only Apple Health"],
               ["Interactive Home Screen Widget", "No pet interaction", "Usually static counters", "Basic distance widget", "iOS 17+ AppIntent widget: tap Feed & Pet right on Home Screen"],
-              ["Running Shoe Mileage Card", "Not supported", "Not supported", "Manual or account-synced", "Built-in 600 km durability card (initial/manual mileage + optional walking distance)"],
-              ["Visual & Tactile Feedback", "Standard charts", "Heavy 3D / ad-driven UI", "Data-dense tables", "16-bit retro handheld pet, 6 day/night moods, 8-bit audio & haptics, 4 Pro shells"],
+              ["Running Shoe Mileage Card", "Not supported", "Not supported", "Manual or account-synced", "600 km durability card + Retired Shoe Hall (badges, retirement recap cards, retired pairs keep active slots free)"],
+              ["Visual & Tactile Feedback", "Standard charts", "Heavy 3D / ad-driven UI", "Data-dense tables", "5 day/night 16-bit stages, 6 real-activity easter eggs, 35-day streak pedestal, zero-IAP Pip Bean Shop (6 props / 2 slots) & Lv.15/25 bond tiers"],
               ["Health Data Privacy & Pricing", "On-device / iCloud, free", "Cloud account + monthly sub / ads", "Account + recurring Pro fee", "100% on-device, never written to iCloud, Data Not Collected; one-time Lifetime Pro"]
             ]
           }
@@ -515,8 +515,9 @@
           "p": "Most step counters sit forgotten in a folder after week two, while most running logs ignore daily walking wear on your everyday trainers. Combining a tactile pocket pet with a clean 600 km durability bar keeps both habits effortless:",
           "bullets": [
             "Interactive Home Screen presence: feeding and patting your 16-bit pixel companion right from the Home Screen creates a 2-second daily check-in loop without opening an app.",
-            "Custom daily step goals (3,000–20,000 steps) and a 7-day pixel streak bar adapt to commuting days, rest days, and active weekends.",
-            "Flexible 600 km shoe tracking: auto-captures running workouts from Apple Health while letting you enter starting mileage for already-worn pairs, add manual adjustments, or optionally include daily walking distance."
+            "Custom daily step goals (3,000–20,000 steps), 6 real-activity & time-of-day pixel easter eggs (10K fireworks, 5K/10K trophies, 7/14/30-day streak props, morning yawn, dusk fireflies, sprint headband), a 35-day streak pedestal, and a zero-IAP Pip Bean Shop (6 bean-only pixel props across 2 stage slots + Lv.15/25 bond tiers) reward real movement without microtransactions.",
+            "5 day/night 16-bit pixel stages (Classic Meadow free, Coastal Boardwalk unlockable free via mileage/Pip Beans, Sakura / Rooftop Night / Snow Camp in Pro with free gallery preview) sync live across main screen, Home Screen widgets, and share cards.",
+            "Flexible 600 km shoe tracking + Retired Shoe Hall: auto-captures running workouts from Apple Health while letting you enter starting mileage, add manual adjustments, optionally include walking distance, and retire finished pairs with pixel badges and one-tap retirement recap cards without occupying active slots."
           ]
         },
         {
@@ -554,8 +555,8 @@
             "rows": [
               ["零智能手表依赖", "支持（iPhone 本机计步）", "支持", "偏重外接运动手表", "完全支持，纯 iPhone 本机只读 Apple 健康"],
               ["主屏幕交互小组件", "无宠物互动", "多为静态数字展示", "基础里程卡片", "iOS 17+ AppIntent 交互组件：桌面直接点喂豆与摸头"],
-              ["跑鞋里程耐久卡", "不支持", "不支持", "需登账号或手动维护", "内置 600 km 耐久副卡（支持初始里程、手补与可选步行距离）"],
-              ["手感与反馈设计", "标准统计图表", "偏重弹窗与广告激励", "密集专业数据表", "16-bit 复古掌机、昼夜 6 态动效、8-bit 音效触感与 4 款 Pro 外壳"],
+              ["跑鞋里程耐久卡", "不支持", "不支持", "需登账号或手动维护", "600 km 耐久副卡 + 跑鞋退役纪念墙（Retired Shoe Hall，退役勋章与一键退役战报卡，不占活跃鞋槽位）"],
+              ["手感与反馈设计", "标准统计图表", "偏重弹窗与广告激励", "密集专业数据表", "5 套日夜 16-bit 像素场景舞台、6 大真实彩蛋、35 天连击底座、纯步豆像素小铺（6 款摆件/2 槽位零氪金）与 Lv.15/25 高阶羁绊"],
               ["健康隐私与付费", "本机 / iCloud，免费", "需注册账号 + 订阅/广告", "需云端账号 + 年费会员", "100% 纯本机、不入 iCloud、Data Not Collected；一次性终身买断"]
             ]
           }
@@ -565,8 +566,9 @@
           "p": "大多数计步 App 两周后就被遗忘在文件夹里，而专业跑步软件又往往忽略日常通勤鞋的步行消耗。把 2 秒桌面互动和跑鞋里程合二为一，日常走路立刻有了轻量正反馈：",
           "bullets": [
             "无需打开 App：在主屏幕小号或中号组件上点一下「喂豆」或「摸头」，即可完成每日轻互动。",
-            "自定义每日步数目标（3,000–20,000 步）与 7 天像素连击灯带，兼顾通勤日与周末户外节奏。",
-            "600 km 跑鞋耐久副卡自动捕获 Apple 健康跑步训练，同时支持给旧鞋填初始里程、手补距离或按需勾选计入日常步行距离。"
+            "自定义每日步数目标（3,000–20,000 步）、6 个真实运动/时段像素彩蛋（10K 步烟花、5K/10K 奖杯、7/14/30 天连击摆件、清晨哈欠、傍晚萤火虫、冲刺头巾）、35 天连击底座与步豆像素小铺（6 款纯步豆兑换像素摆件 + 2 舞台槽位、零氪金消耗品 + Lv.15/25 高阶羁绊），让每次真实行走都有可见回馈。",
+            "5 套日夜双色 16-bit 像素场景舞台（经典草坪 Classic Meadow 免费、海滨木栈道 Coastal Boardwalk 按里程/步豆免费解锁、Sakura / Rooftop Night / Snow Camp 归 Pro 且支持图鉴免费预览），实时联动主屏、桌面小组件与战报卡。",
+            "600 km 跑鞋耐久副卡 + 跑鞋退役纪念墙（Retired Shoe Hall）：自动捕获 Apple 健康跑步训练，支持填初始里程、手补距离与可选步行距离；退役跑鞋颁发像素勋章并支持一键退役战报卡，且不占活跃鞋槽位。"
           ]
         },
         {
