@@ -489,7 +489,7 @@
       "badge": "Pillar Comparison · iPhone Step Pet & Shoe Mileage",
       "title": "Best iPhone Step Pet & Running Shoe Mileage Apps Without a Smartwatch (2027 Guide)",
       "description": "Objective 2027 comparison of built-in iOS Health, subscription gamified step trackers, running-shoe log apps, and PacePip — covering zero smartwatch dependency, interactive iOS 17+ Home Screen widgets, 600 km shoe cards, and offline HealthKit privacy.",
-      "tldr": "You do not need a smartwatch or a recurring subscription to turn daily walking into a joyful habit while tracking running shoe mileage. Compared with plain step counters or cloud-heavy social step games, PacePip runs 100% on-device via read-only Apple Health, lets you feed and pat a 16-bit retro pixel pet directly on iOS 17+ interactive Home Screen widgets, and includes a 600 km running shoe durability card with a one-time Lifetime Pro option.",
+      "tldr": "You do not need a smartwatch or a recurring subscription to turn daily walking into a joyful habit while tracking running shoe mileage. Compared with plain step counters or cloud-heavy social step games, PacePip runs 100% on-device via read-only Apple Health and optional Motion & Fitness live foreground step counting, lets you feed and pat a 48×48 pixel pet (default Shiba Inu Doudou) directly on iOS 17+ interactive Home Screen widgets, and includes a 600 km running shoe durability card with a one-time Lifetime Pro option.",
       "kpis": [
         {"label": "Hardware Needed", "value": "iPhone Only · Zero Smartwatch"},
         {"label": "Widget Interaction", "value": "iOS 17+ Feed & Pet on Home Screen"},
@@ -505,7 +505,7 @@
               ["No Smartwatch Needed", "Yes (iPhone motion sensor)", "Yes", "Often tuned for GPS watches", "Yes — 100% iPhone-only via read-only Apple Health"],
               ["Interactive Home Screen Widget", "No pet interaction", "Usually static counters", "Basic distance widget", "iOS 17+ AppIntent widget: tap Feed & Pet right on Home Screen"],
               ["Running Shoe Mileage Card", "Not supported", "Not supported", "Manual or account-synced", "600 km durability card + Retired Shoe Hall (badges, retirement recap cards, retired pairs keep active slots free)"],
-              ["Visual & Tactile Feedback", "Standard charts", "Heavy 3D / ad-driven UI", "Data-dense tables", "5 day/night 16-bit stages, 6 real-activity easter eggs, 35-day streak pedestal, zero-IAP Pip Bean Shop (6 props / 2 slots) & Lv.15/25 bond tiers"],
+              ["Visual & Tactile Feedback", "Standard charts", "Heavy 3D / ad-driven UI", "Data-dense tables", "48×48 pixel pet with living patrol, 10 day/night pixel stages in Style Tab, 6 real-activity easter eggs, 35-day streak pedestal, transparent Pip Bean earning guide, zero-IAP Pip Bean Shop (6 props / 2 slots) & Lv.15/25 bond tiers"],
               ["Health Data Privacy & Pricing", "On-device / iCloud, free", "Cloud account + monthly sub / ads", "Account + recurring Pro fee", "100% on-device, never written to iCloud, Data Not Collected; one-time Lifetime Pro"]
             ]
           }
@@ -514,17 +514,17 @@
           "h2": "How iPhone-Only Step Pets & 600 km Shoe Tracking Work Together",
           "p": "Most step counters sit forgotten in a folder after week two, while most running logs ignore daily walking wear on your everyday trainers. Combining a tactile pocket pet with a clean 600 km durability bar keeps both habits effortless:",
           "bullets": [
-            "Interactive Home Screen presence: feeding and patting your 16-bit pixel companion right from the Home Screen creates a 2-second daily check-in loop without opening an app.",
-            "Custom daily step goals (3,000–20,000 steps), 6 real-activity & time-of-day pixel easter eggs (10K fireworks, 5K/10K trophies, 7/14/30-day streak props, morning yawn, dusk fireflies, sprint headband), a 35-day streak pedestal, and a zero-IAP Pip Bean Shop (6 bean-only pixel props across 2 stage slots + Lv.15/25 bond tiers) reward real movement without microtransactions.",
-            "5 day/night 16-bit pixel stages (Classic Meadow free, Coastal Boardwalk unlockable free via mileage/Pip Beans, Sakura / Rooftop Night / Snow Camp in Pro with free gallery preview) sync live across main screen, Home Screen widgets, and share cards.",
+            "Interactive Home Screen presence: feeding and patting your 48×48 pixel companion right from the Home Screen creates a 2-second daily check-in loop without opening an app.",
+            "Custom daily step goals (3,000–20,000 steps), living patrol & interactive animations, transparent Pip Bean earning guide, 6 real-activity & time-of-day pixel easter eggs (10K fireworks, 5K/10K trophies, 7/14/30-day streak props, morning yawn, dusk fireflies, sprint headband), a 35-day streak pedestal, and a zero-IAP Pip Bean Shop (6 bean-only pixel props across 2 stage slots + Lv.15/25 bond tiers) reward real movement without microtransactions.",
+            "10 day/night pixel stages (Classic Meadow free, Coastal Boardwalk unlockable free via mileage/Pip Beans, plus Pro stages previewable free in the Style Tab) sync live across main screen, Home Screen widgets, and share cards.",
             "Flexible 600 km shoe tracking + Retired Shoe Hall: auto-captures running workouts from Apple Health while letting you enter starting mileage, add manual adjustments, optionally include walking distance, and retire finished pairs with pixel badges and one-tap retirement recap cards without occupying active slots."
           ]
         },
         {
           "h2": "HealthKit Privacy Boundaries (Data Not Collected)",
           "bullets": [
-            "PacePip requests strictly read-only Apple Health access (Step Count, Running Workouts, and optional Walking + Running Distance) and never asks for write permissions.",
-            "All readings stay strictly on your iPhone inside a local App Group container — zero accounts, zero cloud servers, never written to iCloud, and zero ad or analytics SDKs."
+            "PacePip requests strictly read-only Apple Health access (Step Count, Running Workouts, and optional Walking + Running Distance) plus optional on-device Motion & Fitness (CoreMotion coprocessor) for a live foreground step counter, and never asks for write permissions.",
+            "Real-time motion readings stay strictly in on-device memory for live display only, and all readings stay strictly on your iPhone inside a local App Group container — zero accounts, zero cloud servers, never written to iCloud, and zero ad or analytics SDKs."
           ]
         }
       ],
@@ -540,7 +540,7 @@
       "badge": "王牌对比指南 · 纯 iPhone 计步宠物与跑鞋里程",
       "title": "2027 无需智能手表的 iPhone 计步宠物与跑鞋里程 App 对比指南",
       "description": "客观对比系统健康、订阅制社交计步游戏、专业跑步日志与步豆（PacePip）：零智能手表依赖、iOS 17+ 主屏幕交互小组件一键喂豆摸头、600 km 跑鞋耐久副卡与纯本机健康隐私。",
-      "tldr": "不想戴智能手表、也不想被按月订阅和社交排行榜绑架？相比纯数字计步器或云端账号制计步游戏，步豆（PacePip）纯本机只读 Apple 健康步数，支持在 iOS 17+ 主屏幕交互小组件直接喂豆摸头养 16-bit 复古掌机像素宠，并内置 600 km 跑鞋耐久副卡，不上传云端、不入 iCloud、一次性终身买断无订阅。",
+      "tldr": "不想戴智能手表、也不想被按月订阅和社交排行榜绑架？相比纯数字计步器或云端账号制计步游戏，步豆（PacePip）纯本机只读 Apple 健康步数并支持可选本机运动与健身协处理器前台实时计步，支持在 iOS 17+ 主屏幕交互小组件直接喂豆摸头养 48×48 高精像素萌宠「豆豆」，并内置 600 km 跑鞋耐久副卡，不上传云端、不入 iCloud、一次性终身买断无订阅。",
       "kpis": [
         {"label": "硬件门槛", "value": "纯 iPhone · 零智能手表依赖"},
         {"label": "桌面交互", "value": "iOS 17+ 桌面一键喂豆摸头"},
@@ -556,7 +556,7 @@
               ["零智能手表依赖", "支持（iPhone 本机计步）", "支持", "偏重外接运动手表", "完全支持，纯 iPhone 本机只读 Apple 健康"],
               ["主屏幕交互小组件", "无宠物互动", "多为静态数字展示", "基础里程卡片", "iOS 17+ AppIntent 交互组件：桌面直接点喂豆与摸头"],
               ["跑鞋里程耐久卡", "不支持", "不支持", "需登账号或手动维护", "600 km 耐久副卡 + 跑鞋退役纪念墙（Retired Shoe Hall，退役勋章与一键退役战报卡，不占活跃鞋槽位）"],
-              ["手感与反馈设计", "标准统计图表", "偏重弹窗与广告激励", "密集专业数据表", "5 套日夜 16-bit 像素场景舞台、6 大真实彩蛋、35 天连击底座、纯步豆像素小铺（6 款摆件/2 槽位零氪金）与 Lv.15/25 高阶羁绊"],
+              ["手感与反馈设计", "标准统计图表", "偏重弹窗与广告激励", "密集专业数据表", "48×48 高精像素萌宠活体巡逻、10 套日夜像素场景舞台与「装扮」Tab、透明步豆获取引导、6 大真实彩蛋、35 天连击底座、纯步豆像素小铺（6 款摆件/2 槽位零氪金）与 Lv.15/25 高阶羁绊"],
               ["健康隐私与付费", "本机 / iCloud，免费", "需注册账号 + 订阅/广告", "需云端账号 + 年费会员", "100% 纯本机、不入 iCloud、Data Not Collected；一次性终身买断"]
             ]
           }
@@ -567,15 +567,15 @@
           "bullets": [
             "无需打开 App：在主屏幕小号或中号组件上点一下「喂豆」或「摸头」，即可完成每日轻互动。",
             "自定义每日步数目标（3,000–20,000 步）、6 个真实运动/时段像素彩蛋（10K 步烟花、5K/10K 奖杯、7/14/30 天连击摆件、清晨哈欠、傍晚萤火虫、冲刺头巾）、35 天连击底座与步豆像素小铺（6 款纯步豆兑换像素摆件 + 2 舞台槽位、零氪金消耗品 + Lv.15/25 高阶羁绊），让每次真实行走都有可见回馈。",
-            "5 套日夜双色 16-bit 像素场景舞台（经典草坪 Classic Meadow 免费、海滨木栈道 Coastal Boardwalk 按里程/步豆免费解锁、Sakura / Rooftop Night / Snow Camp 归 Pro 且支持图鉴免费预览），实时联动主屏、桌面小组件与战报卡。",
+            "10 套日夜像素场景舞台（经典草坪 Classic Meadow 免费、海滨木栈道 Coastal Boardwalk 按里程/步豆免费解锁，更多 Pro 场景均可在「装扮」Style Tab 免费预览），实时联动主屏、桌面小组件与战报卡。",
             "600 km 跑鞋耐久副卡 + 跑鞋退役纪念墙（Retired Shoe Hall）：自动捕获 Apple 健康跑步训练，支持填初始里程、手补距离与可选步行距离；退役跑鞋颁发像素勋章并支持一键退役战报卡，且不占活跃鞋槽位。"
           ]
         },
         {
           "h2": "Apple 健康隐私边界（Data Not Collected）",
           "bullets": [
-            "步豆仅在用户主动授权后于本机只读步数（stepCount）、跑步体能训练与可选步行/跑步距离（distanceWalkingRunning），绝不申请写入权限。",
-            "所有健康数据仅留存在你的 iPhone 本机 App Group 容器内，零账号、零开发者服务器、不写入 iCloud / CloudKit、零广告与追踪 SDK。"
+            "步豆仅在用户主动授权后于本机只读步数（stepCount）、跑步体能训练与可选步行/跑步距离（distanceWalkingRunning），以及可选本机「运动与健身」（Motion & Fitness / CoreMotion 协处理器）用于前台实时计步，绝不申请写入权限。",
+            "前台实时计步数据仅在设备内存中即时展示，所有健康数据仅留存在你的 iPhone 本机 App Group 容器内，零账号、零开发者服务器、不写入 iCloud / CloudKit、零广告与追踪 SDK。"
           ]
         }
       ],

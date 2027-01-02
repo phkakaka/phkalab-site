@@ -71,7 +71,7 @@
           },
           {
             "h2": "Why Visual Feedback Beats Raw Step Numbers",
-            "p": "A plain 4,820-step counter rarely nudges you to take an evening stroll, whereas seeing a 16-bit pixel companion react to daylight, step milestones, and feeding prompts turns everyday errands into a lightweight daily ritual."
+            "p": "A plain 4,820-step counter rarely nudges you to take an evening stroll, whereas seeing a 48×48 pixel companion react to daylight, step milestones, and feeding prompts turns everyday errands into a lightweight daily ritual."
           }
         ],
         "faqs": [
@@ -157,7 +157,7 @@
           },
           {
             "h2": "为什么像素宠物比冰冷数字更容易坚持？",
-            "p": "单纯看着「4,820 步」很难触发出门走一圈的动力；但在主屏幕上看到随昼夜切换心情的 16-bit 像素小宠，用步数攒豆子喂食与兑换摆件，能把枯燥的日常步行变成轻松的微习惯。"
+            "p": "单纯看着「4,820 步」很难触发出门走一圈的动力；但在主屏幕上看到随昼夜切换心情的 48×48 像素小宠，用步数攒豆子喂食与兑换摆件，能把枯燥的日常步行变成轻松的微习惯。"
           }
         ],
         "faqs": [
@@ -182,7 +182,7 @@
       "en": {
         "title": "How to Raise a Pixel Pet With Your Daily Walking Steps on iPhone",
         "description": "Turn everyday Apple Health steps and runs into food beans, 6 day-night moods, and cozy pixel decor on your iPhone Home Screen—with zero microtransactions.",
-        "tldr": "PacePip converts your real iPhone steps and running distance from Apple Health into in-app beans so you can feed, pet, and decorate for a 16-bit pixel companion across 5 day-night stages—with every item earned through movement, never cash.",
+        "tldr": "PacePip converts your real iPhone steps and running distance from Apple Health into in-app beans so you can feed, pet, and decorate for a 48×48 pixel companion across 5 day-night stages—with every item earned through movement, never cash.",
         "kpis": [
           {
             "label": "Pixel Stages",
@@ -261,9 +261,9 @@
         ]
       },
       "zh": {
-        "title": "用每天走路步数在 iPhone 上养一只 16-bit 像素宠物（完整玩法指南）",
-        "description": "把 Apple 健康里的日常步数和跑步里程自动变成步豆，在桌面一键喂食、摸头并解锁 5 套日夜像素场景与零氪金小铺摆件。",
-        "tldr": "步豆（PacePip）将 iPhone 自动记录的真实步数与跑步距离转化为步豆，用来喂养桌面上的 16-bit 像素宠并在 5 套日夜场景中布置摆件——全部道具只靠走路兑换，零内购氪金。",
+        "title": "用每天走路步数在 iPhone 上养一只 48×48 像素宠物（完整玩法指南）",
+        "description": "把 Apple 健康里的日常步数和跑步里程自动变成步豆，在桌面一键喂食、摸头并解锁 10 套日夜像素场景与零氪金小铺摆件。",
+        "tldr": "步豆（PacePip）将 iPhone 自动记录的真实步数与跑步距离转化为步豆，用来喂养桌面上的 48×48 像素宠并在 10 套日夜像素场景场景中布置摆件——全部道具只靠走路兑换，零内购氪金。",
         "kpis": [
           {
             "label": "日夜场景",
@@ -322,8 +322,8 @@
             }
           },
           {
-            "h2": "5 套日夜舞台与 6 种真实运动彩蛋",
-            "p": "内置经典草坪、海滨木栈道、樱花、夜跑天台与雪地露营 5 套日夜双色像素场景，随时间自动切换天色；达成万步烟花、5K 奖杯或傍晚萤火虫等 6 个运动彩蛋时，舞台还会触发专属像素动画。"
+            "h2": "10 套日夜像素场景舞台与 6 种真实运动彩蛋",
+            "p": "内置经典草坪、海滨木栈道、樱花、夜跑天台与雪地露营 10 套日夜像素场景像素场景，随时间自动切换天色；达成万步烟花、5K 奖杯或傍晚萤火虫等 6 个运动彩蛋时，舞台还会触发专属像素动画。"
           }
         ],
         "faqs": [
@@ -919,7 +919,7 @@
           },
           {
             "q": "Does the widget adapt to Dark Mode automatically?",
-            "a": "Yes. PacePip's 5 pixel stages transition naturally between daytime and nighttime palettes."
+            "a": "Yes. PacePip's 10 day/night pixel stages transition naturally between daytime and nighttime palettes."
           }
         ]
       },
@@ -946,7 +946,7 @@
             "h2": "5 步在 iPhone 主屏摆好你的桌面步数像素宠",
             "bullets": [
               "先打开一次步豆（PacePip），授权只读 Apple 健康「步数」（如需记跑鞋可一并勾选跑步记录）。",
-              "在 App 内挑选喜欢的 5 套日夜像素舞台之一，并选定 4 款复古掌机外壳中的心仪配色。",
+              "在 App 内挑选喜欢的 10 套日夜像素场景舞台之一，并选定 4 款复古掌机外壳中的心仪配色。",
               "返回 iPhone 主屏幕，长按空白处进入抖动编辑状态，点左上角「编辑 → 添加小组件」。",
               "搜索「步豆」或「PacePip」，选择小号或中号组件放到最常看的首屏位置。",
               "以后解锁手机就能直接在桌面点击喂豆或摸头，随手刷新步数与宠物好感。"
@@ -993,7 +993,7 @@
           },
           {
             "q": "晚上看桌面小组件会刺眼吗？",
-            "a": "不会。5 套像素场景都配备日夜双色舞台，傍晚与深夜会自动切入柔和夜景配色。"
+            "a": "不会。10 套日夜像素场景都配备日夜双色舞台，傍晚与深夜会自动切入柔和夜景配色。"
           }
         ]
       }
@@ -1376,7 +1376,7 @@
                 ],
                 [
                   "Visual Clutter",
-                  "Clean 16-bit cozy stage",
+                  "Clean 48×48 pixel cozy stage",
                   "Store badges, timers & popups"
                 ],
                 [
@@ -1397,7 +1397,7 @@
           },
           {
             "h2": "Honest One-Time Indie Pricing Without Dark Patterns",
-            "p": "PacePip keeps core step counting, pixel pet care, and step-earned shop progression cleanly separated from aggressive upsells—with an optional one-time Pro unlock for collectors who want all 5 stages, retro shells, and expanded shoe rotation tools."
+            "p": "PacePip keeps core step counting, pixel pet care, and step-earned shop progression cleanly separated from aggressive upsells—with an optional one-time Pro unlock for collectors who want all 10 stages, retro shells, and expanded shoe rotation tools."
           }
         ],
         "faqs": [
@@ -1456,7 +1456,7 @@
                 ],
                 [
                   "界面清爽度",
-                  "纯粹 16-bit 复古像素舞台",
+                  "纯粹 48×48 像素复古像素舞台",
                   "弹窗、限时礼包与广告横幅"
                 ],
                 [
@@ -1477,7 +1477,7 @@
           },
           {
             "h2": "清晰的一次性买断，拒绝订阅疲劳",
-            "p": "步豆核心计步、桌宠喂养与步豆小铺兑换均可免费体验；需要全部 5 套日夜舞台、4 款复古掌机外壳与完整多鞋管理的用户，只需一次性解锁 Pro，没有暗扣月费。"
+            "p": "步豆核心计步、桌宠喂养与步豆小铺兑换均可免费体验；需要全部 10 套日夜像素场景舞台、4 款复古掌机外壳与完整多鞋管理的用户，只需一次性解锁 Pro，没有暗扣月费。"
           }
         ],
         "faqs": [
@@ -1755,7 +1755,7 @@
         "faqs": [
           {
             "q": "Do the day-night palettes switch automatically with local time?",
-            "a": "Yes. Each of the 5 stages transitions naturally between day and night art based on your iPhone's local clock."
+            "a": "Yes. Each of the 10 stages transitions naturally between day and night art based on your iPhone's local clock."
           },
           {
             "q": "Are all 6 pet moods visible on the Home Screen widget?",
@@ -1769,12 +1769,12 @@
       },
       "zh": {
         "title": "日夜像素舞台与 6 种实时心情：如何让桌面计步永不看腻？",
-        "description": "一览步豆 5 套日夜双色像素舞台（经典草坪、海滨木栈道、樱花、夜跑天台、雪地露营）与 6 种实时心情如何贴合你的一天作息。",
-        "tldr": "千篇一律的柱状图看两周就会审美疲劳。步豆（PacePip）将 6 种昼夜实时心情融入 5 套日夜双色像素舞台，从清晨通勤到深夜散步，每次点亮 iPhone 桌面都能看到与当下天色呼应的像素风景。",
+        "description": "一览步豆 10 套日夜像素场景舞台（经典草坪、海滨木栈道、樱花、夜跑天台、雪地露营）与 6 种实时心情如何贴合你的一天作息。",
+        "tldr": "千篇一律的柱状图看两周就会审美疲劳。步豆（PacePip）将 6 种昼夜实时心情融入 10 套日夜像素场景舞台，从清晨通勤到深夜散步，每次点亮 iPhone 桌面都能看到与当下天色呼应的像素风景。",
         "kpis": [
           {
             "label": "像素舞台",
-            "value": "5 套日夜双色"
+            "value": "10 套日夜像素场景"
           },
           {
             "label": "宠物心情",
@@ -1787,7 +1787,7 @@
         ],
         "sections": [
           {
-            "h2": "5 套日夜双色像素舞台风格一览",
+            "h2": "10 套日夜像素场景舞台风格一览",
             "p": "每套舞台都单独绘制了日间与夜间两套像素配色，随系统时间自然过渡，白天清透、夜晚护眼。",
             "table": {
               "headers": [
@@ -1847,7 +1847,7 @@
         "faqs": [
           {
             "q": "日夜舞台配色需要每天手动切换吗？",
-            "a": "不用。5 套舞台均会跟随你 iPhone 的本地时间自动在日景与夜景间切换。"
+            "a": "不用。10 套舞台均会跟随你 iPhone 的本地时间自动在日景与夜景间切换。"
           },
           {
             "q": "桌面小组件里也能看到 6 种心情和日夜变化吗？",
@@ -1865,7 +1865,7 @@
       "category": "widgets",
       "en": {
         "title": "Retro Handheld Shell Themes for Your iPhone Step Widget: Aesthetic Setup Guide",
-        "description": "Style your iPhone Home Screen like a pocket 16-bit handheld with PacePip's 4 retro shell frames, matching wallpapers, and clean icon layouts.",
+        "description": "Style your iPhone Home Screen like a pocket 48×48 pixel handheld with PacePip's 4 retro shell frames, matching wallpapers, and clean icon layouts.",
         "tldr": "Pairing a pixel step counter with a retro handheld shell frame turns a plain iOS widget into a nostalgic pocket console on your Home Screen. PacePip includes 4 distinct handheld shells that sync seamlessly across the app and widgets.",
         "kpis": [
           {
@@ -1874,7 +1874,7 @@
           },
           {
             "label": "Visual Style",
-            "value": "16-Bit Pixel Art"
+            "value": "48×48 pixel Art"
           },
           {
             "label": "Widget Sync",
@@ -1924,7 +1924,7 @@
             "h2": "3 Layout Tips for a Clean Retro Home Screen",
             "bullets": [
               "Place a Medium PacePip widget at the top of page one and keep two rows of essential apps underneath for thumb reach.",
-              "Use iOS tinted or clean icons so the 16-bit pixel art stage stays the visual centerpiece.",
+              "Use iOS tinted or clean icons so the 48×48 pixel art stage stays the visual centerpiece.",
               "Rotate your shell color and pixel stage at the start of each month to refresh your walking motivation."
             ]
           },
@@ -1943,15 +1943,15 @@
             "a": "Yes. Selecting a new shell in PacePip triggers an immediate widget refresh so your Home Screen matches."
           },
           {
-            "q": "Can I combine any shell frame with any of the 5 pixel stages?",
+            "q": "Can I combine any shell frame with any of the 10 day/night pixel stages?",
             "a": "Yes. All 4 retro shells and 5 day-night pixel stages can be mixed and matched freely."
           }
         ]
       },
       "zh": {
         "title": "复古掌机外壳主题怎么搭？把 iPhone 步数小组件变成掌中像素机",
-        "description": "用步豆内置的 4 款复古掌机外壳与 5 套日夜像素舞台，搭配极简壁纸与图标布局，打造高颜值 iPhone 复古桌搭首屏。",
-        "tldr": "把 16-bit 像素步数宠装进复古掌机外壳边框里，能让普通的 iOS 小组件秒变桌面掌上像素机。步豆（PacePip）内置 4 款复古掌机外壳，App 内与主屏小组件一键联动换装。",
+        "description": "用步豆内置的 4 款复古掌机外壳与 10 套日夜像素场景舞台，搭配极简壁纸与图标布局，打造高颜值 iPhone 复古桌搭首屏。",
+        "tldr": "把 48×48 像素步数宠装进复古掌机外壳边框里，能让普通的 iOS 小组件秒变桌面掌上像素机。步豆（PacePip）内置 4 款复古掌机外壳，App 内与主屏小组件一键联动换装。",
         "kpis": [
           {
             "label": "复古外壳",
@@ -1959,7 +1959,7 @@
           },
           {
             "label": "美术风格",
-            "value": "16-bit 原创像素"
+            "value": "48×48 原创像素"
           },
           {
             "label": "联动同步",
@@ -2009,7 +2009,7 @@
             "h2": "让复古主屏更耐看的 3 个排版小技巧",
             "bullets": [
               "将中号步豆小组件放在首屏最上方，下方只放两排高频 App，视觉重心极稳。",
-              "搭配清爽统一的图标配色，让 16-bit 像素舞台成为首屏唯一视觉主角。",
+              "搭配清爽统一的图标配色，让 48×48 像素舞台成为首屏唯一视觉主角。",
               "每月初换一次掌机外壳和像素舞台，给新一个月的走路打卡带来新鲜感。"
             ]
           },
@@ -2024,8 +2024,8 @@
             "a": "内置 4 款原创复古掌机外壳，App 主界面与 iPhone 桌面小组件同步生效。"
           },
           {
-            "q": "外壳和 5 套日夜像素舞台可以自由混搭吗？",
-            "a": "可以，4 款外壳与 5 套日夜舞台支持任意组合，共可搭出 20 种桌面观感。"
+            "q": "外壳和 10 套日夜像素场景舞台可以自由混搭吗？",
+            "a": "可以，4 款外壳与 10 套日夜像素场景舞台支持任意组合，共可搭出 40 种桌面观感。"
           },
           {
             "q": "切换外壳后桌面小组件要等多久才变？",
@@ -2377,8 +2377,8 @@
       "category": "features",
       "en": {
         "title": "How to Share Clean Pixel Step & Run Recap Cards Without Joining a Social Fitness Feed",
-        "description": "Create crisp 16-bit pixel milestone cards for your daily steps, 5K runs, and retired running shoes—with zero forced social accounts or GPS map leaks.",
-        "tldr": "Many runners want to share a clean milestone with friends without broadcasting their home GPS route on a public fitness network. PacePip generates one-tap 16-bit pixel recap cards locally on your iPhone with zero map coordinates exposed.",
+        "description": "Create crisp 48×48 pixel milestone cards for your daily steps, 5K runs, and retired running shoes—with zero forced social accounts or GPS map leaks.",
+        "tldr": "Many runners want to share a clean milestone with friends without broadcasting their home GPS route on a public fitness network. PacePip generates one-tap 48×48 pixel recap cards locally on your iPhone with zero map coordinates exposed.",
         "kpis": [
           {
             "label": "Privacy Safety",
@@ -2408,7 +2408,7 @@
                 [
                   "PacePip Pixel Recap Card",
                   "Never (stats + pixel scene only)",
-                  "Crisp 16-bit retro framing",
+                  "Crisp 48×48 pixel retro framing",
                   "No account needed"
                 ],
                 [
@@ -2455,9 +2455,9 @@
         ]
       },
       "zh": {
-        "title": "不发定位轨迹也能晒步数？一键生成 16-bit 像素战报卡（隐私安全版）",
+        "title": "不发定位轨迹也能晒步数？一键生成 48×48 像素战报卡（隐私安全版）",
         "description": "晒跑步轨迹怕暴露家门口位置？教你用步豆纯本地一键生成复古像素战报分享卡，记录万步、5K 与退役跑鞋高光，零 GPS 泄露。",
-        "tldr": "很多人想和朋友分享跑步或万步成就，却不想把家门口的 GPS 路线图发到公开动态。步豆（PacePip）支持纯端侧一键生成 16-bit 像素战报卡，只展示里程与像素萌宠，绝不暴露任何定位信息。",
+        "tldr": "很多人想和朋友分享跑步或万步成就，却不想把家门口的 GPS 路线图发到公开动态。步豆（PacePip）支持纯端侧一键生成 48×48 像素战报卡，只展示里程与像素萌宠，绝不暴露任何定位信息。",
         "kpis": [
           {
             "label": "隐私安全",
@@ -2487,7 +2487,7 @@
                 [
                   "步豆一键像素战报卡",
                   "绝不暴露（无定位数据）",
-                  "16-bit 复古掌机质感",
+                  "48×48 像素复古掌机质感",
                   "不需要"
                 ],
                 [

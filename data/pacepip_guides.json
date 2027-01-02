@@ -319,7 +319,7 @@
         },
         {
           "label": "Synced Visuals",
-          "value": "5 Pixel Stages + 4 Shells"
+          "value": "10 day/night pixel stages + 4 Shells"
         }
       ],
       "sections": [
@@ -340,7 +340,7 @@
               [
                 "Visual Context",
                 "Plain numbers or ring",
-                "Live 16-bit pixel companion + synced day/night stage"
+                "Live 48×48 pixel companion + synced day/night stage"
               ],
               [
                 "Setup Time",
@@ -366,7 +366,7 @@
         },
         {
           "q": "Can I change the widget theme color?",
-          "a": "Yes. Switching among PacePip's 5 day/night pixel stages and 4 Pro retro handheld shells automatically updates your Home Screen widgets."
+          "a": "Yes. Switching among PacePip's 10 day/night pixel stages and 4 Pro retro handheld shells automatically updates your Home Screen widgets."
         }
       ]
     },
@@ -406,7 +406,7 @@
               [
                 "视觉反馈",
                 "单调数字或圆环",
-                "16-bit 像素小宠 + 日夜双色场景舞台联动"
+                "48×48 像素小宠 + 日夜双色场景舞台联动"
               ],
               [
                 "上手成本",
@@ -420,7 +420,7 @@
           "h2": "提高日常步行坚持率的桌面摆放技巧",
           "bullets": [
             "把中号交互小组件放在 iPhone 首屏上方，每次解锁都能一眼看到今日步数与像素宠心情。",
-            "将复古掌机外壳与 5 套像素场景舞台搭配你的锁屏/桌面壁纸，打造清爽统一的桌搭风格。",
+            "将复古掌机外壳与 10 套日夜像素场景舞台搭配你的锁屏/桌面壁纸，打造清爽统一的桌搭风格。",
             "低电量模式可能延后系统刷新，轻点步豆内「同步」键即可立即刷新桌面小组件。"
           ]
         }
@@ -432,7 +432,7 @@
         },
         {
           "q": "更换场景舞台或外壳后小组件会同步变色吗？",
-          "a": "会。切换 5 套日夜像素舞台或 4 款 Pro 复古外壳后，桌面小组件会实时同步换装。"
+          "a": "会。切换 10 套日夜像素场景舞台或 4 款 Pro 复古外壳后，桌面小组件会实时同步换装。"
         }
       ]
     }
@@ -1183,13 +1183,13 @@
     "slug": "pacepip-pixel-stages-and-easter-eggs-guide",
     "category": "features",
     "en": {
-      "title": "Guide to PacePip's 5 Day/Night Pixel Stages, 6 Activity Easter Eggs & Zero-IAP Bean Shop",
+      "title": "Guide to PacePip's 10 day/night pixel stages, 6 Activity Easter Eggs & Zero-IAP Bean Shop",
       "description": "Explore how PacePip's Classic Meadow, Coastal Boardwalk, Sakura, Rooftop Night, Snow Camp stages, 6 real-activity easter eggs, and bean-only shop work.",
-      "tldr": "PacePip turns real iPhone steps and workouts into a living 16-bit pocket world with zero microtransactions: 5 day/night pixel stages (2 free/unlockable via walking + 3 Pro with free preview), 6 real-activity & time-of-day easter eggs, a 35-day streak pedestal, and a 6-prop Pip Bean Shop.",
+      "tldr": "PacePip turns real iPhone steps and workouts into a living 48×48 pixel pocket world with zero microtransactions: 10 day/night pixel stages (2 free/unlockable via walking + 3 Pro with free preview), 6 real-activity & time-of-day easter eggs, a 35-day streak pedestal, and a 6-prop Pip Bean Shop.",
       "kpis": [
         {
           "label": "Pixel Stages",
-          "value": "5 Day/Night Themes"
+          "value": "10 Day/Night Pixel Stages"
         },
         {
           "label": "Activity Easter Eggs",
@@ -1202,7 +1202,7 @@
       ],
       "sections": [
         {
-          "h2": "All 5 Day/Night Pixel Stages & How to Unlock Them",
+          "h2": "All 10 day/night pixel stages & How to Unlock Them",
           "table": {
             "headers": [
               "Stage",
@@ -1260,13 +1260,13 @@
       ]
     },
     "zh": {
-      "title": "步豆（PacePip）5 套日夜像素舞台、6 大真实彩蛋与零氪金小铺全攻略",
-      "description": "一文看懂步豆经典草坪、海滨木栈道、樱花、夜跑天台、雪地露营 5 套像素场景舞台、6 个真实运动彩蛋与纯步豆小铺玩法。",
-      "tldr": "步豆把真实步数与跑步变成零氪金的 16-bit 掌机世界：5 套日夜双色像素场景舞台（2 套免费/可步行解锁 + 3 套 Pro 支持图鉴预览）、6 个真实运动与时段彩蛋、35 天连击底座与 6 款纯步豆兑换摆件。",
+      "title": "步豆（PacePip）10 套日夜像素场景舞台、6 大真实彩蛋与零氪金小铺全攻略",
+      "description": "一文看懂步豆经典草坪、海滨木栈道、樱花、夜跑天台、雪地露营 10 套日夜像素场景舞台、6 个真实运动彩蛋与纯步豆小铺玩法。",
+      "tldr": "步豆把真实步数与跑步变成零氪金的 48×48 像素 掌机世界：10 套日夜像素场景像素场景舞台（2 套免费/可步行解锁 + 3 套 Pro 支持装扮预览）、6 个真实运动与时段彩蛋、35 天连击底座与 6 款纯步豆兑换摆件。",
       "kpis": [
         {
           "label": "像素场景舞台",
-          "value": "5 套日夜双色"
+          "value": "10 套日夜像素场景"
         },
         {
           "label": "真实运动彩蛋",
@@ -1279,7 +1279,7 @@
       ],
       "sections": [
         {
-          "h2": "5 套日夜像素场景舞台与解锁方式",
+          "h2": "10 套日夜像素场景舞台与解锁方式",
           "table": {
             "headers": [
               "场景舞台",
@@ -1300,17 +1300,17 @@
               [
                 "Sakura 樱花舞台",
                 "春日落樱 / 夜樱灯笼",
-                "终身 Pro（图鉴可免费预览）"
+                "终身 Pro（装扮可免费预览）"
               ],
               [
                 "Rooftop Night 夜跑天台",
                 "落日天际 / 城市夜光",
-                "终身 Pro（图鉴可免费预览）"
+                "终身 Pro（装扮可免费预览）"
               ],
               [
                 "Snow Camp 雪地露营",
                 "晴雪山林 / 营地篝火",
-                "终身 Pro（图鉴可免费预览）"
+                "终身 Pro（装扮可免费预览）"
               ]
             ]
           }
@@ -1493,9 +1493,9 @@
     "slug": "retro-handheld-step-pet-vs-fitness-rings",
     "category": "habits",
     "en": {
-      "title": "16-Bit Pixel Step Pet vs. Standard Activity Rings: Which Keeps You Walking Longer?",
-      "description": "Compare playful 16-bit pixel pet feedback on your Home Screen with abstract numeric rings for sustaining everyday walking streaks.",
-      "tldr": "Abstract rings and spreadsheets motivate analytical athletes, but many everyday walkers stop checking them after a few weeks. A 16-bit pixel pet living right on your iPhone Home Screen adds warm emotional feedback — feeding, patting, day/night moods, and activity easter eggs — with zero social pressure.",
+      "title": "48×48 pixel Step Pet vs. Standard Activity Rings: Which Keeps You Walking Longer?",
+      "description": "Compare playful 48×48 pixel pet feedback on your Home Screen with abstract numeric rings for sustaining everyday walking streaks.",
+      "tldr": "Abstract rings and spreadsheets motivate analytical athletes, but many everyday walkers stop checking them after a few weeks. A 48×48 pixel pet living right on your iPhone Home Screen adds warm emotional feedback — feeding, patting, day/night moods, and activity easter eggs — with zero social pressure.",
       "kpis": [
         {
           "label": "Interaction Style",
@@ -1517,7 +1517,7 @@
             "headers": [
               "Dimension",
               "Standard Numeric Rings",
-              "16-Bit Pixel Step Pet (PacePip)"
+              "48×48 pixel Step Pet (PacePip)"
             ],
             "rows": [
               [
@@ -1547,9 +1547,9 @@
       ]
     },
     "zh": {
-      "title": "16-bit 像素计步宠 vs. 传统数字运动圆环：哪种更能让你坚持走路？",
-      "description": "对比抽象数字圆环与主屏 16-bit 像素宠物养成在日常散步激励、情绪正反馈与硬件门槛上的差异。",
-      "tldr": "冰冷的数字圆环适合硬核数据党，但很多日常散步用户几周后就不再点开。住在 iPhone 桌面上的 16-bit 像素小宠用 2 秒喂豆摸头、昼夜 6 态心情与 6 大运动彩蛋带来温和陪伴，零社交攀比压力。",
+      "title": "48×48 像素计步宠 vs. 传统数字运动圆环：哪种更能让你坚持走路？",
+      "description": "对比抽象数字圆环与主屏 48×48 像素宠物养成在日常散步激励、情绪正反馈与硬件门槛上的差异。",
+      "tldr": "冰冷的数字圆环适合硬核数据党，但很多日常散步用户几周后就不再点开。住在 iPhone 桌面上的 48×48 像素小宠用 2 秒喂豆摸头、昼夜 6 态心情与 6 大运动彩蛋带来温和陪伴，零社交攀比压力。",
       "kpis": [
         {
           "label": "互动方式",
@@ -1571,7 +1571,7 @@
             "headers": [
               "对比维度",
               "传统数字运动圆环",
-              "16-bit 像素计步宠（步豆）"
+              "48×48 像素计步宠（步豆）"
             ],
             "rows": [
               [

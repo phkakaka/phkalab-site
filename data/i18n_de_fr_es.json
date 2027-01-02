@@ -489,23 +489,23 @@
       },
       "pacepip": {
         "landing": {
-          "title": "PacePip — Schrittzähler-Haustier im 16-Bit-Widget & Laufschuh-Log",
-          "meta_desc": "Ziehe ganz ohne Smartwatch mit deinen täglichen iPhone-Schritten ein 16-Bit-Pixel-Haustier groß: 5 Tag-/Nacht-Bühnen, interaktives Home-Widget, 6 Aktivitäts-Extras und 600-km-Laufschuh-Tracker.",
-          "h1": "PacePip: Dein 16-Bit-Schrittzähler-Haustier direkt auf dem iPhone",
-          "tagline": "Keine Uhr nötig — jeder Spaziergang und jeder Lauf füttert dein Pixel-Haustier und zählt deine Laufschuh-Kilometer.",
-          "short_desc": "Reiner iPhone-Schrittzähler über lesendes Apple Health, 5 Tag-/Nacht-Pixelbühnen synchron mit interaktiven iOS-17+-Widgets (Füttern & Streicheln), 6 echte Aktivitäts-Extras, Pip-Bohnen-Laden ohne Mikrotransaktionen und 600-km-Laufschuh-Karte samt Ruhestands-Wand.",
-          "hero_desc": "Du brauchst keine teure Sportuhr, um täglich motiviert Schritte zu sammeln. PacePip liest deine Schritte und Läufe lokal aus Apple Health und verwandelt sie in Pip-Bohnen für dein 16-Bit-Pixel-Haustier im Retro-Handheld-Look. Füttere und streichle deinen Begleiter direkt im interaktiven Home-Widget, schalte 5 Tag-/Nacht-Bühnen und 6 Bewegungs-Extras frei, dekoriere die Bühne komplett ohne Echtgeld-Käufe im Bohnen-Laden und behalte nebenbei die 600-km-Haltbarkeit deiner Laufschuhe im Blick — 100 % offline und ohne Abo.",
+          "title": "PacePip — 48×48-Pixel-Schrittzähler-Haustier im Widget & Laufschuh-Log",
+          "meta_desc": "Ziehe ganz ohne Smartwatch mit deinen täglichen iPhone-Schritten dein 48×48-Pixel-Haustier Doudou groß: 10 Tag-/Nacht-Pixelbühnen im Style-Tab, interaktives Home-Widget, optionale lokale Motion & Fitness Live-Schritte und 600-km-Laufschuh-Tracker.",
+          "h1": "PacePip: Dein 48×48-Pixel-Schrittzähler-Haustier direkt auf dem iPhone",
+          "tagline": "Keine Uhr nötig — jeder Spaziergang und jeder Lauf füttert dein 48×48-Pixel-Haustier Doudou und zählt deine Laufschuh-Kilometer.",
+          "short_desc": "Reiner iPhone-Schrittzähler über lesendes Apple Health + optionales lokales Motion & Fitness Live-Zählen, 48×48-Pixel-Haustier mit lebendiger Patrouille, 10 Tag-/Nacht-Pixelbühnen im Style-Tab synchron mit interaktiven iOS-17+-Widgets (Füttern & Streicheln), transparente Pip-Bohnen-Übersicht, 6 Aktivitäts-Extras, Pip-Bohnen-Laden ohne Mikrotransaktionen und 600-km-Laufschuh-Karte samt Ruhestands-Wand.",
+          "hero_desc": "Du brauchst keine teure Sportuhr, um täglich motiviert Schritte zu sammeln. PacePip liest deine Schritte und Läufe lokal aus Apple Health sowie optional lokal über Motion & Fitness (CoreMotion-Koprozessor) für einen Live-Schrittzähler im Vordergrund und verwandelt sie in Pip-Bohnen für dein 48×48-Pixel-Haustier (Standard-Shiba-Inu Doudou) mit lebendiger Patrouille und interaktiven Animationen. Füttere und streichle deinen Begleiter direkt im interaktiven Home-Widget, wechsle im Style-Tab zwischen 10 Tag-/Nacht-Pixelbühnen, entdecke 6 Bewegungs-Extras mit transparentem Pip-Bohnen-Guide, dekoriere komplett ohne Echtgeld-Käufe im Bohnen-Laden und behalte die 600-km-Haltbarkeit deiner Laufschuhe im Blick — 100 % offline und ohne Abo.",
           "highlights": [
-            "Kein Wearable erforderlich: liest Schritte und Läufe ausschließlich lokal aus Apple Health auf dem iPhone — bereit in zwei kurzen Schritten",
-            "5 liebevolle 16-Bit-Tag-/Nacht-Bühnen (Wiese kostenlos, Küstensteg per Distanz/Bohnen erspielbar, plus Kirschblüte, Dachterrasse & Schneecamp in Pro) synchron im interaktiven Home-Widget",
+            "Kein Wearable erforderlich: liest Schritte und Läufe lokal aus Apple Health sowie optional lokal über Motion & Fitness (CoreMotion) für Live-Schritte im Vordergrund — bereit in zwei kurzen Schritten",
+            "48×48-Pixel-Begleiter (Shiba Inu Doudou) mit lebendiger Patrouille und interaktiven Animationen auf 10 liebevollen Tag-/Nacht-Pixelbühnen im Style-Tab (Wiese kostenlos, Küstensteg per Distanz/Bohnen erspielbar, plus Pro-Bühnen kostenlos im Style-Tab vorschau­bar) synchron im interaktiven Home-Widget",
             "6 echte Bewegungs- und Tageszeit-Überraschungen (10.000-Schritte-Feuerwerk, 5K/10K-Pokale, Serien-Deko, Morgen-Gähnen, Abend-Glühwürmchen, Sprint-Stirnband) plus 35-Tage-Seriensockel",
-            "Pip-Bohnen-Laden komplett ohne Mikrotransaktionen: 6 Pixel-Requisiten für 2 Bühnenplätze werden ausschließlich durch Gehen und Laufen erspielt",
+            "Transparenter Pip-Bohnen-Guide & Pip-Bohnen-Laden komplett ohne Mikrotransaktionen: 6 Pixel-Requisiten für 2 Bühnenplätze werden ausschließlich durch Gehen und Laufen erspielt",
             "600-km-Laufschuh-Zähler mit Ruhestands-Ehrenwand (Retired Shoe Hall): ausgemusterte Paare erhalten ein Pixel-Abzeichen und eine Erinnerungskarte, ohne aktive Plätze zu blockieren"
           ],
           "faqs": [
             {
               "q": "Funktioniert PacePip auch ohne Smartwatch?",
-              "a": "Ja, genau dafür wurde PacePip entwickelt. Dein iPhone zählt Schritte automatisch und PacePip liest sie lokal über Apple Health aus."
+              "a": "Ja, genau dafür wurde PacePip entwickelt. Dein iPhone zählt Schritte automatisch und PacePip liest sie lokal über Apple Health sowie optional lokal über Motion & Fitness (CoreMotion-Koprozessor) im Vordergrund aus."
             },
             {
               "q": "Gibt es In-App-Käufe für Bohnen, Futter oder Dekoration?",
@@ -517,21 +517,22 @@
             },
             {
               "q": "Hat PacePip ein Abo oder werden Gesundheitsdaten hochgeladen?",
-              "a": "Kein Abo und kein Upload. PacePip arbeitet 100 % offline mit optionalem einmaligem Pro-Kauf (aktuelle Preise im App Store) und speichert alle Daten ausschließlich auf deinem iPhone."
+              "a": "Kein Abo und kein Upload. PacePip arbeitet 100 % offline mit optionalem einmaligem Pro-Kauf (aktuelle Preise im App Store) und speichert alle Daten ausschließlich auf deinem iPhone — niemals in iCloud."
             }
           ],
-          "version_note": "Version 1.0: Mit 5 Tag-/Nacht-Pixelbühnen, interaktiven iOS-17+-Widgets, 6 Aktivitäts-Extras, Pip-Bohnen-Laden ohne Mikrotransaktionen und 600-km-Laufschuh-Ruhestandswand."
+          "version_note": "Version 1.0: Mit 48×48-Pixel-Haustier Doudou, 10 Tag-/Nacht-Pixelbühnen im Style-Tab, interaktiven iOS-17+-Widgets, optionalem lokalem Motion & Fitness Live-Zähler, 6 Aktivitäts-Extras, Pip-Bohnen-Laden ohne Mikrotransaktionen und 600-km-Laufschuh-Ruhestandswand."
         },
         "privacy": {
-          "title": "PacePip Datenschutz — Lesender HealthKit-Zugriff & 100 % Offline",
-          "meta_desc": "PacePip liest Schritte und Läufe nur lokal aus Apple Health. Kein Konto, kein Server, keine Werbung, Keine Daten erhoben.",
+          "title": "PacePip Datenschutz — Lesender HealthKit-Zugriff, Motion & Fitness & 100 % Offline",
+          "meta_desc": "PacePip liest Schritte, Läufe und optional Motion & Fitness nur lokal auf deinem iPhone. Kein Konto, kein Server, kein iCloud-Upload, keine Werbung, Keine Daten erhoben.",
           "h1": "Datenschutz bei PacePip",
-          "summary": "Deine Bewegungs- und Schrittdaten gehören dir. PacePip arbeitet zu 100 % offline auf deinem iPhone und sendet keinerlei HealthKit-Daten an externe Server.",
+          "summary": "Deine Bewegungs- und Schrittdaten gehören dir. PacePip arbeitet zu 100 % offline auf deinem iPhone (Data Not Collected) und sendet keinerlei HealthKit- oder Motion & Fitness-Daten an externe Server oder iCloud.",
           "data_not_collected_badge": "App Store Datenschutzlabel: Keine Daten erhoben (Data Not Collected).",
-          "permissions_note": "Berechtigungen: Ausschließlich lesender Zugriff auf Schritte und Lauf-Workouts in Apple HealthKit sowie optionale lokale Erinnerungen.",
+          "permissions_note": "Berechtigungen: Ausschließlich lesender Zugriff auf Schritte und Lauf-Workouts in Apple HealthKit, optionaler rein lokaler Zugriff auf Bewegung & Fitness (Motion & Fitness / CoreMotion-Koprozessor) für den Live-Schrittzähler im Vordergrund sowie optionale lokale Erinnerungen.",
           "points": [
             "Nur lesender HealthKit-Zugriff: PacePip liest deine täglichen Schritte und Laufdistanzen lokal aus, schreibt nichts ungefragt zurück und teilt nichts mit Dritten.",
-            "100 % Offline-Architektur: Kein Benutzerkonto, kein Entwickler-Server, keine Cloud-Analyse.",
+            "Optionales lokales Motion & Fitness (Bewegung & Fitness / CoreMotion-Koprozessor): Nur nach deiner ausdrücklichen Freigabe liest PacePip den Bewegungssensor lokal für einen Live-Schrittzähler im Vordergrund. Diese Live-Werte bleiben ausschließlich zur Anzeige im Arbeitsspeicher des Geräts und werden niemals auf Server hochgeladen sowie niemals in iCloud / CloudKit geschrieben oder übertragen.",
+            "100 % Offline-Architektur: Kein Benutzerkonto, kein Entwickler-Server, keine Cloud-Analyse, kein Schreiben in iCloud.",
             "Keine Werbung und keine Tracking-SDKs: Deine Bewegungsgewohnheiten werden weder profiliert noch vermarktet.",
             "Keine Mikrotransaktions-Fallen: Spielwährung (Pip-Bohnen) entsteht ausschließlich aus realen Schritten auf dem Gerät.",
             "Hinweis zum Zweck: PacePip ist eine spielerische Alltags- und Freizeit-App für Bewegung und Schuh-Kilometer, kein Instrument für gesundheitliche Bewertungen."
@@ -1973,13 +1974,13 @@
         "slug": "schrittzaehler-ohne-smartwatch-iphone-haustier-widget",
         "app": "pacepip",
         "title": "Schrittzähler ohne Smartwatch: Mit dem iPhone-Widget spielerisch täglich gehen",
-        "meta_desc": "Keine Sportuhr nötig: So nutzt du den eingebauten iPhone-Schrittzähler mit einem interaktiven 16-Bit-Pixel-Haustier auf dem Home-Bildschirm für mehr Spaß am täglichen Gehen.",
+        "meta_desc": "Keine Sportuhr nötig: So nutzt du den eingebauten iPhone-Schrittzähler mit einem interaktiven 48×48-Pixel-Haustier auf dem Home-Bildschirm für mehr Spaß am täglichen Gehen.",
         "h1": "Täglich mehr gehen — ganz ohne Smartwatch, direkt mit deinem iPhone",
         "intro": "Viele denken, für tägliche Schrittziele bräuchte man unbedingt eine Uhr am Handgelenk. Dabei zählt dein iPhone jeden Weg in der Hosentasche ganz von allein — und mit einem kleinen Pixel-Haustier auf dem Home-Bildschirm macht das Sammeln richtig Freude.",
         "sections": [
           {
             "heading": "Warum ein Home-Widget mehr motiviert als trockene Balkendiagramme",
-            "body": "Zahlenkolonnen in Gesundheits-Apps schaut man nach zwei Wochen kaum noch an. Ein lebendiger 16-Bit-Begleiter direkt auf dem Startbildschirm zeigt dir dagegen bei jedem Entsperren mit Stimmung, Tageszeit und kleinen Belohnungen, wie aktiv dein Tag schon war.",
+            "body": "Zahlenkolonnen in Gesundheits-Apps schaut man nach zwei Wochen kaum noch an. Ein lebendiger 48×48-Pixel-Begleiter direkt auf dem Startbildschirm zeigt dir dagegen bei jedem Entsperren mit Stimmung, Tageszeit und kleinen Belohnungen, wie aktiv dein Tag schon war.",
             "bullets": [
               "Füttern und Streicheln funktionieren direkt im iOS-17+-Widget ohne App-Start.",
               "Deine echten Schritte verwandeln sich automatisch in Pip-Bohnen.",
@@ -1991,7 +1992,7 @@
             "body": "Statt teurer Mikrotransaktionen belohnt ein fairer Schritt-Begleiter ausschließlich echte Bewegung im Alltag:",
             "bullets": [
               "6 echte Aktivitäts- und Tageszeit-Überraschungen (z. B. 10.000-Schritte-Feuerwerk, Abend-Glühwürmchen).",
-              "5 Tag-/Nacht-Bühnen passen sich live der Uhrzeit an.",
+              "10 Tag-/Nacht-Bühnen passen sich live der Uhrzeit an.",
               "35-Tage-Seriensockel würdigt beständige Alltagsroutinen."
             ],
             "table": {
@@ -2050,8 +2051,8 @@
         ],
         "cta": {
           "app_id": "pacepip",
-          "heading": "16-Bit-Schritt-Begleiter adoptieren",
-          "body": "Hol dir PacePip aufs iPhone: interaktives Pixel-Haustier, 5 Tag-/Nacht-Bühnen und 100 % offline.",
+          "heading": "48×48-Pixel-Schritt-Begleiter adoptieren",
+          "body": "Hol dir PacePip aufs iPhone: interaktives Pixel-Haustier, 10 Tag-/Nacht-Bühnen und 100 % offline.",
           "button_label": "Im App Store ansehen"
         }
       },
@@ -2145,7 +2146,7 @@
         "slug": "10000-schritte-routine-alltag-tipps-pixel-buehnen",
         "app": "pacepip",
         "title": "Alltags-Routine für mehr Schritte: Kleine Gewohnheiten statt Zwang",
-        "meta_desc": "Wie du mit realistischen Schrittzielen (3.000–20.000), kurzen Geh-Blöcken im Alltag und 5 Tag-/Nacht-Pixelbühnen dauerhaft dranbleibst — ohne Leistungsdruck.",
+        "meta_desc": "Wie du mit realistischen Schrittzielen (3.000–20.000), kurzen Geh-Blöcken im Alltag und 10 Tag-/Nacht-Pixelbühnen dauerhaft dranbleibst — ohne Leistungsdruck.",
         "h1": "Mehr Schritte im Alltag: Realistische Routinen, die wirklich Spaß machen",
         "intro": "Viele starten voller Ehrgeiz mit 15.000 Schritten am Tag — und geben nach vier Tagen frustriert auf. Dauerhafte Routinen entstehen nicht durch Härte, sondern durch ein machbares Ziel und kleine Erfolgserlebnisse.",
         "sections": [
@@ -2223,7 +2224,7 @@
         "cta": {
           "app_id": "pacepip",
           "heading": "Spielerisch dranbleiben mit PacePip",
-          "body": "Setze dein persönliches Schrittziel und entdecke 5 Tag-/Nacht-Bühnen direkt auf deinem iPhone-Home-Bildschirm.",
+          "body": "Setze dein persönliches Schrittziel und entdecke 10 Tag-/Nacht-Bühnen direkt auf deinem iPhone-Home-Bildschirm.",
           "button_label": "Im App Store ansehen"
         }
       },
@@ -2982,23 +2983,23 @@
       },
       "pacepip": {
         "landing": {
-          "title": "PacePip — Podomètre & animal pixel 16-bit en widget + suivi baskets",
-          "meta_desc": "Sans montre connectée : transformez vos pas iPhone quotidiens en animal pixel 16-bit sur 5 décors jour/nuit, widget interactif, boutique sans microtransactions et suivi 600 km de chaussures de running.",
-          "h1": "PacePip : Votre animal pixel 16-bit nourri par vos pas sur iPhone",
-          "tagline": "Pas besoin de montre : marchez avec votre iPhone pour élever votre compagnon pixel et suivre l’usure de vos baskets.",
-          "short_desc": "Lecture locale Apple Santé sans montre, 5 décors pixel jour/nuit synchronisés au widget interactif iOS 17+ (Nourrir & Caresser), 6 surprises liées à l’activité, boutique sans achats consommables et suivi 600 km avec Mur des chaussures retraitées.",
-          "hero_desc": "Envie de marcher davantage sans acheter de montre ni subir des graphiques austères ? PacePip lit localement vos pas et courses dans Apple Santé pour générer des Pip Beans qui nourrissent votre compagnon pixel 16-bit au look de console rétro. Nourrissez-le et caressez-le directement depuis le widget interactif de l’écran d’accueil, débloquez 5 décors jour/nuit et 6 surprises d’activité réelle, décorez la scène dans une boutique 100 % sans microtransactions et suivez la limite des 600 km de vos chaussures de running — hors ligne et sans abonnement.",
+          "title": "PacePip — Podomètre & animal pixel 48×48 en widget + suivi baskets",
+          "meta_desc": "Sans montre connectée : transformez vos pas iPhone quotidiens en animal pixel 48×48 (Doudou) sur 10 décors jour/nuit dans l’onglet Style, widget interactif, compteur en direct Motion & Fitness local et suivi 600 km de chaussures.",
+          "h1": "PacePip : Votre animal pixel 48×48 nourri par vos pas sur iPhone",
+          "tagline": "Pas besoin de montre : marchez avec votre iPhone pour élever votre compagnon pixel 48×48 Doudou et suivre l’usure de vos baskets.",
+          "short_desc": "Lecture locale Apple Santé + compteur local optionnel Motion & Fitness en direct, compagnon pixel 48×48 en patrouille vivante, 10 décors pixel jour/nuit dans l’onglet Style synchronisés au widget interactif iOS 17+ (Nourrir & Caresser), guide transparent de gain de Pip Beans, 6 surprises liées à l’activité, boutique sans achats consommables et suivi 600 km avec Mur des chaussures retraitées.",
+          "hero_desc": "Envie de marcher davantage sans acheter de montre ni subir des graphiques austères ? PacePip lit localement vos pas et courses dans Apple Santé ainsi que, en option, le coprocesseur local Motion & Fitness (CoreMotion) pour un compteur de pas en direct au premier plan, afin de nourrir votre compagnon pixel 48×48 (Shiba Inu Doudou) animé par une patrouille vivante et des gestes interactifs. Nourrissez-le et caressez-le depuis le widget interactif de l’écran d’accueil, explorez 10 décors jour/nuit dans l’onglet Style, profitez de 6 surprises d’activité réelle et d’un guide transparent de Pip Beans, décorez la scène dans une boutique 100 % sans microtransactions et suivez la limite des 600 km de vos chaussures de running — hors ligne et sans abonnement.",
           "highlights": [
-            "Zéro montre connectée requise : utilise le podomètre intégré de votre iPhone via accès lecture seule à Apple Santé, prêt en 2 étapes",
-            "5 décors pixel 16-bit jour/nuit (Prairie gratuit, Promenade côtière déblocable gratuitement à la distance ou aux beans, plus Sakura, Toit nocturne et Camp enneigé en Pro) synchronisés au widget interactif",
+            "Zéro montre connectée requise : lit localement Apple Santé et, en option, Motion & Fitness (CoreMotion) pour le compteur de pas en direct au premier plan — prêt en 2 étapes",
+            "Compagnon pixel 48×48 (Shiba Inu Doudou) avec patrouille vivante et animations interactives sur 10 décors pixel jour/nuit dans l’onglet Style (Prairie gratuit, Promenade côtière déblocable gratuitement à la distance ou aux beans, plus les décors Pro prévisualisables gratuitement) synchronisés au widget interactif",
             "6 surprises déclenchées par vos vrais mouvements et l’heure (feux d’artifice à 10 000 pas, trophées 5K/10K, décos de série, bâillement matinal, lucioles du soir, bandeau sprint) + socle série 35 jours",
-            "Boutique Pip Bean sans aucune microtransaction : 6 accessoires pixel pour 2 emplacements de scène, gagnés uniquement en marchant et en courant",
+            "Guide transparent de gain de Pip Beans & Boutique Pip Bean sans aucune microtransaction : 6 accessoires pixel pour 2 emplacements de scène, gagnés uniquement en marchant et en courant",
             "Carte d’endurance chaussures 600 km + Mur des chaussures retraitées : archivez vos paires usées avec badge pixel et carte souvenir sans occuper d’emplacement actif"
           ],
           "faqs": [
             {
               "q": "Ai-je besoin d’une montre connectée pour utiliser PacePip ?",
-              "a": "Non. PacePip lit directement les pas et courses enregistrés par votre iPhone dans Apple Santé en lecture seule."
+              "a": "Non. PacePip lit directement les pas et courses enregistrés par votre iPhone dans Apple Santé en lecture seule, avec en option le capteur local Motion & Fitness (CoreMotion) pour un compteur de pas en direct au premier plan."
             },
             {
               "q": "Faut-il payer des microtransactions pour acheter de la nourriture ou des décors ?",
@@ -3010,21 +3011,22 @@
             },
             {
               "q": "Y a-t-il un abonnement ou un envoi de mes données Santé sur le cloud ?",
-              "a": "Aucun abonnement et aucun envoi. PacePip est 100 % hors ligne avec un achat unique Pro à vie en option (tarifs locaux sur l’App Store)."
+              "a": "Aucun abonnement et aucun envoi. PacePip est 100 % hors ligne avec un achat unique Pro à vie en option (tarifs locaux sur l’App Store) et n’écrit jamais dans iCloud."
             }
           ],
-          "version_note": "Version 1.0 : 5 décors pixel jour/nuit, widgets interactifs iOS 17+, 6 surprises d’activité, boutique sans microtransactions et suivi chaussures 600 km avec Mur de retraite."
+          "version_note": "Version 1.0 : Compagnon pixel 48×48 Doudou, 10 décors pixel jour/nuit dans l’onglet Style, widgets interactifs iOS 17+, compteur en direct Motion & Fitness local optionnel, 6 surprises d’activité, boutique sans microtransactions et suivi chaussures 600 km avec Mur de retraite."
         },
         "privacy": {
-          "title": "Confidentialité PacePip — Apple HealthKit en lecture seule & 100 % hors ligne",
-          "meta_desc": "PacePip lit vos pas et courses uniquement en local sur votre iPhone. Zéro compte, zéro serveur, zéro pub, données non collectées.",
+          "title": "Confidentialité PacePip — Apple HealthKit en lecture seule, Motion & Fitness & 100 % hors ligne",
+          "meta_desc": "PacePip lit vos pas, courses et en option Motion & Fitness uniquement en local sur votre iPhone. Zéro compte, zéro serveur, zéro iCloud, zéro pub, données non collectées.",
           "h1": "Confidentialité de PacePip",
-          "summary": "Vos pas et vos sorties restent strictement sur votre iPhone. PacePip fonctionne 100 % hors ligne sans aucun serveur distant.",
+          "summary": "Vos pas et vos sorties restent strictement sur votre iPhone. PacePip fonctionne 100 % hors ligne (Data Not Collected) sans jamais envoyer de données HealthKit ou Motion & Fitness vers un serveur externe ni vers iCloud.",
           "data_not_collected_badge": "Étiquette App Store : Données non collectées (Data Not Collected).",
-          "permissions_note": "Autorisations : accès en lecture seule aux pas et séances de course dans Apple HealthKit, plus rappels locaux optionnels.",
+          "permissions_note": "Autorisations : accès en lecture seule aux pas et séances de course dans Apple HealthKit, accès local optionnel à Mouvements et forme (Motion & Fitness / coprocesseur CoreMotion) pour le compteur de pas en direct au premier plan, plus rappels locaux optionnels.",
           "points": [
             "Lecture seule HealthKit : PacePip consulte localement vos pas et distances de course sans rien écrire sans accord et sans jamais partager vos données.",
-            "100 % hors ligne : aucun compte, aucun serveur développeur, aucun suivi analytique.",
+            "Accès local optionnel à Motion & Fitness (Mouvements et forme / coprocesseur CoreMotion) : uniquement après votre autorisation explicite, PacePip lit le coprocesseur de mouvement sur l’appareil pour afficher un compteur de pas en direct au premier plan. Ces données en direct restent strictement en mémoire locale pour l’affichage immédiat et ne sont jamais envoyées vers aucun serveur ni écrites ou transmises vers iCloud / CloudKit.",
+            "100 % hors ligne : aucun compte, aucun serveur développeur, aucun suivi analytique, aucune écriture sur iCloud.",
             "Aucune publicité et aucun traceur tiers.",
             "Zéro achat consommable : les récompenses proviennent uniquement de vos pas réels sur l’appareil.",
             "Nature de l’app : PacePip est un compagnon ludique de marche et de suivi matériel de chaussures, et non un outil à vocation de santé clinique."
@@ -4466,13 +4468,13 @@
         "slug": "podometre-iphone-sans-montre-animal-pixel-widget",
         "app": "pacepip",
         "title": "Podomètre iPhone sans montre : marcher chaque jour avec un animal pixel en widget",
-        "meta_desc": "Pas besoin de montre connectée : transformez vos pas quotidiens mesurés par l’iPhone en un compagnon pixel 16-bit interactif sur l’écran d’accueil, sans pub ni abonnement.",
+        "meta_desc": "Pas besoin de montre connectée : transformez vos pas quotidiens mesurés par l’iPhone en un compagnon pixel 48×48 interactif sur l’écran d’accueil, sans pub ni abonnement.",
         "h1": "Marcher plus chaque jour sans montre connectée grâce au widget animal pixel",
         "intro": "On croit souvent qu’il faut une montre au poignet pour suivre ses pas et rester motivé. Pourtant votre iPhone compte déjà chaque trajet dans la poche — et un petit compagnon pixel sur l’écran d’accueil rend l’habitude nettement plus attachante.",
         "sections": [
           {
             "heading": "Pourquoi un widget vivant motive mieux qu’une courbe",
-            "body": "Un tableau de chiffres s’oublie vite au bout de dix jours. Voir son compagnon 16-bit réagir à vos vrais pas, au moment de la journée et à vos caresses directement sur l’écran d’accueil crée un rituel joyeux.",
+            "body": "Un tableau de chiffres s’oublie vite au bout de dix jours. Voir son compagnon 48×48 pixel réagir à vos vrais pas, au moment de la journée et à vos caresses directement sur l’écran d’accueil crée un rituel joyeux.",
             "bullets": [
               "Boutons Nourrir et Caresser directement sur le widget iOS 17+ sans ouvrir l’app.",
               "Vos pas réels génèrent automatiquement des Pip Beans.",
@@ -4484,7 +4486,7 @@
             "body": "Aucune microtransaction ne vient gâcher le plaisir : chaque décor déblocable et chaque accessoire de scène se gagne uniquement avec vos pas et vos sorties :",
             "bullets": [
               "6 surprises d’activité réelle (feux d’artifice à 10 000 pas, trophées 5K/10K, lucioles du soir).",
-              "5 décors jour/nuit synchronisés entre l’app, le widget et vos cartes bilan.",
+              "10 décors jour/nuit synchronisés entre l’app, le widget et vos cartes bilan.",
               "Socle de série 35 jours pour valoriser la régularité."
             ],
             "table": {
@@ -4543,8 +4545,8 @@
         ],
         "cta": {
           "app_id": "pacepip",
-          "heading": "Adopter votre compagnon pixel 16-bit",
-          "body": "Essayez PacePip sur iPhone : widget interactif, 5 décors jour/nuit et 100 % hors ligne.",
+          "heading": "Adopter votre compagnon pixel 48×48",
+          "body": "Essayez PacePip sur iPhone : widget interactif, 10 décors jour/nuit et 100 % hors ligne.",
           "button_label": "Voir sur l’App Store"
         }
       },
@@ -4638,7 +4640,7 @@
         "slug": "routine-marche-quotidienne-objectif-pas-decors-pixel",
         "app": "pacepip",
         "title": "Routine de marche quotidienne : atteindre son objectif de pas sans pression",
-        "meta_desc": "Comment choisir un objectif réaliste (3 000 à 20 000 pas), glisser de courtes marches dans sa journée et garder l’envie grâce aux 5 décors pixel jour/nuit.",
+        "meta_desc": "Comment choisir un objectif réaliste (3 000 à 20 000 pas), glisser de courtes marches dans sa journée et garder l’envie grâce aux 10 décors pixel jour/nuit.",
         "h1": "Construire une routine de marche durable : petits pas réguliers plutôt que contrainte",
         "intro": "Viser 15 000 pas dès le premier lundi mène souvent à l’abandon avant le week-end. Une routine solide commence par un objectif tenable et des repères visuels agréables.",
         "sections": [
@@ -5475,23 +5477,23 @@
       },
       "pacepip": {
         "landing": {
-          "title": "PacePip — Mascota de pasos 16-bit en widget y registro de tenis 600 km",
-          "meta_desc": "Sin reloj inteligente: transforma tus pasos diarios del iPhone en una mascota pixel 16-bit con 5 escenarios día/noche, widget interactivo, tienda sin microtransacciones y control de 600 km para tus tenis de correr.",
-          "h1": "PacePip: Tu mascota pixel 16-bit alimentada por tus pasos en iPhone",
-          "tagline": "No necesitas reloj: camina con tu iPhone para cuidar a tu compañero pixel y controlar el desgaste de tus tenis.",
-          "short_desc": "Lectura local de Salud de Apple sin reloj, 5 escenarios pixel día/noche sincronizados con el widget interactivo iOS 17+ (Alimentar y Acariciar), 6 sorpresas de actividad real, tienda Pip Bean sin microtransacciones y tarjeta de 600 km con Salón de tenis retirados.",
-          "hero_desc": "Caminar a diario resulta mucho más divertido cuando te espera una pequeña mascota pixel 16-bit en la pantalla de inicio. PacePip lee localmente tus pasos y carreras desde Apple Salud para generar Pip Beans sin necesidad de reloj inteligente. Alimenta y acaricia a tu compañero directamente en el widget interactivo, disfruta 5 escenarios día/noche y 6 sorpresas activadas por tu movimiento real, decora el escenario en una tienda sin compras consumibles y lleva la cuenta de 600 km de tus tenis o zapatillas de correr — 100 % sin conexión y sin suscripciones.",
+          "title": "PacePip — Mascota de pasos pixel 48×48 en widget y registro de tenis 600 km",
+          "meta_desc": "Sin reloj inteligente: transforma tus pasos diarios del iPhone en tu mascota pixel 48×48 (Doudou) con 10 escenarios día/noche en la pestaña Style, widget interactivo, contador en vivo Motion & Fitness local y control de 600 km.",
+          "h1": "PacePip: Tu mascota pixel 48×48 alimentada por tus pasos en iPhone",
+          "tagline": "No necesitas reloj: camina con tu iPhone para cuidar a tu compañero pixel 48×48 Doudou y controlar el desgaste de tus tenis.",
+          "short_desc": "Lectura local de Salud de Apple + contador local opcional Motion & Fitness en primer plano, mascota pixel 48×48 con patrulla viva, 10 escenarios pixel día/noche en la pestaña Style sincronizados con el widget interactivo iOS 17+ (Alimentar y Acariciar), guía transparente de Pip Beans, 6 sorpresas de actividad real, tienda sin microtransacciones y tarjeta de 600 km con Salón de tenis retirados.",
+          "hero_desc": "Caminar a diario resulta mucho más divertido cuando te espera una mascota pixel 48×48 (Shiba Inu Doudou) con patrulla viva y animaciones interactivas en la pantalla de inicio. PacePip lee localmente tus pasos y carreras desde Apple Salud y, de forma opcional, usa el coprocesador local Motion & Fitness (CoreMotion) para un contador de pasos en vivo en primer plano sin necesidad de reloj inteligente. Alimenta y acaricia a tu compañero directamente en el widget interactivo, elige entre 10 escenarios día/noche en la pestaña Style, disfruta 6 sorpresas de actividad real con una guía transparente de Pip Beans, decora en una tienda sin compras consumibles y lleva la cuenta de 600 km de tus tenis o zapatillas de correr — 100 % sin conexión y sin suscripciones.",
           "highlights": [
-            "Sin reloj inteligente: aprovecha el contador de pasos de tu iPhone leyendo localmente Apple Salud, listo en 2 pasos",
-            "5 escenarios pixel 16-bit día/noche (Pradera gratis, Malecón desbloqueable gratis con distancia o Pip Beans, más Sakura, Azotea nocturna y Campamento nevado en Pro) sincronizados con el widget interactivo",
+            "Sin reloj inteligente: lee localmente Apple Salud y, de forma opcional, Motion & Fitness (CoreMotion) para el contador de pasos en vivo en primer plano, listo en 2 pasos",
+            "Mascota pixel 48×48 (Shiba Inu Doudou) con patrulla viva y gestos interactivos en 10 escenarios pixel día/noche dentro de la pestaña Style (Pradera gratis, Malecón desbloqueable gratis con distancia o Pip Beans, más escenarios Pro con vista previa gratuita) sincronizados con el widget interactivo",
             "6 sorpresas activadas por tu actividad real y la hora del día (fuegos artificiales al llegar a 10,000 pasos, trofeos 5K/10K, adornos de racha, bostezo matutino, luciérnagas al anochecer y banda sprint) más pedestal de racha de 35 días",
-            "Tienda Pip Bean con cero microtransacciones: 6 accesorios pixel para 2 espacios de escenario que solo se consiguen caminando y corriendo",
+            "Guía transparente de Pip Beans y Tienda Pip Bean con cero microtransacciones: 6 accesorios pixel para 2 espacios de escenario que solo se consiguen caminando y corriendo",
             "Tarjeta de durabilidad de tenis 600 km + Salón de tenis retirados: archiva pares agotados con insignia pixel y tarjeta recuerdo sin ocupar espacios activos"
           ],
           "faqs": [
             {
               "q": "¿Necesito un reloj inteligente para usar PacePip?",
-              "a": "No. PacePip funciona directamente con los pasos y carreras que registra tu iPhone en Apple Salud en modo solo lectura."
+              "a": "No. PacePip funciona directamente con los pasos y carreras que registra tu iPhone en Apple Salud en modo solo lectura, y opcionalmente con Motion & Fitness (coprocesador CoreMotion) local para un contador de pasos en vivo en primer plano."
             },
             {
               "q": "¿Hay microtransacciones para comprar comida o accesorios?",
@@ -5503,21 +5505,22 @@
             },
             {
               "q": "¿Tiene suscripción o sube mis datos de Salud a internet?",
-              "a": "Cero suscripciones y cero subidas. PacePip funciona 100 % sin conexión con un pago único Pro opcional de por vida (consulta precios locales en el App Store)."
+              "a": "Cero suscripciones y cero subidas. PacePip funciona 100 % sin conexión con un pago único Pro opcional de por vida (consulta precios locales en el App Store) y jamás escribe en iCloud."
             }
           ],
-          "version_note": "Versión 1.0: 5 escenarios pixel día/noche, widgets interactivos iOS 17+, 6 sorpresas de actividad, tienda sin microtransacciones y control de tenis 600 km con Salón de retiro."
+          "version_note": "Versión 1.0: Mascota pixel 48×48 Doudou, 10 escenarios pixel día/noche en la pestaña Style, widgets interactivos iOS 17+, contador en vivo local Motion & Fitness opcional, 6 sorpresas de actividad, tienda sin microtransacciones y control de tenis 600 km con Salón de retiro."
         },
         "privacy": {
-          "title": "Privacidad de PacePip — Apple HealthKit solo lectura y 100 % sin conexión",
-          "meta_desc": "PacePip lee pasos y carreras únicamente en tu iPhone. Sin cuenta, sin servidor, sin anuncios y Datos no recopilados.",
+          "title": "Privacidad de PacePip — Apple HealthKit solo lectura, Motion & Fitness y 100 % sin conexión",
+          "meta_desc": "PacePip lee pasos, carreras y opcionalmente Motion & Fitness únicamente en tu iPhone. Sin cuenta, sin servidor, sin iCloud, sin anuncios y Datos no recopilados.",
           "h1": "Privacidad en PacePip",
-          "summary": "Tus pasos y recorridos son privados. PacePip opera 100 % sin conexión en tu iPhone y jamás envía datos de HealthKit a servidores externos.",
+          "summary": "Tus pasos y recorridos son privados. PacePip opera 100 % sin conexión en tu iPhone (Data Not Collected) y jamás envía datos de HealthKit ni de Motion & Fitness a servidores externos ni a iCloud.",
           "data_not_collected_badge": "Etiqueta del App Store: Datos no recopilados (Data Not Collected).",
-          "permissions_note": "Permisos: acceso de solo lectura a pasos y carreras en Apple HealthKit, más recordatorios locales opcionales.",
+          "permissions_note": "Permisos: acceso de solo lectura a pasos y carreras en Apple HealthKit, acceso local opcional a Movimiento y condición física (Motion & Fitness / coprocesador CoreMotion) para el contador de pasos en vivo en primer plano, más recordatorios locales opcionales.",
           "points": [
             "Acceso de solo lectura a HealthKit: consulta localmente tus pasos y distancias sin escribir datos sin permiso ni compartirlos con terceros.",
-            "100 % sin conexión: sin cuentas, sin servidores del desarrollador y sin analítica.",
+            "Acceso local opcional a Motion & Fitness (Movimiento y condición física / coprocesador CoreMotion): solo tras tu permiso explícito, PacePip lee el coprocesador de movimiento del iPhone para mostrar un contador de pasos en vivo en primer plano. Estos datos en tiempo real permanecen únicamente en la memoria del dispositivo para su visualización instantánea, jamás se suben a ningún servidor y jamás se escriben ni transfieren a iCloud / CloudKit.",
+            "100 % sin conexión: sin cuentas, sin servidores del desarrollador, sin analítica y sin escritura en iCloud.",
             "Sin publicidad ni rastreadores.",
             "Cero compras consumibles: toda la progresión nace de tus pasos reales en el dispositivo.",
             "Propósito recreativo: PacePip es una app lúdica de hábito de caminata y registro de calzado, no una herramienta con fines clínicos."
@@ -6959,13 +6962,13 @@
         "slug": "podometro-iphone-sin-reloj-mascota-pixel-widget",
         "app": "pacepip",
         "title": "Podómetro en iPhone sin reloj: camina a diario con una mascota pixel en widget",
-        "meta_desc": "No necesitas reloj inteligente: convierte los pasos diarios de tu iPhone en una mascota pixel 16-bit interactiva en la pantalla de inicio, sin anuncios ni suscripción.",
+        "meta_desc": "No necesitas reloj inteligente: convierte los pasos diarios de tu iPhone en una mascota pixel 48×48 interactiva en la pantalla de inicio, sin anuncios ni suscripción.",
         "h1": "Camina más cada día sin reloj inteligente con una mascota pixel en tu iPhone",
         "intro": "Mucha gente cree que hace falta un reloj inteligente para llevar la cuenta de pasos y mantener la constancia. Tu iPhone ya mide cada trayecto en el bolsillo, y una pequeña mascota pixel en el widget hace el hábito mucho más llevadero.",
         "sections": [
           {
             "heading": "Por qué un widget interactivo motiva más que una gráfica fría",
-            "body": "Las tablas de números aburren a las dos semanas. En cambio, ver a tu compañero 16-bit reaccionar a tus pasos reales y poder alimentarlo directo desde la pantalla de inicio convierte caminar en un pequeño ritual diario.",
+            "body": "Las tablas de números aburren a las dos semanas. En cambio, ver a tu compañero 48×48 pixel reaccionar a tus pasos reales y poder alimentarlo directo desde la pantalla de inicio convierte caminar en un pequeño ritual diario.",
             "bullets": [
               "Botones Alimentar y Acariciar en el widget iOS 17+ sin abrir la app.",
               "Tus pasos reales producen Pip Beans automáticamente.",
@@ -6977,7 +6980,7 @@
             "body": "Cero microtransacciones: cada accesorio y escenario desbloqueable se gana únicamente con tu movimiento real:",
             "bullets": [
               "6 sorpresas de actividad y horario (fuegos artificiales a 10,000 pasos, trofeos 5K/10K, luciérnagas nocturnas).",
-              "5 escenarios día/noche sincronizados en app, widget y tarjetas resumen.",
+              "10 escenarios día/noche sincronizados en app, widget y tarjetas resumen.",
               "Pedestal de racha de 35 días para celebrar tu constancia."
             ],
             "table": {
@@ -7036,8 +7039,8 @@
         ],
         "cta": {
           "app_id": "pacepip",
-          "heading": "Adopta tu compañero pixel 16-bit",
-          "body": "Prueba PacePip en iPhone: widget interactivo, 5 escenarios día/noche y 100 % sin conexión.",
+          "heading": "Adopta tu compañero pixel 48×48",
+          "body": "Prueba PacePip en iPhone: widget interactivo, 10 escenarios día/noche y 100 % sin conexión.",
           "button_label": "Ver en el App Store"
         }
       },
@@ -7131,7 +7134,7 @@
         "slug": "rutina-diaria-pasos-habitos-realistas-escenarios-pixel",
         "app": "pacepip",
         "title": "Rutina diaria de pasos sin presión: hábitos sencillos para mantener tu racha",
-        "meta_desc": "Cómo elegir una meta realista (3,000 a 20,000 pasos), sumar caminatas breves al día y mantener la constancia con 5 escenarios pixel día/noche.",
+        "meta_desc": "Cómo elegir una meta realista (3,000 a 20,000 pasos), sumar caminatas breves al día y mantener la constancia con 10 escenarios pixel día/noche.",
         "h1": "Cómo sumar más pasos cada día con hábitos sencillos y metas realistas",
         "intro": "Empezar intentando 15,000 pasos diarios de golpe suele terminar en abandono a los pocos días. Una rutina duradera se construye con una meta alcanzable y pequeños bloques bien repartidos.",
         "sections": [
@@ -7209,7 +7212,7 @@
         "cta": {
           "app_id": "pacepip",
           "heading": "Empieza tu rutina diaria con PacePip",
-          "body": "Define tu meta de pasos y disfruta 5 escenarios pixel día/noche en tu pantalla de inicio.",
+          "body": "Define tu meta de pasos y disfruta 10 escenarios pixel día/noche en tu pantalla de inicio.",
           "button_label": "Ver en el App Store"
         }
       },

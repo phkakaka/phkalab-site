@@ -183,6 +183,12 @@ PACEPIP_COMPLIANCE_FORBIDDEN = [
     "支持 icloud",
     "同步至 icloud",
     "同步到 icloud",
+    # Legacy PacePip Build 1/2 terms forbidden after Build 3
+    "16-bit",
+    "16 bit",
+    "豆包",
+    "图鉴",
+    "stage dex",
 ]
 
 CLACKPAW_COMPLIANCE_FORBIDDEN = [
@@ -249,6 +255,8 @@ def check_forbidden(text: str, rel_path: str) -> list[str]:
         for term in PACEPIP_COMPLIANCE_FORBIDDEN:
             if term in low:
                 hits.append(f"{rel_path}: PacePip compliance forbidden term '{term}'")
+        if re.search(r"\bdex\b", low):
+            hits.append(f"{rel_path}: PacePip compliance forbidden standalone word 'dex'")
     if "clackpaw" in rel_path.lower() or "best-offline-mechanical-keyboard-apps-ios" in rel_path.lower():
         for term in CLACKPAW_COMPLIANCE_FORBIDDEN:
             if term in low:
@@ -383,19 +391,22 @@ def main() -> int:
         ("zh/clackpaw/privacy/index.html", ("纯离线", "无网络请求", "Data Not Collected", "允许完全访问", "UserDefaults", "2027-01-01", "phkakaka7@gmail.com")),
         ("clackpaw/support/index.html", ("Allow Full Access", "Mahjong Thock", "32 MB", "phkakaka7@gmail.com", "/clackpaw/privacy/")),
         ("zh/clackpaw/support/index.html", ("允许完全访问", "麻将红轴", "32 MB", "phkakaka7@gmail.com", "/zh/clackpaw/privacy/")),
-        ("pacepip/index.html", ("600 km", "AppIntent", "Classic Meadow", "Coastal Boardwalk", "Pip Bean Shop", "Retired Shoe Hall", "35-day", "/pacepip/privacy/", "/pacepip/support/")),
-        ("zh/pacepip/index.html", ("600 km", "AppIntent", "Classic Meadow", "Coastal Boardwalk", "步豆像素小铺", "Retired Shoe Hall", "35 天", "/zh/pacepip/privacy/", "/zh/pacepip/support/")),
-        ("pacepip/privacy/index.html", ("Data Not Collected", "HKQuantityTypeIdentifierStepCount", "HKQuantityTypeIdentifierDistanceWalkingRunning", "UNUserNotificationCenter", "2027-01-01", "phkakaka7@gmail.com")),
-        ("zh/pacepip/privacy/index.html", ("Data Not Collected", "HKQuantityTypeIdentifierStepCount", "HKQuantityTypeIdentifierDistanceWalkingRunning", "UNUserNotificationCenter", "2027-01-01", "phkakaka7@gmail.com")),
-        ("pacepip/support/index.html", ("stepCount", "600 km", "phkakaka7@gmail.com", "/pacepip/privacy/")),
-        ("zh/pacepip/support/index.html", ("stepCount", "600 km", "phkakaka7@gmail.com", "/zh/pacepip/privacy/")),
+        ("pacepip/index.html", ("48×48", "10 day/night", "Style", "600 km", "AppIntent", "Classic Meadow", "Coastal Boardwalk", "Pip Bean Shop", "Retired Shoe Hall", "35-day", "/pacepip/privacy/", "/pacepip/support/")),
+        ("zh/pacepip/index.html", ("48×48", "10 套日夜", "豆豆", "装扮", "600 km", "AppIntent", "Classic Meadow", "Coastal Boardwalk", "步豆像素小铺", "Retired Shoe Hall", "35 天", "/zh/pacepip/privacy/", "/zh/pacepip/support/")),
+        ("pacepip/privacy/index.html", ("Data Not Collected", "Motion &amp; Fitness", "CoreMotion", "live foreground step counter", "HKQuantityTypeIdentifierStepCount", "HKQuantityTypeIdentifierDistanceWalkingRunning", "UNUserNotificationCenter", "2027-01-01", "phkakaka7@gmail.com")),
+        ("zh/pacepip/privacy/index.html", ("Data Not Collected", "运动与健身", "Motion &amp; Fitness", "CoreMotion", "HKQuantityTypeIdentifierStepCount", "HKQuantityTypeIdentifierDistanceWalkingRunning", "UNUserNotificationCenter", "2027-01-01", "phkakaka7@gmail.com")),
+        ("de/pacepip/privacy/index.html", ("Motion &amp; Fitness", "CoreMotion", "Data Not Collected")),
+        ("fr/pacepip/privacy/index.html", ("Motion &amp; Fitness", "CoreMotion", "Data Not Collected")),
+        ("es/pacepip/privacy/index.html", ("Motion &amp; Fitness", "CoreMotion", "Data Not Collected")),
+        ("pacepip/support/index.html", ("stepCount", "Motion &amp; Fitness", "600 km", "phkakaka7@gmail.com", "/pacepip/privacy/")),
+        ("zh/pacepip/support/index.html", ("stepCount", "运动与健身", "600 km", "phkakaka7@gmail.com", "/zh/pacepip/privacy/")),
         ("index.html", ("https://github.com/phkakaka/offline-ios-utilities", "https://github.com/phkakaka/local-exif-phone-history", "https://github.com/phkakaka/gpx-drift-cleaner", "https://github.com/phkakaka/carplay-video-preflight")),
         ("oncehad/index.html", ("https://github.com/phkakaka/local-exif-phone-history", "/tools/oncehad-exif-scanner/")),
         ("mistatlas/index.html", ("https://github.com/phkakaka/gpx-drift-cleaner", "/tools/mistatlas-gpx-previewer/")),
         ("cabinreel/index.html", ("https://github.com/phkakaka/carplay-video-preflight", "/tools/carplay-parked-video-checker/")),
         ("clackpaw/index.html", ("/tools/clackpaw-sound-tester/",)),
         ("datemap/index.html", ("/tools/datemap-holiday-ics-gen/",)),
-        ("llms.txt", ("https://github.com/phkakaka/offline-ios-utilities", "https://github.com/phkakaka/local-exif-phone-history", "https://github.com/phkakaka/gpx-drift-cleaner", "https://github.com/phkakaka/carplay-video-preflight", "/de/", "/fr/", "/es/")),
+        ("llms.txt", ("https://github.com/phkakaka/offline-ios-utilities", "https://github.com/phkakaka/local-exif-phone-history", "https://github.com/phkakaka/gpx-drift-cleaner", "https://github.com/phkakaka/carplay-video-preflight", "/de/", "/fr/", "/es/", "48×48", "10 day/night", "Motion & Fitness")),
     ):
         priv_path = DIST / priv_rel
         if priv_path.exists():
@@ -413,6 +424,11 @@ def main() -> int:
                     for term in MISTATLAS_COMPLIANCE_FORBIDDEN:
                         if term in low_l:
                             errors.append(f"{llm_name}: MistAtlas line contains forbidden term '{term}'")
+                if "pacepip" in line.lower() or "步豆" in line:
+                    low_l = line.lower()
+                    for term in ("16-bit", "16 bit", "豆包", "图鉴", "stage dex", "5 day/night"):
+                        if term in low_l:
+                            errors.append(f"{llm_name}: PacePip line contains legacy term '{term}'")
 
     # Zero-CDN assertion on the 4 new client-side interactive tools (EN + ZH)
     ext_script_re = re.compile(r'<script\b[^>]*src="https?://', re.IGNORECASE)
@@ -602,6 +618,9 @@ def main() -> int:
         "/de/dueswap/",
         "/fr/cabinreel/",
         "/es/mistatlas/",
+        "/de/pacepip/privacy/",
+        "/fr/pacepip/privacy/",
+        "/es/pacepip/privacy/",
         "/de/guides/",
         "/fr/guides/",
         "/es/guides/",
