@@ -9,7 +9,7 @@
   "apps": {
     "dueswap": {
       "id": "dueswap",
-      "software_version": "1.4.0",
+      "software_version": "1.5.0",
       "app_store_id": "6850239857",
       "app_store_url": "https://apps.apple.com/app/id6850239857",
       "icon": "/assets/img/icon-dueswap.png?v=20261231",
@@ -17,11 +17,13 @@
       "en": {
         "name": "DueSwap",
         "full_name": "DueSwap: Filter & Swap Tracker",
-        "tagline": "Local-first home & auto consumables lifespan gauge for iPhone (v1.4.0)",
-        "short_desc": "Track every water filter, toothbrush head, HEPA filter, car part, and smart-lock battery with 87 matte 3D icons, 9 scenes / 134 templates, usage-count (+1) & fixed-expiry tracking, 30-second starter packs, fast home search/sort, undoable group batch swap, warm-paper shopping receipt image export, NFC sticker tap-to-swap guide, opt-in Apple iCloud Private Database sync (off by default), .dueswap photo-archive backup, and interactive widgets.",
-        "hero_desc": "Built like a precision household instrument panel. DueSwap v1.4.0 combines 87 custom matte 3D object icons and 9 calibrated scenes (134 templates) with opt-in Apple native iCloud private sync (CloudKit Private Database, off by default) + .dueswap ZIP backups with photos (100% compatible with legacy JSON), warm-paper industrial shopping receipt image export for family restocking, usage-count (+1 mapped to the 20-segment gauge) & one-time fixed expiry dates, 30-second scene starter packs, instant home search & sorting, undoable one-tap device-group batch swap, a 3-step NFC sticker tap-to-swap guide, long-press notification actions with same-day bundling & weekend follow-ups, Room/Member tags, Seasonal Pause, 12-month Stats ledger, Siri & Shortcuts, 4 industrial finishes, and zero subscriptions.",
-        "pricing_note": "Free core experience — one-time purchase, no subscription (see App Store for local pricing).",
+        "tagline": "Local-first home & auto consumables lifespan gauge for iPhone & iPad (v1.5.0)",
+        "short_desc": "Track every water filter, toothbrush head, HEPA filter, car part, and smart-lock battery across iPhone and native iPad (2/3-column Split View + Bento Stats dashboard & Extra Large 8-item dual-column interactive widget). 87 matte 3D icons, 9 scenes / 134 templates, usage-count (+1) & fixed-expiry tracking, warm-paper shopping receipt export, opt-in Apple iCloud Private Database sync (off by default), .dueswap photo backup, and a 7-day full-access trial (no card required, no auto-charge) with one-time Pro unlock and zero subscriptions.",
+        "hero_desc": "Built like a precision household instrument panel for iPhone and iPad. DueSwap v1.5.0 introduces native iPad support (adaptive 2/3-column Split View + Bento Stats view) and an iPad Extra Large 8-item dual-column interactive Home Screen widget, alongside a transparent 7-day full-access trial (no card required, no auto-charge) that gently falls back on Day 8 while keeping all historical data intact — followed by a single one-time Pro purchase with zero subscriptions. Pair 87 custom matte 3D object icons and 9 calibrated scenes (134 templates) with opt-in Apple native iCloud private sync (CloudKit Private Database, off by default), .dueswap ZIP backups with photos, warm-paper shopping receipt image export, usage-count (+1) & fixed expiry dates, 30-second starter packs, undoable group batch swap, 3-step NFC sticker guide, long-press notification actions, 12-month Stats ledger, Siri & Shortcuts, and 4 industrial finishes.",
+        "pricing_note": "7-day full-access trial (no card required, no auto-charge) · One-time Pro unlock, zero subscriptions · Gently falls back on Day 8 with all historical data kept intact (see App Store for local pricing).",
         "highlights": [
+          "Native iPadOS experience (v1.5.0): adaptive 2-column & 3-column Split View workspace, wide Bento Stats dashboard, and an iPad Extra Large 8-item dual-column interactive Home Screen widget",
+          "7-day full-access trial with zero friction (v1.5.0): no credit card required and no auto-charge — on Day 8, DueSwap gently falls back while keeping 100% of your items and swap history intact; unlock Pro anytime with a single one-time purchase and zero subscriptions (see App Store for local pricing)",
           "Opt-in Apple native iCloud private sync (Pro, off by default — zero network traffic when off; uses Apple CloudKit Private Database so the developer can never read or collect your data) + .dueswap photo-included ZIP archive backup (100% compatible with legacy JSON)",
           "Warm-paper industrial shopping receipt long-image export: share your restock list with family members in one tap",
           "Usage-count tracking (+1 tap mapped straight onto the 20-segment lifespan bar) & one-time fixed expiry / shelf-life dates alongside standard Year/Month/Day cycles",
@@ -29,8 +31,8 @@
           "3-step NFC sticker tap-to-swap guide plus Siri & Shortcuts voice logging and due-item queries",
           "Rich notification upgrades: long-press notification quick actions, same-day bundled alerts, and weekend follow-up reminders",
           "87 custom matte 3D object icons across 9 calibrated scenes (134 templates), Room/Member tags, Seasonal Pause / Hibernation switch, 1–2 local part photos + direct refill URLs, and adaptive cycle hints from your last 3 swaps",
-          "12-month Stats ledger (actual paid prices & short notes + charcoal dot-matrix OLED totals + 90-day cashflow ruler), 4 precision industrial finishes (Anodized Warm Silver, Warm Ceramic, Field Olive, Midnight Charcoal), and interactive Medium & Large Home Screen & Lock Screen widgets",
-          "Local-first by default with zero accounts, zero ads, zero tracking SDKs (App Store Data Not Collected), and a one-time Pro purchase with zero subscriptions"
+          "12-month Stats ledger (actual paid prices & short notes + charcoal dot-matrix OLED totals + 90-day cashflow ruler), 4 precision industrial finishes (Anodized Warm Silver, Warm Ceramic, Field Olive, Midnight Charcoal), and interactive Medium, Large & iPad Extra Large widgets",
+          "Local-first by default with zero accounts, zero ads, and zero tracking SDKs (App Store Data Not Collected)"
         ],
         "screenshots": [
           {
@@ -39,7 +41,7 @@
           },
           {
             "src": "/assets/img/dueswap-02-board.jpg",
-            "caption": "20-segment lifespan board with fast search/sort, usage counts, group batch swap & 4 industrial themes"
+            "caption": "20-segment lifespan board for iPhone & iPad Split View with fast search/sort, usage counts & 4 industrial themes"
           },
           {
             "src": "/assets/img/dueswap-03-catalog.jpg",
@@ -47,17 +49,21 @@
           },
           {
             "src": "/assets/img/dueswap-04-cost.jpg",
-            "caption": "12-month Stats OLED ledger, 90-day cashflow ruler, .dueswap backup & opt-in iCloud private sync"
+            "caption": "12-month Stats OLED & iPad Bento ledger, 90-day cashflow ruler, .dueswap backup & opt-in iCloud private sync"
           }
         ],
         "faqs": [
           {
-            "q": "Does DueSwap require a subscription or cloud account?",
-            "a": "No. DueSwap is local-first by default with zero accounts, zero ads, and zero tracking SDKs. Optional Apple iCloud private sync is off by default (zero network access while off). Try the core experience for free and unlock DueSwap Pro with a single one-time purchase — no subscription (see App Store for local pricing)."
+            "q": "Does DueSwap require a subscription, credit card, or cloud account?",
+            "a": "No. DueSwap is local-first by default with zero accounts, zero ads, and zero tracking SDKs. Start with a 7-day full-access trial (no card required, no auto-charge). On Day 8, the app gently falls back while keeping 100% of your historical data intact — and you can unlock DueSwap Pro anytime with a single one-time purchase and zero subscriptions (see App Store for local pricing)."
           },
           {
-            "q": "What is new in DueSwap 1.4.0?",
-            "a": "DueSwap 1.4.0 adds optional Apple native iCloud private sync (CloudKit Private Database, Pro, off by default), .dueswap ZIP backups including part photos (100% compatible with legacy JSON), warm-paper shopping receipt long-image export, usage-count (+1) and one-time fixed-expiry tracking, 30-second scene starter packs, instant home search & sorting, undoable one-tap device-group batch swap, a 3-step NFC sticker tap-to-swap guide, and long-press notification actions with same-day bundling and weekend follow-ups."
+            "q": "What is new in DueSwap 1.5.0?",
+            "a": "DueSwap 1.5.0 brings native iPad support (adaptive 2/3-column Split View + wide Bento Stats view), an iPad Extra Large 8-item dual-column interactive Home Screen widget, and a friction-free 7-day full-access trial (no card required, no auto-charge) with gentle Day 8 fallback that preserves all historical data — building on opt-in Apple iCloud private sync, .dueswap ZIP photo backups, warm-paper shopping receipt export, +1 usage-count tracking, group batch swap, and the 3-step NFC guide."
+          },
+          {
+            "q": "Does DueSwap support iPad and larger iPad Home Screen widgets?",
+            "a": "Yes. v1.5.0 introduces a native iPad layout with 2-column and 3-column Split View navigation, a Bento Stats overview, and an iPad Extra Large interactive desktop widget that displays up to 8 consumables across two columns so you can log swaps right from your Home Screen."
           },
           {
             "q": "How does optional Apple iCloud private sync protect my privacy?",
@@ -69,18 +75,20 @@
           },
           {
             "q": "Can I track usage-based items, fixed expiry dates, or tap an NFC sticker to log a swap?",
-            "a": "Yes. v1.4.0 supports +1 usage-count tracking mapped to the 20-segment bar, one-time fixed expiry dates, undoable group batch swaps, Siri & Shortcuts voice logging, and a built-in 3-step NFC sticker tap-to-swap guide."
+            "a": "Yes. DueSwap supports +1 usage-count tracking mapped to the 20-segment bar, one-time fixed expiry dates, undoable group batch swaps, Siri & Shortcuts voice logging, and a built-in 3-step NFC sticker tap-to-swap guide."
           }
         ]
       },
       "zh": {
         "name": "换新记",
         "full_name": "换新记（DueSwap）— 耗材寿命与换新追踪",
-        "tagline": "默认纯本机、可选 iCloud 私有同步的全屋与爱车耗材寿命仪表盘（v1.4.0）",
-        "short_desc": "内置 87 款 3D 彩色实体器物图标与 9 大场景 134 款模板，新增可选 Apple 原生 iCloud 私有同步（默认关闭）与 .dueswap 含照片打包备份、暖纸工业风采购小票长图一键转发家人、按次计数（+1）与一次性固定到期日、30 秒场景新手包、首页极速搜索排序、同设备组一键批量换新（可撤销）、NFC 贴纸一碰换新 3 步指南与长按通知直操，核心免费、一次买断无订阅。",
-        "hero_desc": "像精密仪器仪表盘一样管理全屋耗材。换新记 v1.4.0 在 87 款 3D 彩色实体器物图标与 9 大场景 134 款精校模板之上，全新上线可选 Apple 原生 iCloud 私有同步（Pro 权益、默认关闭，基于 CloudKit Private Database 零开发者访问）与含实物照片的 .dueswap 打包备份（100% 兼容历史 JSON）、明亮暖纸工业风采购小票长图（一键转发家人代买）、按次计数（+1 映射 20 格进度条）与一次性固定到期日/保质期、30 秒场景新手包、首页极速搜索与排序、同设备组一键批量换新（可撤销）、NFC 贴纸一碰换新 3 步指南，以及长按通知直操与同日合并/周末复提醒——默认纯本机、零账号、一次性买断无订阅。",
-        "pricing_note": "核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。",
+        "tagline": "iPhone & iPad 原生适配、默认纯本机与可选 iCloud 私有同步的全屋耗材寿命仪表盘（v1.5.0）",
+        "short_desc": "原生适配 iPad 三栏/双栏大屏 Split View、盘点 Bento 视图与 iPad Extra Large 8 项双列交互式桌面小组件；内置 87 款 3D 彩色实体器物图标与 9 大场景 134 款模板，支持可选 Apple 原生 iCloud 私有同步（默认关闭）、.dueswap 含照片打包备份、暖纸采购小票长图、按次计数（+1）与一次性固定到期日、NFC 贴纸 3 步指南；免绑卡 7 天全功能体验（零自动扣费），一次买断 0 订阅，第 8 天到期温柔回退且完整保留全部历史数据。",
+        "hero_desc": "像精密仪器仪表盘一样在 iPhone 与 iPad 上管理全屋耗材。换新记 v1.5.0 全新带来原生 iPad 大屏适配（三栏/双栏 Split View 工作区 + 盘点 Bento 视图）与 iPad Extra Large 8 项双列交互式桌面小组件，并上线「免绑卡 7 天全功能体验（不绑卡、零自动扣费）· 一次买断 0 订阅 · 第 8 天到期温柔回退且完整保留全部历史数据」的透明体验机制。结合 87 款 3D 彩色实体器物图标、9 大场景 134 款精校模板、可选 Apple 原生 iCloud 私有同步（默认关闭，CloudKit Private Database 零开发者访问）、含实物照片的 .dueswap 打包备份、明亮暖纸工业风采购小票长图、按次计数（+1）与一次性固定到期日、30 秒场景新手包、同设备组一键批量换新（可撤销）、NFC 贴纸 3 步指南与长按通知直操，默认纯本机、零账号、无广告。",
+        "pricing_note": "免绑卡 7 天全功能体验（不绑卡、零自动扣费）· 一次买断 0 订阅 · 第 8 天到期温柔回退且完整保留全部历史数据（以 App Store 当地页面实显价格为准）。",
         "highlights": [
+          "原生 iPad 大屏适配（v1.5.0）：支持 iPad 三栏/双栏 Split View 工作区与盘点 Bento 视图，同步新增 iPad Extra Large 8 项双列交互式桌面小组件，桌面直览 8 件耗材并一键打卡换新",
+          "免绑卡 7 天全功能体验（v1.5.0）：开箱即享 7 天完整能力，无需绑定支付方式、绝无自动扣费；第 8 天到期温柔回退且完整保留全部历史记录与物品数据，一次买断 0 订阅（以 App Store 当地页面实显价格为准）",
           "可选 Apple 原生 iCloud 私有同步（Pro 权益，默认关闭、关闭态零网络访问；开启后仅经 Apple CloudKit Private Database 加密存入个人私有空间，开发者无法读取）+ 含实物照片的 .dueswap 本地打包备份（100% 兼容历史纯 JSON）",
           "明亮暖纸工业风采购小票长图：一键导出清晰清单转发家人代买，型号与数量一目了然",
           "按次计数（每次 +1 自动映射至 20 格寿命进度条）+ 一次性固定到期日/保质期，全面覆盖按天、按次与固定日期三类耗材",
@@ -89,7 +97,7 @@
           "通知交互升级：长按通知直接完成换新或稍后提醒，支持同日多条合并与周末复提醒",
           "87 款 3D 彩色实体器物图标、9 大场景 134 款精校模板、空间/成员标签、季节性暂停/休眠开关、1–2 张本地实物照与复购链接、近 3 次自适应周期建议",
           "12 个月盘点流水（实付价与备注 + 炭黑点阵 OLED 总账 + 90 天现金流标尺）、4 套精密工业涂装（阳极暖银 / 暖陶米白 / 军绿仪器 / 暗夜炭黑）与交互式桌面/锁屏小组件",
-          "默认纯本机运行、免注册、无广告、无第三方追踪 SDK（符合 App Store Data Not Collected），一次性买断无订阅"
+          "默认纯本机运行、免注册、无广告、无第三方追踪 SDK（符合 App Store Data Not Collected）"
         ],
         "screenshots": [
           {
@@ -98,7 +106,7 @@
           },
           {
             "src": "/assets/img/dueswap-02-board.jpg",
-            "caption": "20 格寿命看板：极速搜索排序、按次计数、同组批量换新与 4 套工业涂装"
+            "caption": "20 格寿命看板（支持 iPhone 与 iPad Split View）：极速搜索排序、按次计数与 4 套工业涂装"
           },
           {
             "src": "/assets/img/dueswap-03-catalog.jpg",
@@ -106,29 +114,33 @@
           },
           {
             "src": "/assets/img/dueswap-04-cost.jpg",
-            "caption": "12 个月盘点流水、90 天机械标尺、.dueswap 打包备份与可选 iCloud 私有同步"
+            "caption": "12 个月盘点流水与 iPad Bento 视图、90 天机械标尺、.dueswap 打包备份与可选 iCloud 私有同步"
           }
         ],
         "faqs": [
           {
-            "q": "换新记需要订阅或注册账号吗？",
-            "a": "不需要。换新记默认纯本机存储、免注册账号、无广告、无第三方追踪；可选 Apple iCloud 私有同步默认关闭，关闭状态下零网络访问。核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显价格为准）。"
+            "q": "换新记需要订阅、绑卡或注册账号吗？",
+            "a": "不需要。换新记默认纯本机存储、免注册账号、无广告、无第三方追踪；提供免绑卡 7 天全功能体验（无需绑卡、零自动扣费），第 8 天到期温柔回退且完整保留全部历史数据，随时可一次买断 Pro、0 订阅（以 App Store 当地页面实显价格为准）。"
           },
           {
-            "q": "换新记 1.4.0 新增和升级了哪些核心能力？",
-            "a": "1.4.0 带来可选 Apple 原生 iCloud 私有同步（Pro 权益，默认关闭）、含实物照片的 .dueswap 本地打包备份（兼容历史 JSON）、明亮暖纸工业风采购小票长图一键转发家人、按次计数（+1 映射 20 格进度条）与一次性固定到期日/保质期、30 秒场景新手包、首页极速搜索与排序、同设备组一键批量换新（可撤销）、NFC 贴纸一碰换新 3 步指南，以及长按通知直操与同日合并/周末复提醒。"
+            "q": "换新记 1.5.0 新增和升级了哪些核心能力？",
+            "a": "1.5.0 重点带来原生 iPad 大屏适配（三栏/双栏 Split View + 盘点 Bento 视图）、iPad Extra Large 8 项双列交互式桌面小组件，以及「免绑卡 7 天全功能体验 · 一次买断 0 订阅 · 第 8 天温柔回退保留全部历史数据」机制，并延续可选 Apple 原生 iCloud 私有同步、.dueswap 含照片打包备份、暖纸采购小票长图、按次计数（+1）、同设备组批量换新与 NFC 贴纸 3 步指南。"
+          },
+          {
+            "q": "支持 iPad 原生大屏和更大的桌面小组件吗？",
+            "a": "全面支持。v1.5.0 为 iPad 打造了原生三栏/双栏 Split View 布局与盘点 Bento 视图，并提供 iPad Extra Large 8 项双列交互式桌面小组件，一屏呈现 8 件重点耗材并支持桌面直接点按打卡。"
           },
           {
             "q": "开启可选 Apple iCloud 私有同步后，开发者能看到我的数据吗？",
             "a": "完全不能。iCloud 私有同步默认关闭；仅当你手动开启开关后，数据才通过 Apple CloudKit Private Database 加密存放在你个人的 iCloud 私有空间，开发者无法读取、收集或访问任何数据（符合 App Store Data Not Collected）。你随时可以关闭同步，或清除云端副本同时完整保留本地数据。"
           },
           {
-            "q": "换新手机时如何连同实物配件照片一起备份迁移？",
-            "a": "v1.4.0 本地备份已升级为含实物照片的 .dueswap ZIP 归档文件（同时 100% 兼容历史纯 JSON 备份），导出到系统「文件」App 或隔空投送至新 iPhone 即可无损导入；Pro 用户也可选择开启 Apple 原生 iCloud 私有同步。"
+            "q": "换新手机或跨 iPhone/iPad 时如何连同实物配件照片一起备份迁移？",
+            "a": "本地备份采用含实物照片的 .dueswap ZIP 归档文件（同时 100% 兼容历史纯 JSON 备份），导出到系统「文件」App 或隔空投送至新设备即可无损导入；Pro 用户也可选择开启 Apple 原生 iCloud 私有同步，在 iPhone 与 iPad 间私有同步。"
           },
           {
             "q": "支持按次计数的耗材、一次性保质期以及 NFC 贴纸一碰换新吗？",
-            "a": "全部支持。v1.4.0 支持每次 +1 按次计数并自动映射至 20 格进度条、一次性固定到期日/保质期、同设备组一键批量换新（可撤销），以及内置 3 步 NFC 贴纸一碰换新指南与 Siri 快捷指令。"
+            "a": "全部支持。支持每次 +1 按次计数并自动映射至 20 格进度条、一次性固定到期日/保质期、同设备组一键批量换新（可撤销），以及内置 3 步 NFC 贴纸一碰换新指南与 Siri 快捷指令。"
           }
         ]
       }

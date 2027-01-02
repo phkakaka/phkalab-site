@@ -31,6 +31,8 @@ FORBIDDEN_TERMS = [
     "brita",
     "dyson",
     "hoover",
+    "tüv",
+    "tuev",
     "monthglance",
     "supercalendar",
     "倒数日",
@@ -337,10 +339,17 @@ def main() -> int:
             txt = p.read_text(encoding="utf-8", errors="replace")
             errors.extend(check_forbidden(txt, rel))
 
-    # DueSwap 1.4.0 required entity, feature & privacy assertions
+    # DueSwap 1.5.0 required entity, feature & privacy assertions
     for req_rel, req_tokens in (
-        ("dueswap/index.html", ("1.4.0", "CloudKit", ".dueswap", "NFC")),
-        ("zh/dueswap/index.html", ("1.4.0", "CloudKit", ".dueswap", "NFC")),
+        ("dueswap/index.html", ("1.5.0", "iPad", "Extra Large", "7-day", "CloudKit", ".dueswap", "NFC")),
+        ("zh/dueswap/index.html", ("1.5.0", "iPad", "Extra Large", "7 天", "CloudKit", ".dueswap", "NFC")),
+        ("de/dueswap/index.html", ("1.5.0", "iPad", "Extra-Large", "7 Tage", "iCloud")),
+        ("fr/dueswap/index.html", ("1.5.0", "iPad", "Extra Large", "7 jours", "iCloud")),
+        ("es/dueswap/index.html", ("1.5.0", "iPad", "Extra Large", "7 días", "iCloud")),
+        ("de/dueswap/privacy/index.html", ("CloudKit",)),
+        ("fr/dueswap/privacy/index.html", ("CloudKit",)),
+        ("es/dueswap/privacy/index.html", ("CloudKit",)),
+        ("llms.txt", ("v1.5.0", "iPad", "Extra Large", "7-day")),
         ("dueswap/privacy/index.html", ("CloudKit", "Private Database", ".dueswap", "off by default", "Data Not Collected", "2027-01-01")),
         ("zh/dueswap/privacy/index.html", ("CloudKit", "Private Database", ".dueswap", "默认关闭", "Data Not Collected", "2027-01-01")),
     ):
@@ -349,7 +358,7 @@ def main() -> int:
             ptxt = req_path.read_text(encoding="utf-8")
             for required_token in req_tokens:
                 if required_token not in ptxt:
-                    errors.append(f"{req_rel}: missing required DueSwap 1.4.0 token '{required_token}'")
+                    errors.append(f"{req_rel}: missing required DueSwap 1.5.0 token '{required_token}'")
 
     # MistAtlas landing & privacy required assertions
     for req_rel, req_tokens in (
@@ -441,12 +450,13 @@ def main() -> int:
             checked_ld += 1
             try:
                 parsed = json.loads(m.group(1))
-                if rel in ("dueswap/index.html", "zh/dueswap/index.html") and parsed.get("@type") == "SoftwareApplication":
-                    if parsed.get("softwareVersion") != "1.4.0":
-                        errors.append(f"{rel}: expected softwareVersion 1.4.0, got {parsed.get('softwareVersion')}")
-                    same_as = parsed.get("sameAs", [])
-                    if "https://apps.apple.com/app/id6850239857" not in same_as or "https://phkalab.com/dueswap/" not in same_as:
-                        errors.append(f"{rel}: SoftwareApplication sameAs missing required URLs")
+                if rel in ("dueswap/index.html", "zh/dueswap/index.html", "de/dueswap/index.html", "fr/dueswap/index.html", "es/dueswap/index.html") and parsed.get("@type") == "SoftwareApplication":
+                    if parsed.get("softwareVersion") != "1.5.0":
+                        errors.append(f"{rel}: expected softwareVersion 1.5.0, got {parsed.get('softwareVersion')}")
+                    if rel in ("dueswap/index.html", "zh/dueswap/index.html"):
+                        same_as = parsed.get("sameAs", [])
+                        if "https://apps.apple.com/app/id6850239857" not in same_as or "https://phkalab.com/dueswap/" not in same_as:
+                            errors.append(f"{rel}: SoftwareApplication sameAs missing required URLs")
                 if rel in ("datemap/index.html", "zh/datemap/index.html") and parsed.get("@type") == "SoftwareApplication":
                     if parsed.get("softwareVersion") != "1.36":
                         errors.append(f"{rel}: expected DateMap softwareVersion 1.36, got {parsed.get('softwareVersion')}")

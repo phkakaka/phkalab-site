@@ -291,7 +291,7 @@
               ["Model Number & Spare Stock", "Buried in notes", "Rarely integrated", "1–2 local part photos + direct refill URL + one-tap model copy + spare stock & batch restock"],
               ["Grouping, Pause & Voice", "Manual lists only", "Rarely supports pause or voice", "Room/Member tags, undoable group batch swap, usage-count (+1) & fixed expiry, Seasonal Pause, NFC 3-step guide & Siri/Shortcuts"],
               ["Annual Cost & Cashflow", "Not supported", "Often paywalled", "12-month Stats OLED ledger (actual paid price & notes), 90-day cashflow ruler & warm-paper shopping receipt image export"],
-              ["Themes, Backup & Privacy", "iCloud synced, free", "Account + recurring annual fee", "4 industrial finishes, interactive widgets, .dueswap photo backup & opt-in iCloud Private Database sync (off by default); one-time Pro unlock, no subscription"]
+              ["Themes, Backup & Privacy", "iCloud synced, free", "Account + recurring annual fee", "Native iPad Split View + Extra Large 8-item widget, 4 finishes, .dueswap photo backup & opt-in iCloud Private Database sync; 7-day no-card full trial + one-time Pro unlock, zero subscriptions"]
             ]
           }
         },
@@ -310,7 +310,7 @@
         {"q": "Which home filter replacement reminder saves the most money?", "a": "Replacing inexpensive $10–$20 PP sediment pre-filters every 6–12 months prevents silt and chlorine from ruining $50–$90 RO membranes years early."},
         {"q": "Why use a dedicated filter replacement reminder instead of Apple Reminders?", "a": "DueSwap shows visual remaining lifespan gauges, stores exact filter model numbers for one-tap copy, tracks spare stock counts, and forecasts 90-day replacement spend in one instrument board."},
         {"q": "Does DueSwap work for car maintenance intervals up to 5 years?", "a": "Yes. DueSwap includes 17 Auto templates and a Year/Month/Day 3-column wheel picker supporting custom cycles up to 5 years (such as coolant, spark plugs, and 12V batteries)."},
-        {"q": "Is DueSwap a subscription app?", "a": "No. DueSwap offers a free core experience and a single one-time Pro unlock with zero subscriptions, zero ads, local-first storage by default, .dueswap photo backups, and optional Apple iCloud private sync off by default (see App Store for local pricing)."}
+        {"q": "Is DueSwap a subscription app?", "a": "No. DueSwap offers a 7-day full-access trial (no card required, no auto-charge) that gently falls back on Day 8 while keeping all historical data intact, followed by a single one-time Pro unlock with zero subscriptions, zero ads, local-first storage by default, .dueswap photo backups, and optional Apple iCloud private sync off by default (see App Store for local pricing)."}
       ]
     },
     "zh": {
@@ -353,7 +353,7 @@
               ["型号与囤货联动", "散落备忘录难查找", "极少支持库存扣减", "1–2 张纯本地实物配件照 + 复购直达链接 + 型号一键复制 + 囤货自动扣减与批量入库"],
               ["分组、计数与快捷操作", "仅支持扁平清单", "极少支持按次与批量换新", "空间/成员标签 + 同设备组一键批量换新（可撤销）+ 按次计数(+1)与固定到期日 + 季节性暂停 + NFC 贴纸指南 & Siri"],
               ["预算、流水与采购小票", "不支持", "多为订阅付费墙功能", "12 个月盘点流水（实付价与备注）+ 炭黑 OLED 总账 + 90 天现金流标尺 + 暖纸工业风采购小票长图转发家人"],
-              ["涂装、备份与隐私", "免费，随 iCloud 同步", "需登录账号并按年持续续费", "4 套精密工业涂装 + 交互式小组件 + .dueswap 含照片打包备份 + 可选 iCloud 私有同步（默认关闭）；一次性买断无订阅"]
+              ["涂装、备份与隐私", "免费，随 iCloud 同步", "需登录账号并按年持续续费", "原生 iPad Split View 与 Extra Large 8 项双列小组件 + 4 套精密工业涂装 + .dueswap 含照片打包备份 + 可选 iCloud 私有同步；免绑卡 7 天全功能体验 + 一次买断 0 订阅"]
             ]
           }
         },
@@ -372,7 +372,7 @@
         {"q": "全屋净水里最容易省小钱亏大钱的是哪支滤芯？", "a": "前置 PP 棉（6–12 个月）。它单价低但承担拦截铁锈泥沙的任务，超期不换会直接把昂贵的 RO 反渗透膜提前堵废。"},
         {"q": "为什么不用苹果自带提醒事项记耗材，而用换新记？", "a": "换新记把剩余寿命进度条、精确型号一键复制、囤货余量自动扣减、采购清单批量入库与 90 天现金流预测整合在一个离线仪表盘里，比零散文字提醒省心得多。"},
         {"q": "换新记支持爱车 3–5 年的长周期保养项吗？", "a": "支持。内置 17 款爱车模板与年/月/日三列滚轮周期选择器，最长支持 5 年周期（覆盖防冻液、火花塞、12V 电瓶与刹车油）。"},
-        {"q": "换新记是买断制还是订阅制？数据会上传云端吗？", "a": "核心功能免费体验，一次性买断、无订阅（以 App Store 当地页面实显为准）；默认纯本机存储、关闭态零网络访问，支持 .dueswap 含照片打包备份及可选 Apple 原生 iCloud 私有同步（默认关闭，仅存个人私有空间，开发者无法读取），零账号零广告。"}
+        {"q": "换新记是买断制还是订阅制？数据会上传云端吗？", "a": "提供免绑卡 7 天全功能体验（零自动扣费），第 8 天到期温柔回退且完整保留全部历史数据，一次买断 0 订阅（以 App Store 当地页面实显为准）；默认纯本机存储、关闭态零网络访问，支持 .dueswap 含照片打包备份及可选 Apple 原生 iCloud 私有同步（默认关闭，仅存个人私有空间，开发者无法读取），零账号零广告。"}
       ]
     }
   },

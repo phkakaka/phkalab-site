@@ -427,11 +427,12 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
             app = site["apps"][key]
             loc = app[lang]
             gauge = gauge_bar_html([17, 14, 19, 12, 15, 16, 18][idx], ["green", "amber", "green", "amber", "green", "green", "green"][idx])
-            pricing_pill = (
-                ("试用订阅 / 终身买断" if is_zh else "Trial Sub / Lifetime")
-                if key in ("mistatlas", "cabinreel")
-                else ("一次性买断无订阅" if is_zh else "One-Time Unlock")
-            )
+            if key in ("mistatlas", "cabinreel"):
+                pricing_pill = "试用订阅 / 终身买断" if is_zh else "Trial Sub / Lifetime"
+            elif key == "dueswap":
+                pricing_pill = "7 天免绑卡体验 · 买断无订阅" if is_zh else "7-Day No-Card Trial · One-Time"
+            else:
+                pricing_pill = "一次性买断无订阅" if is_zh else "One-Time Unlock"
             if key == "mistatlas":
                 privacy_pill = "本机存储 · 零上传" if is_zh else "On-Device Storage"
             elif key == "cabinreel":
@@ -456,7 +457,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
               {gauge}
               <p style="margin:0;color:var(--text-muted);font-size:15px;">{esc(loc['short_desc'])}</p>
               <div class="pill-list">
-                <span class="pill">iOS</span>
+                <span class="pill">{'iPhone & iPad' if key == 'dueswap' else 'iOS'}</span>
                 <span class="pill">{privacy_pill}</span>
                 <span class="pill pill-accent">{pricing_pill}</span>
               </div>
@@ -517,7 +518,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                   <table class="spec-table">
                     <thead><tr><th>应用</th><th>数据与隐私架构</th><th>解锁模式</th><th>专属免费在线工具</th></tr></thead>
                     <tbody>
-                      <tr><td><a href="/zh/dueswap/"><strong>换新记 DueSwap v1.4.0</strong></a></td><td>默认纯本机 · 可选个人 iCloud 私有同步 · Data Not Collected</td><td>免费基础版 + 一次性 Pro 买断</td><td><a href="/zh/tools/home-consumables-cost-calculator/">耗材年花费计算器</a></td></tr>
+                      <tr><td><a href="/zh/dueswap/"><strong>换新记 DueSwap v1.5.0</strong></a></td><td>iPhone &amp; iPad 原生 · 默认纯本机 · 可选个人 iCloud 私有同步 · Data Not Collected</td><td>免绑卡 7 天全功能体验 + 一次买断 0 订阅</td><td><a href="/zh/tools/home-consumables-cost-calculator/">耗材年花费计算器</a></td></tr>
                       <tr><td><a href="/zh/datemap/"><strong>月览日历 DateMap v1.36</strong></a></td><td>原生 EventKit 双向同步 · 端侧照片 OCR 零上传</td><td>免费基础版 + 一次性 Pro 买断</td><td><a href="/zh/tools/datemap-holiday-ics-gen/">国际节假日 .ics 生成器</a></td></tr>
                       <tr><td><a href="/zh/oncehad/"><strong>数码收藏盒 OnceHad v1.2.0</strong></a></td><td>纯本机 EXIF 扫描零上传 · 可选 iCloud 私有文档备份</td><td>免费基础版 + 一次性 Pro 买断</td><td><a href="/zh/tools/oncehad-exif-scanner/">本地照片 EXIF 扫描器</a></td></tr>
                       <tr><td><a href="/zh/mistatlas/"><strong>迷雾图志 MistAtlas v1.1</strong></a></td><td>本机足迹存储 · 可选个人 iCloud 同步 · OpenFreeMap 矢量底图</td><td>免费像素大陆 + Pro 试用订阅 / 终身买断</td><td><a href="/zh/tools/mistatlas-gpx-previewer/">GPX/KML 迷雾轨迹预览器</a></td></tr>
@@ -544,7 +545,7 @@ def build_home_pages(site: dict[str, Any], dueswap_guides: list[dict[str, Any]],
                   <table class="spec-table">
                     <thead><tr><th>App</th><th>Storage &amp; Privacy Model</th><th>Unlock Model</th><th>Free Companion Tool</th></tr></thead>
                     <tbody>
-                      <tr><td><a href="/dueswap/"><strong>DueSwap v1.4.0</strong></a></td><td>Local-first default · Opt-in Apple CloudKit private sync · Data Not Collected</td><td>Free core + One-time Pro unlock</td><td><a href="/tools/home-consumables-cost-calculator/">Consumables Cost Calculator</a></td></tr>
+                      <tr><td><a href="/dueswap/"><strong>DueSwap v1.5.0</strong></a></td><td>Native iPhone &amp; iPad · Local-first default · Opt-in Apple CloudKit private sync · Data Not Collected</td><td>7-day no-card full trial + One-time Pro unlock</td><td><a href="/tools/home-consumables-cost-calculator/">Consumables Cost Calculator</a></td></tr>
                       <tr><td><a href="/datemap/"><strong>DateMap v1.36</strong></a></td><td>Two-way native EventKit sync · On-device photo OCR</td><td>Free core + One-time Pro unlock</td><td><a href="/tools/datemap-holiday-ics-gen/">Holiday &amp; ISO Week .ics Generator</a></td></tr>
                       <tr><td><a href="/oncehad/"><strong>OnceHad v1.2.0</strong></a></td><td>On-device photo EXIF scan (zero uploads) · Opt-in private iCloud backup</td><td>Free core + One-time Pro unlock</td><td><a href="/tools/oncehad-exif-scanner/">Local EXIF Phone Scanner</a></td></tr>
                       <tr><td><a href="/mistatlas/"><strong>MistAtlas v1.1</strong></a></td><td>On-device GPS footprints · Opt-in private iCloud sync · OpenFreeMap vector tiles</td><td>Free Pixel Realm + Trial Sub or Lifetime Pro</td><td><a href="/tools/mistatlas-gpx-previewer/">GPX/KML Fog Previewer</a></td></tr>
@@ -973,7 +974,7 @@ def build_app_pages(
             elif app_key == "mistatlas":
                 eyebrow_text = "iOS 1.1 · 本机足迹与可选 iCloud 同步 · 灵活 Pro" if is_zh else "iOS 1.1 · ON-DEVICE FOOTPRINTS & OPT-IN iCLOUD · FLEXIBLE PRO"
             elif app_key == "dueswap":
-                eyebrow_text = "iOS 1.4.0 · 默认纯本机 · 可选 iCloud 私有同步" if is_zh else "iOS 1.4.0 · LOCAL-FIRST · OPT-IN iCLOUD PRIVATE SYNC"
+                eyebrow_text = "iOS / iPadOS 1.5.0 · 默认纯本机 · 免绑卡 7 天全功能体验" if is_zh else "iOS / iPadOS 1.5.0 · LOCAL-FIRST · 7-DAY NO-CARD TRIAL"
             elif app_key == "pacepip":
                 eyebrow_text = "iOS 17+ · 纯本机离线 · 交互式像素宠小组件" if is_zh else "iOS 17+ · 100% ON-DEVICE · INTERACTIVE PIXEL PET WIDGET"
             elif app_key == "clackpaw":
@@ -1053,7 +1054,7 @@ def build_app_pages(
                 "@type": "SoftwareApplication",
                 "name": loc["full_name"],
                 "softwareVersion": app.get("software_version", "1.0"),
-                "operatingSystem": "iOS",
+                "operatingSystem": "iOS, iPadOS" if app_key == "dueswap" else "iOS",
                 "applicationCategory": app_category,
                 "url": domain + f"{prefix}/{app_key}/",
                 "description": loc["short_desc"],
@@ -1105,8 +1106,8 @@ def build_support_and_privacy_pages(site: dict[str, Any], sitemap_urls: list[str
 
     privacy_specific = {
         "dueswap": {
-            "en": "By default, all tracked consumables, custom model numbers, spare stock counts, part photos, swap history, and cost ledgers stay strictly on your iPhone with zero accounts and zero network traffic. Apple native iCloud private sync (Pro) is off by default; only when you manually enable it does DueSwap sync via Apple CloudKit Private Database inside your own personal iCloud storage, where the developer can never read, access, or collect your data. Local backup exports a self-contained .dueswap ZIP archive including part photos (100% compatible with legacy plain JSON backups), and local notification permission is requested only if you turn on swap reminders.",
-            "zh": "换新记（DueSwap）默认采用纯本机存储、无需注册账号，Apple iCloud 私有同步默认关闭，关闭状态下零任何网络访问。仅在你手动开启 Pro 权益的「iCloud 私有同步」开关后，耗材清单、换新历史、设置与实物照片才会通过 Apple CloudKit Private Database 加密存储于你个人的 Apple iCloud 私有空间，开发者无法读取、收集、访问、分析或共享任何用户数据（符合 App Store Data Not Collected 口径）。本地打包备份已升级为含实物照片的 .dueswap ZIP 归档文件（同时 100% 兼容历史纯 JSON 备份），完全由你自行保管迁移；仅在你主动开启提醒时申请本地通知权限。",
+            "en": "By default, all tracked consumables, custom model numbers, spare stock counts, part photos, swap history, and cost ledgers stay strictly on your iPhone or iPad with zero accounts and zero network traffic. Apple native iCloud private sync (Pro) is off by default; only when you manually enable it does DueSwap sync across your iPhone and iPad via Apple CloudKit Private Database inside your own personal iCloud storage, where the developer can never read, access, or collect your data. Local backup exports a self-contained .dueswap ZIP archive including part photos (100% compatible with legacy plain JSON backups), and local notification permission is requested only if you turn on swap reminders.",
+            "zh": "换新记（DueSwap）默认采用纯本机存储（支持 iPhone 与 iPad）、无需注册账号，Apple iCloud 私有同步默认关闭，关闭状态下零任何网络访问。仅在你手动开启 Pro 权益的「iCloud 私有同步」开关后，耗材清单、换新历史、设置与实物照片才会通过 Apple CloudKit Private Database 加密存储于你个人的 Apple iCloud 私有空间，在你的 iPhone 与 iPad 间私有同步，开发者无法读取、收集、访问、分析或共享任何用户数据（符合 App Store Data Not Collected 口径）。本地打包备份已升级为含实物照片的 .dueswap ZIP 归档文件（同时 100% 兼容历史纯 JSON 备份），完全由你自行保管迁移；仅在你主动开启提醒时申请本地通知权限。",
         },
         "datemap": {
             "en": "DateMap reads and writes Apple Calendar events and Apple Reminders strictly on-device via Apple's native EventKit framework only after you explicitly grant permission. If you optionally grant location permission (e.g., for local calendar context), it is processed locally on-device and is never transmitted to any developer server.",
@@ -4138,7 +4139,7 @@ def build_eu_i18n_pages(site: dict[str, Any], i18n_data: dict[str, Any], sitemap
                 "@type": "SoftwareApplication",
                 "name": app_name,
                 "softwareVersion": app_meta.get("software_version", "1.0"),
-                "operatingSystem": "iOS",
+                "operatingSystem": "iOS, iPadOS" if app_key == "dueswap" else "iOS",
                 "applicationCategory": app_cat,
                 "inLanguage": ui["html_lang"],
                 "url": domain + f"/{eu_lang}/{app_key}/",
@@ -4405,7 +4406,7 @@ Sitemap: {domain}/sitemap.xml
         "> Privacy-first independent iOS studio founded by Samuel Wang. We build calm, local-first, ad-free iPhone utilities across DueSwap, DateMap, OnceHad, MistAtlas, and CabinReel.",
         "",
         "## Official Apps",
-        f"- [DueSwap / 换新记 (v1.4.0)]({domain}/dueswap/): Local-first home & auto consumables lifespan tracker for iPhone (App Store: https://apps.apple.com/app/id6850239857). 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), optional Apple native iCloud private sync (Pro, off by default via Apple CloudKit Private Database — zero developer access, App Store Data Not Collected) + .dueswap ZIP photo-archive backup (100% compatible with legacy JSON), warm-paper industrial shopping receipt long-image export, usage-count (+1 mapped to 20-segment gauge) & one-time fixed expiry dates, 30-second scene starter packs, instant home search & sorting, undoable one-tap device-group batch swap, 3-step NFC sticker tap-to-swap guide, long-press notification actions with same-day bundling & weekend follow-ups, Room & Member tags, Seasonal Pause / Hibernation switch, 1–2 on-device part photos + direct refill URLs & swap notes, adaptive cycle hints from last 3 swaps, 12-month Stats ledger (actual paid price & notes + OLED total + 90-day mechanical cashflow ruler), Siri & Shortcuts voice logging, 4 industrial finishes, interactive Home & Lock Screen widgets. One-time Pro unlock, no subscription.",
+        f"- [DueSwap / 换新记 (v1.5.0)]({domain}/dueswap/): Local-first home & auto consumables lifespan tracker for iPhone & iPad (App Store: https://apps.apple.com/app/id6850239857). v1.5.0 adds native iPadOS support (adaptive 2/3-column Split View + wide Bento Stats view), an iPad Extra Large 8-item dual-column interactive Home Screen widget, and a 7-day full-access trial (no card required, no auto-charge) with gentle Day 8 fallback keeping all historical data intact, followed by a one-time Pro unlock with zero subscriptions (see App Store for local pricing). Includes 87 matte 3D object icons, 9 calibrated scenes / 134 templates (incl. 17 Auto & 14 Power & Safety), optional Apple native iCloud private sync (Pro, off by default via Apple CloudKit Private Database — zero developer access, App Store Data Not Collected) + .dueswap ZIP photo-archive backup (100% compatible with legacy JSON), warm-paper industrial shopping receipt long-image export, usage-count (+1 mapped to 20-segment gauge) & one-time fixed expiry dates, 30-second scene starter packs, instant home search & sorting, undoable one-tap device-group batch swap, 3-step NFC sticker tap-to-swap guide, long-press notification actions with same-day bundling & weekend follow-ups, Room & Member tags, Seasonal Pause / Hibernation switch, 1–2 on-device part photos + direct refill URLs & swap notes, adaptive cycle hints from last 3 swaps, 12-month Stats ledger (actual paid price & notes + OLED total + 90-day mechanical cashflow ruler), Siri & Shortcuts voice logging, 4 industrial finishes, and interactive Home & Lock Screen widgets.",
         f"- [DateMap / 月览日历 (v1.36)]({domain}/datemap/): Whole-month iPhone Home Screen calendar widget (App Store: https://apps.apple.com/app/id6815423476). Readable daily titles inside every day cell, continuous multi-day color bars, on-device photo/screenshot OCR event creation, .ics import/RSVP, calendar groups linked to iOS Focus modes, drag-to-reschedule day timeline, global multi-country holidays & ISO week numbers, morning briefing, on-device two-way Apple Calendar & Reminders sync via EventKit, and all-day strong alarms. One-time Pro unlock, no subscription.",
         f"- [OnceHad / 数码收藏盒 (v1.2.0)]({domain}/oncehad/): Personal museum archive & automatic cost-per-day timeline for phones, earbuds, and smartwatches (App Store: https://apps.apple.com/app/id6832196270). One-tap current-iPhone auto-detect + pure on-device photo EXIF scan to rediscover past phones with zero uploads, 3,600+ offline model specs, 100/365/730/1000-day milestone cards, museum display-case detail page, watermark-free 3:4/9:16/16:9 posters, end-to-end Hide Amounts privacy toggle, 10-second dot-matrix animated timeline video (Pro), 6 currencies, and local + private iCloud document backup. One-time Pro unlock, no subscription.",
         f"- [MistAtlas / 迷雾图志 (iOS 1.1)]({domain}/mistatlas/): Game-inspired real-world fog exploration map for iPhone (App Store ID: 6853920561, https://apps.apple.com/app/id6853920561). Free default skin: Pixel Realm (像素大陆); MistAtlas Pro unlocks 3 collector vector skins: Parchment Atlas (羊皮纸图志), Cyber Neon (赛博霓虹), and Ink Scroll (水墨长卷). v1.1 adds optional background fog clearing & Lock Screen Live Activities, one-tap zero-upload history backfill from Apple Fitness / GPX / KML / local photo GPS EXIF, dirty-track deletion & Fog Eraser, 16 4x4 pixel badges, pixel memory pins, HD Timelapse MP4 postcards, offline map packs, optional private iCloud sync, and companion watch pixel radar evolution. Base vector map tiles load on demand from OpenFreeMap (tiles.openfreemap.org) without transmitting any user identity or GPS history. Pricing: Free with Pixel Realm; MistAtlas Pro Monthly ($1.99/mo), Annual ($12.99/yr with 7-day free trial), or one-time Lifetime unlock ($24.99) — see App Store for local pricing.",

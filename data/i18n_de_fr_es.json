@@ -48,23 +48,29 @@
     "apps": {
       "dueswap": {
         "landing": {
-          "title": "DueSwap — Wartungsplan & Filterwechsel-Erinnerung für iPhone",
-          "meta_desc": "Behalte Wasserfilter, Bürstenköpfe, HEPA-Filter, Ölwechsel, TÜV und Vorräte mit 87 3D-Icons, 20-Segment-Anzeige, Einkaufszettel-Export und optionalem iCloud-Sync im Blick.",
-          "h1": "DueSwap: Wartungsplan & Filterwechsel ohne Vergessen",
-          "tagline": "Das präzise Haushalts- und Fahrzeug-Cockpit für alle Verbrauchsartikel auf dem iPhone.",
-          "short_desc": "87 matte 3D-Icons, 9 Szenarien mit 134 Vorlagen, Zeit-, Zähl- (+1) und Ablaufdatum-Tracking, Einkaufszettel-Export als Thermobon-Bild, .dueswap-Archiv mit Fotos und optionaler privater iCloud-Sync.",
-          "hero_desc": "Wasserfilter, Zahnbürstenkopf, Entkalkung, Innenraumfilter oder Rauchmelder-Batterie: DueSwap bündelt alle wiederkehrenden Wechsel in einer übersichtlichen 20-Segment-Lebensdaueranzeige. Mit 30-Sekunden-Starterpaketen, blitzschneller Suche, rückgängig machbarem Gruppen-Wechsel für mehrstufige Filteranlagen, einer 3-Schritte-Anleitung für NFC-Sticker und einem 12-Monats-Kostenjournal bleibt dein Haushalt mühelos im Takt — standardmäßig komplett offline und ohne Abo.",
+          "title": "DueSwap 1.5.0 — Wartungsplan & Filterwechsel für iPhone & iPad",
+          "meta_desc": "Behalte Wasserfilter, Bürstenköpfe, HEPA-Filter, Ölwechsel, HU und Vorräte auf iPhone & iPad im Blick: natives iPad Split View & Extra-Large-Widget, 7 Tage Vollzugriff ohne Karte, Einmalkauf ohne Abo.",
+          "h1": "DueSwap: Wartungsplan & Filterwechsel für iPhone & iPad",
+          "tagline": "Das präzise Haushalts- und Fahrzeug-Cockpit für iPhone & iPad (v1.5.0) — 7 Tage ohne Karte testen, Einmalkauf ohne Abo.",
+          "short_desc": "Natives iPad Split View (2/3 Spalten), Bento-Statistik & iPad Extra-Large-Widget (8 Einträge in 2 Spalten), 87 matte 3D-Icons, 134 Vorlagen, +1-Zählmodus, Einkaufszettel-Export, optionaler privater iCloud-Sync und 7-Tage-Vollzugriff-Test ohne Karte.",
+          "hero_desc": "Wasserfilter, Zahnbürstenkopf, Entkalkung, Innenraumfilter oder Rauchmelder-Batterie: DueSwap v1.5.0 bringt ein natives iPad-Erlebnis mit 2-/3-Spalten-Split-View, Bento-Statistikansicht und einem interaktiven iPad Extra-Large-Widget (8 Artikel in 2 Spalten). Teste 7 Tage lang alle Funktionen ohne Kreditkarte und ohne automatische Abbuchung — ab Tag 8 erfolgt ein sanfter Rückfall bei vollständigem Erhalt aller Verlaufsdaten. Einmalkauf ohne Abo, standardmäßig komplett offline.",
           "highlights": [
+            "Natives iPadOS-Design (v1.5.0): adaptives 2-/3-Spalten-Split-View, übersichtliche Bento-Statistikansicht und iPad Extra-Large-Widget mit 8 interaktiven Einträgen in 2 Spalten",
+            "7 Tage Vollzugriff ohne Karte (v1.5.0): keine Kreditkarte, keine automatische Abbuchung — ab Tag 8 sanfter Rückfall mit vollständigem Erhalt aller Verlaufsdaten; Pro per Einmalkauf ohne Abo (aktuelle Preise im App Store)",
             "87 handgefertigte 3D-Objekt-Icons in 9 Lebensbereichen (134 Vorlagen) plus 30-Sekunden-Starterpakete für Küche, Bad, Auto und Haustier",
-            "Drei flexible Modi auf der 20-Segment-Anzeige: feste Zeitintervalle, Zählmodus (+1 pro Nutzung) und einmalige Mindesthaltbarkeits- oder Ablaufdaten",
+            "Drei flexible Modi auf der 20-Segment-Anzeige: feste Zeitintervalle, Zählmodus (+1 pro Nutzung) und einmalige Ablaufdaten",
             "Lagerbestand direkt gekoppelt an den warmen Thermobon-Einkaufszettel als Bild zum Teilen mit Familie oder WG — inklusive 12-Monats-Kostenübersicht",
-            "Sofort bedienbar im Alltag: Home- und Sperrbildschirm-Widgets, Langdruck-Aktionen in Mitteilungen, Siri-Kurzbefehle, NFC-Sticker-Anleitung und Saison-Pause",
+            "Sofort bedienbar im Alltag: interaktive Home-, Sperrbildschirm- und iPad Extra-Large-Widgets, Langdruck-Aktionen in Mitteilungen, Siri-Kurzbefehle, NFC-Sticker-Anleitung und Saison-Pause",
             "Standardmäßig 100 % lokal ohne Konto oder Werbung; optionaler privater Apple-iCloud-Sync (Pro, ab Werk aus) und .dueswap-ZIP-Backup inklusive Teilefotos"
           ],
           "faqs": [
             {
-              "q": "Braucht DueSwap ein Benutzerkonto oder ein laufendes Abo?",
-              "a": "Nein. DueSwap läuft standardmäßig komplett lokal ohne Konto, Werbung oder Tracking. Die Basisfunktionen sind kostenlos nutzbar, Pro wird einmalig ohne Abo freigeschaltet (aktuelle regionale Preise im App Store)."
+              "q": "Braucht DueSwap ein Benutzerkonto, eine Kreditkarte oder ein laufendes Abo?",
+              "a": "Nein. DueSwap läuft standardmäßig komplett lokal ohne Konto, Werbung oder Tracking. Du kannst 7 Tage lang alle Funktionen ohne Kreditkarte und ohne automatische Abbuchung testen. Ab Tag 8 erfolgt ein sanfter Rückfall, wobei alle deine Verlaufsdaten vollständig erhalten bleiben — Pro schaltest du jederzeit per Einmalkauf ohne Abo frei (aktuelle regionale Preise im App Store)."
+            },
+            {
+              "q": "Was ist neu in DueSwap 1.5.0 für iPad und iPhone?",
+              "a": "Version 1.5.0 bringt eine native iPad-Ansicht mit 2-/3-Spalten-Split-View und Bento-Statistik, ein interaktives iPad Extra-Large-Widget (8 Artikel in 2 Spalten) sowie den 7-tägigen Vollzugriff-Test ohne Karte und ohne automatische Abbuchung."
             },
             {
               "q": "Wie teile ich fehlende Ersatzteile mit meiner Familie?",
@@ -72,14 +78,14 @@
             },
             {
               "q": "Kann ich neben festen Monaten auch Nutzungen oder Ablaufdaten verfolgen?",
-              "a": "Ja. Neben klassischen Zeitintervallen unterstützt DueSwap einen +1-Nutzungszähler auf der 20-Segment-Leiste sowie feste Ablaufdaten für Medikamentenkästen, Verbandskästen oder Vorräte."
+              "a": "Ja. Neben klassischen Zeitintervallen unterstützt DueSwap einen +1-Nutzungszähler auf der 20-Segment-Leiste sowie feste Ablaufdaten für Verbandskästen, Filter oder Vorräte."
             },
             {
-              "q": "Wie nehme ich meine Daten samt Teilefotos auf ein neues iPhone mit?",
+              "q": "Wie nehme ich meine Daten samt Teilefotos auf ein neues iPhone oder iPad mit?",
               "a": "Exportiere ein komplettes .dueswap-ZIP-Archiv (inklusive Fotos und Wechselhistorie, abwärtskompatibel zu JSON) über Dateien oder AirDrop — oder aktiviere als Pro-Nutzer optional den privaten Apple-iCloud-Sync."
             }
           ],
-          "version_note": "Version 1.4.0: Neu mit optionalem privatem Apple-iCloud-Sync (Standard: aus), .dueswap-Fotobackup, Thermobon-Einkaufszettel, +1-Zählmodus, Gruppen-Wechsel und NFC-Anleitung."
+          "version_note": "Version 1.5.0: Natives iPad Split View (2/3 Spalten) & Bento-Statistik, interaktives iPad Extra-Large-Widget (8 Einträge in 2 Spalten) sowie 7 Tage Vollzugriff ohne Karte (sanfter Rückfall ab Tag 8, Einmalkauf ohne Abo)."
         },
         "privacy": {
           "title": "DueSwap Datenschutz — Lokal zuerst & privater iCloud-Sync",
@@ -209,7 +215,7 @@
             },
             {
               "q": "Funktionieren die starken Alarme auch für Ganztagestermine?",
-              "a": "Ja. Für wichtige Fristen wie Geburtstage, TÜV oder Abgabefristen kannst du pro Termin eine eigene Uhrzeit für den Ganztages-Alarm festlegen."
+              "a": "Ja. Für wichtige Fristen wie Geburtstage, Hauptuntersuchung (HU) oder Abgabefristen kannst du pro Termin eine eigene Uhrzeit für den Ganztages-Alarm festlegen."
             },
             {
               "q": "Wo kann ich Fehler melden oder Funktionen vorschlagen?",
@@ -755,16 +761,16 @@
         }
       },
       {
-        "slug": "auto-wartung-oelwechsel-tuev-filter-erinnerung",
+        "slug": "auto-wartung-oelwechsel-hu-filter-erinnerung",
         "app": "dueswap",
-        "title": "Auto-Wartungsplan: Ölwechsel, TÜV, Innenraumfilter & Wischer im Blick",
-        "meta_desc": "Alle wichtigen Fahrzeug-Wechselintervalle für Pkw und E-Auto übersichtlich organisiert: TÜV/HU, Ölwechsel, Innenraumfilter, Bremsflüssigkeit und Verbandskasten.",
-        "h1": "Auto-Wartung leicht gemacht: TÜV, Ölwechsel, Filter & Ablaufdaten auf dem iPhone",
+        "title": "Auto-Wartungsplan: Ölwechsel, Hauptuntersuchung (HU), Innenraumfilter & Wischer im Blick",
+        "meta_desc": "Alle wichtigen Fahrzeug-Wechselintervalle für Pkw und E-Auto übersichtlich organisiert: Hauptuntersuchung (HU), Ölwechsel, Innenraumfilter, Bremsflüssigkeit und Verbandskasten.",
+        "h1": "Auto-Wartung leicht gemacht: HU, Ölwechsel, Filter & Ablaufdaten auf iPhone & iPad",
         "intro": "Zwischen HU-Termin, saisonalem Reifenwechsel, Scheibenwischern und dem Ablaufdatum des Verbandskastens geht im Alltag schnell etwas unter. Ein kompakter Fahrzeug-Wartungsplan schützt vor Bußgeldern und teuren Folgeschäden.",
         "sections": [
           {
             "heading": "Was beim Verbrenner und beim E-Auto regelmäßig anfällt",
-            "body": "Auch Elektroautos brauchen Pflege: Innenraumfilter, Bremsflüssigkeit, Wischerblätter, Reifenprofil und die Hauptuntersuchung (HU/TÜV) bleiben Pflicht.",
+            "body": "Auch Elektroautos brauchen Pflege: Innenraumfilter, Bremsflüssigkeit, Wischerblätter, Reifenprofil und die Hauptuntersuchung (HU) bleiben Pflicht.",
             "bullets": [
               "Innenraum- und Pollenfilter verbessern die Luftqualität und verhindern beschlagene Scheiben.",
               "Verbandskasten und Warnwesten haben klare Ablauf- bzw. Prüfpflichten.",
@@ -778,7 +784,7 @@
               ],
               "rows": [
                 [
-                  "Hauptuntersuchung (TÜV/HU)",
+                  "Hauptuntersuchung (HU)",
                   "alle 24 Monate",
                   "Festes Ablaufdatum setzen"
                 ],
@@ -841,7 +847,7 @@
         "cta": {
           "app_id": "dueswap",
           "heading": "Fahrzeug- und Haushaltswartung in einer App",
-          "body": "Organisiere TÜV, Ölwechsel, Innenraumfilter und Ablaufdaten übersichtlich mit DueSwap — ohne Abo und werbefrei.",
+          "body": "Organisiere Hauptuntersuchung (HU), Ölwechsel, Innenraumfilter und Ablaufdaten übersichtlich mit DueSwap — 7 Tage ohne Karte testen, Einmalkauf ohne Abo und werbefrei.",
           "button_label": "Im App Store ansehen"
         }
       },
@@ -2535,23 +2541,29 @@
     "apps": {
       "dueswap": {
         "landing": {
-          "title": "DueSwap — Suivi d’entretien, filtres, stock & rappels sur iPhone",
-          "meta_desc": "Suivez vos filtres à eau, brossettes, filtres HEPA, vidanges et consommables avec 87 icônes 3D, une jauge à 20 segments, un ticket de courses partageable et une synchro iCloud privée optionnelle.",
-          "h1": "DueSwap : L’entretien de la maison et de la voiture sans rien oublier",
-          "tagline": "Un tableau de bord de précision pour tous vos filtres, pièces d’usure et dates de péremption.",
-          "short_desc": "87 icônes 3D mates, 9 univers et 134 modèles, suivi par durée, par nombre d’utilisations (+1) ou date fixe, export ticket de courses papier chaud, sauvegarde .dueswap avec photos et synchro iCloud privée en option.",
-          "hero_desc": "Filtre à eau, détartrage de machine à café, filtre HEPA, vidange, essuie-glaces ou piles de détecteur : DueSwap regroupe chaque remplacement sur une jauge lisible à 20 segments. Profitez de packs de démarrage en 30 secondes, d’une recherche instantanée, d’un remplacement groupé annulable pour vos systèmes multi-filtres, d’un guide NFC en 3 étapes et d’un suivi des dépenses sur 12 mois — 100 % local par défaut et sans abonnement.",
+          "title": "DueSwap 1.5.0 — Suivi d’entretien, filtres & stock sur iPhone & iPad",
+          "meta_desc": "Suivez vos filtres à eau, brossettes, filtres HEPA, vidanges et consommables sur iPhone & iPad : Split View natif iPad, widget Extra Large 8 articles, essai complet 7 jours sans carte et achat unique sans abonnement.",
+          "h1": "DueSwap : L’entretien de la maison et de la voiture sur iPhone & iPad",
+          "tagline": "Tableau de bord de précision pour iPhone & iPad (v1.5.0) — essai complet 7 jours sans carte, achat unique sans abonnement.",
+          "short_desc": "iPad natif (Split View 2/3 colonnes + vue Bento des statistiques) et widget interactif iPad Extra Large (8 articles sur 2 colonnes), 87 icônes 3D, 134 modèles, compteur +1, ticket papier chaud, synchro iCloud privée en option et essai 7 jours sans carte.",
+          "hero_desc": "Filtre à eau, détartrage de machine à café, filtre HEPA, vidange, essuie-glaces ou piles de détecteur : DueSwap v1.5.0 apporte une interface iPad native (Split View 2/3 colonnes + tableau de bord Bento) et un widget interactif iPad Extra Large affichant 8 consommables sur 2 colonnes. Profitez d’un essai complet de 7 jours sans carte bancaire et sans prélèvement automatique — retour en douceur au 8e jour en conservant 100 % de votre historique, puis achat unique Pro sans abonnement.",
           "highlights": [
+            "Expérience iPadOS native (v1.5.0) : Split View adaptatif à 2 ou 3 colonnes, vue Bento des statistiques et widget interactif iPad Extra Large (8 articles sur 2 colonnes)",
+            "Essai complet 7 jours sans carte bancaire (v1.5.0) : aucun prélèvement automatique ; au 8e jour, retour en douceur en conservant l’intégralité de vos données historiques, puis achat unique Pro sans abonnement (tarifs locaux sur l’App Store)",
             "87 icônes 3D mates dans 9 univers (134 modèles calibrés) et packs de démarrage en 30 secondes pour cuisine, salle de bain, auto et animaux",
             "Trois modes de suivi sur la jauge à 20 segments : intervalle calendaire, compteur d’usages (+1) et date de péremption fixe",
             "Gestion du stock reliée à un ticket de courses façon papier chaud exportable en image pour la famille, avec journal des coûts sur 12 mois",
-            "Actions ultra-rapides : widgets écran d’accueil et verrouillé, appui long sur les notifications, Siri & Raccourcis, guide NFC et pause saisonnière",
+            "Actions ultra-rapides : widgets écran d’accueil, verrouillé et iPad Extra Large, appui long sur les notifications, Siri & Raccourcis, guide NFC et pause saisonnière",
             "Local par défaut sans compte ni pub ; synchro Apple iCloud privée optionnelle (Pro, désactivée par défaut) et archive ZIP .dueswap avec photos"
           ],
           "faqs": [
             {
-              "q": "DueSwap nécessite-t-il un compte ou un abonnement ?",
-              "a": "Non. DueSwap fonctionne par défaut en local, sans compte, sans publicité et sans traceur. L’essentiel est gratuit à découvrir, et Pro se débloque par un achat unique sans abonnement (tarifs locaux sur l’App Store)."
+              "q": "DueSwap nécessite-t-il un compte, une carte bancaire ou un abonnement ?",
+              "a": "Non. DueSwap fonctionne par défaut en local, sans compte, sans publicité et sans traceur. Profitez d’un essai complet de 7 jours sans carte bancaire et sans prélèvement automatique ; au 8e jour, l’app revient en douceur tout en conservant 100 % de votre historique, et Pro se débloque par un achat unique sans abonnement (tarifs locaux sur l’App Store)."
+            },
+            {
+              "q": "Quelles sont les nouveautés de DueSwap 1.5.0 ?",
+              "a": "La version 1.5.0 introduit l’adaptation iPad native (Split View 2/3 colonnes + vue Bento des statistiques), le widget interactif iPad Extra Large (8 articles sur 2 colonnes) ainsi que l’essai complet de 7 jours sans carte bancaire ni prélèvement automatique."
             },
             {
               "q": "Comment partager les consommables manquants avec mes proches ?",
@@ -2562,11 +2574,11 @@
               "a": "Oui. En plus des cycles en jours, mois ou années, DueSwap gère le comptage +1 relié à la jauge à 20 segments ainsi que les dates de péremption uniques."
             },
             {
-              "q": "Comment transférer mes données et photos de pièces vers un nouvel iPhone ?",
+              "q": "Comment transférer mes données et photos de pièces vers un nouvel iPhone ou iPad ?",
               "a": "Exportez une archive ZIP .dueswap complète (incluant historique et photos, compatible JSON) via Fichiers ou AirDrop, ou activez la synchro privée Apple iCloud incluse dans Pro."
             }
           ],
-          "version_note": "Version 1.4.0 : Synchro privée Apple iCloud optionnelle (désactivée par défaut), sauvegarde .dueswap avec photos, ticket de courses exportable, compteur +1, remplacement groupé et guide NFC."
+          "version_note": "Version 1.5.0 : Adaptation iPad native (Split View 2/3 colonnes + vue Bento), widget interactif iPad Extra Large (8 articles sur 2 colonnes) et essai complet de 7 jours sans carte bancaire (retour en douceur au 8e jour, achat unique sans abonnement)."
         },
         "privacy": {
           "title": "Confidentialité DueSwap — Stockage local & iCloud privé optionnel",
@@ -5022,23 +5034,29 @@
     "apps": {
       "dueswap": {
         "landing": {
-          "title": "DueSwap — Recordatorio de filtros, mantenimiento del hogar y auto",
-          "meta_desc": "Controla filtros de agua, cabezales de cepillo, filtros HEPA, cambio de aceite y consumibles con 87 iconos 3D, medidor de 20 segmentos, ticket de compras compartible y sincronización privada opcional en iCloud.",
-          "h1": "DueSwap: Control de filtros y mantenimiento del hogar sin olvidos",
-          "tagline": "Un panel de precisión en tu iPhone para saber cuándo cambiar cada consumible y qué modelo comprar.",
-          "short_desc": "87 iconos 3D mate, 9 escenarios con 134 plantillas, seguimiento por tiempo, usos (+1) o caducidad fija, lista de compras estilo ticket en papel cálido, respaldo .dueswap con fotos y sincronización privada opcional en iCloud.",
-          "hero_desc": "Filtro de agua, descalcificación de la cafetera, filtro HEPA, cambio de aceite, limpiaparabrisas o pilas del detector: DueSwap reúne cada consumible en un medidor claro de 20 segmentos. Incluye paquetes de inicio en 30 segundos, búsqueda instantánea, cambio grupal deshacible para equipos con varios filtros, guía de 3 pasos para etiquetas NFC y registro de gastos de 12 meses — local por defecto y sin suscripciones.",
+          "title": "DueSwap 1.5.0 — Recordatorio de filtros y mantenimiento para iPhone y iPad",
+          "meta_desc": "Controla filtros de agua, cabezales, HEPA, aceite y consumibles en iPhone y iPad: Split View nativo en iPad, widget Extra Large de 8 artículos, prueba completa de 7 días sin tarjeta y compra única sin suscripción.",
+          "h1": "DueSwap: Control de filtros y mantenimiento en iPhone y iPad",
+          "tagline": "Panel de precisión para iPhone y iPad (v1.5.0) — prueba completa de 7 días sin tarjeta, compra única sin suscripción.",
+          "short_desc": "iPad nativo (Split View de 2/3 columnas + vista Bento de estadísticas) y widget interactivo Extra Large para iPad (8 artículos en 2 columnas), 87 iconos 3D, 134 plantillas, contador +1, ticket en papel cálido, iCloud privado opcional y prueba de 7 días sin tarjeta.",
+          "hero_desc": "Filtro de agua, descalcificación de la cafetera, filtro HEPA, cambio de aceite, limpiaparabrisas o pilas del detector: DueSwap v1.5.0 estrena adaptación nativa para iPad (Split View de 2/3 columnas + vista Bento de estadísticas) y un widget interactivo Extra Large de 8 artículos en 2 columnas. Disfruta una prueba completa de 7 días sin tarjeta y sin cobros automáticos — en el día 8 regresa con suavidad conservando todo tu historial, seguido de un pago único Pro sin suscripciones.",
           "highlights": [
+            "Experiencia nativa en iPadOS (v1.5.0): Split View adaptable de 2 y 3 columnas, panel Bento de estadísticas y widget interactivo Extra Large con 8 artículos en 2 columnas",
+            "Prueba completa de 7 días sin tarjeta (v1.5.0): sin datos de pago ni cobros automáticos; en el día 8 regresa suavemente conservando el 100 % de tu historial, y Pro se desbloquea con un pago único sin suscripción (consulta precios locales en el App Store)",
             "87 iconos 3D mate en 9 escenarios (134 plantillas calibradas) más paquetes de inicio en 30 segundos para cocina, baño, auto y mascotas",
             "Tres modos en el medidor de 20 segmentos: ciclo por tiempo, contador de usos (+1) y fecha fija de caducidad",
             "Control de stock conectado a un ticket de compras estilo papel cálido exportable como imagen para compartir en familia, más balance de gastos de 12 meses",
-            "Acciones rápidas en el día a día: widgets de inicio y bloqueo, pulsación larga en notificaciones, Siri y Atajos, guía NFC y pausa estacional",
+            "Acciones rápidas en el día a día: widgets de inicio, bloqueo e iPad Extra Large, pulsación larga en notificaciones, Siri y Atajos, guía NFC y pausa estacional",
             "100 % local por defecto sin cuenta ni anuncios; sincronización privada opcional con Apple iCloud (Pro, desactivada de serie) y archivo ZIP .dueswap con fotos"
           ],
           "faqs": [
             {
-              "q": "¿DueSwap requiere suscripción o crear una cuenta?",
-              "a": "No. DueSwap funciona de forma local por defecto sin cuenta, sin anuncios y sin rastreadores. El núcleo se puede probar sin costo y Pro se desbloquea con un pago único sin suscripción (consulta precios locales en el App Store)."
+              "q": "¿DueSwap requiere suscripción, tarjeta o crear una cuenta?",
+              "a": "No. DueSwap funciona de forma local por defecto sin cuenta, sin anuncios y sin rastreadores. Incluye una prueba completa de 7 días sin tarjeta y sin cobros automáticos; en el día 8 regresa suavemente manteniendo intacto todo tu historial, y Pro se desbloquea con un pago único sin suscripción (consulta precios locales en el App Store)."
+            },
+            {
+              "q": "¿Qué hay de nuevo en DueSwap 1.5.0?",
+              "a": "La versión 1.5.0 suma diseño nativo para iPad (Split View de 2/3 columnas + vista Bento de estadísticas), widget interactivo Extra Large para iPad (8 artículos en 2 columnas) y prueba completa de 7 días sin tarjeta ni cobros automáticos."
             },
             {
               "q": "¿Cómo comparto los repuestos que faltan con mi familia?",
@@ -5049,11 +5067,11 @@
               "a": "Sí. Además de ciclos en días, meses o años, incluye contador +1 integrado en el medidor de 20 segmentos y fechas de caducidad fijas."
             },
             {
-              "q": "¿Cómo traslado mis registros junto con las fotos de repuestos a un iPhone nuevo?",
+              "q": "¿Cómo traslado mis registros junto con las fotos de repuestos a un iPhone o iPad nuevo?",
               "a": "Exporta un archivo ZIP .dueswap completo (con historial y fotos, compatible con JSON) por Archivos o AirDrop, o activa en Pro la sincronización privada de Apple iCloud."
             }
           ],
-          "version_note": "Versión 1.4.0: Con sincronización privada opcional de Apple iCloud (apagada por defecto), respaldo .dueswap con fotos, ticket de compras exportable, contador +1, cambio grupal y guía NFC."
+          "version_note": "Versión 1.5.0: Diseño nativo para iPad (Split View de 2/3 columnas + vista Bento), widget interactivo iPad Extra Large (8 artículos en 2 columnas) y prueba completa de 7 días sin tarjeta (regreso suave el día 8, compra única sin suscripción)."
         },
         "privacy": {
           "title": "Privacidad de DueSwap — Almacenamiento local e iCloud privado opcional",
